@@ -830,6 +830,31 @@ claude-share{vertical-align:middle;margin-left:6px}
   :root:not(.fs) main{grid-template-columns:auto minmax(260px,340px);align-items:start}
   :root:not(.fs) .case>.boardwrap{width:min(calc(100dvh - 60px),calc(100vw - 720px),980px)}
 }
+
+/* ===== 점등식 힌트 ===== */
+.hintbox{margin:10px 0 0;padding:12px 14px;border-radius:16px;background:light-dark(#fff7e0,#3a2d58);color:var(--ink);box-shadow:0 0 0 3px #ffd34d,0 8px 20px #0003;animation:dlgIn 300ms var(--e-boing,ease)}
+.hintbox[hidden]{display:none}
+.hhead{display:flex;align-items:center;gap:6px;font:400 18px Jua,sans-serif}
+.hbulb{animation:hlBulb 1.2s ease-in-out infinite}
+.hintbox p{margin:6px 0 10px;font-size:15px;line-height:1.5}
+.hbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hbtns .btn{padding:8px 4px;font-size:15px}
+.hbtns #hok{background:light-dark(#fff,#4a3a6e);color:light-dark(#2a1608,#fff7ef);box-shadow:inset 0 0 0 2px light-dark(#2a160833,#ffffff33)}
+@media(min-width:1000px) and (min-aspect-ratio:5/4){.hintbox p{font-size:14px;margin:4px 0 8px}.hintbox{padding:10px 12px}}
+#board.hinting .c:not(.hl-unit):not(.hl-src):not(.hl-key):not(.hl-x){filter:brightness(.45) saturate(.5)}
+#board.hinting.dark .c:not(.hl-unit):not(.hl-src):not(.hl-key):not(.hl-x){filter:brightness(.55)}
+#board .c.hl-unit{box-shadow:inset 0 0 0 3px #fff7d6}
+#board .c.hl-src{box-shadow:inset 0 0 0 4px #4fc3ff;z-index:1}
+#board .c.hl-key{box-shadow:inset 0 0 0 4px #ffd34d;animation:hlBlink 1s ease-in-out infinite;z-index:2}
+#board .c.hl-x{box-shadow:inset 0 0 0 4px #ff4d6d;animation:hlBlink 1s ease-in-out infinite;z-index:2}
+@keyframes hlBlink{0%,100%{filter:brightness(1)}50%{filter:brightness(1.45)}}
+@keyframes hlBulb{0%,100%{opacity:1}50%{opacity:.45}}
+@media(prefers-reduced-motion:reduce){#board .c.hl-key,#board .c.hl-x,.hbulb{animation:none}}
+@media(min-width:1000px) and (min-aspect-ratio:5/4){
+  :root:not(.fs) .case{grid-template-rows:auto auto auto auto auto 1fr auto}
+  :root:not(.fs) .case>.bar{grid-row:1}:root:not(.fs) .case>#pstrip{grid-row:2}:root:not(.fs) .case>#tierline{grid-row:3}
+  :root:not(.fs) .case>#size{grid-row:4}:root:not(.fs) .case>#hintbox{grid-row:5}:root:not(.fs) .case>.tools{grid-row:6}:root:not(.fs) .case>#toy{grid-row:7}
+}
 </style>
 </head>
 <body>
@@ -883,6 +908,7 @@ claude-share{vertical-align:middle;margin-left:6px}
 <div class="tierline" id="tierline"></div>
 <div class="size stgline" id="size" aria-live="polite"></div>
 <div class="boardwrap"><div id="gen" hidden><span>퍼즐 만드는 중…</span></div><div id="board" tabindex="0" role="grid" aria-label="퍼즐 판. 화살표로 이동, 스페이스는 ✕, 엔터는 고양이"></div></div>
+<div class="hintbox" id="hintbox" hidden role="status" aria-live="polite"><div class="hhead"><span class="hbulb">💡</span><b id="hintt">힌트</b></div><p id="hinttx"></p><div class="hbtns"><button class="btn" id="hok" type="button">알겠어요</button><button class="btn main" id="happly" type="button">대신 해 줘요</button></div></div>
 <div class="tools">
 <button class="btn" id="undo">되돌리기</button>
 <button class="btn" id="hint"><span>힌트<small class="lim" id="hintl"></small></span><span class="badge" id="hintn">0</span></button>
@@ -1966,10 +1992,11 @@ async function newGame(si,paid){
   if(!p||!p.reg)p=gFallback(n,st.target)||makePuzzle(Math.min(n,9));
   S={...p,stage:si,cells:[],time:0,hints:0,miss:0,aids:0,pk:0,rv:0,ax:{},lives:maxL(),done:false,over:false,paid:paid?1:0};
   S.cells=Array(n*n).fill(0);
+  HL=null;$('hintbox').hidden=true;
   undo=[];cur=-1;build();render();save();
   setTimeout(()=>pregen(Math.min(si+1,MASTER)),400);
 }
-function restart(){S.cells.fill(0);S.time=0;S.hints=0;S.pk=0;S.rv=0;S.miss=0;S.aids=0;S.ax={};S.shieldUsed=0;S.lives=maxL();S.done=S.over=false;undo=[];build();render();save()}
+function restart(){HL=null;$('hintbox').hidden=true;S.cells.fill(0);S.time=0;S.hints=0;S.pk=0;S.rv=0;S.miss=0;S.aids=0;S.ax={};S.shieldUsed=0;S.lives=maxL();S.done=S.over=false;undo=[];build();render();save()}
 
 /* ---------- rules ---------- */
 function blockedBy(i){
@@ -2009,6 +2036,8 @@ function render(){
     el.classList.toggle('cur',i===cur);el.classList.toggle('full',dimSet.has(i));
     el.setAttribute('aria-label',`${(i/n|0)+1}행 ${i%n+1}열 ${v===2?'고양이':v===1?'✕':'빈칸'}`);
   });
+  if(HL&&hintDone()){HL=null;$('hintbox').hidden=true}
+  paintHint();
   if(S.done)board.classList.add('won');
   board.classList.toggle('over',S.over);
   const cnt=`${cats.length}/${n}`;
@@ -2194,18 +2223,91 @@ function win(){
 const capUse=(k='rv')=>k==='rv'?(S&&S.n>=9?3:2):(S&&S.n>=9?2:1);
 const usedOf=k=>k==='hint'?S.hints|0:k==='peek'?S.pk|0:S.rv|0;
 const leftOf=k=>Math.max(0,capUse(k)-usedOf(k));
+/* ---------- 점등식 힌트: 다음에 논리로 알 수 있는 한 수를 빛내고 이유를 알려줘요 ---------- */
+let HL=null;
+const ROWN=r=>`위에서 ${r+1}번째 가로줄`,COLN=c=>`왼쪽에서 ${c+1}번째 세로줄`;
+const unitName=(n,u)=>u<n?ROWN(u):u<2*n?COLN(u-n):'빛나는 색 구역';
+function hintState(){
+  const n=S.n,G=lsBuild(n,S.reg),st={cand:new Uint8Array(n*n).fill(1),cat:new Uint8Array(n*n),done:new Uint8Array(3*n),placed:0};
+  S.cells.forEach((v,i)=>{if(v===2&&isSol(i))lsPlace(G,st,i)});
+  S.cells.forEach((v,i)=>{if(v===1&&!isSol(i))st.cand[i]=0});   // 맞게 친 ✕는 믿고 써요
+  return{G,st};
+}
+function singleText(n,u,cells,k){
+  if(cells.length===1)return '깜빡이는 칸은 혼자서 한 구역이에요. 구역마다 고양이가 꼭 한 마리 있어야 하니, 여기가 고양이 자리예요.';
+  const others=cells.filter(i=>i!==k),cats=[];S.cells.forEach((v,i)=>{if(v===2&&isSol(i))cats.push(i)});
+  const byCat=others.filter(i=>cats.some(c=>{const r=i/n|0,cc=i%n,rr=c/n|0,c2=c%n;return r===rr||cc===c2||S.reg[i]===S.reg[c]||(Math.abs(r-rr)<2&&Math.abs(cc-c2)<2)})).length;
+  const byX=others.filter(i=>S.cells[i]===1).length;
+  const why=[byCat?'이미 놓인 고양이와 같은 줄·같은 구역이거나 바로 옆(대각선 포함)이라서':'',byX?'✕로 지운 칸이라서':''].filter(Boolean);
+  return `${unitName(n,u)}에서 고양이가 앉을 수 있는 칸은 깜빡이는 칸 하나뿐이에요.`+(why.length?` 나머지 칸은 ${why.join(', 또는 ')} 막혀 있어요.`:'');
+}
+function findHint(){
+  const n=S.n;
+  const bad=S.cells.findIndex((v,i)=>v===1&&isSol(i));
+  if(bad>=0)return{type:'fix',key:[bad],unit:[],src:[],x:[],title:'잘못 친 ✕가 있어요',text:'빛나는 칸의 ✕는 잘못 표시됐어요. 이 칸에는 고양이가 앉아야 해요. ✕를 지우고 그 둘레부터 다시 생각해 봐요.'};
+  const {G,st}=hintState(),U=3*n;
+  // 1) 한 칸만 남은 줄·구역
+  for(const order of [[2*n,U],[0,n],[n,2*n]])for(let u=order[0];u<order[1];u++){if(st.done[u])continue;const cs=lsCands(G,st,u);
+    if(cs.length===1)return{type:'place',key:cs,unit:G.units[u],src:[],x:[],title:'여기가 고양이 자리예요',text:singleText(n,u,G.units[u],cs[0])}}
+  // 2) 구역이 한 줄에 갇힘 / 줄이 한 구역에 갇힘
+  for(let u=0;u<U;u++){if(st.done[u])continue;const cs=lsCands(G,st,u);if(!cs.length)continue;
+    if(u>=2*n){const g=u-2*n,r0=cs[0]/n|0,c0=cs[0]%n;
+      if(cs.every(i=>(i/n|0)===r0)){const x=G.units[r0].filter(j=>st.cand[j]&&G.reg[j]!==g);
+        if(x.length)return{type:'x',key:[],unit:G.units[u],src:cs,x,title:'이 칸들은 고양이 자리가 아니에요',text:`빛나는 구역의 고양이는 파란 테두리 칸, 즉 ${ROWN(r0)} 안에만 앉을 수 있어요. 그 줄의 고양이는 이 구역 몫이니, 같은 줄의 다른 칸(빨갛게 깜빡이는 칸)에는 고양이가 올 수 없어요.`}}
+      if(cs.every(i=>i%n===c0)){const x=G.units[n+c0].filter(j=>st.cand[j]&&G.reg[j]!==g);
+        if(x.length)return{type:'x',key:[],unit:G.units[u],src:cs,x,title:'이 칸들은 고양이 자리가 아니에요',text:`빛나는 구역의 고양이는 파란 테두리 칸, 즉 ${COLN(c0)} 안에만 앉을 수 있어요. 그 줄의 고양이는 이 구역 몫이니, 같은 줄의 다른 칸(빨갛게 깜빡이는 칸)에는 고양이가 올 수 없어요.`}}
+    }else{const g0=G.reg[cs[0]];
+      if(cs.every(i=>G.reg[i]===g0)){const x=G.units[2*n+g0].filter(j=>st.cand[j]&&G.units[u].indexOf(j)<0);
+        if(x.length)return{type:'x',key:[],unit:G.units[u],src:cs,x,title:'이 칸들은 고양이 자리가 아니에요',text:`${unitName(n,u)}의 고양이는 파란 테두리 칸에만 앉을 수 있는데, 모두 같은 색 구역이에요. 그 구역의 고양이는 이 줄에 앉게 되니, 구역의 나머지 칸(빨갛게 깜빡이는 칸)에는 고양이가 올 수 없어요.`}}
+    }}
+  // 3) 어디에 앉든 막히는 칸
+  for(let u=0;u<U;u++){if(st.done[u])continue;const cs=lsCands(G,st,u);if(cs.length<2)continue;
+    const hit=new Uint16Array(n*n);for(const i of cs)for(const j of G.att[i])hit[j]++;
+    const x=[];for(let j=0;j<n*n;j++)if(st.cand[j]&&hit[j]===cs.length)x.push(j);
+    if(x.length)return{type:'x',key:[],unit:G.units[u],src:cs,x,title:'이 칸들은 고양이 자리가 아니에요',text:`${unitName(n,u)}의 고양이는 파란 테두리 칸 중 한 곳에 앉아요. 그런데 어느 칸에 앉든 빨갛게 깜빡이는 칸과 같은 줄·같은 구역이거나 바로 옆이 돼요. 그래서 그 칸에는 고양이가 올 수 없어요.`}}
+  // 4) 여러 구역이 같은 줄들을 나눠 씀
+  {const t={cand:st.cand.slice(),cat:st.cat.slice(),done:st.done.slice(),placed:st.placed};
+    if(lsStep(G,t,4)){const x=[];for(let j=0;j<n*n;j++)if(st.cand[j]&&!t.cand[j])x.push(j);
+      if(x.length)return{type:'x',key:[],unit:[],src:[],x,title:'이 칸들은 고양이 자리가 아니에요',text:'몇 개의 구역이 꼭 같은 수의 줄 안에만 들어가야 해서, 그 줄들의 고양이는 모두 그 구역들 몫이에요. 그래서 빨갛게 깜빡이는 칸에는 고양이가 올 수 없어요.'}}}
+  // 5) 놓아 보면 막히는 칸
+  for(let i=0;i<n*n;i++){if(!st.cand[i])continue;
+    const t={cand:st.cand.slice(),cat:st.cat.slice(),done:st.done.slice(),placed:st.placed};lsPlace(G,t,i);
+    if(lsPropagate(G,t,3)){let bu=-1;for(let u=0;u<U;u++)if(!t.done[u]&&!lsCands(G,t,u).length){bu=u;break}
+      return{type:'x',key:[],unit:bu>=0?G.units[bu]:[],src:[],x:[i],title:'여기는 고양이 자리가 아니에요',text:`깜빡이는 칸에 고양이를 놓았다고 해 볼게요. 그러면 차례로 막히는 칸이 생기다가 ${bu>=0?unitName(n,bu):'어느 줄'}에 고양이가 앉을 자리가 하나도 남지 않아요. 그래서 여기는 고양이 자리가 아니에요.`}}}
+  // 6) 설명하기 어려운 단계: 정답 한 칸을 알려줘요
+  const rows=[...Array(n).keys()].filter(r=>S.cells[r*n+S.sol[r]]!==2);if(!rows.length)return null;
+  const r=rows[0];return{type:'place',key:[r*n+S.sol[r]],unit:G.units[r],src:[],x:[],title:'여기가 고양이 자리예요',text:'지금은 한 단계로 설명하기 어려운 곳이라 정답 한 칸을 알려 줄게요.'};
+}
+function showHint(h){
+  HL=h;
+  $('hintt').textContent=h.title;$('hinttx').textContent=h.text;
+  $('happly').textContent=h.type==='place'?'고양이 놓아 줘요':h.type==='fix'?'✕ 지워 줘요':'✕ 표시해 줘요';
+  $('hintbox').hidden=false;render();
+  requestAnimationFrame(()=>{const r=$('hintbox').getBoundingClientRect();if(r.bottom>innerHeight)$('hintbox').scrollIntoView({block:'nearest',behavior:'smooth'})});
+}
+function clearHint(){if(!HL)return;HL=null;$('hintbox').hidden=true;render()}
+function hintDone(){if(!HL)return false;const c=S.cells;
+  return HL.type==='place'?HL.key.every(i=>c[i]===2):HL.type==='fix'?HL.key.every(i=>c[i]!==1):HL.x.every(i=>c[i]!==0)}
+function paintHint(){
+  const on=!!HL&&!S.done&&!S.over,ks=new Set(on?HL.key:[]),xs=new Set(on?HL.x:[]),ss=new Set(on?HL.src:[]),us=new Set(on?HL.unit:[]);
+  board.classList.toggle('hinting',on);
+  board.querySelectorAll('.c').forEach((el,i)=>{el.classList.toggle('hl-key',ks.has(i));el.classList.toggle('hl-x',xs.has(i));el.classList.toggle('hl-src',ss.has(i)&&!ks.has(i)&&!xs.has(i));el.classList.toggle('hl-unit',us.has(i))});
+}
+$('hok').onclick=()=>{clearHint();board.focus({preventScroll:true})};
+$('happly').onclick=()=>{const h=HL;if(!h||S.done||S.over){clearHint();return}
+  push();
+  if(h.type==='place'){HL=null;$('hintbox').hidden=true;h.key.forEach(i=>{S.cells[i]=0;placeCat(i);boing(i)})}
+  else if(h.type==='fix'){h.key.forEach(i=>{S.cells[i]=0;boing(i)});HL=null;$('hintbox').hidden=true}
+  else{h.x.forEach((i,k)=>{if(!S.cells[i]){S.cells[i]=1;setTimeout(()=>boing(i),k*40)}});HL=null;$('hintbox').hidden=true;sfx('tap')}
+  render();save()};
 function hint(){
-  if(S.done||S.over)return;
+  if(S.done||S.over||busy)return;
+  if(HL){toast('빛나는 칸을 먼저 확인해 봐요');replay($('hintbox'),'pulse');return}
   if(!leftOf('hint')){toast(`힌트는 한 판에 ${capUse('hint')}번까지만 쓸 수 있어요`);return}
   if(!P.hints){toast('힌트가 없어요. 다음 판 시작 전에 상점에서 준비해요');return}
-  const {n,sol,cells}=S;
-  const rows=[...Array(n).keys()].filter(r=>cells[r*n+sol[r]]!==2);
-  if(!rows.length)return;
-  const wx=rows.find(r=>cells[r*n+sol[r]]===1);
-  const r=wx!=null?wx:rows[Math.random()*rows.length|0];
-  push();P.hints--;S.hints++;stInc('hint');saveP();
-  S.cells[r*n+sol[r]]=0;placeCat(r*n+sol[r]);boing(r*n+sol[r]);
-  toast(`${r+1}번째 줄의 고양이를 찾아 줬어요`);render();save();
+  const h=findHint();if(!h){toast('더 알려 줄 칸이 없어요');return}
+  P.hints--;S.hints++;stInc('hint');saveP();save();sfx('chime');
+  showHint(h);
 }
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)}
 
@@ -2237,7 +2339,7 @@ function equip(it){
 const NAMECOL={base:['기본',0,''],sakura:['벚꽃 분홍',200,'#ffb3c7'],sky:['하늘 파랑',200,'#9fd4ff'],mint:['민트',200,'#9ff0d0'],lilac:['라일락',300,'#d4b8ff'],sunset:['노을 주황',300,'#ffb27a'],night:['밤하늘 남색',400,'#3c4a8c'],gold:['황금빛',800,'#ffd34d']};
 const EQ=(tab,sec,slot,key,name,desc,price,icon,extra={})=>({tab,sec,id:slot+'-'+key,slot,key,kind:'equip',name,desc,price,icon,...extra});
 const ITEMS=[
-  {tab:'tool',sec:'액티브 · 직접 눌러서 써요',act:1,id:'hint',kind:'cons',name:'힌트',desc:'정답 고양이 한 마리를 놓아줘요',price:20,icon:ICON.hint,have:()=>`보유 ${P.hints|0}/${ITEM_CAP}`,cap:'hint',buy:()=>giveItem('hint',1)},
+  {tab:'tool',sec:'액티브 · 직접 눌러서 써요',act:1,id:'hint',kind:'cons',name:'힌트',desc:'다음에 알 수 있는 칸을 빛내고, 왜 그런지 알려줘요',price:20,icon:ICON.hint,have:()=>`보유 ${P.hints|0}/${ITEM_CAP}`,cap:'hint',buy:()=>giveItem('hint',1)},
   {tab:'tool',sec:'액티브 · 직접 눌러서 써요',act:1,id:'peek',kind:'cons',name:'투시경',desc:'고양이가 없는 칸을 판 크기만큼 골라 ✕로 표시해요',price:15,icon:tile('#bae1ff','<circle cx="21" cy="21" r="9" fill="#fff" stroke="#2a1608" stroke-width="3"/><path d="M28 28l9 9" stroke="#2a1608" stroke-width="4" stroke-linecap="round"/><path d="M17 18l8 6M25 18l-8 6" stroke="#ff4d6d" stroke-width="2.4" stroke-linecap="round"/>'),have:()=>`보유 ${P.peeks|0}/${ITEM_CAP}`,cap:'peek',buy:()=>giveItem('peek',1)},
   {tab:'tool',sec:'액티브 · 직접 눌러서 써요',act:1,id:'potion',kind:'cons',name:'하트 물약',desc:'하트를 다 잃어도 이어서 풀 수 있어요',price:30,icon:ICON.potion,have:()=>`보유 ${P.potions|0}/${ITEM_CAP}`,cap:'potion',buy:()=>giveItem('potion',1)},
   {tab:'tool',sec:'뽑기 · 사는 순간 바로 열려요',gacha:1,id:'lucky',kind:'cons',name:'행운 캔',desc:'사면 바로 열려서 코인이나 아이템이 나와요',price:35,icon:tile('#ffe0b2','<rect x="13" y="12" width="22" height="26" rx="4" fill="#ff8a2a" stroke="#2a1608" stroke-width="2.5"/><path d="M13 18h22M13 32h22" stroke="#2a1608" stroke-width="2"/><text x="24" y="29" font-size="11" text-anchor="middle" font-family="Jua,sans-serif" fill="#fff">?</text>'),buy:()=>lucky()},
