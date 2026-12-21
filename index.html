@@ -686,8 +686,6 @@ claude-share{vertical-align:middle;margin-left:6px}
 @media(max-height:640px){.tmenu .tbtn.att{min-height:44px}}@media(max-height:580px) and (orientation:portrait){.tmenu .tbtn.att{min-height:40px}}@media(orientation:landscape) and (min-width:600px) and (max-height:540px){.tmenu .tbtn.att{min-height:38px}}
 .tlogo{container-type:inline-size;width:100%}
 .tname .en{font-size:min(13cqi,84px,10vh)}
-#board.dcancel{outline:3px dashed #e0243a;outline-offset:4px}
-#board.dcancel .c{opacity:.6}
 /* ================================================================
    LEGIBILITY PASS (시인성 개선) — append at the very END of <style>.
    Pairs with JS snippets in design/notes.md (13-colour palettes,
@@ -811,8 +809,27 @@ claude-share{vertical-align:middle;margin-left:6px}
 .nkmsg{min-height:20px;margin:6px 2px 0;font-size:14px}
 .nkmsg.bad{color:light-dark(#c0122d,#ff8a9a)}.nkmsg.good{color:light-dark(#1f7a3a,#8fe0a8)}
 .nkskip{all:unset;cursor:pointer;display:block;margin:10px auto 0;font-size:14px;color:var(--soft);text-decoration:underline;padding:6px}
-#board.pat .c[data-g="7"],#board.pat .c[data-g="0"]{background-image:repeating-linear-gradient(45deg,#2a160833 0 1.5px,transparent 1.5px 7px),repeating-linear-gradient(-45deg,#2a160833 0 1.5px,transparent 1.5px 7px)}
-#board.pat .c[data-g="0"]{background-image:radial-gradient(circle,#2a160840 1.6px,transparent 2px);background-size:9px 9px}
+#board.pat .c[data-g="7"],#board.pat .c[data-g="13"]{--pat:repeating-linear-gradient(45deg,var(--pk) 0 1.5px,transparent 1.5px 7px),repeating-linear-gradient(-45deg,var(--pk) 0 1.5px,transparent 1.5px 7px)}
+#board.pat .c[data-g="0"],#board.pat .c[data-g="14"]{--pat:radial-gradient(circle,var(--pk) 2.2px,transparent 2.6px) 0 0/10px 10px}
+#board.pat .c[data-g="15"]{--pat:repeating-linear-gradient(0deg,var(--pk) 0 1.5px,transparent 1.5px 6px),repeating-linear-gradient(45deg,var(--pk) 0 1px,transparent 1px 8px)}
+/* ===== 판 크게: 휴대폰은 여백을 줄이고, PC·가로 패드는 판 옆에 버튼을 둬요 ===== */
+@media(max-width:600px){main{padding:6px 4px 28px;gap:12px}main>header{display:none}.case{padding:10px 6px;border-radius:20px}}
+@media(min-width:1000px) and (min-aspect-ratio:5/4){
+  :root:not(.fs) main{max-width:none;grid-template-columns:auto;justify-content:center;padding:14px 20px 28px;gap:18px}
+  :root:not(.fs) main>header{display:none}
+  :root:not(.fs) .case{display:grid;grid-template-columns:auto 250px;grid-template-rows:auto auto auto auto 1fr auto;gap:0 18px;align-items:start}
+  :root:not(.fs) .case>.boardwrap{grid-column:1;grid-row:1/-1;width:min(calc(100dvh - 60px),calc(100vw - 360px),980px)}
+  :root:not(.fs) .case>:not(.boardwrap){grid-column:2}
+  :root:not(.fs) .case>.bar{flex-direction:column;align-items:stretch}
+  :root:not(.fs) .case>.bar .pills{flex-wrap:wrap}
+  :root:not(.fs) .case>.tools{grid-template-columns:1fr 1fr;align-self:end;row-gap:8px}
+  :root:not(.fs) .case>.tools #new{grid-column:1/-1}
+  :root:not(.fs) .stgline{flex-direction:column;align-items:flex-start;text-align:left}
+}
+@media(min-width:1400px) and (min-aspect-ratio:5/4){
+  :root:not(.fs) main{grid-template-columns:auto minmax(260px,340px);align-items:start}
+  :root:not(.fs) .case>.boardwrap{width:min(calc(100dvh - 60px),calc(100vw - 720px),980px)}
+}
 </style>
 </head>
 <body>
@@ -890,7 +907,7 @@ claude-share{vertical-align:middle;margin-left:6px}
 <ol class="how">
 <li>한 번 톡(클릭) → ✕, 한 번 더 → 지우기</li>
 <li>두 번 톡톡(더블클릭) → 고양이 · PC는 오른쪽 클릭도 고양이</li>
-<li>누른 채로 끌면 ✕를 한꺼번에 · ✕ 칸에서 시작하면 지우개 · 판 밖에서 손을 떼거나 Esc를 누르면 취소</li>
+<li>누른 채로 끌면 ✕를 한꺼번에 · ✕ 칸에서 시작하면 지우개 · 끄는 중에 Esc나 오른쪽 클릭을 누르면 취소</li>
 <li>틀린 자리에 고양이를 놓으면 하트가 하나 깨져요. 하트 3개를 다 잃으면 끝!</li>
 <li>플레이를 누르면 단계를 골라요. 🌱 초보 → 🐾 중급 → ⭐ 고급 → 🔥 초고수 → 👑 마스터 순서로 열려요. 처음 깰 때 보상이 가장 커요.</li>
 <li>보너스: 번개 +50% · 빠르게 +25% · 도움 없이 +20% · 실수 없이 +15% · 완벽 +25% · 연속 판마다 +5%(최대 +25%)</li>
@@ -1241,8 +1258,8 @@ const sfx=(()=>{let ac,master;const KEY='nyang-mute';
 
 const HEART_SVG='<svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path class="hw" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3.1 1.7-1.9 3.1-3.1 5.3-3.1 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21z"/><path class="hl" d="M12 6.5C10.5 4 7.8 3 5.6 3.6 2.6 4.4 1.4 7.6 2.4 10.6 3.6 14.2 8 18 12 21L10.6 16 13 12.5 11 9Z"/><path class="hr" d="M12 6.5C13.5 4 16.2 3 18.4 3.6 21.4 4.4 22.6 7.6 21.6 10.6 20.4 14.2 16 18 12 21L10.6 16 13 12.5 11 9Z"/></svg>';
 
-const COLORS=['#ff7da6','#ede973','#9ecffc','#bbfbca','#b296fb','#efb78d','#47c3b3','#ffc6e1','#8eba53','#d3dcff','#dd9a7c','#ee85d6','#bff3ff'];
-const SIZES=[5,6,7,8,9,10,11,12,13];
+const COLORS=['#ff7da6','#ede973','#9ecffc','#bbfbca','#b296fb','#efb78d','#47c3b3','#ffc6e1','#8eba53','#d3dcff','#dd9a7c','#ee85d6','#bff3ff','#ffa94d','#c9b27c','#7fa8e0'];
+const SIZES=[5,6,7,8,9,10,11,12,13,14,15,16];
 const LIVES=3,maxL=()=>P.unlock?.clover&&pOn('clover')?4:3;
 // 패시브 아이템 켜기/끄기. 점·자동✕·흐리게는 예전 설정값을 그대로 쓰고, 나머지는 P.poff에 꺼둔 것만 기록
 const PKEY={dots:'assist',autox:'autox',dim:'dim'};
@@ -1290,10 +1307,10 @@ const XS={
 const xHTML=()=>`<svg class="x" viewBox="0 0 10 10" aria-hidden="true">${(XS[P.eq?.xs]||XS.x).g}</svg>`;
 const THEMES={
   base:{name:'기본 파스텔',price:0,c:COLORS},
-  sakura:{name:'벚꽃 피크닉',price:100,c:['#fab8c3','#f8e183','#c8f8b5','#9ceafe','#d5b0d8','#eebd6c','#bad3ad','#bca6e9','#faaf99','#abccf9','#d9a779','#f5cee4','#e9f0cd']},
-  sea:{name:'바닷가 낮잠',price:100,c:['#9bcedf','#a9d68e','#f4f4a6','#aea6d9','#6cb9b5','#f6dbbd','#b0c7fe','#acf0dc','#f2c2c2','#d6eefc','#c0b090','#7dccac','#d8d8fd']},
-  matcha:{name:'말차 숲',price:120,c:['#e3f491','#eee0b0','#89b892','#dfbc84','#bdd8b8','#e4cf74','#81ceb9','#e9efc8','#f5c0a0','#afc4e3','#d4a27c','#a2bd64','#efe3d0']},
-  night:{name:'별밤 지붕',price:180,dark:1,c:['#326bb3','#805867','#244c58','#5d3b7e','#5e7862','#7b6a92','#797ecb','#b6769f','#505b77','#546f16','#943842','#444a2d','#8a8340']}
+  sakura:{name:'벚꽃 피크닉',price:100,c:['#fab8c3','#f8e183','#c8f8b5','#9ceafe','#d5b0d8','#eebd6c','#bad3ad','#bca6e9','#faaf99','#abccf9','#d9a779','#f5cee4','#e9f0cd','#f7a072','#9fd8cb','#d7d27a']},
+  sea:{name:'바닷가 낮잠',price:100,c:['#9bcedf','#a9d68e','#f4f4a6','#aea6d9','#6cb9b5','#f6dbbd','#b0c7fe','#acf0dc','#f2c2c2','#d6eefc','#c0b090','#7dccac','#d8d8fd','#e8a9d0','#8fb3d9','#f9c784']},
+  matcha:{name:'말차 숲',price:120,c:['#e3f491','#eee0b0','#89b892','#dfbc84','#bdd8b8','#e4cf74','#81ceb9','#e9efc8','#f5c0a0','#afc4e3','#d4a27c','#a2bd64','#efe3d0','#d9b8e0','#9fd3e0','#f2a7a7']},
+  night:{name:'별밤 지붕',price:180,dark:1,c:['#326bb3','#805867','#244c58','#5d3b7e','#5e7862','#7b6a92','#797ecb','#b6769f','#505b77','#546f16','#943842','#444a2d','#8a8340','#2f7f7a','#a0663a','#6a4fb0']}
 };
 const theme=()=>THEMES[P.eq?.theme]||THEMES.base;
 const STV=k=>(P.st&&P.st[k])|0;
@@ -1384,7 +1401,7 @@ const TT=[
 {id:"heart2000",name:"부서진 하트 왕",tier:'mythic',desc:"그래도 퍼즐이 좋아",cond:()=>(STV('heart'))>=2000,text:"하트 2000개 잃기",prog:()=>STV('heart'),goal:()=>2000},
 {id:"quit5",name:"도망친 냥",tier:'common',desc:"오늘은 여기까지!",cond:()=>(STV('quit'))>=5,text:"게임 중간에 5번 그만두기",prog:()=>STV('quit'),goal:()=>5},
 {id:"quit30",name:"탈주 전문가",tier:'uncommon',desc:"뒤도 안 돌아봐",cond:()=>(STV('quit'))>=30,text:"게임 중간에 30번 그만두기",prog:()=>STV('quit'),goal:()=>30},
-{id:"w10x10",name:"큰판 단골",tier:'rare',desc:"큰 판이 편해",cond:()=>[10,11,12,13].reduce((a,n)=>a+STV('w'+n),0)>=10,text:"10×10 이상 10번 클리어",prog:()=>[10,11,12,13].reduce((a,n)=>a+STV('w'+n),0),goal:()=>10},
+{id:"w10x10",name:"큰판 단골",tier:'rare',desc:"큰 판이 편해",cond:()=>[10,11,12,13,14,15,16].reduce((a,n)=>a+STV('w'+n),0)>=10,text:"10×10 이상 10번 클리어",prog:()=>[10,11,12,13,14,15,16].reduce((a,n)=>a+STV('w'+n),0),goal:()=>10},
 {id:"w11x30",name:"거인 조련사",tier:'epic',desc:"거인도 내 친구",cond:()=>(STV('w11'))>=30,text:"11×11 30번 클리어",prog:()=>STV('w11'),goal:()=>30},
 {id:"w11x100",name:"거인의 왕",tier:'legendary',desc:"큰 판이 일상",cond:()=>(STV('w11'))>=100,text:"11×11 100번 클리어",prog:()=>STV('w11'),goal:()=>100},
 {id:"time1h",name:"한 시간 순삭",tier:'common',desc:"벌써 한 시간?",cond:()=>(Math.floor(STV('time')/60))>=60,text:"퍼즐 푼 시간 합계 60분",prog:()=>Math.floor(STV('time')/60),goal:()=>60},
@@ -1568,13 +1585,14 @@ function gGenRegions(n,p){
   return reg;
 }
 /* any solution other than sol? bitmask MRV search with forward checking (fast to n=14) */
-function gFindAlt(n,reg,sol){
+function gFindAlt(n,reg,sol,limit){
   const RM=[];   // RM[g*n+r] = column mask of region g in row r
   for(let k=0;k<n*n;k++)RM[k]=0;
   for(let i=0;i<n*n;i++){const r=i/n|0;RM[reg[i]*n+r]|=1<<(i%n)}
-  const p=new Array(n).fill(-1);let alt=null;
+  const p=new Array(n).fill(-1);let alt=null,nodes=0;const lim=limit||0;
   function pc(m){m=m-((m>>1)&0x55555555);m=(m&0x33333333)+((m>>2)&0x33333333);return(((m+(m>>4))&0x0F0F0F0F)*0x01010101)>>>24}
   function rec(cand,rd,cd,gd,placed){
+    if(lim&&++nodes>lim){alt=alt||-1;return}
     if(placed===n){let d=false;for(let r=0;r<n;r++)if(p[r]!==sol[r])d=true;if(d)alt=p.slice();return}
     // MRV over rows, cols, regions
     let bt=0,bx=-1,bc=99;
@@ -1593,7 +1611,7 @@ function gFindAlt(n,reg,sol){
     }
   }
   const full=(1<<n)-1,c0=[];for(let r=0;r<n;r++)c0.push(full);
-  rec(c0,0,0,0,0);return alt;
+  rec(c0,0,0,0,0);return alt===-1?-1:alt;
 }
 function gConnectedWithout(n,reg,g,skip){
   const cells=[];for(let i=0;i<n*n;i++)if(reg[i]===g&&i!==skip)cells.push(i);
@@ -1620,8 +1638,9 @@ function gMakeUnique(n,deadline){
     isSol.fill(0);for(let r=0;r<n;r++)isSol[r*n+sol[r]]=1;
     for(let it=0;it<800;it++){
       if(deadline&&(it&15)===15&&Date.now()>deadline)return null;
-      const alt=gFindAlt(n,reg,sol);
+      const alt=gFindAlt(n,reg,sol,n>=15?8000:n>=13?20000:0);
       if(!alt)return{n,reg,sol};
+      if(alt===-1)break;   // 너무 오래 걸리는 배치는 버리고 새로
       let moved=false;
       const rows=gShuffle([...Array(n).keys()].filter(r=>alt[r]!==sol[r]));
       for(const r of rows){
@@ -1796,7 +1815,7 @@ function gMutate(n,reg,isSol,sol,tries){
     const hs=gForeignNbrs(n,reg,i);if(!hs.length)continue;
     if(!gConnectedWithout(n,reg,reg[i],i))continue;
     const r2=reg.slice();r2[i]=hs[Math.random()*hs.length|0];
-    if(gFindAlt(n,r2,sol))continue;
+    if(gFindAlt(n,r2,sol,n>=15?8000:n>=13?20000:0))continue;   // 다른 답이 있거나 확인이 너무 오래 걸리면 버려요
     return r2;
   }
   return null;
@@ -1866,15 +1885,18 @@ const TIERS=[
   {k:'중급',ic:'🐾',col:'#8fd3ff',nick:'동네 고양이',base:12,first:60,box:200},
   {k:'고급',ic:'⭐',col:'#c9a7ff',nick:'모험 고양이',base:20,first:100,box:400},
   {k:'초고수',ic:'🔥',col:'#ff8a2a',nick:'전설 고양이',base:32,first:160,box:800},
-  {k:'마스터',ic:'👑',col:'#ffd36e',nick:'끝없는 도전',base:40,first:0,box:0}];
+  {k:'마스터',ic:'👑',col:'#ffd36e',nick:'큰 판의 끝',base:40,first:220,box:1200}];
 const STAGE_NAMES=['아기 고양이 산책','털실 굴리기','박스 속 숨바꼭질','화분 옆 탐험','집사 무릎 차지',
   '골목길 순찰','담장 위 산책','생선가게 기웃기웃','밤의 지붕 모임','동네 대장 냥',
   '숲속 캠핑','등대 꼭대기','기차역 대합실','미로 정원','고양이 섬 대탐험',
-  '구름 위 캣타워','시간의 시계탑','달빛 신전','은하 고양이 정거장','냥서치의 왕좌'];
+  '구름 위 캣타워','시간의 시계탑','달빛 신전','은하 고양이 정거장','냥서치의 왕좌',
+  '별똥별 사냥','오로라 너머','고양이 은하수','시간의 끝 다락방','전설의 황금 왕관'];
 // 첫 클리어 아이템: 등급마다 3단계·5단계
-const FIRST_ITEMS={2:[['hint',1]],4:[['hint',1],['potion',1]],7:[['peek',1]],9:[['hint',1],['potion',1]],12:[['shield',1]],14:[['hint',2],['potion',1]],17:[['shield',1],['potion',1]],19:[['gold',1]]};
+const FIRST_ITEMS={2:[['hint',1]],4:[['hint',1],['potion',1]],7:[['peek',1]],9:[['hint',1],['potion',1]],12:[['shield',1]],14:[['hint',2],['potion',1]],17:[['shield',1],['potion',1]],19:[['gold',1]],22:[['gold',1]],24:[['gold',2]]};
+// 마스터 등급 5단계: 14×14 ~ 16×16
+STAGE_LADDER.push(['마스터',14,'master'],['마스터',14,'grandmaster'],['마스터',15,'grandmaster'],['마스터',16,'master'],['마스터',16,'grandmaster']);
 const STAGES=STAGE_LADDER.map(([tk,n,target],i)=>({i,t:TIERS.findIndex(x=>x.k===tk),no:i%5+1,n,target,name:STAGE_NAMES[i]}));
-STAGES.push({i:STAGES.length,t:4,no:0,n:13,target:'grandmaster',name:'끝없는 거대 퍼즐',master:1});
+STAGES.push({i:STAGES.length,t:4,no:0,n:16,target:'grandmaster',name:'끝없는 거대 퍼즐',master:1});
 const MASTER=STAGES.length-1;
 const stgOf=i=>STAGES[i]||null;
 const stgLabel=st=>st?(st.master?`${TIERS[4].ic} 마스터 ∞`:`${TIERS[st.t].ic} ${TIERS[st.t].k} ${st.no}`):'';
@@ -2340,7 +2362,7 @@ function boing(i){const el=cellEl(i);if(el){el.classList.remove('press');replay(
    - 탭 = ✕, 두 번 탭(마우스는 500ms, 터치는 350ms 안) = 고양이, 마우스 오른쪽 클릭 = 고양이 바로 놓기
    - 드래그(8px 넘게 움직였을 때만) = 지나간 칸에 ✕ 칠하기. ✕ 칸에서 시작하면 ✕ 지우기
    - 빠르게 그어도 중간 칸이 빠지지 않게 사이 칸을 채움
-   - 칠하는 중 판 밖에서 떼기 · Esc · 오른쪽 클릭 · 두 번째 손가락 = 칠하기 취소 */
+   - 칠하는 중 Esc · 오른쪽 클릭 · 두 번째 손가락 = 칠하기 취소 */
 let ptrType='touch';
 const DRAG_PX=8;
 function cellRC(i){return [i/S.n|0,i%S.n]}
@@ -2374,8 +2396,8 @@ addEventListener('pointermove',e=>{
   if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<DRAG_PX)return;   // 손 떨림은 드래그가 아님
   const i=cellAt(e.clientX,e.clientY);
   if(i<0){const r=board.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)return;   // 칸 사이 틈은 무시
-    if(drag.moved&&!drag.out){drag.out=true;board.classList.add('dcancel');toast('여기서 손을 떼면 칠한 ✕가 취소돼요')}return}
-  if(drag.out){drag.out=false;board.classList.remove('dcancel')}
+    if(drag.moved)drag.out=true;return}   // 판 밖으로 나가도 칠한 건 그대로, 손을 떼면 확정
+  if(drag.out){drag.out=false;drag.last=i;if(paintCell(i))sfx('tap');render();return}   // 다시 들어온 칸부터 이어 칠하기
   if(!drag.moved){
     if(i===drag.start)return;
     drag.moved=true;lastTap=null;drag.snap=S.cells.slice();push();cellEl(drag.start).classList.remove('press');
@@ -2387,7 +2409,7 @@ addEventListener('pointermove',e=>{
 });
 function cancelDrag(msg){if(!drag)return;const d=drag;drag=null;board.classList.remove('dcancel');cellEl(d.start)?.classList.remove('press');
   if(d.moved&&d.snap){S.cells=d.snap;undo.pop();render();save();if(msg)toast('칠하기를 취소했어요')}}
-function endDrag(){if(!drag)return;if(drag.out){cancelDrag(true);return}
+function endDrag(){if(!drag)return;
   const d=drag;drag=null;cellEl(d.start)?.classList.remove('press');if(d.moved){save();render()}else tap(d.start)}
 addEventListener('pointerup',e=>{if(drag&&e.pointerId===drag.id)endDrag()});
 addEventListener('pointercancel',e=>{if(drag&&e.pointerId===drag.id)cancelDrag(false)});
