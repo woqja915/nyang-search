@@ -964,6 +964,16 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 .adlist li div,.gfl li div{flex:1}.adlist b,.gfl b{font:400 17px Jua,sans-serif}.adlist small,.gfl small{display:block;opacity:.75}
 .adlist .btn{width:auto;flex:none;padding:6px 12px;font-size:13px;background:#e5484d;color:#fff}
 @media(max-width:420px){.rwin{grid-template-columns:repeat(2,1fr)}}
+.lvb{display:inline-flex;align-items:center;padding:1px 7px;border-radius:999px;background:linear-gradient(135deg,#7c4dff,#2f9bff);color:#fff;font:400 12px/1.5 Jua,sans-serif;box-shadow:inset 0 0 0 1.5px #ffffff55;white-space:nowrap}
+.tme .lvb{font-size:13px;margin-right:2px}
+.gfi{width:20px;height:13px;vertical-align:-2px}
+.rank .gf{display:inline-flex;align-items:center;gap:1px;font:400 12px Jua,sans-serif;color:light-dark(#8a5a00,#ffd36b)}
+.rank .v .gfi{width:24px;height:15px}
+.wxp{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;margin:10px 0 4px;padding:8px 12px;border-radius:14px;background:light-dark(#efe7ff,#2e2450);font:400 15px Jua,sans-serif}
+.wxp svg{width:16px;height:16px;color:#7c4dff;vertical-align:-3px;margin-right:3px}
+.wxp small{font-size:12px;opacity:.7}
+.wxpb{height:10px;border-radius:999px;background:light-dark(#d9ccff,#463a70);overflow:hidden}.wxpb i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#7c4dff,#2f9bff);transition:width .8s}
+.wxp.up{box-shadow:0 0 0 2px #7c4dff inset;animation:pulse 500ms var(--e-boing)}
 </style>
 </head>
 <body>
@@ -2179,10 +2189,20 @@ const totalStars=()=>STAGES.reduce((a,st)=>a+(st.master?0:starsOf(st.i)),0);
 function myTier(){let top=0;for(const st of STAGES)if(stgOpen(st.i))top=st.i;return STAGES[top].t}
 const tierBadge=t=>`<span class="tb" style="--tc:${TIERS[t].col}">${TIERS[t].ic} ${TIERS[t].k}</span>`;
 // 예전 판 크기 기록이 있으면 그 크기보다 작은 단계는 ★1로 열어 줘요 (첫 클리어 코인은 없음)
+/* ---------- 경험치 · 레벨 ---------- */
+// 레벨 L에서 L+1로 가려면 50+25(L-1) 경험치가 필요해요
+const lvAt=L=>50*(L-1)+25*(L-1)*(L-2)/2;
+const lvOf=x=>{let L=1;while(L<999&&lvAt(L+1)<=(x|0))L++;return L};
+const xpInfo=()=>{const x=P.xp|0,L=lvOf(x),a=lvAt(L),b=lvAt(L+1);return{L,cur:x-a,need:b-a,pct:Math.round((x-a)/(b-a)*100)}};
+const LV_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z" fill="currentColor"/></svg>';
+const lvBadge=L=>`<span class="lvb">Lv.${L|0}</span>`;
+const GFISH='<svg class="gfi" viewBox="0 0 32 20" aria-hidden="true"><path d="M2 10c4-6 11-8 18-5l6-4-1.5 9L26 19l-6-4C13 18 6 16 2 10z" fill="#ffc83d" stroke="#b8860b" stroke-width="1.6" stroke-linejoin="round"/><circle cx="8" cy="9" r="1.4" fill="#5a3a00"/></svg>';
+function migrateXP(){if(P.xp==null)P.xp=(P.solved|0)*10+(P.perfect|0)*5+totalStars()*10}
 function migrateStages(){
   P.sc=P.sc||{};
   let big=0;SIZES.forEach(n=>{if((P.best&&P.best[n]!=null)||STV('w'+n)>0)big=Math.max(big,n)});
   for(const st of STAGES){if(st.master||st.n>=big)break;if(!P.sc[st.i])P.sc[st.i]=1}
+  migrateXP();
 }
 // 다음에 열 판을 미리 만들어 둬요
 const PRE={};
@@ -2436,7 +2456,7 @@ function win(){
   let items=[],stars=0,firstClear=false,promo=null,boxMsg='';
   if(st){
     stars=1+(!helped?1:0)+(!helped&&!S.miss&&fast?1:0);
-    P.sc=P.sc||{};const prev=starsOf(st.i);
+    P.sc=P.sc||{};const prev=starsOf(st.i);S.prevStars=prev;
     firstClear=!st.master&&!prev;
     if(stars>prev&&!st.master)P.sc[st.i]=stars;
     if(firstClear){
@@ -2450,6 +2470,10 @@ function win(){
     P.box=P.box||{};
     if(!st.master&&!P.box[st.t]&&tierSt.every(x=>starsOf(x.i)===3)){P.box[st.t]=1;rows.push([`${TIERS[st.t].k} 별 상자`,TIERS[st.t].box,'first']);boxMsg=`${TIERS[st.t].k} 별 15개를 다 모았어요!`}
   }
+  migrateXP();
+  const xpGain=5+n*2+(perfect?5:0)+(st&&!st.master?Math.max(0,stars-(S.prevStars|0))*10:0)+(firstClear?20:0);
+  const lv0=lvOf(P.xp);P.xp=(P.xp|0)+xpGain;const lv1=lvOf(P.xp);
+  if(lv1>lv0){let c=0;for(let L=lv0+1;L<=lv1;L++)c+=10+5*L;rows.push([`레벨 업! Lv.${lv1}`,c,'first'])}
   const total=rows.reduce((a,r)=>a+r[1],0);
   P.coins+=total;
   const swapped=items.map(([k,c])=>giveItem(k,c,true));
@@ -2462,6 +2486,7 @@ function win(){
   $('wt').textContent=perfect&&fast?'완벽 클리어!':firstClear?'단계 클리어!':'다 찾았다!';
   $('wrows').innerHTML=(st&&!st.master?`<div class="wstars" aria-label="별 ${stars}개">${[1,2,3].map(k=>`<i class="${k<=stars?'on':''}">★</i>`).join('')}</div>`:'')+
     rows.map(([k,v,fx,pct])=>`<div class="rw-row fx-${fx}" data-v="${v}" data-fx="${fx}"><span>${BIC[fx]||''}${k}${pct?`<em>+${pct}%</em>`:''}</span><b>0</b></div>`).join('')+`<div class="rw-total">${COIN}<b id="wtot">0</b></div>`+
+(()=>{const x=xpInfo();return`<div class="wxp${lv1>lv0?' up':''}"><span>${LV_SVG}경험치 <b>+${xpGain}</b></span><span class="wxpb"><i style="width:${x.pct}%"></i></span><span>Lv.${x.L} <small>${x.cur}/${x.need}</small></span></div>`})()+
     (items.length?`<div class="witems"><span>첫 클리어 선물</span>${items.map(([k,c],q)=>`<em>${RNAME[k]} +${c}${swapped[q]?` → 가방이 꽉 차 코인 ${swapped[q]}`:''}</em>`).join('')}</div>`:'')+
     (promo!=null?`<div class="wpromo" style="--tc:${TIERS[promo].col}"><b>${TIERS[promo].k} 집사로 승급!</b><small>랭킹에서 이름 옆에 ${TIERS[promo].ic} ${TIERS[promo].k} 배지가 붙어요.</small></div>`:'')+
     (st&&!st.master&&firstClear&&stgOf(st.i+1)?`<p class="wnext">다음 단계가 열렸어요: ${stgFull(stgOf(st.i+1))}</p>`:'');
@@ -3054,7 +3079,7 @@ function fbDB(){
 let DB=null,UA=null,UID=null,rows=[],rtab='stage',canWrite=true,writing=Promise.resolve(),synced=false,live=false;
 const okT=v=>typeof v==='number'&&v>0&&v<360000;
 function rnote(t){$('rnote').textContent=t;$('rnote').hidden=!t}
-function renderTabs(){$('rtabs').innerHTML=[['stage','단계'],['solved','많이 푼 집사'],['gold','황금 생선'],...SIZES.map(s=>[s,`${s}×${s}`])].map(([k,t])=>`<button role="tab" data-t="${k}" aria-selected="${String(k)===String(rtab)}">${t}</button>`).join('')}
+function renderTabs(){$('rtabs').innerHTML=[['stage','단계'],['lv','레벨'],['solved','많이 푼 집사'],['gold','황금 생선'],...SIZES.map(s=>[s,`${s}×${s}`])].map(([k,t])=>`<button role="tab" data-t="${k}" aria-selected="${String(k)===String(rtab)}">${t}</button>`).join('')}
 $('rtabs').addEventListener('click',e=>{const t=e.target.closest('button')?.dataset.t;if(!t)return;rtab=isNaN(+t)?t:+t;renderTabs();renderRank()});
 let FBM=false;
 const isG=()=>{const a=fbAuthGet();return!!(a&&a.google)};
@@ -3065,6 +3090,7 @@ async function renderRank(){
   const ol=$('rank');rkgSync();
   let list=rtab==='solved'?rows.filter(r=>(r.solved|0)>0).sort((a,b)=>b.solved-a.solved)
     :rtab==='stage'?rows.filter(r=>(r.stg|0)>0).sort((a,b)=>(b.stg|0)-(a.stg|0)||(b.stars|0)-(a.stars|0))
+    :rtab==='lv'?rows.filter(r=>(r.lv|0)>0).sort((a,b)=>(b.lv|0)-(a.lv|0)||(b.stars|0)-(a.stars|0)||(b.solved|0)-(a.solved|0))
     :rtab==='gold'?rows.filter(r=>(r.gold|0)>0).sort((a,b)=>(b.gold|0)-(a.gold|0))
     :rows.filter(r=>okT(r.best?.[rtab])).sort((a,b)=>a.best[rtab]-b.best[rtab]);
   if(FBM)list=list.filter(named);
@@ -3082,14 +3108,16 @@ async function renderRank(){
     /* 윗줄: 이름(잘리지 않게) + 황금 생선, 아랫줄: 등급 · 칭호 */
     const top=document.createElement('span');top.className='rtop';top.append(nt);
     const sub=document.createElement('span');sub.className='rsub';
-    if((r.gold|0)>0&&rtab!=='gold'){const g=document.createElement('span');g.className='gf';g.textContent=`🐟×${r.gold|0}`;sub.append(g)}
+    if((r.lv|0)>0&&rtab!=='lv'){const w=document.createElement('span');w.innerHTML=lvBadge(r.lv);sub.append(w.firstChild)}
+    if((r.gold|0)>0&&rtab!=='gold'){const g=document.createElement('span');g.className='gf';g.title='황금 생선';g.innerHTML=GFISH+'×'+(r.gold|0);sub.append(g)}
     const tt=Number.isInteger(r.tier)&&TIERS[r.tier]?r.tier:-1;
     if(tt>=0){const w=document.createElement('span');w.innerHTML=tierBadge(tt);sub.append(w.firstChild)}
     if(typeof r.title==='string'&&TITLE_SET.has(r.title)){const w=document.createElement('span');w.innerHTML=ttlHTML(r.title,TT_NAME[r.title].tier);sub.append(w.firstChild)}
     nm.append(top);if(sub.childNodes.length)nm.append(sub);
     const v=document.createElement('span');v.className='v';
     if(rtab==='stage'){const a=document.createElement('b'),c=document.createElement('small');a.textContent=r.stgl||'';c.textContent=`★${r.stars|0}`;v.append(a,c)}
-    else v.textContent=rtab==='solved'?`${r.solved|0}판`:rtab==='gold'?`🐟 ${r.gold|0}`:fmt(r.best[rtab]);
+    else if(rtab==='gold'){v.innerHTML=GFISH+'<span>'+(r.gold|0)+'</span>';v.style.cssText='display:flex;align-items:center;gap:4px'}
+    else v.textContent=rtab==='solved'?`${r.solved|0}판`:rtab==='lv'?`Lv.${r.lv|0}`:fmt(r.best[rtab]);
     li.append(no,nm,v);ol.append(li);
   });
   if(live)rnote(list.length?(canWrite?'':'이 링크로 들어온 사람은 랭킹을 보기만 할 수 있어요. 내 기록은 이 기기에만 저장돼요.'):`아직 ${typeof rtab==='number'?rtab+'×'+rtab+' ':''}기록이 없어요. 첫 번째가 되어보세요!`);
@@ -3097,12 +3125,15 @@ async function renderRank(){
 function myDoc(){const best={};SIZES.forEach(s=>{if(okT(P.best[s]))best[s]=P.best[s]});
   let top=-1;STAGES.forEach(st=>{if(!st.master&&starsOf(st.i)>0)top=st.i});
   return{nick:(P.nick||'').slice(0,12),title:P.eq.title&&TT_BY[P.eq.title]?TT_BY[P.eq.title].name:'',best,solved:P.solved|0,perfect:P.perfect|0,
-    stg:clearedCount(),stgl:top>=0?stgLabel(stgOf(top)):'',stars:totalStars(),tier:myTier(),gold:P.gold|0,nc:P.eq.name&&P.eq.name!=='base'?P.eq.name:'',at:Date.now()}}
+    stg:clearedCount(),stgl:top>=0?stgLabel(stgOf(top)):'',stars:totalStars(),tier:myTier(),gold:P.gold|0,lv:(migrateXP(),lvOf(P.xp)),nc:P.eq.name&&P.eq.name!=='base'?P.eq.name:'',at:Date.now()}}
+let noLv=false;
 function pushScore(){
   if(!DB||!UID||!canWrite||!synced)return;
   if(FBM&&!isG())return;   // 구글 로그인한 사람만 랭킹에 올라가요
-  const body=myDoc();
-  writing=writing.then(()=>DB.doc('scores/'+UID).set(body)).catch(e=>{if(e?.code==='invalid_argument'){canWrite=false;renderRank()}});
+  const body=myDoc();if(noLv)delete body.lv;
+  writing=writing.then(()=>DB.doc('scores/'+UID).set(body)).catch(async e=>{
+    if(e?.code==='invalid_argument'&&'lv' in body&&!noLv){noLv=true;delete body.lv;try{await DB.doc('scores/'+UID).set(body);return}catch(e2){e=e2}}
+    if(e?.code==='invalid_argument'){canWrite=false;renderRank()}});
 }
 function syncMine(){
   const mine=rows.find(r=>r.id===UID);let changed=!mine;
@@ -3504,7 +3535,7 @@ $('nkskip').onclick=nkSkip;
 function renderMe(){
   const b=$('tme');if(!b)return;
   const top=STAGES.reduce((a,st)=>stgOpen(st.i)?st.i:a,0),st=stgOf(top);
-  b.innerHTML=tierBadge(st.t);b.append(document.createTextNode(`${st.master?'':st.no+'단계 · '}${P.nick||'이름 정하기'}`));
+  migrateXP();b.innerHTML=lvBadge(lvOf(P.xp))+tierBadge(st.t);b.append(document.createTextNode(`${st.master?'':st.no+'단계 · '}${P.nick||'이름 정하기'}`));
   const l=$('onickl');if(l)l.textContent=(P.nick||'없음')+' · 바꾸기';
 }
 $('tme').onclick=()=>{if(!P.nick){openNick(false);return}renderRank?.();openModal('rankm')};
