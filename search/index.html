@@ -1548,7 +1548,7 @@ const sfx=(()=>{let ac,master;const KEY='nyang-mute';
     heart:t=>{noise(t,.08,.35,2500);tone(660,t+.04,.14,{type:'triangle',to:440,vol:.3});tone(440,t+.17,.22,{type:'triangle',to:300,vol:.3})},
     win:t=>{[523,659,784,1047].forEach((f,i)=>tone(f,t+i*.09,.3,{type:'triangle',vol:.35}));
       [659,784,1047,1319].forEach((f,i)=>tone(f,t+.42,.6,{vol:.15}))},
-    coin:t=>{tone(988,t,.07,{type:'square',vol:.12});tone(1319,t+.06,.22,{type:'square',vol:.12})},
+    coin:t=>{tone(1865,t,.05,{type:'triangle',vol:.2});tone(2489,t+.03,.18,{type:'sine',vol:.2});tone(3729,t+.03,.08,{type:'sine',vol:.06})},
     zap:t=>{tone(300,t,.18,{type:'sawtooth',to:1800,vol:.12});tone(1568,t+.12,.2,{type:'triangle',vol:.22})},
     chime:t=>{[1319,1760,2093].forEach((f,i)=>tone(f,t+i*.06,.45,{type:'sine',vol:.22}))},
     fanfare:t=>{[523,659,784].forEach((f,i)=>tone(f,t+i*.1,.18,{type:'square',vol:.1}));[1047,1319,1568].forEach(f=>tone(f,t+.32,.9,{type:'triangle',vol:.18}))},
@@ -4049,6 +4049,12 @@ $('adsend').onclick=async()=>{
 
 /* ---------- 업데이트 소식 (새 소식은 맨 위에 추가하고 v를 바꿔요) ---------- */
 const NOTES=[
+  {v:'2026-12-24e',t:'🐾 고양이 맞추기가 새로워졌어요',items:[
+    '누르면 웅크리고, 차례로 뽁뽁 터지고, 말랑하게 내려앉는 <b>새 고양이 6종</b>이 나와요.',
+    '다른 고양이가 터지는 동안에도 <b>바로 다음 수</b>를 둘 수 있어요.',
+    '<b>짝꿍 고양이</b>를 골라 보세요. 함께 놀수록 하트가 차고 짧은 이야기가 열려요.',
+    '새 배경음악과 효과음, 두근두근한 마지막 10초, 신기록 축하와 새 결과 창도 준비했어요.',
+    '콤보 점수가 조금 바뀌었어요. 최고 점수, 코인, 업적은 그대로 이어져요.']},
   {v:'2026-12-24d',t:'🐱 귤이와 새 첫 화면',items:[
     '캣타워 첫 화면이 <b>귤이와 친구들</b>로 바뀌었어요. 귤이를 쓰다듬어 보세요!',
     '옵션에 <b>랭킹에서 나 숨기기</b>가 생겼어요. 무료이고, 언제든 다시 보이게 할 수 있어요.',
