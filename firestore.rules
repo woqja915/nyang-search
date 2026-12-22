@@ -21,6 +21,15 @@ service cloud.firestore {
         && request.resource.data.gold is int && request.resource.data.gold >= 0 && request.resource.data.gold < 100000
         && request.resource.data.at is int;
     }
+    // 구글 계정으로 연결한 사람의 기기 간 저장: 본인만 읽고 써요.
+    match /saves/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['p','at'])
+        && request.resource.data.p is string && request.resource.data.p.size() < 400000
+        && request.resource.data.at is int;
+      allow delete: if false;
+    }
     // 그 밖의 경로는 모두 막아요.
     match /{document=**} {
       allow read, write: if false;

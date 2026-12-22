@@ -1070,6 +1070,7 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 <button class="orow" id="ofs" type="button"><span>전체화면</span><b id="ofsl">끔</b></button>
 <button class="orow" id="opat" type="button" style="margin-top:8px"><span>구역 무늬 (색 구분 도움)</span><b id="opatl">꺼짐</b></button>
 <button class="orow" id="onick" type="button" style="margin-top:8px"><span>내 이름</span><b id="onickl"></b></button>
+<button class="orow" id="oglink" type="button" style="margin-top:8px" hidden><span>구글 계정 연결</span><b id="ogl">안 함</b></button>
 <h3 class="oh">패시브 아이템 켜기/끄기</h3>
 <div id="opts"></div>
 <div class="tools" style="grid-template-columns:1fr;padding-top:14px"><button class="btn main" id="vclose">닫기</button></div>
@@ -1107,6 +1108,19 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 </div>
 <div class="modal" id="helpm" role="dialog" aria-modal="true" aria-label="게임 방법">
 <div class="card" id="helpcard"></div>
+</div>
+
+<div class="modal" id="gm" role="dialog" aria-modal="true" aria-labelledby="gmt">
+<div class="card center">
+<h2 id="gmt">구글 계정 연결</h2>
+<p id="gmsg">연결하면 휴대폰을 바꾸거나 다른 기기에서 열어도 같은 기록과 아이템으로 이어서 할 수 있어요.</p>
+<div id="gbtn" style="display:grid;place-items:center;min-height:48px;margin:10px 0"></div>
+<p class="note" style="margin:4px 0 10px">구글 이메일은 로그인 확인에만 쓰이고, 랭킹에는 닉네임과 기록만 보여요. 비밀번호는 받지 않아요.</p>
+<div class="tools" style="grid-template-columns:1fr 1fr">
+<button class="btn" id="gout" type="button" hidden style="background:#2a160814;color:inherit">연결 끊기</button>
+<button class="btn main" id="gclose" type="button">닫기</button>
+</div>
+</div>
 </div>
 
 <div class="modal" id="tutm" role="dialog" aria-modal="true" aria-labelledby="tutt">
@@ -2057,7 +2071,7 @@ function touch(){if(SY.fresh&&!SY.ready)return;SY.fresh=false;SY.at=Date.now();t
 function syncNote(t){const n=$('syncnote');n.textContent=t;n.hidden=!t}
 function pushSave(){
   const body={P:JSON.parse(JSON.stringify(P)),S:S?JSON.parse(JSON.stringify(S)):null,at:SY.at};
-  SY.chain=SY.chain.then(()=>SY.ref.set(body)).then(()=>syncNote('☁️ 같은 Claude 계정의 다른 기기와 기록이 이어져요.'),()=>syncNote('기기 간 동기화를 저장하지 못했어요. 이 기기에는 그대로 저장돼요.'));
+  SY.chain=SY.chain.then(()=>SY.ref.set(body)).then(()=>syncNote(SY.note||'☁️ 같은 Claude 계정의 다른 기기와 기록이 이어져요.'),()=>syncNote('기기 간 동기화를 저장하지 못했어요. 이 기기에는 그대로 저장돼요.'));
 }
 function adopt(d){
   if(d.P&&typeof d.P==='object'&&!Array.isArray(d.P)){P={...P,...d.P,own:{...P.own,...(d.P.own||{})},unlock:{...P.unlock,...(d.P.unlock||{})},eq:{...P.eq,...(d.P.eq||{})}};migrateStages();shownCoins=P.coins;try{applyUI()}catch(e){}try{localStorage.setItem(KEY+'-prefs',JSON.stringify(P))}catch(e){}}
@@ -2836,7 +2850,7 @@ $('revive').onclick=revive;
 $('retry').onclick=()=>{if(!spendFish())return;closeModal('over');restart();S.paid=1;save()};
 $('onew').onclick=()=>{if(S.tut){closeModal('over');startTutorial();return}if(startPuzzle(S.stage!=null?S.stage:(P.stage|0)))closeModal('over')};
 $('sclose').onclick=()=>closeModal('shop');
-addEventListener('keydown',e=>{if(e.key==='Escape')(document.querySelector('#oddsm.on')?['oddsm']:['win','shop','vol','recm','rankm','helpm','quitm','attm','diffm','ttlm','tutm']).forEach(closeModal);if(e.key==='Escape'&&document.querySelector('#nickm.on'))nkSkip()});
+addEventListener('keydown',e=>{if(e.key==='Escape')(document.querySelector('#oddsm.on')?['oddsm']:['win','shop','vol','recm','rankm','helpm','quitm','attm','diffm','ttlm','tutm','gm']).forEach(closeModal);if(e.key==='Escape'&&document.querySelector('#nickm.on'))nkSkip()});
 /* 기기 뒤로가기(안드로이드 하단 버튼·뒤로 제스처)를 게임 안의 '뒤로'와 똑같이 처리 */
 function navGuard(){try{if(!(history.state&&history.state.nyang))history.pushState({nyang:1},'')}catch(e){}}
 function topModal(){const o=$('oddsm');if(o.classList.contains('on')&&!o.classList.contains('out'))return o;
@@ -2877,7 +2891,7 @@ async function fbAuth(){
   if(a&&a.tok&&a.exp>Date.now()+60000)return a;
   let r;
   if(a&&a.rt){r=await fetch('https://securetoken.googleapis.com/v1/token?key='+FB_CFG.apiKey,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(a.rt)});
-    if(r.ok){const j=await r.json();a={uid:j.user_id,tok:j.id_token,rt:j.refresh_token,exp:Date.now()+(+j.expires_in)*1000}}else a=null}
+    if(r.ok){const j=await r.json();a={...a,uid:j.user_id,tok:j.id_token,rt:j.refresh_token,exp:Date.now()+(+j.expires_in)*1000}}else a=null}
   if(!a){r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+FB_CFG.apiKey,{method:'POST',headers:{'Content-Type':'application/json'},body:'{"returnSecureToken":true}'});
     if(!r.ok)throw new Error('auth '+r.status);const j=await r.json();a={uid:j.localId,tok:j.idToken,rt:j.refreshToken,exp:Date.now()+(+j.expiresIn)*1000}}
   try{localStorage.setItem(FBK,JSON.stringify(a))}catch(e){}
@@ -2897,6 +2911,7 @@ function fbDB(){
   const loop=()=>{clearTimeout(timer);timer=setTimeout(()=>{if(!document.hidden)refresh();loop()},45000)};
   addEventListener('visibilitychange',()=>{if(!document.hidden&&subs.length)refresh()});
   return{
+    refresh,
     doc:path=>({set:async body=>{const a=await fbAuth();
       const r=await fetch(base+path+'?key='+FB_CFG.apiKey,{method:'PATCH',headers:{'Content-Type':'application/json',Authorization:'Bearer '+a.tok},body:JSON.stringify({fields:fbEnc(body).mapValue.fields})});
       if(!r.ok){const e=new Error('write '+r.status);e.code=r.status===400||r.status===403?'invalid_argument':'x';throw e}
@@ -2970,6 +2985,7 @@ async function initRank(){
     DB=fbDB();UA=null;
     try{UID=(await fbAuth()).uid}catch(e){UID=null}
     if(!UID){canWrite=false;$('nickf').hidden=true}
+    gRender();gSyncStart();
     const to=setTimeout(()=>rnote('랭킹을 아직 불러오지 못했어요. 인터넷 연결을 확인해 주세요.'),10000);
     DB.collection('scores').onSnapshot(snap=>{rows=snap.docs.map(x=>({id:x.id,...x.data()}));clearTimeout(to);live=true;if(!synced&&UID)syncMine();renderRank()},
       ()=>{clearTimeout(to);rnote('랭킹을 불러오지 못했어요.')});
@@ -3418,6 +3434,75 @@ $('zoombtn').onclick=()=>{sfx('tap');const w=ZW(),on=!w.classList.contains('zoom
   const fx=w.scrollLeft,fy=w.scrollTop;setZoom(on);
   if(on){const k=HL&&(HL.key[0]??HL.x[0]);if(k!=null)zoomTo(k);else w.scrollTo({left:(w.scrollWidth-w.clientWidth)/2,top:(w.scrollHeight-w.clientHeight)/2})}};
 addEventListener('resize',()=>{if(S)zoomSync()});
+
+
+/* ---------- 구글 계정 연결 (Firebase, Claude 밖에서만) ---------- */
+const G_CID='';   // Google OAuth 웹 클라이언트 ID
+const G_ON=FB_ON&&!!G_CID;
+const fbAuthGet=()=>{try{return JSON.parse(localStorage.getItem(FBK)||'null')}catch(e){return null}};
+const jwtOf=t=>{try{return JSON.parse(decodeURIComponent(escape(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))))}catch(e){return{}}};
+async function fbIdp(cred,link){
+  const body={postBody:'id_token='+encodeURIComponent(cred)+'&providerId=google.com',requestUri:location.origin+location.pathname,returnSecureToken:true};
+  if(link)body.idToken=link;
+  const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp?key='+FB_CFG.apiKey,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));
+  return{ok:r.ok,j,msg:j.error?.message||''};
+}
+function fbSaveRef(uid){
+  const url=`https://firestore.googleapis.com/v1/projects/${FB_CFG.projectId}/databases/(default)/documents/saves/${uid}?key=${FB_CFG.apiKey}`;
+  return{
+    set:async body=>{const a=await fbAuth();const r=await fetch(url,{method:'PATCH',headers:{'Content-Type':'application/json',Authorization:'Bearer '+a.tok},body:JSON.stringify({fields:{p:{stringValue:JSON.stringify(body)},at:{integerValue:String(body.at|0)}}})});if(!r.ok)throw new Error('save '+r.status)},
+    get:async()=>{const a=await fbAuth();const r=await fetch(url,{headers:{Authorization:'Bearer '+a.tok}});if(r.status===404)return null;if(!r.ok)throw new Error('load '+r.status);
+      const j=await r.json();try{return JSON.parse(j.fields.p.stringValue)}catch(e){return null}}
+  };
+}
+const SYNC_G='☁️ 구글 계정으로 다른 기기와 기록이 이어져요.';
+async function gSyncStart(){
+  const a=fbAuthGet();if(!a||!a.google)return;
+  SY.note=SYNC_G;SY.ref=fbSaveRef(a.uid);
+  try{const d=await SY.ref.get(),rat=d&&typeof d.at==='number'?d.at:0;SY.ready=true;
+    if(d&&rat>SY.at){adopt(d);toast('구글 계정에 저장된 기록을 불러왔어요')}else{if(!SY.at)SY.at=Date.now();pushSave()}
+    SY.fresh=false;syncNote(SYNC_G);
+  }catch(e){syncNote('구글 계정 저장소에 연결하지 못했어요.')}
+}
+function gRender(){
+  const b=$('oglink');b.hidden=!G_ON||!!window.claude?.use;if(b.hidden)return;
+  const a=fbAuthGet();$('ogl').textContent=a&&a.google?('연결됨'+(a.email?' · '+a.email:'')):'안 함';
+}
+let gisP=null;
+function loadGIS(){return gisP||(gisP=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;sc.onload=ok;sc.onerror=()=>{gisP=null;no()};document.head.append(sc)}))}
+async function openGoogle(){
+  const a=fbAuthGet(),on=a&&a.google;
+  $('gmsg').textContent=on?`${a.email||'구글 계정'}에 연결되어 있어요. 다른 기기에서도 같은 계정으로 연결하면 기록이 이어져요.`:'연결하면 휴대폰을 바꾸거나 다른 기기에서 열어도 같은 기록과 아이템으로 이어서 할 수 있어요.';
+  $('gout').hidden=!on;$('gbtn').hidden=!!on;$('gbtn').textContent='';openModal('gm');
+  if(on)return;
+  if(/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent)){$('gbtn').textContent='앱 안 브라우저에서는 구글 로그인이 막혀요. 오른쪽 위 메뉴에서 "다른 브라우저로 열기"를 눌러 주세요.';return}
+  $('gbtn').textContent='불러오는 중…';
+  try{await loadGIS()}catch(e){$('gbtn').textContent='구글 로그인을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.';return}
+  $('gbtn').textContent='';
+  google.accounts.id.initialize({client_id:G_CID,callback:r=>gDone(r.credential).catch(e=>toast('연결하지 못했어요: '+(e.message||e))),ux_mode:'popup',auto_select:false});
+  google.accounts.id.renderButton($('gbtn'),{theme:'filled_blue',size:'large',shape:'pill',text:'continue_with',locale:'ko'});
+}
+async function gDone(cred){
+  const old=await fbAuth().catch(()=>null);
+  let res=await fbIdp(cred,old&&!old.google?old.tok:null),switched=false;
+  if(!res.ok&&/FEDERATED_USER_ID_ALREADY_LINKED|EMAIL_EXISTS|CREDENTIAL_TOO_OLD/.test(res.msg)){res=await fbIdp(cred,null);switched=true}
+  if(!res.ok)throw new Error(res.msg||'로그인 실패');
+  const j=res.j,na={uid:j.localId,tok:j.idToken,rt:j.refreshToken,exp:Date.now()+(+j.expiresIn)*1000,google:1,email:j.email||jwtOf(cred).email||''};
+  if(switched&&old&&old.uid!==na.uid){   // 예전 익명 기록은 랭킹에서 감춰요
+    try{await DB.doc('scores/'+old.uid).set({nick:'',title:'',best:{},solved:0,perfect:0,stars:0,stg:0,stgl:'',tier:0,gold:0,nc:'',at:Date.now()})}catch(e){}}
+  try{localStorage.setItem(FBK,JSON.stringify(na))}catch(e){}
+  UID=na.uid;canWrite=true;synced=false;
+  closeModal('gm');gRender();sfx('buy');toast(switched?'구글 계정의 기록으로 바꿨어요':'구글 계정을 연결했어요!');
+  await gSyncStart();
+  try{DB.refresh()}catch(e){}
+}
+$('oglink').onclick=()=>openGoogle();
+$('gclose').onclick=()=>closeModal('gm');
+$('gout').onclick=()=>{try{localStorage.setItem(FBK,'null')}catch(e){}SY.ref=null;SY.ready=false;syncNote('');UID=null;synced=false;
+  try{google.accounts.id.disableAutoSelect()}catch(e){}
+  closeModal('gm');gRender();toast('연결을 끊었어요. 이 기기의 기록은 그대로 남아요');
+  fbAuth().then(a=>{UID=a.uid;try{DB.refresh()}catch(e){}}).catch(()=>{})};
 
 /* ---------- boot ---------- */
 function start(d){
