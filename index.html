@@ -933,6 +933,9 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 #hprev{background:light-dark(#fff,#4a3a6e);color:light-dark(#2a1608,#fff7ef);box-shadow:inset 0 0 0 2px light-dark(#2a160833,#ffffff33)}
 @media(max-width:600px){.hintbox{position:fixed;left:6px;right:6px;bottom:calc(6px + env(safe-area-inset-bottom));z-index:30;margin:0;max-height:46vh;overflow:auto}}
 #gm .tools:has(#gout[hidden]){grid-template-columns:1fr!important}
+.tgo{display:block;margin:8px auto 0;padding:8px 14px;border:0;border-radius:999px;background:#2f9bff;color:#fff;font:400 15px Jua,sans-serif;box-shadow:0 3px 0 #1c6fc0;cursor:pointer}
+.tgo[hidden]{display:none}
+.golink{display:block;text-decoration:none;text-align:center;margin:6px 0}
 </style>
 </head>
 <body>
@@ -947,6 +950,7 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 <p class="tsub">광고 없이, 고양이만.</p>
 <div id="tmyttl"></div>
 <button class="tme" id="tme" type="button" aria-label="내 등급과 이름 · 랭킹 보기"></button>
+<button class="tgo" id="tgo" type="button" hidden>🌐 새 주소에서 친구들과 랭킹 겨루기 ›</button>
 </div>
 <nav class="tmenu" aria-label="메인 메뉴">
 <button class="tbtn play" id="tplay"><span class="ti"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="tl"><b id="tplayl">플레이</b><small id="tplays"></small></span></button>
@@ -1136,6 +1140,20 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 <button class="btn" id="mvclose" type="button" style="background:#2a160814;color:inherit">닫기</button>
 <button class="btn main" id="mvgo" type="button"></button>
 </div>
+</div>
+</div>
+
+<div class="modal" id="gom" role="dialog" aria-modal="true" aria-labelledby="got">
+<div class="card center">
+<h2 id="got">냥서치 새 주소</h2>
+<p>이제 냥서치는 아래 주소에서 플레이해요. 다른 사람들의 기록도 한 랭킹에 모이고, 구글 계정으로 다른 기기와도 이어져요.</p>
+<a class="btn main golink" id="golink" href="https://woqja915.github.io/nyang-search/" target="_blank" rel="noopener">woqja915.github.io/nyang-search 열기</a>
+<p class="note" style="margin:12px 0 8px"><b>지금까지 쌓은 기록도 가져가요</b><br>① 아래 [기록 코드 복사]를 눌러요 ② 새 주소에서 옵션 → 기록 가져오기에 붙여 넣어요</p>
+<div class="tools" style="grid-template-columns:1fr 1fr">
+<button class="btn" id="goclose" type="button" style="background:#2a160814;color:inherit">닫기</button>
+<button class="btn" id="gocopy" type="button" style="background:#2f9bff;color:#fff">기록 코드 복사</button>
+</div>
+<p class="note" id="gourl" style="margin-top:10px;user-select:all">https://woqja915.github.io/nyang-search/</p>
 </div>
 </div>
 
@@ -2866,7 +2884,7 @@ $('revive').onclick=revive;
 $('retry').onclick=()=>{if(!spendFish())return;closeModal('over');restart();S.paid=1;save()};
 $('onew').onclick=()=>{if(S.tut){closeModal('over');startTutorial();return}if(startPuzzle(S.stage!=null?S.stage:(P.stage|0)))closeModal('over')};
 $('sclose').onclick=()=>closeModal('shop');
-addEventListener('keydown',e=>{if(e.key==='Escape')(document.querySelector('#oddsm.on')?['oddsm']:['win','shop','vol','recm','rankm','helpm','quitm','attm','diffm','ttlm','tutm','gm','mvm']).forEach(closeModal);if(e.key==='Escape'&&document.querySelector('#nickm.on'))nkSkip()});
+addEventListener('keydown',e=>{if(e.key==='Escape')(document.querySelector('#oddsm.on')?['oddsm']:['win','shop','vol','recm','rankm','helpm','quitm','attm','diffm','ttlm','tutm','gm','mvm','gom']).forEach(closeModal);if(e.key==='Escape'&&document.querySelector('#nickm.on'))nkSkip()});
 /* 기기 뒤로가기(안드로이드 하단 버튼·뒤로 제스처)를 게임 안의 '뒤로'와 똑같이 처리 */
 function navGuard(){try{if(!(history.state&&history.state.nyang))history.pushState({nyang:1},'')}catch(e){}}
 function topModal(){const o=$('oddsm');if(o.classList.contains('on')&&!o.classList.contains('out'))return o;
@@ -3576,6 +3594,15 @@ $('mvgo').onclick=async()=>{
   synced=true;try{pushScore()}catch(e){}
   closeModal('mvm');closeModal('vol');sfx('fanfare');toast(`기록을 가져왔어요! 푼 판 ${P.solved|0} · 코인 ${P.coins|0}`);
 };
+
+
+/* ---------- 새 주소 안내 (GitHub Pages가 아닌 곳, 예: Claude 아티팩트에서 열었을 때) ---------- */
+const HOME_URL='https://woqja915.github.io/nyang-search/';
+if(location.hostname!=='woqja915.github.io'){$('tgo').hidden=false}
+$('tgo').onclick=()=>{sfx('tap');openModal('gom')};
+$('goclose').onclick=()=>closeModal('gom');
+$('gocopy').onclick=async()=>{try{await navigator.clipboard.writeText(mvMake());toast('기록 코드를 복사했어요! 새 주소의 옵션 → 기록 가져오기에 붙여 넣으세요');sfx('buy')}
+  catch(e){closeModal('gom');openMove('exp');toast('복사가 막혔어요. 코드를 길게 눌러 직접 복사해 주세요')}};
 
 /* ---------- boot ---------- */
 function start(d){
