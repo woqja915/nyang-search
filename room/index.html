@@ -322,7 +322,7 @@ let ac=null,muted=localStorage.getItem('nyang-mute')==='1';
 const tone=(f,d=.08,type='sine',v=.12,delay=0,f2)=>{if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime+delay,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}};
 const sMeow=()=>{tone(620,.28,'triangle',.1,0,880);tone(880,.25,'sine',.06,.18,520)};
 const sPurr=()=>{for(let i=0;i<5;i++)tone(70+i%2*8,.12,'sawtooth',.05,i*.11)};
-const sCoin=()=>{tone(1865,.05,'triangle',.07);tone(2489,.16,'sine',.07,.03)};
+const sCoin=()=>{tone(1865,.05,'triangle',.07);tone(2794,.16,'sine',.07,.03)};
 const sPlace=()=>{tone(330,.07,'triangle',.12);tone(495,.1,'triangle',.1,.06)};
 const sNo=()=>{tone(220,.08,'square',.05);tone(180,.1,'square',.04,.07)};
 const sYay=()=>[523,659,784,1047].forEach((f,i)=>tone(f,.18,'triangle',.11,i*.1));

@@ -511,7 +511,7 @@ function makeSound(ac){
     tap:t=>tone(660,t,.07,{type:'triangle',to:820,v:.18}),
     count:(t,a)=>tone(700+900*a,t,.035,{type:'triangle',v:.12}),
     record:t=>{[72,76,79,84,88].forEach((m,j)=>tone(hz(m),t+j*.085,.32,{type:'triangle',v:.2,wet:1}));[84,88,91].forEach(m=>tone(hz(m),t+.46,1.1,{v:.13,wet:1}));tone(hz(48),t+.46,.9,{v:.3});meow(t+.62,2,{v:.13,d:.36,up:1.1})},
-    coin:t=>{tone(1865,t,.05,{type:'triangle',v:.1});tone(2489,t+.03,.16,{type:'sine',v:.1,wet:1});tone(3729,t+.03,.08,{type:'sine',v:.03})}
+    coin:t=>{tone(1865,t,.05,{type:'triangle',v:.1});tone(2794,t+.03,.16,{type:'sine',v:.1,wet:1});tone(3729,t+.03,.08,{type:'sine',v:.03})}
   };
 }
 /* 배경음악: 냥서치 오르골보다 한 걸음 빠른 통통 튀는 4박자. 뽁 소리와 같은 도레미솔라만 써요 */
