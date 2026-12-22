@@ -938,6 +938,18 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 .golink{display:block;text-decoration:none;text-align:center;margin:6px 0}
 .rkg{display:flex;align-items:center;gap:10px;margin:8px 0 10px;padding:10px 12px;border-radius:14px;background:light-dark(#e8f3ff,#1f2d4a);font-size:14px;line-height:1.45}
 .rkg[hidden]{display:none}.rkg span{flex:1}.rkg .btn{flex:none;width:auto;padding:8px 14px;background:#2f9bff;color:#fff;font-size:14px}
+.rwin{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rwin label,.adl{display:grid;gap:4px;font:400 14px Jua,sans-serif;text-align:left}
+.rwin input,.adl input,.adl select{width:100%;padding:9px 10px;border-radius:12px;border:2px solid #2a160826;background:light-dark(#fff,#1d1530);color:inherit;font:16px "Gowun Dodum",sans-serif}
+.adl{margin-top:10px}.adl .note{font:12px "Gowun Dodum",sans-serif;margin:0}
+.adrow{display:flex;gap:8px}.adrow .btn{width:auto;flex:none;padding:8px 14px}
+.adh{margin:12px 0 6px;font:400 15px Jua,sans-serif}
+#admcard{max-height:min(88vh,760px);overflow:auto}
+.adlist,.gfl{list-style:none;padding:0;margin:8px 0;display:grid;gap:8px;text-align:left}
+.adlist li,.gfl li{padding:10px 12px;border-radius:14px;background:light-dark(#2a16080d,#ffffff12);display:flex;gap:10px;align-items:center}
+.adlist li div,.gfl li div{flex:1}.adlist b,.gfl b{font:400 17px Jua,sans-serif}.adlist small,.gfl small{display:block;opacity:.75}
+.adlist .btn{width:auto;flex:none;padding:6px 12px;font-size:13px;background:#e5484d;color:#fff}
+@media(max-width:420px){.rwin{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -1077,6 +1089,9 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 <button class="orow" id="ofs" type="button"><span>전체화면</span><b id="ofsl">끔</b></button>
 <button class="orow" id="opat" type="button" style="margin-top:8px"><span>구역 무늬 (색 구분 도움)</span><b id="opatl">꺼짐</b></button>
 <button class="orow" id="onick" type="button" style="margin-top:8px"><span>내 이름</span><b id="onickl"></b></button>
+<button class="orow" id="ocpn" type="button" style="margin-top:8px" hidden><span>쿠폰 입력</span><b>코드 넣기</b></button>
+<button class="orow" id="ogift" type="button" style="margin-top:8px" hidden><span>선물함</span><b id="ogiftn">열기</b></button>
+<button class="orow" id="oadm" type="button" style="margin-top:8px" hidden><span>🛠️ 운영자 화면</span><b>쿠폰 · 선물</b></button>
 <button class="orow" id="oexp" type="button" style="margin-top:8px"><span>기록 내보내기</span><b>코드 복사</b></button>
 <button class="orow" id="oimp" type="button" style="margin-top:8px"><span>기록 가져오기</span><b>코드 붙여넣기</b></button>
 <button class="orow" id="oglink" type="button" style="margin-top:8px" hidden><span>구글 계정 연결</span><b id="ogl">안 함</b></button>
@@ -1127,6 +1142,7 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 <p id="gmsg">연결하면 휴대폰을 바꾸거나 다른 기기에서 열어도 같은 기록과 아이템으로 이어서 할 수 있어요.</p>
 <div id="gbtn" style="display:grid;place-items:center;min-height:48px;margin:10px 0"></div>
 <p class="note" style="margin:4px 0 10px">구글 이메일은 로그인 확인에만 쓰이고, 랭킹에는 닉네임과 기록만 보여요. 비밀번호는 받지 않아요. <a href="https://woqja915.github.io/nyang-search/privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></p>
+<p class="note" id="gid" style="margin:0 0 10px;user-select:all;word-break:break-all" hidden></p>
 <div class="tools" style="grid-template-columns:1fr 1fr">
 <button class="btn" id="gout" type="button" hidden style="background:#2a160814;color:inherit">연결 끊기</button>
 <button class="btn main" id="gclose" type="button">닫기</button>
@@ -1158,6 +1174,69 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 <button class="btn" id="gocopy" type="button" style="background:#2f9bff;color:#fff">기록 코드 복사</button>
 </div>
 <p class="note" id="gourl" style="margin-top:10px;user-select:all">https://woqja915.github.io/nyang-search/</p>
+</div>
+</div>
+
+<div class="modal" id="cpm" role="dialog" aria-modal="true" aria-labelledby="cpt">
+<div class="card center">
+<h2 id="cpt">쿠폰 입력</h2>
+<p>받은 쿠폰 코드를 넣으면 선물을 받아요. 쿠폰 하나는 한 사람이 한 번만 쓸 수 있어요.</p>
+<input id="cpcode" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="예: NYANG2027" style="width:100%;font:400 20px Jua,sans-serif;text-align:center;letter-spacing:.08em;padding:12px;border-radius:14px;border:2px solid #2a160833;background:light-dark(#fff,#1d1530);color:inherit;text-transform:uppercase">
+<div class="tools" style="grid-template-columns:1fr 1fr;margin-top:12px">
+<button class="btn" id="cpclose" type="button" style="background:#2a160814;color:inherit">닫기</button>
+<button class="btn main" id="cpgo" type="button">받기</button>
+</div>
+</div>
+</div>
+
+<div class="modal" id="gfm" role="dialog" aria-modal="true" aria-labelledby="gft">
+<div class="card center">
+<h2 id="gft">🎁 선물함</h2>
+<ul class="gfl" id="gflist"></ul>
+<div class="tools" style="grid-template-columns:1fr 1fr;margin-top:12px">
+<button class="btn" id="gfclose" type="button" style="background:#2a160814;color:inherit">닫기</button>
+<button class="btn main" id="gfall" type="button">모두 받기</button>
+</div>
+</div>
+</div>
+
+<div class="modal" id="adm" role="dialog" aria-modal="true" aria-labelledby="admt">
+<div class="card" id="admcard">
+<h2 id="admt">🛠️ 운영자 화면</h2>
+<div class="htabs" id="admtabs"><button type="button" class="on" data-t="cp">쿠폰 만들기</button><button type="button" data-t="ls">쿠폰 목록</button><button type="button" data-t="gf">선물 보내기</button></div>
+<section class="admp" data-p="cp">
+<label class="adl">쿠폰 코드 <span class="note">영문 대문자·숫자 4~20자</span><span class="adrow"><input id="adcode" maxlength="20" autocomplete="off" spellcheck="false" style="text-transform:uppercase"><button class="btn" id="adrand" type="button">자동</button></span></label>
+<p class="adh">선물 내용</p>
+<div class="rwin" id="adrw1">
+<label>코인<input type="number" min="0" max="100000" data-k="coin" inputmode="numeric"></label>
+<label>힌트<input type="number" min="0" max="9" data-k="hint" inputmode="numeric"></label>
+<label>투시경<input type="number" min="0" max="9" data-k="peek" inputmode="numeric"></label>
+<label>하트 물약<input type="number" min="0" max="9" data-k="potion" inputmode="numeric"></label>
+<label>방석 쉴드<input type="number" min="0" max="9" data-k="shield" inputmode="numeric"></label>
+<label>황금 생선<input type="number" min="0" max="100" data-k="gold" inputmode="numeric"></label>
+</div>
+<label class="adl">쓸 수 있는 사람 수 <span class="note">0이면 제한 없음</span><input id="admax" type="number" min="0" max="100000" value="0" inputmode="numeric"></label>
+<label class="adl">마감 날짜 <span class="note">비우면 마감 없음</span><input id="aduntil" type="date"></label>
+<label class="adl">메모 <span class="note">나만 봐요</span><input id="admemo" maxlength="40"></label>
+<button class="btn main" id="admk" type="button" style="width:100%;margin-top:10px">쿠폰 만들기</button>
+</section>
+<section class="admp" data-p="ls" hidden><ul class="adlist" id="adlist"></ul></section>
+<section class="admp" data-p="gf" hidden>
+<label class="adl">받는 사람<select id="adto"></select></label>
+<p class="adh">선물 내용</p>
+<div class="rwin" id="adrw2">
+<label>코인<input type="number" min="0" max="100000" data-k="coin" inputmode="numeric"></label>
+<label>힌트<input type="number" min="0" max="9" data-k="hint" inputmode="numeric"></label>
+<label>투시경<input type="number" min="0" max="9" data-k="peek" inputmode="numeric"></label>
+<label>하트 물약<input type="number" min="0" max="9" data-k="potion" inputmode="numeric"></label>
+<label>방석 쉴드<input type="number" min="0" max="9" data-k="shield" inputmode="numeric"></label>
+<label>황금 생선<input type="number" min="0" max="100" data-k="gold" inputmode="numeric"></label>
+</div>
+<label class="adl">메시지 <span class="note">받는 사람에게 보여요</span><input id="admsg" maxlength="60" placeholder="예: 랭킹 1위 축하해요!"></label>
+<button class="btn main" id="adsend" type="button" style="width:100%;margin-top:10px">선물 보내기</button>
+<p class="note">랭킹에 이름이 보이는 사람(구글 로그인한 사람)에게만 보낼 수 있어요.</p>
+</section>
+<div class="tools" style="grid-template-columns:1fr;padding-top:12px"><button class="btn" id="adclose" type="button" style="background:#2a160814;color:inherit">닫기</button></div>
 </div>
 </div>
 
@@ -2888,7 +2967,7 @@ $('revive').onclick=revive;
 $('retry').onclick=()=>{if(!spendFish())return;closeModal('over');restart();S.paid=1;save()};
 $('onew').onclick=()=>{if(S.tut){closeModal('over');startTutorial();return}if(startPuzzle(S.stage!=null?S.stage:(P.stage|0)))closeModal('over')};
 $('sclose').onclick=()=>closeModal('shop');
-addEventListener('keydown',e=>{if(e.key==='Escape')(document.querySelector('#oddsm.on')?['oddsm']:['win','shop','vol','recm','rankm','helpm','quitm','attm','diffm','ttlm','tutm','gm','mvm','gom']).forEach(closeModal);if(e.key==='Escape'&&document.querySelector('#nickm.on'))nkSkip()});
+addEventListener('keydown',e=>{if(e.key==='Escape')(document.querySelector('#oddsm.on')?['oddsm']:['win','shop','vol','recm','rankm','helpm','quitm','attm','diffm','ttlm','tutm','gm','mvm','gom','cpm','gfm','adm']).forEach(closeModal);if(e.key==='Escape'&&document.querySelector('#nickm.on'))nkSkip()});
 /* 기기 뒤로가기(안드로이드 하단 버튼·뒤로 제스처)를 게임 안의 '뒤로'와 똑같이 처리 */
 function navGuard(){try{if(!(history.state&&history.state.nyang))history.pushState({nyang:1},'')}catch(e){}}
 function topModal(){const o=$('oddsm');if(o.classList.contains('on')&&!o.classList.contains('out'))return o;
@@ -2947,7 +3026,7 @@ function fbDB(){
   }
   const refresh=()=>subs.forEach(x=>pull(x).catch(e=>x.err&&x.err(e)));
   const loop=()=>{clearTimeout(timer);timer=setTimeout(()=>{if(!document.hidden)refresh();loop()},45000)};
-  addEventListener('visibilitychange',()=>{if(!document.hidden&&subs.length)refresh()});
+  addEventListener('visibilitychange',()=>{if(!document.hidden&&subs.length){refresh();try{giftCheck(false)}catch(e){}}});
   return{
     refresh,
     doc:path=>({set:async body=>{const a=await fbAuth();
@@ -3031,7 +3110,7 @@ async function initRank(){
     DB=fbDB();UA=null;FBM=true;
     try{UID=(await fbAuth()).uid}catch(e){UID=null}
     if(!UID){canWrite=false;$('nickf').hidden=true}
-    gRender();gSyncStart();
+    gRender();gSyncStart().then(()=>{admSync();giftCheck(true)});admSync();
     const to=setTimeout(()=>rnote('랭킹을 아직 불러오지 못했어요. 인터넷 연결을 확인해 주세요.'),10000);
     DB.collection('scores').onSnapshot(snap=>{rows=snap.docs.map(x=>({id:x.id,...x.data()}));clearTimeout(to);live=true;if(!synced&&UID)syncMine();renderRank()},
       ()=>{clearTimeout(to);rnote('랭킹을 불러오지 못했어요.')});
@@ -3521,7 +3600,7 @@ function loadGIS(){return gisP||(gisP=new Promise((ok,no)=>{const sc=document.cr
 async function openGoogle(){
   const a=fbAuthGet(),on=a&&a.google;
   $('gmsg').textContent=on?`${a.email||'구글 계정'}에 연결되어 있어요. 다른 기기에서도 같은 계정으로 연결하면 기록이 이어져요.`:'연결하면 휴대폰을 바꾸거나 다른 기기에서 열어도 같은 기록과 아이템으로 이어서 할 수 있어요.';
-  $('gout').hidden=!on;$('gbtn').hidden=!!on;$('gbtn').textContent='';openModal('gm');
+  try{admSync()}catch(e){}$('gout').hidden=!on;$('gbtn').hidden=!!on;$('gbtn').textContent='';openModal('gm');
   if(on)return;
   if(/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent)){$('gbtn').textContent='앱 안 브라우저에서는 구글 로그인이 막혀요. 오른쪽 위 메뉴에서 "다른 브라우저로 열기"를 눌러 주세요.';return}
   $('gbtn').textContent='불러오는 중…';
@@ -3539,14 +3618,14 @@ async function gDone(cred){
   if(switched&&old&&old.uid!==na.uid){   // 예전 익명 기록은 랭킹에서 감춰요
     try{await DB.doc('scores/'+old.uid).set({nick:'',title:'',best:{},solved:0,perfect:0,stars:0,stg:0,stgl:'',tier:0,gold:0,nc:'',at:Date.now()})}catch(e){}}
   try{localStorage.setItem(FBK,JSON.stringify(na))}catch(e){}
-  UID=na.uid;canWrite=true;synced=false;rkgSync();
+  UID=na.uid;canWrite=true;synced=false;rkgSync();setTimeout(()=>{admSync();giftCheck(true)},300);
   closeModal('gm');gRender();sfx('buy');toast(switched?'구글 계정의 기록으로 바꿨어요':'구글 계정을 연결했어요!');
   await gSyncStart();
   try{DB.refresh()}catch(e){}
 }
 $('oglink').onclick=()=>openGoogle();
 $('gclose').onclick=()=>closeModal('gm');
-$('gout').onclick=()=>{try{localStorage.setItem(FBK,'null')}catch(e){}SY.ref=null;SY.ready=false;syncNote('');UID=null;synced=false;
+$('gout').onclick=()=>{setTimeout(()=>{try{admSync();rkgSync()}catch(e){}},50);try{localStorage.setItem(FBK,'null')}catch(e){}SY.ref=null;SY.ready=false;syncNote('');UID=null;synced=false;
   try{google.accounts.id.disableAutoSelect()}catch(e){}
   closeModal('gm');gRender();toast('연결을 끊었어요. 이 기기의 기록은 그대로 남아요');
   fbAuth().then(a=>{UID=a.uid;try{DB.refresh()}catch(e){}}).catch(()=>{})};
@@ -3619,6 +3698,135 @@ $('tgo').onclick=()=>{sfx('tap');openModal('gom')};
 $('goclose').onclick=()=>closeModal('gom');
 $('gocopy').onclick=async()=>{try{await navigator.clipboard.writeText(mvMake());toast('기록 코드를 복사했어요! 새 주소의 옵션 → 기록 가져오기에 붙여 넣으세요');sfx('buy')}
   catch(e){closeModal('gom');openMove('exp');toast('복사가 막혔어요. 코드를 길게 눌러 직접 복사해 주세요')}};
+
+
+/* ---------- 쿠폰 · 선물함 · 운영자 화면 (GitHub Pages의 Firebase 랭킹에서만) ---------- */
+const ADMIN_UIDS=['DBLukku6bLXBhtPJIoKjtW42Sux1'];
+const GF_KEYS=['coin','hint','peek','potion','shield','gold'],GF_MAX={coin:100000,hint:9,peek:9,potion:9,shield:9,gold:100};
+const GF_NAME={coin:'코인',hint:'힌트',peek:'투시경',potion:'하트 물약',shield:'방석 쉴드',gold:'황금 생선'};
+const isAdmin=()=>FBM&&isG()&&ADMIN_UIDS.includes(UID);
+const gfClean=r=>{const o={};if(r&&typeof r==='object')GF_KEYS.forEach(k=>{const v=Math.floor(+r[k]||0);if(v>0)o[k]=Math.min(v,GF_MAX[k])});return o};
+const gfText=r=>Object.entries(gfClean(r)).map(([k,v])=>`${GF_NAME[k]} ${v}`).join(' · ')||'(빈 선물)';
+const gfRead=id=>{const o={};$(id).querySelectorAll('input').forEach(i=>{const v=Math.floor(+i.value||0);if(v>0)o[i.dataset.k]=v});return gfClean(o)};
+function gfGive(r){r=gfClean(r);let swap=0;Object.entries(r).forEach(([k,v])=>{swap+=giveItem(k,v,true)|0});
+  shownCoins=P.coins;try{$('coins').textContent=P.coins;$('tcoins').textContent=P.coins;replay($('tcoins'),'pulse')}catch(e){}saveP();touch();try{renderMe()}catch(e){}try{if(S)render()}catch(e){}try{pushScore()}catch(e){}
+  return swap}
+const FS_BASE=()=>`https://firestore.googleapis.com/v1/projects/${FB_CFG.projectId}/databases/(default)/documents`;
+async function fsReq(method,path,body,q=''){
+  const a=await fbAuth();
+  const r=await fetch(FS_BASE()+path+'?key='+FB_CFG.apiKey+q,{method,headers:{'Content-Type':'application/json',Authorization:'Bearer '+a.tok},body:body?JSON.stringify(body):undefined});
+  const j=r.status===204?{}:await r.json().catch(()=>({}));
+  if(!r.ok){const e=new Error(j.error?.message||('HTTP '+r.status));e.status=r.status;throw e}
+  return j}
+const fsFields=o=>fbEnc(o).mapValue.fields;
+const fsDoc=d=>({id:d.name.split('/').pop(),name:d.name,ut:d.updateTime,...fbDec({mapValue:d})});
+async function fsList(path){let all=[],pt='';do{const j=await fsReq('GET',path,null,'&pageSize=300'+(pt?'&pageToken='+encodeURIComponent(pt):''));all=all.concat((j.documents||[]).map(fsDoc));pt=j.nextPageToken||''}while(pt&&all.length<3000);return all}
+
+/* 쿠폰 쓰기 */
+const cpNorm=v=>(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,20);
+$('ocpn').onclick=()=>{$('cpcode').value='';openModal('cpm');setTimeout(()=>$('cpcode').focus(),50)};
+$('cpclose').onclick=()=>closeModal('cpm');
+$('cpcode').addEventListener('keydown',e=>{if(e.key==='Enter')$('cpgo').click()});
+$('cpgo').onclick=async()=>{
+  const code=cpNorm($('cpcode').value);
+  if(code.length<4){toast('쿠폰 코드를 확인해 주세요');replay($('cpcode'),'shake');return}
+  const b=$('cpgo');if(b.disabled)return;b.disabled=true;b.textContent='확인 중…';
+  try{
+    let c;try{c=fsDoc(await fsReq('GET','/coupons/'+code))}catch(e){if(e.status===404){toast('없는 쿠폰이에요');return}throw e}
+    try{await fsReq('GET','/coupons/'+code+'/used/'+UID);toast('이미 받은 쿠폰이에요');return}catch(e){if(e.status!==404)throw e}
+    if(c.until&&Date.now()>c.until){toast('기간이 끝난 쿠폰이에요');return}
+    if(c.max&&(c.n|0)>=c.max){toast('선착순이 모두 끝난 쿠폰이에요');return}
+    const root=c.name.slice(0,c.name.indexOf('/documents/')+11);
+    try{await fsReq('POST',':commit',{writes:[
+      {update:{name:root+'coupons/'+code+'/used/'+UID,fields:fsFields({at:Date.now()})},currentDocument:{exists:false}},
+      {transform:{document:c.name,fieldTransforms:[{fieldPath:'n',increment:{integerValue:'1'}}]},currentDocument:{exists:true}}]})}
+    catch(e){toast(e.status===409||/exist/i.test(e.message)?'이미 받은 쿠폰이에요':'쿠폰을 받지 못했어요. 이미 받았거나 마감됐을 수 있어요');return}
+    const sw=gfGive(c.r);closeModal('cpm');sfx('fanfare');
+    toast(`🎟️ 쿠폰 선물을 받았어요! ${gfText(c.r)}`+(sw?` (가방이 꽉 차서 코인 ${sw}개로 바꿨어요)`:''));
+  }catch(e){toast('쿠폰을 확인하지 못했어요. 인터넷 연결을 확인해 주세요')}
+  finally{b.disabled=false;b.textContent='받기'}
+};
+
+/* 선물함 */
+let gifts=[];
+async function giftCheck(pop){
+  if(!(FBM&&isG()&&UID))return;
+  try{gifts=(await fsList('/gifts/'+UID+'/box')).filter(g=>!g.got).sort((a,b)=>(a.at|0)-(b.at|0))}catch(e){return}
+  $('ogiftn').textContent=gifts.length?`🎁 ${gifts.length}개 도착`:'비어 있어요';
+  if(pop&&gifts.length){giftRender();const t=()=>{if(document.querySelector('.modal.on'))setTimeout(t,1500);else openModal('gfm')};setTimeout(t,800)}
+}
+function giftRender(){
+  const ul=$('gflist');ul.textContent='';
+  if(!gifts.length){const li=document.createElement('li');li.textContent='받을 선물이 없어요.';ul.append(li)}
+  gifts.forEach(g=>{const li=document.createElement('li'),d=document.createElement('div'),b=document.createElement('b'),sm=document.createElement('small');
+    b.textContent=gfText(g.r);sm.textContent=(typeof g.msg==='string'&&g.msg?g.msg+' · ':'')+'운영자가 보냈어요';d.append(b,sm);li.append('🎁',d);ul.append(li)});
+  $('gfall').hidden=!gifts.length;
+}
+async function giftTake(g){
+  try{await fsReq('PATCH','/gifts/'+UID+'/box/'+g.id,{fields:fsFields({got:true})},'&updateMask.fieldPaths=got')/* 규칙이 '안 받음→받음'만 한 번 허락해서 두 번 받을 수 없어요 */}catch(e){return null}
+  return gfGive(g.r)|0}
+$('ogift').onclick=async()=>{await giftCheck(false);giftRender();openModal('gfm')};
+$('gfclose').onclick=()=>closeModal('gfm');
+$('gfall').onclick=async()=>{
+  const b=$('gfall');if(b.disabled)return;b.disabled=true;let n=0,sw=0;
+  for(const g of gifts.slice()){const r=await giftTake(g);if(r!==null){n++;sw+=r}}
+  b.disabled=false;await giftCheck(false);giftRender();
+  if(n){sfx('fanfare');toast(`선물 ${n}개를 받았어요!`+(sw?` (가방이 꽉 차서 코인 ${sw}개로 바꿨어요)`:''));closeModal('gfm')}else toast('선물을 받지 못했어요. 잠시 뒤 다시 해 주세요');
+};
+
+/* 운영자 화면 */
+function admSync(){
+  const on=FBM&&FB_ON,g=on&&isG();
+  $('ocpn').hidden=!on;$('ogift').hidden=!g;$('oadm').hidden=!isAdmin();
+  const a=fbAuthGet();$('gid').hidden=!(a&&a.google);if(a&&a.google)$('gid').textContent='내 계정 ID: '+a.uid;
+}
+const admTab=t=>{$('admtabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));document.querySelectorAll('.admp').forEach(p=>p.hidden=p.dataset.p!==t);if(t==='ls')admList();if(t==='gf')admTo()};
+$('admtabs').onclick=e=>{const b=e.target.closest('button');if(b)admTab(b.dataset.t)};
+$('oadm').onclick=()=>{if(!isAdmin())return;admTab('cp');openModal('adm')};
+$('adclose').onclick=()=>closeModal('adm');
+$('adrand').onclick=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='NYANG';for(let i=0;i<5;i++)c+=A[Math.floor(Math.random()*A.length)];$('adcode').value=c};
+$('admk').onclick=async()=>{
+  const code=cpNorm($('adcode').value),r=gfRead('adrw1');
+  if(code.length<4){toast('쿠폰 코드는 영문 대문자·숫자 4~20자예요');return}
+  if(!Object.keys(r).length){toast('선물 내용을 하나 이상 넣어 주세요');return}
+  const dv=$('aduntil').value,until=dv?new Date(dv+'T23:59:59').getTime():0;
+  if(until&&until<Date.now()){toast('마감 날짜가 이미 지났어요');return}
+  try{await fsReq('PATCH','/coupons/'+code,{fields:fsFields({r,max:Math.max(0,Math.floor(+$('admax').value||0)),until,n:0,memo:$('admemo').value.slice(0,40),at:Date.now()})},'&currentDocument.exists=false');
+    sfx('buy');toast(`쿠폰 ${code}를 만들었어요!`);try{await navigator.clipboard.writeText(code)}catch(e){}
+    $('adcode').value='';$('adrw1').querySelectorAll('input').forEach(i=>i.value='');$('admemo').value='';$('aduntil').value='';$('admax').value='0'}
+  catch(e){toast(e.status===409?'이미 있는 쿠폰 코드예요':'쿠폰을 만들지 못했어요: '+e.message)}
+};
+async function admList(){
+  const ul=$('adlist');ul.textContent='불러오는 중…';
+  let L;try{L=(await fsList('/coupons')).sort((a,b)=>(b.at|0)-(a.at|0))}catch(e){ul.textContent='쿠폰 목록을 불러오지 못했어요: '+e.message;return}
+  ul.textContent='';if(!L.length){ul.textContent='아직 만든 쿠폰이 없어요.';return}
+  L.forEach(c=>{const li=document.createElement('li'),d=document.createElement('div'),b=document.createElement('b'),sm=document.createElement('small'),x=document.createElement('button');
+    b.textContent=c.id;
+    const end=c.until?new Date(c.until).toLocaleDateString('ko-KR')+'까지':'마감 없음',over=(c.until&&Date.now()>c.until)||(c.max&&(c.n|0)>=c.max);
+    sm.textContent=`${gfText(c.r)} · ${c.n|0}${c.max?'/'+c.max:''}명 사용 · ${end}${over?' · 끝남':''}${c.memo?' · '+c.memo:''}`;
+    x.className='btn';x.type='button';x.textContent='삭제';
+    x.onclick=async()=>{if(x.dataset.sure!=='1'){x.dataset.sure='1';x.textContent='정말?';setTimeout(()=>{x.dataset.sure='';x.textContent='삭제'},4000);return}
+      try{await fsReq('DELETE','/coupons/'+c.id);toast('쿠폰을 지웠어요');admList()}catch(e){toast('지우지 못했어요: '+e.message)}};
+    d.append(b,sm);li.append(d,x);ul.append(li)});
+}
+function admTo(){
+  const sel=$('adto');sel.textContent='';
+  const ppl=rows.filter(named).sort((a,b)=>a.nick.localeCompare(b.nick,'ko'));
+  const all=document.createElement('option');all.value='*';all.textContent=`랭킹의 모든 사람 (${ppl.length}명)`;sel.append(all);
+  ppl.forEach(r=>{const o=document.createElement('option');o.value=r.id;o.textContent=`${r.nick.trim()} · ${r.solved|0}판`+(r.id===UID?' (나)':'');sel.append(o)});
+}
+$('adsend').onclick=async()=>{
+  const r=gfRead('adrw2'),to=$('adto').value,msg=$('admsg').value.slice(0,60);
+  if(!Object.keys(r).length){toast('선물 내용을 하나 이상 넣어 주세요');return}
+  const ids=to==='*'?rows.filter(named).map(x=>x.id):[to];
+  const b=$('adsend');if(b.disabled)return;
+  if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent=`${ids.length}명에게 ${gfText(r)} 보낼게요. 한 번 더 누르세요`;setTimeout(()=>{b.dataset.sure='';b.textContent='선물 보내기'},6000);return}
+  b.dataset.sure='';b.disabled=true;let ok=0;
+  for(const id of ids){try{await fsReq('POST','/gifts/'+id+'/box',{fields:fsFields({r,msg,at:Date.now(),got:false})});ok++}catch(e){}}
+  b.disabled=false;b.textContent='선물 보내기';
+  if(ok){sfx('buy');toast(`${ok}명에게 선물을 보냈어요!`);$('adrw2').querySelectorAll('input').forEach(i=>i.value='');$('admsg').value='';if(ids.includes(UID))giftCheck(false)}
+  else toast('선물을 보내지 못했어요. 보안 규칙을 게시했는지 확인해 주세요');
+};
 
 /* ---------- boot ---------- */
 function start(d){

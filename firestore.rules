@@ -1,6 +1,10 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    // 운영자: 이 계정 ID로 구글 로그인한 사람만
+    function isAdmin() {
+      return request.auth != null && request.auth.uid in ['DBLukku6bLXBhtPJIoKjtW42Sux1'];
+    }
     // 랭킹: 누구나 읽고, 각자 자기 기록만 쓸 수 있어요.
     match /scores/{uid} {
       allow read: if true;
@@ -29,6 +33,34 @@ service cloud.firestore {
         && request.resource.data.p is string && request.resource.data.p.size() < 400000
         && request.resource.data.at is int;
       allow delete: if false;
+    }
+    // 쿠폰: 코드를 아는 사람은 읽을 수 있고, 만들기·목록·삭제는 운영자만 해요.
+    match /coupons/{code} {
+      allow get: if request.auth != null;
+      allow list, create, delete: if isAdmin();
+      // 쓰는 사람은 사용 수(n)를 1 올리는 것만 할 수 있어요. 같은 사람은 한 번만, 마감·선착순 안에서만.
+      allow update: if isAdmin() || (request.auth != null
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['n'])
+        && request.resource.data.n == resource.data.n + 1
+        && (resource.data.max == 0 || resource.data.n < resource.data.max)
+        && (resource.data.until == 0 || request.time.toMillis() < resource.data.until)
+        && !exists(/databases/$(database)/documents/coupons/$(code)/used/$(request.auth.uid))
+        && existsAfter(/databases/$(database)/documents/coupons/$(code)/used/$(request.auth.uid)));
+      match /used/{uid} {
+        allow read: if isAdmin() || (request.auth != null && request.auth.uid == uid);
+        allow create: if request.auth != null && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['at']) && request.resource.data.at is int
+          && getAfter(/databases/$(database)/documents/coupons/$(code)).data.n == get(/databases/$(database)/documents/coupons/$(code)).data.n + 1;
+        allow update, delete: if false;
+      }
+    }
+    // 선물함: 운영자가 보내고, 받는 사람만 보고 "받았음"으로 바꿀 수 있어요.
+    match /gifts/{uid}/box/{gid} {
+      allow read: if isAdmin() || (request.auth != null && request.auth.uid == uid);
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || (request.auth != null && request.auth.uid == uid
+        && resource.data.got == false && request.resource.data.got == true
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['got']));
     }
     // 그 밖의 경로는 모두 막아요.
     match /{document=**} {
