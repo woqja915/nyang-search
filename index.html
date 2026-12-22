@@ -2363,7 +2363,7 @@ const NAMECOL={base:['기본',0,''],sakura:['벚꽃 분홍',200,'#ffb3c7'],sky:[
 const EQ=(tab,sec,slot,key,name,desc,price,icon,extra={})=>({tab,sec,id:slot+'-'+key,slot,key,kind:'equip',name,desc,price,icon,...extra});
 const ITEMS=[
   {tab:'tool',sec:'액티브 · 직접 눌러서 써요',act:1,id:'hint',kind:'cons',name:'힌트',desc:'다음에 알 수 있는 칸을 빛내고, 왜 그런지 알려줘요',price:20,icon:ICON.hint,have:()=>`보유 ${P.hints|0}/${ITEM_CAP}`,cap:'hint',buy:()=>giveItem('hint',1)},
-  {tab:'tool',sec:'액티브 · 직접 눌러서 써요',act:1,id:'peek',kind:'cons',name:'투시경',desc:'고양이가 없는 칸을 판 크기만큼 골라 ✕로 표시해요',price:15,icon:tile('#bae1ff','<circle cx="21" cy="21" r="9" fill="#fff" stroke="#2a1608" stroke-width="3"/><path d="M28 28l9 9" stroke="#2a1608" stroke-width="4" stroke-linecap="round"/><path d="M17 18l8 6M25 18l-8 6" stroke="#ff4d6d" stroke-width="2.4" stroke-linecap="round"/>'),have:()=>`보유 ${P.peeks|0}/${ITEM_CAP}`,cap:'peek',buy:()=>giveItem('peek',1)},
+  {tab:'tool',sec:'액티브 · 직접 눌러서 써요',act:1,id:'peek',kind:'cons',name:'투시경',desc:'고양이가 없는 칸을 판 크기만큼 골라 빛내 줘요',price:15,icon:tile('#bae1ff','<circle cx="21" cy="21" r="9" fill="#fff" stroke="#2a1608" stroke-width="3"/><path d="M28 28l9 9" stroke="#2a1608" stroke-width="4" stroke-linecap="round"/><path d="M17 18l8 6M25 18l-8 6" stroke="#ff4d6d" stroke-width="2.4" stroke-linecap="round"/>'),have:()=>`보유 ${P.peeks|0}/${ITEM_CAP}`,cap:'peek',buy:()=>giveItem('peek',1)},
   {tab:'tool',sec:'액티브 · 직접 눌러서 써요',act:1,id:'potion',kind:'cons',name:'하트 물약',desc:'하트를 다 잃어도 이어서 풀 수 있어요',price:30,icon:ICON.potion,have:()=>`보유 ${P.potions|0}/${ITEM_CAP}`,cap:'potion',buy:()=>giveItem('potion',1)},
   {tab:'tool',sec:'뽑기 · 사는 순간 바로 열려요',gacha:1,id:'lucky',kind:'cons',name:'행운 캔',desc:'사면 바로 열려서 코인이나 아이템이 나와요',price:35,icon:tile('#ffe0b2','<rect x="13" y="12" width="22" height="26" rx="4" fill="#ff8a2a" stroke="#2a1608" stroke-width="2.5"/><path d="M13 18h22M13 32h22" stroke="#2a1608" stroke-width="2"/><text x="24" y="29" font-size="11" text-anchor="middle" font-family="Jua,sans-serif" fill="#fff">?</text>'),buy:()=>lucky()},
   {tab:'tool',sec:'패시브 · 가지고 있으면 저절로 도와줘요',pas:1,id:'shield',kind:'cons',name:'방석 쉴드',desc:'실수 한 번은 하트가 안 깎여요 (한 판에 1개씩 써요)',price:25,icon:tile('#dff1ff',CUSHION.replace('<svg viewBox="0 0 24 24">','<g transform="translate(6 6) scale(1.5)">').replace('</svg>','</g>')),have:()=>`보유 ${P.shields|0}/${ITEM_CAP}`,cap:'shield',buy:()=>giveItem('shield',1)},
@@ -2458,15 +2458,17 @@ function dailyGift(){
 }
 function peek(){
   if(S.done||S.over||busy)return;
+  if(HL){toast('빛나는 칸을 먼저 확인해 봐요');replay($('hintbox'),'pulse');return}
   if(!leftOf('peek')){toast(`투시경은 한 판에 ${capUse('peek')}번까지만 쓸 수 있어요`);return}
   if(!(P.peeks>0)){toast('투시경이 없어요. 다음 판 시작 전에 상점에서 준비해요');return}
   // 판 전체에서 고양이가 없는 빈 칸을 무작위로 골라 ✕ (판 크기만큼)
   const {n,sol,cells}=S,ans=new Set(sol.map((c,r)=>r*n+c));
   const pool=shuffle(cells.map((v,j)=>v===0&&!ans.has(j)?j:-1).filter(j=>j>=0)).slice(0,n);
   if(!pool.length){toast('더 밝혀줄 칸이 없어요');return}
-  push();P.peeks--;S.aids=(S.aids|0)+1;S.pk=(S.pk|0)+1;stInc('peek');saveP();
-  pool.forEach((j,k)=>{cells[j]=1;setTimeout(()=>boing(j),k*40)});
-  sfx('cat');toast(`고양이가 없는 칸 ${pool.length}개를 밝혔어요`);render();save();
+  P.peeks--;S.aids=(S.aids|0)+1;S.pk=(S.pk|0)+1;stInc('peek');saveP();save();
+  // 점등식: 바로 ✕를 치지 않고 칸을 깜빡여 보여 줘요
+  sfx('cat');showHint({type:'x',peek:1,key:[],unit:[],src:[],x:pool,title:`투시경 · 고양이 없는 칸 ${pool.length}개`,
+    text:`빨갛게 깜빡이는 ${pool.length}칸에는 고양이가 없어요. 직접 ✕를 쳐도 되고, [대신 해 줘요]를 누르면 한꺼번에 ✕로 표시해 줘요. 칸이 왜 비었는지 생각해 보면 다음 수가 보일 거예요.`});
 }
 function celebFx(r,small){
   const k=P.eq.fx,cx=r.left+r.width/2,cy=r.top+r.height*.4,m=small?.35:1;
