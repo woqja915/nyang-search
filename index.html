@@ -936,6 +936,8 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 .tgo{display:block;margin:8px auto 0;padding:8px 14px;border:0;border-radius:999px;background:#2f9bff;color:#fff;font:400 15px Jua,sans-serif;box-shadow:0 3px 0 #1c6fc0;cursor:pointer}
 .tgo[hidden]{display:none}
 .golink{display:block;text-decoration:none;text-align:center;margin:6px 0}
+.rkg{display:flex;align-items:center;gap:10px;margin:8px 0 10px;padding:10px 12px;border-radius:14px;background:light-dark(#e8f3ff,#1f2d4a);font-size:14px;line-height:1.45}
+.rkg[hidden]{display:none}.rkg span{flex:1}.rkg .btn{flex:none;width:auto;padding:8px 14px;background:#2f9bff;color:#fff;font-size:14px}
 </style>
 </head>
 <body>
@@ -1108,6 +1110,7 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 <div class="card" id="rankcard">
 <h2>랭킹</h2>
 <div class="tabs" id="rtabs" role="tablist" aria-label="랭킹 종류"></div>
+<div class="rkg" id="rkg" hidden><span>🏆 랭킹에 이름을 올리려면 <b>구글 로그인</b>을 해 주세요. 로그인 전 기록은 이 기기에만 저장돼요.</span><button class="btn" id="rkgbtn" type="button">구글 로그인</button></div>
 <ol class="rank" id="rank"></ol>
 <p class="note" id="rnote">랭킹을 불러오는 중…</p>
 <form class="nick" id="nickf"><input id="nick" maxlength="12" autocomplete="off" placeholder="랭킹에 보일 이름 (2~12글자)" aria-label="랭킹에 보일 이름"><button class="buy" type="submit">저장</button></form>
@@ -2959,12 +2962,18 @@ const okT=v=>typeof v==='number'&&v>0&&v<360000;
 function rnote(t){$('rnote').textContent=t;$('rnote').hidden=!t}
 function renderTabs(){$('rtabs').innerHTML=[['stage','단계'],['solved','많이 푼 집사'],['gold','황금 생선'],...SIZES.map(s=>[s,`${s}×${s}`])].map(([k,t])=>`<button role="tab" data-t="${k}" aria-selected="${String(k)===String(rtab)}">${t}</button>`).join('')}
 $('rtabs').addEventListener('click',e=>{const t=e.target.closest('button')?.dataset.t;if(!t)return;rtab=isNaN(+t)?t:+t;renderTabs();renderRank()});
+let FBM=false;
+const isG=()=>{const a=fbAuthGet();return!!(a&&a.google)};
+/* 닉네임을 정하지 않은 익명(빈 이름, 자동 이름 집사#XXXX)은 랭킹에서 숨겨요 */
+const named=r=>typeof r.nick==='string'&&!!r.nick.trim()&&!/^집사#[0-9A-Z]{4}$/.test(r.nick.trim());
+function rkgSync(){$('rkg').hidden=!(FBM&&G_ON&&!isG())}
 async function renderRank(){
-  const ol=$('rank');
+  const ol=$('rank');rkgSync();
   let list=rtab==='solved'?rows.filter(r=>(r.solved|0)>0).sort((a,b)=>b.solved-a.solved)
     :rtab==='stage'?rows.filter(r=>(r.stg|0)>0).sort((a,b)=>(b.stg|0)-(a.stg|0)||(b.stars|0)-(a.stars|0))
     :rtab==='gold'?rows.filter(r=>(r.gold|0)>0).sort((a,b)=>(b.gold|0)-(a.gold|0))
     :rows.filter(r=>okT(r.best?.[rtab])).sort((a,b)=>a.best[rtab]-b.best[rtab]);
+  if(FBM)list=list.filter(named);
   list=list.slice(0,20);
   let ps={};try{if(UA&&list.length)ps=await UA.profiles(list.map(r=>r.id))||{}}catch(e){}
   ol.textContent='';
@@ -2993,6 +3002,7 @@ function myDoc(){const best={};SIZES.forEach(s=>{if(okT(P.best[s]))best[s]=P.bes
     stg:clearedCount(),stgl:top>=0?stgLabel(stgOf(top)):'',stars:totalStars(),tier:myTier(),gold:P.gold|0,nc:P.eq.name&&P.eq.name!=='base'?P.eq.name:'',at:Date.now()}}
 function pushScore(){
   if(!DB||!UID||!canWrite||!synced)return;
+  if(FBM&&!isG())return;   // 구글 로그인한 사람만 랭킹에 올라가요
   const body=myDoc();
   writing=writing.then(()=>DB.doc('scores/'+UID).set(body)).catch(e=>{if(e?.code==='invalid_argument'){canWrite=false;renderRank()}});
 }
@@ -3012,12 +3022,13 @@ function syncMine(){
 $('nickf').addEventListener('submit',e=>{e.preventDefault();const nv=$('nick').value.trim(),[nok,nm]=nkCheck(nv);if(!nok){toast(nm);return}P.nick=nv;delete P.nickAuto;saveP();try{renderMe()}catch(e){}
   if(!DB){toast('랭킹에 연결되지 않았어요');return}
   if(!canWrite){toast('이 링크에서는 랭킹을 보기만 할 수 있어요');return}
+  if(FBM&&!isG()){toast('이름을 바꿨어요. 랭킹에 올리려면 구글 로그인을 해 주세요');return}
   pushScore();toast('이름을 바꿨어요. 랭킹에도 바로 반영돼요');renderRank()});
 async function initRank(){
   rtab='stage';renderTabs();
   const use=window.claude?.use;
   if(!use&&FB_ON){
-    DB=fbDB();UA=null;
+    DB=fbDB();UA=null;FBM=true;
     try{UID=(await fbAuth()).uid}catch(e){UID=null}
     if(!UID){canWrite=false;$('nickf').hidden=true}
     gRender();gSyncStart();
@@ -3304,7 +3315,8 @@ $('ttlinfo').addEventListener('click',e=>{if(e.target.id!=='ttlall')return;const
 $('trec').onclick=()=>{renderRec();openModal('recm')};
 $('topt').onclick=()=>{applyVol();openModal('vol')};
 $('thelp').onclick=()=>openModal('helpm');
-$('rcclose').onclick=()=>closeModal('recm');$('rkclose').onclick=()=>closeModal('rankm');
+$('rcclose').onclick=()=>closeModal('recm');$('rkgbtn').onclick=()=>{closeModal('rankm');openGoogle()};
+$('rkclose').onclick=()=>closeModal('rankm');
 function itemGuide(){
   const li=it=>`<li>${it.icon}<span><b>${it.name}</b><small>${it.desc}</small></span></li>`;
   return '<h2>아이템 설명</h2><p class="note" style="margin-top:0">아이템은 메뉴의 상점에서 게임 시작 전에 살 수 있어요. 한 판에 힌트는 2번(9×9부터 3번), 투시경은 1번(9×9부터 2번), 하트 물약은 2번(9×9부터 3번)까지 쓸 수 있어요.</p>'+'<h3 class="oh">액티브 — 게임 중에 직접 눌러 써요</h3><ul class="iguide">'+ITEMS.filter(it=>it.act).map(li).join('')+'</ul>'+
@@ -3527,7 +3539,7 @@ async function gDone(cred){
   if(switched&&old&&old.uid!==na.uid){   // 예전 익명 기록은 랭킹에서 감춰요
     try{await DB.doc('scores/'+old.uid).set({nick:'',title:'',best:{},solved:0,perfect:0,stars:0,stg:0,stgl:'',tier:0,gold:0,nc:'',at:Date.now()})}catch(e){}}
   try{localStorage.setItem(FBK,JSON.stringify(na))}catch(e){}
-  UID=na.uid;canWrite=true;synced=false;
+  UID=na.uid;canWrite=true;synced=false;rkgSync();
   closeModal('gm');gRender();sfx('buy');toast(switched?'구글 계정의 기록으로 바꿨어요':'구글 계정을 연결했어요!');
   await gSyncStart();
   try{DB.refresh()}catch(e){}
