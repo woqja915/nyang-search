@@ -85,7 +85,7 @@ label.opt input{width:22px;height:22px;accent-color:#ff8a2a}
 .nick input{flex:1;min-height:44px;border-radius:12px;border:2px solid #2a160822;background:light-dark(#fff,#3a2d58);color:var(--ink);font:16px "Gowun Dodum",sans-serif;padding:0 12px}
 .modal{position:fixed;inset:0;display:none;place-items:center;background:#120a1ccc;padding:16px;z-index:9}
 .modal.on{display:grid}
-.modal>.card{width:min(420px,100%);max-height:calc(100vh - 32px);overflow:auto}
+.modal>.card{border-radius:26px;box-shadow:0 0 0 4px #e0a45c,0 0 0 7px #2a1608;width:min(420px,100%);max-height:calc(100vh - 32px);overflow:auto}
 .center{text-align:center}
 .center>svg{width:110px;height:110px}
 .modal p{margin:4px 0 12px}
@@ -310,7 +310,14 @@ claude-share{vertical-align:middle;margin-left:6px}
 .trow .tw small{font-size:12.5px;color:var(--soft);line-height:1.3}
 .trow.lock .ttl{filter:grayscale(1) opacity(.55)}
 .trow.lock .ttl::before,.trow.lock .ttl::after{animation:none;opacity:0}
-.ttlsticky{position:sticky;top:-20px;z-index:3;margin:-20px -22px 8px;padding:14px 22px 10px;background:var(--panel);border-radius:22px 22px 0 0;box-shadow:0 6px 10px -8px #2a160855}
+.ttlsticky{position:sticky;top:-20px;z-index:3;margin:-20px -22px 8px;padding:14px 22px 10px;background:linear-gradient(#ffb457,#ff9736);border-bottom:3px solid #2a1608;border-radius:26px 26px 0 0}
+.ttlsticky h2{color:#2a1608}
+.ttlsticky :is(.tabs,.ttlseg,#rgames) button:not([aria-pressed=true]):not([aria-selected=true]):not(.on){color:#5a3214}
+@media(max-height:700px){#win .center>svg,#over .center>svg{width:76px;height:76px}#title .tcat{margin-top:22px}}
+#win .tools{position:sticky;bottom:-20px;z-index:2;background:var(--panel);padding:10px 0 20px;margin-bottom:-20px}
+#win #wnext{grid-column:1/-1;order:-1}
+.modal .oprog{margin:2px 0 6px;font:400 17px Jua,sans-serif;color:light-dark(#c25e00,#ffb15e)}
+@media(max-height:660px){.tierline{display:none}}
 .ttlsticky .shophead{margin-bottom:10px}
 .ttlsticky>.shophead:last-child{margin-bottom:0}
 .ttlsticky .tabs{margin-bottom:0}
@@ -614,7 +621,7 @@ html.svc .svc-x,html.hubm #tatt,html.hubm #tgift,html.hubm #ocpn,html.hubm #ogif
 .tmenu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
 .tmenu #tatt,.tmenu #tpang{grid-column:1/-1}
 .tbtn#tpang{background:linear-gradient(135deg,#ff7eb0,#c58cff);color:#fff;box-shadow:0 5px 0 #a0407a}
-.tbtn#tpang .ti{background:#ffffff40;color:#fff}.tbtn#tpang small{opacity:.9}
+.tbtn#tpang .ti{background:#ffffff40;color:#fff}.tbtn#tpang small{color:#fff;opacity:.95}
 .betabar{position:fixed;left:50%;bottom:max(2px,env(safe-area-inset-bottom));opacity:.85;transform:translateX(-50%);z-index:50;padding:2px 10px;border-radius:999px;background:#2a1608;color:#ffd36b;font-size:12px;pointer-events:none;white-space:nowrap}
 .tmenu:has(#tgift:not([hidden])) #tatt{grid-column:auto}
 .tbtn.att.gift{background:light-dark(#ffe1ec,#4a1f35)}.tbtn.att.gift .ti{background:light-dark(#ff6b9a33,#ff6b9a40);color:light-dark(#c2185b,#ff9cc0)}.tbtn.att.gift .dot{box-shadow:0 0 0 3px light-dark(#ffe1ec,#4a1f35)}
@@ -688,7 +695,7 @@ html.svc .svc-x,html.hubm #tatt,html.hubm #tgift,html.hubm #ocpn,html.hubm #ogif
   .tcat{width:clamp(110px,22vh,200px)}
   .tname .en{font-size:clamp(46px,7.5vw,92px)}
 }
-.ttap{position:absolute;left:0;right:0;width:max-content;max-width:90%;margin:0 auto;top:calc(max(16px,env(safe-area-inset-top)) + 50px);z-index:2}
+.ttap{position:absolute;left:0;right:0;width:max-content;max-width:90%;margin:0 auto;top:calc(max(16px,env(safe-area-inset-top)) + 44px);z-index:2}
 .tcat{max-width:20vh}
 @media(max-height:780px){.tinner{gap:10px}.tmenu{gap:8px}.tbtn{min-height:52px;padding:7px 12px}.tbtn.play{min-height:64px}.tname .en{font-size:clamp(36px,8.5vh,70px)}.tname .ko{margin-top:6px;font-size:clamp(18px,3.4vh,30px)}#tmyttl{margin-top:4px}}
 @media(max-height:640px){.tbtn small{display:none}.tbtn{min-height:44px}.tbtn.play{min-height:54px}.tbtn .ti{width:32px;height:32px}.tcat{max-width:13vh}.tsub{display:none}}
@@ -1100,7 +1107,7 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 <h2 id="wt">다 찾았다!</h2>
 <p id="wmsg"></p>
 <div class="rw" id="wrows"></div>
-<div class="tools" style="grid-template-columns:1fr 1fr 1fr">
+<div class="tools" style="grid-template-columns:1fr 1fr">
 <button class="btn" id="wclose" style="background:#2a160814;color:inherit">판 보기</button>
 <button class="btn main" id="wnext">다음 퍼즐</button>
 </div>
@@ -1111,6 +1118,7 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 <div class="card center">
 <svg viewBox="0 0 100 100" id="sadcat"></svg>
 <h2 id="ot">하트를 다 잃었어요</h2>
+<p class="oprog" id="oprog"></p>
 <p>고양이가 조금 삐졌어요. 하트 물약을 쓰면 하트를 가득 채워 이어서 풀 수 있어요.</p>
 <div class="tools" style="grid-template-columns:1fr;gap:8px">
 <button class="btn main" id="revive"></button>
@@ -1535,7 +1543,7 @@ function buyOk(itemEl,pillEl,pillNumEl,newCoins){replay(itemEl,'bought');sfx('bu
 function buyNo(btn,pillEl){replay(btn,'nope');replay(pillEl,'nope');sfx('wrong');navigator.vibrate?.(30)}
 
 const sfx=(()=>{let ac,master;const KEY='nyang-mute';
-  function ctx(){if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.35*api.vol;master.connect(ac.destination)}
+  function ctx(){if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.5*api.vol;master.connect(ac.destination)}
     if(ac.state!=='running')ac.resume().catch(()=>{});return ac}
   function tone(f,t,dur,{type='sine',to=f,vol=.5,at=.005}={}){const o=ac.createOscillator(),g=ac.createGain();
     o.type=type;o.frequency.setValueAtTime(f,t);if(to!==f)o.frequency.exponentialRampToValueAtTime(to,t+dur);
@@ -1554,13 +1562,13 @@ const sfx=(()=>{let ac,master;const KEY='nyang-mute';
       [659,784,1047,1319].forEach((f,i)=>tone(f,t+.42,.6,{vol:.15}))},
     coin:t=>{tone(1865,t,.05,{type:'triangle',vol:.2});tone(2794,t+.03,.18,{type:'sine',vol:.2});tone(3729,t+.03,.08,{type:'sine',vol:.06})},
     zap:t=>{tone(300,t,.18,{type:'sawtooth',to:1800,vol:.12});tone(1568,t+.12,.2,{type:'triangle',vol:.22})},
-    chime:t=>{[1319,1760,2093].forEach((f,i)=>tone(f,t+i*.06,.45,{type:'sine',vol:.22}))},
+    chime:t=>{[1047,1319,1568].forEach((f,i)=>tone(f,t+i*.06,.45,{type:'sine',vol:.22}))},
     fanfare:t=>{[523,659,784].forEach((f,i)=>tone(f,t+i*.1,.18,{type:'square',vol:.1}));[1047,1319,1568].forEach(f=>tone(f,t+.32,.9,{type:'triangle',vol:.18}))},
     buy:t=>{SND.coin(t);[784,988,1175].forEach(f=>tone(f,t+.12,.35,{type:'triangle',vol:.2}))},
   };
   const api=name=>{if(api.muted||api.vol<=0||!SND[name])return;try{const c=ctx();SND[name](c.currentTime+.01)}catch{}};
   api.muted=localStorage.getItem(KEY)==='1';api.vol=1;
-  api.setVol=v=>{api.vol=v;if(master)master.gain.value=.35*v};
+  api.setVol=v=>{api.vol=v;if(master)master.gain.value=.5*v};
   api.unlock=()=>{try{ctx()}catch(e){}};
   api.toggle=()=>{api.muted=!api.muted;localStorage.setItem(KEY,api.muted?'1':'0');return api.muted};
   // unlock on first gesture (iOS); AudioContext is only created here or on first sfx() call inside a gesture
@@ -1602,7 +1610,7 @@ const board=$('board');
 
 /* ---------- art ---------- */
 const SKINS={
-  cheese:{name:'치즈냥',body:'#ff8a2a',eye:'#2a1608',ear:'#ffc2c8',price:0},
+  cheese:{name:'치즈냥',body:'#ff9a2e',eye:'#2a1608',ear:'#ffc2c8',price:0,patch:'<path d="M42 33 L44 44 M50 30 V43 M58 33 L56 44 M14 52 L24 54 M86 52 L76 54" stroke="#d9600a" stroke-width="5" stroke-linecap="round" fill="none"/>'},
   black:{name:'까망이',body:'#3b3340',eye:'#ffd54a',ear:'#8a6a7a',price:80},
   gray:{name:'회색냥',body:'#a3abbd',eye:'#2a1608',ear:'#ffc2c8',price:80},
   calico:{name:'삼색이',body:'#fff6ec',eye:'#2a1608',ear:'#ffc2c8',price:150,patch:'<path d="M22 12 L42 28 Q36 44 22 46 Q14 40 18 34Z" fill="#ff9a3c"/><path d="M78 12 L58 28 Q62 40 76 44 Q86 42 82 36Z" fill="#3b3340"/>'},
@@ -1614,11 +1622,11 @@ const SKINS={
 };
 const catBody=(k,i=0,mood='')=>{const s=SKINS[k]||SKINS.cheese,d=(i*0.73%4).toFixed(2);
   const eyes=mood==='sad'
-    ?`<path d="M31 57 Q37 52 43 57 M57 57 Q63 52 69 57" fill="none" stroke="${s.eye}" stroke-width="4" stroke-linecap="round"/>`
+    ?`<path d="M31 55 Q37 61 43 55 M57 55 Q63 61 69 55 M29 49 L40 44 M71 49 L60 44" fill="none" stroke="${s.eye}" stroke-width="4" stroke-linecap="round"/>`
     :`<g class="eye" style="animation-delay:${d}s"><ellipse cx="37" cy="55" rx="5" ry="7" fill="${s.eye}"/><circle cx="39" cy="52" r="1.8" fill="#fff"/></g><g class="eye" style="animation-delay:${d}s"><ellipse cx="63" cy="55" rx="5" ry="7" fill="${s.eye}"/><circle cx="65" cy="52" r="1.8" fill="#fff"/></g>`;
   return `<path d="M18 40 L22 10 L42 28 Q50 26 58 28 L78 10 L82 40 Q90 58 80 74 Q68 90 50 90 Q32 90 20 74 Q10 58 18 40Z" fill="${s.body}"/>`+
   (s.patch||'')+
-  `<path d="M18 40 L22 10 L42 28 Q50 26 58 28 L78 10 L82 40 Q90 58 80 74 Q68 90 50 90 Q32 90 20 74 Q10 58 18 40Z" fill="none" stroke="#2a1608" stroke-width="5" stroke-linejoin="round"/><path d="M27 22 L30 34 L37 29Z M73 22 L70 34 L63 29Z" fill="${s.ear}"/>${eyes}<path d="M46 66 L54 66 L50 71Z" fill="#e8607a"/><path d="M50 71 Q45 77 40 74 M50 71 Q55 77 60 74" fill="none" stroke="${s.ink||'#2a1608'}" stroke-width="3" stroke-linecap="round"/><path d="M12 62 L30 64 M12 72 L30 69 M88 62 L70 64 M88 72 L70 69" stroke="${s.ink||'#2a1608'}" stroke-width="2.5" stroke-linecap="round"/>`};
+  `<path d="M18 40 L22 10 L42 28 Q50 26 58 28 L78 10 L82 40 Q90 58 80 74 Q68 90 50 90 Q32 90 20 74 Q10 58 18 40Z" fill="none" stroke="#2a1608" stroke-width="5" stroke-linejoin="round"/><path d="M27 22 L30 34 L37 29Z M73 22 L70 34 L63 29Z" fill="${s.ear}"/>${eyes}<path d="M46 66 L54 66 L50 71Z" fill="#e8607a"/><path d="${mood==='sad'?'M43 80 Q50 73 57 80':'M50 71 Q45 77 40 74 M50 71 Q55 77 60 74'}" fill="none" stroke="${s.ink||'#2a1608'}" stroke-width="3" stroke-linecap="round"/><path d="M12 62 L30 64 M12 72 L30 69 M88 62 L70 64 M88 72 L70 69" stroke="${s.ink||'#2a1608'}" stroke-width="2.5" stroke-linecap="round"/>`};
 const catSVG=(k,i,cls='cat')=>`<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true">${catBody(k,i)}</svg>`;
 const XS={
   x:{name:'기본 ✕',price:0,g:'<path d="M1.5 1.5 8.5 8.5M8.5 1.5 1.5 8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/>'},
@@ -2260,7 +2268,7 @@ function pregen(i){const st=stgOf(i);if(!st||PRE[i]||gw===false)return;PRE[i]=gr
 let busy=false,S=null,undo=[],drag=null,cur=-1,lastTap=null,shownCoins=0;
 let P={size:6,assist:false,autox:false,best:{},coins:40,hints:2,potions:1,own:{cheese:1},skin:'cheese',unlock:{},streak:0,sound:true,solved:0,perfect:0,maxStreak:0,hist:[],nick:'',peeks:0,shields:0,dim:true,lastGift:'',shopTab:'tool',eq:{},pat:false,gold:0};
 try{Object.assign(P,JSON.parse(localStorage.getItem(KEY+'-prefs')||'{}'))}catch(e){}
-P.eq={theme:'base',xs:'x',fx:'base',bgm:'box',title:'',toy:'',name:'base',...(P.eq||{})};P.own=P.own||{cheese:1};P.unlock=P.unlock||{};
+P.eq={theme:'base',xs:'x',fx:'base',bgm:'box',title:'',toy:'',name:'base',...(P.eq||{})};P.own=P.own||{cheese:1};P.unlock=P.unlock||{};P.best=P.best||{};if(!Array.isArray(P.hist))P.hist=[];
 shownCoins=P.coins;
 const saveP=()=>{try{ttTrack()}catch(e){}try{localStorage.setItem(KEY+'-prefs',JSON.stringify(P))}catch(e){};touch()};
 const save=(sync=true)=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};if(sync)touch()};
@@ -2309,7 +2317,7 @@ async function newGame(si,paid){
   undo=[];cur=-1;build();render();save();
   setTimeout(()=>pregen(Math.min(si+1,MASTER)),400);
 }
-function restart(){HL=null;$('hintbox').hidden=true;S.cells.fill(0);S.time=0;S.hints=0;S.pk=0;S.rv=0;S.miss=0;S.aids=0;S.ax={};S.shieldUsed=0;S.lives=maxL();S.done=S.over=false;undo=[];build();render();save()}
+function restart(){HL=null;$('hintbox').hidden=true;S.cells.fill(0);S.time=0;S.hints=0;S.pk=0;S.rv=0;S.miss=0;S.aids=0;S.ax={};S.shieldUsed=0;S.lives=maxL();S.logged=0;S.done=S.over=false;undo=[];build();render();save()}
 
 /* ---------- rules ---------- */
 function blockedBy(i){
@@ -2403,11 +2411,13 @@ function placeCat(i){
     if(P.autox&&P.unlock.autox){const add=[];blockedBy(i).forEach(j=>{if(!S.cells[j]){S.cells[j]=1;add.push(j)}});(S.ax=S.ax||{})[i]=add}
     sfx('cat');catPop(cellEl(i));
   }else if(P.shields>0&&!S.shieldUsed&&pOn('shield')){
-    P.shields--;S.shieldUsed=1;S.miss++;busy=true;stInc('shield');saveP();
+    P.shields--;S.shieldUsed=1;S.miss++;S.cells[i]=1;busy=true;stInc('shield');saveP();save();   // 연출 중에 새로고침해도 되돌아가지 않게 먼저 저장
     wrongFx(i,null,true);
   }else{
     const hs=$('hearts').querySelectorAll('.heart:not(.empty)');
-    S.lives--;S.miss++;busy=true;stInc('heart');saveP();
+    S.lives--;S.miss++;S.cells[i]=1;busy=true;stInc('heart');
+    if(S.lives<=0){S.over=true;S.pot0=P.potions>0?1:0}
+    saveP();save();
     wrongFx(i,hs[hs.length-1]);
   }
 }
@@ -2436,11 +2446,12 @@ function wrongFx(i,heart,shield){
   const g=document.createElement('div');g.className='ghost';g.innerHTML=catSVG(P.skin,i);el.append(g);
   toast(shield?'방석이 막아줬어요! 하트는 그대로예요':S.lives>0?`여긴 고양이 자리가 아니에요! 하트가 ${S.lives}개 남았어요`:'하트를 다 잃었어요');
   if(shield)replay($('shieldi'),'bump');
-  wrongCat(el,heart,board,()=>{g.remove();S.cells[i]=1;busy=false;
-    if(S.lives<=0){S.over=true;render();save();wait(500).then(gameOver)}else{render();save()}});
+  const s=S;wrongCat(el,heart,board,()=>{g.remove();busy=false;if(S!==s)return;
+    if(S.lives<=0){render();save();wait(500).then(()=>{if(S===s&&S.over&&!onTitle)gameOver()})}else{render();save()}});
 }
 function gameOver(){
-  if(!S.logged){S.logged=1;stInc('death');addHist({n:S.n,t:S.time,ok:0});saveP();renderRec()}
+  if(!S.logged){S.logged=1;stInc('death');addHist({n:S.n,t:S.time,ok:0});saveP();save();renderRec()}
+  $('oprog').textContent=`찾은 고양이 ${S.cells.filter(v=>v===2).length}/${S.n}마리 · ${fmt(S.time)}`;
   $('sadcat').innerHTML=catBody(P.skin,0,'sad');
   const rl=leftOf('rv');$('revive').disabled=!rl;
   $('revive').textContent=!rl?`물약은 한 판에 ${capUse()}번까지예요`:P.potions?`하트 물약 쓰고 이어하기 (보유 ${P.potions} · 남은 ${rl}회)`:'하트 물약이 없어요 (게임 전에 상점에서)';
@@ -2543,8 +2554,8 @@ function win(){
     (promo!=null?`<div class="wpromo" style="--tc:${TIERS[promo].col}"><b>${TIERS[promo].k} 집사로 승급!</b><small>랭킹에서 이름 옆에 ${TIERS[promo].ic} ${TIERS[promo].k} 배지가 붙어요.</small></div>`:'')+
     (st&&!st.master&&firstClear&&stgOf(st.i+1)?`<p class="wnext">다음 단계가 열렸어요: ${stgFull(stgOf(st.i+1))}</p>`:'');
   {const ns=st?nextStage():null;$('wnext').textContent=st&&ns!==st.i?`다음 단계 ▶ ${stgLabel(stgOf(ns))}`:'한 판 더'}
-  const before=shownCoins;
-  celebrate(board,[...board.querySelectorAll('.c')],n).then(()=>playReward($('win'),rows,$('wtot'),$('coinpill'),$('coins'),before)).then(()=>{shownCoins=P.coins;$('coins').textContent=shownCoins});
+  const before=shownCoins,s=S;
+  celebrate(board,[...board.querySelectorAll('.c')],n).then(()=>onTitle||S!==s?null:playReward($('win'),rows,$('wtot'),$('coinpill'),$('coins'),before)).then(()=>{shownCoins=P.coins;$('coins').textContent=shownCoins});
 }
 // 도움 아이템은 한 판에 몇 번까지만: 힌트는 8×8까지 2회·9×9부터 3회, 투시경은 1회·2회 / 하트 물약은 2회, 9×9부터 3회
 const capUse=(k='rv')=>k==='rv'?(S&&S.n>=9?3:2):k==='hint'?(S&&S.n>=9?3:2):(S&&S.n>=9?2:1);
@@ -3073,7 +3084,7 @@ $('onew').onclick=()=>{if(S.tut){closeModal('over');startTutorial();return}if(st
 $('sclose').onclick=()=>closeModal('shop');
 addEventListener('keydown',e=>{if(e.key==='Escape')(document.querySelector('#oddsm.on')?['oddsm']:['win','shop','vol','recm','rankm','helpm','quitm','attm','diffm','ttlm','tutm','gm','mvm','gom','cpm','gfm','adm','pnm']).forEach(closeModal);if(e.key==='Escape'&&document.querySelector('#nickm.on'))nkSkip()});
 /* 기기 뒤로가기(안드로이드 하단 버튼·뒤로 제스처)를 게임 안의 '뒤로'와 똑같이 처리 */
-function navGuard(){try{if(!(history.state&&history.state.nyang))history.pushState({nyang:1},'')}catch(e){}}
+function navGuard(){if(SVC)return;try{if(!(history.state&&history.state.nyang))history.pushState({nyang:1},'')}catch(e){}}
 function topModal(){const o=$('oddsm');if(o.classList.contains('on')&&!o.classList.contains('out'))return o;
   const ms=[...document.querySelectorAll('.modal.on:not(.out)')];return ms[ms.length-1]||null}
 function backAction(){
@@ -3433,6 +3444,7 @@ function ttTrack(){
 }
 function ttlPop(){
   if(ttlBusy||!ttlQ.length)return;ttlBusy=true;
+  if(S&&(S.done||S.over)&&!onTitle){setTimeout(()=>{ttlBusy=false;ttlPop()},600);return}   // 결과 창을 가리지 않게 닫힌 뒤에 보여요
   const t=ttlQ.shift(),el=$('ttlpop');
   el.innerHTML=`<b>🏆 업적 달성! 새 칭호</b>${ttlHTML(t.name,t.tier,1)}<small>${t.text||''}</small><small>보상 ${rwText(t.tier)}${t.rw?' · 흑백판 테마':''} · 칭호·업적에서 받아요</small>`;
   requestAnimationFrame(()=>el.classList.add('on'));
@@ -3486,6 +3498,7 @@ function hideTitle(){
   $('coins').textContent=shownCoins=P.coins;renderHearts();render();scrollTo(0,0);
 }
 $('tplay').onclick=()=>{
+  if(S&&S.over&&!S.quit&&S.paid&&S.pot0&&P.potions>0&&leftOf('rv')){S.pot0=0;hideTitle();gameOver();return}   // 물약으로 이어 할 수 있는 판은 한 번 더 물어봐요
   if(inGame()){hideTitle();board.focus({preventScroll:true});return}   // 이미 생선을 쓴 판은 그냥 이어하기
   if(P.fish<=0){spendFish();return}
   if(!P.tutDone&&!P.tutAsked&&clearedCount()===0){openModal('tutm');return}
@@ -3702,8 +3715,8 @@ function tutWin(){
   $('wmsg').textContent=first?'조작을 다 익혔어요. 이제 초보 1단계부터 진짜 퍼즐을 풀어 봐요!':'다시 해 봐도 잘하네요! 이제 단계에 도전해 봐요.';
   $('wrows').innerHTML=rows.map(([k,v,fx])=>`<div class="rw-row fx-${fx}" data-v="${v}" data-fx="${fx}"><span>${BIC[fx]||''}${k}</span><b>0</b></div>`).join('')+`<div class="rw-total">${COIN}<b id="wtot">0</b></div>`;
   $('wnext').textContent=`${stgLabel(stgOf(nextStage()))} 시작 ▶`;
-  const before=shownCoins;
-  celebrate(board,[...board.querySelectorAll('.c')],5).then(()=>playReward($('win'),rows,$('wtot'),$('coinpill'),$('coins'),before)).then(()=>{shownCoins=P.coins;$('coins').textContent=shownCoins});
+  const before=shownCoins,s=S;
+  celebrate(board,[...board.querySelectorAll('.c')],5).then(()=>onTitle||S!==s?null:playReward($('win'),rows,$('wtot'),$('coinpill'),$('coins'),before)).then(()=>{shownCoins=P.coins;$('coins').textContent=shownCoins});
 }
 
 
@@ -4053,6 +4066,11 @@ $('adsend').onclick=async()=>{
 
 /* ---------- 업데이트 소식 (새 소식은 맨 위에 추가하고 v를 바꿔요) ---------- */
 const NOTES=[
+  {v:'2026-12-24j',t:'🔍 냥서치를 다듬었어요',items:[
+    '상점, 칭호·업적, 랭킹, 기록 창을 다른 게임과 <b>같은 모양</b>으로 맞췄어요.',
+    '결과 창에서 <b>다음 단계 버튼</b>이 늘 보이고, 끝났을 때 찾은 고양이 수를 알려줘요.',
+    '하트를 다 잃은 뒤 화면이 새로 열려도 <b>물약으로 이어서</b> 풀 수 있어요.',
+    '치즈 고양이에 줄무늬가 생겼고, 효과음이 조금 더 잘 들려요.']},
   {v:'2026-12-24i',t:'🏃 골목 달리기가 새로워졌어요',items:[
     '귤이가 커지고 골목이 화면을 가득 채워요. 달릴수록 <b>아침 골목부터 별밤 골목까지</b> 풍경이 바뀌어요.',
     '거리마다 <b>친구를 한 마리씩</b> 만나 같이 달리고, 끝나면 함께 사진을 찍어요.',
@@ -4177,13 +4195,14 @@ function start(d){
   let saved=d&&d.reg?d:null;
   if(!saved)try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
   migrateStages();
-  if(saved&&saved.reg&&saved.cells&&saved.sol){S={hints:0,miss:0,lives:maxL(),over:false,...saved};if(S.paid==null)S.paid=(S.time>0||S.cells.some(v=>v))?1:0;build();render()}else newGame(P.stage|0);
+  if(saved&&saved.reg&&Array.isArray(saved.cells)&&saved.sol){S={hints:0,miss:0,lives:maxL(),over:false,...saved};if(S.paid==null)S.paid=(S.time>0||S.cells.some(v=>v))?1:0;build();render()}else newGame(P.stage|0);
   showTitle();
   setInterval(()=>tick(1),1000);
   window.claude?.hot?.snapshot?.(()=>S);
   initRank();
   if(SVC)svcBoot();
 }
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});   // 다른 게임에 다녀오면 새 저장을 다시 읽어요
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
