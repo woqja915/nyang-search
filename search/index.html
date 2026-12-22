@@ -337,7 +337,7 @@ claude-share{vertical-align:middle;margin-left:6px}
 html.svc,html.svc body{background:transparent!important}
 html.svc body>:not(.modal):not(#toast):not(#fx){display:none!important}
 html.svc .modal{animation:none}
-html.svc .svc-x,html.hubm #tatt,html.hubm #tgift,html.hubm #ocpn,html.hubm #ogift,html.hubm #oadm,html.hubm #oexp,html.hubm #oimp,html.hubm #oglink,html.hubm #onick,html.hubm #onote{display:none!important}
+html.svc .svc-x,html.hubm #tatt,html.hubm #tgift,html.hubm #ocpn,html.hubm #ogift,html.hubm #oadm,html.hubm #oexp,html.hubm #oimp,html.hubm #oglink,html.hubm #onick,html.hubm #orkh,html.hubm #onote{display:none!important}
 .gttl{display:inline-block;padding:1px 8px;border-radius:999px;background:linear-gradient(135deg,#ffd36b,#ff9f4a);color:#2a1608;font-size:12px}
 .orow[hidden],html.svc #ohub{display:none!important}
 .ohub{display:none}html.hubm .ohub{display:flex}
@@ -587,6 +587,8 @@ html.svc .svc-x,html.hubm #tatt,html.hubm #tgift,html.hubm #ocpn,html.hubm #ogif
 .witems em{font-style:normal;padding:3px 10px;border-radius:99px;background:#ffb15e;color:#2a1608;font:400 15px Jua,sans-serif;animation:dlgIn 420ms var(--e-boing) both}
 .qlist{text-align:left;margin:0 auto 6px;padding-left:20px;max-width:300px;color:var(--soft)}
 #quitm .card{text-align:center}
+.gage{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0 0;padding:12px 14px;border-radius:14px;background:#2a160812;font:400 17px Jua,sans-serif;cursor:pointer}.gage[hidden]{display:none}#gdel[hidden]{display:none!important}
+.gage input{width:24px;height:24px;margin:0;accent-color:#ff8a2a;flex:none}
 .tog{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px 0 4px;border-radius:17px;background:#2a160822;font:400 14px Jua,sans-serif;color:var(--soft);white-space:nowrap}
 .tog i{width:40px;height:24px;border-radius:12px;background:#2a160844;position:relative;transition:background .15s}
 .tog i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0004;transition:transform .15s var(--e-out)}
@@ -1130,6 +1132,7 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 <button class="orow svc-x" id="ofs" type="button"><span>전체화면</span><b id="ofsl">끔</b></button>
 <button class="orow svc-x" id="opat" type="button" style="margin-top:8px"><span>구역 무늬 (색 구분 도움)</span><b id="opatl">꺼짐</b></button>
 <button class="orow" id="onick" type="button" style="margin-top:8px"><span>내 이름</span><b id="onickl"></b></button>
+<button class="orow" id="orkh" type="button" role="switch" aria-checked="false" style="margin-top:8px" hidden><span>랭킹에서 나 숨기기 <small>무료</small></span><b id="orkhl">꺼짐</b></button>
 <button class="orow" id="onote" type="button" style="margin-top:8px"><span>업데이트 소식</span><b id="onotev"></b></button>
 <button class="orow" id="ocpn" type="button" style="margin-top:8px" hidden><span>쿠폰 입력</span><b>코드 넣기</b></button>
 <button class="orow" id="ogift" type="button" style="margin-top:8px" hidden><span>선물함</span><b id="ogiftn">열기</b></button>
@@ -1183,6 +1186,8 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 <div class="card center">
 <h2 id="gmt">구글 계정 연결</h2>
 <p id="gmsg">연결하면 휴대폰을 바꾸거나 다른 기기에서 열어도 같은 기록과 아이템으로 이어서 할 수 있어요.</p>
+<label id="gage" class="gage" hidden><input type="checkbox" id="gagec"><span>만 14세 이상이에요</span></label>
+<p class="note" id="gagen" style="margin:6px 0 0" hidden>만 14세 미만은 구글 연결 없이 즐겨 주세요. 게임은 똑같이 할 수 있고, 기록은 이 기기에 저장돼요.</p>
 <div id="gbtn" style="display:grid;place-items:center;min-height:48px;margin:10px 0"></div>
 <p class="note" style="margin:4px 0 10px">구글 이메일은 로그인 확인에만 쓰이고, 랭킹에는 닉네임과 기록만 보여요. 비밀번호는 받지 않아요. <a href="https://woqja915.github.io/nyang-search/privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></p>
 <p class="note" id="gid" style="margin:0 0 10px;user-select:all;word-break:break-all" hidden></p>
@@ -3203,9 +3208,24 @@ function myDoc(){const best={};SIZES.forEach(s=>{if(okT(P.best[s]))best[s]=P.bes
   return{nick:(P.nick||'').slice(0,12),title:P.eq.title&&TT_BY[P.eq.title]?TT_BY[P.eq.title].name:(typeof P.gtitle==='string'?(OLDT[P.gtitle]||P.gtitle).slice(0,30):''),best,solved:P.solved|0,perfect:P.perfect|0,
     stg:clearedCount(),stgl:top>=0?stgLabel(stgOf(top)):'',stars:totalStars(),tier:myTier(),gold:P.gold|0,...(HUB&&!noG?{g:(g=>{if(noRun)delete g.run;return g})(gameBest())}:{}),lv:(migrateXP(),lvOf(P.xp)),nc:P.eq.name&&P.eq.name!=='base'?P.eq.name:'',at:Date.now()}}
 let noLv=false,noG=false,noRun=false;
+/* 탈퇴 도중 계정 삭제만 실패한 상태: 지운 기록이 다시 올라가지 않게 막아 둬요 */
+const WDK='nyang-wd';
+const wdOn=()=>{try{const w=localStorage.getItem(WDK);return!!w&&w===fbAuthGet()?.uid}catch(e){return false}};
+/* 랭킹에서 나 숨기기: 서버의 랭킹 기록을 지워요. 다시 보이게 하면 이 기기 기록으로 새로 올려요 */
+async function rkDrop(){const a=fbAuthGet();if(!FBM||!a||!a.google)return;
+  try{await writing}catch(e){}
+  await fsReq('DELETE','/scores/'+a.uid);rows=rows.filter(x=>x.id!==a.uid);renderRank()}
+function rkhRender(){const b=$('orkh');b.hidden=!(FBM&&isG());b.setAttribute('aria-checked',!!P.rkHide);$('orkhl').textContent=P.rkHide?'켜짐':'꺼짐'}
+$('orkh').onclick=async()=>{const b=$('orkh'),on=!P.rkHide;
+  if(on&&!confirm('랭킹에서 나를 숨길까요?\n\n랭킹에 올라간 닉네임과 기록을 서버에서 지워요. 게임 기록은 그대로 남고, 언제든 다시 보이게 할 수 있어요.'))return;
+  b.disabled=true;P.rkHide=on?1:0;
+  try{if(on)await rkDrop();saveP();if(!on){pushScore();try{await writing}catch(e){}}toast(on?'랭킹에서 숨겼어요':'랭킹에 다시 보여요')}
+  catch(e){P.rkHide=on?0:1;toast('바꾸지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요')}
+  b.disabled=false;rkhRender()};
 function pushScore(){
   if(!DB||!UID||!canWrite||!synced)return;
   if(FBM&&!isG())return;   // 구글 로그인한 사람만 랭킹에 올라가요
+  if(P.rkHide||wdOn())return;   // 랭킹에서 숨겼거나 탈퇴가 진행 중이면 올리지 않아요
   const body=myDoc();if(noLv)delete body.lv;
   writing=writing.then(()=>DB.doc('scores/'+UID).set(body)).catch(async e=>{
     if(e?.code==='invalid_argument'&&body.g&&'run' in body.g&&!noRun){noRun=true;delete body.g.run;try{await DB.doc('scores/'+UID).set(body);return}catch(e2){e=e2}}
@@ -3233,6 +3253,7 @@ $('nickf').addEventListener('submit',e=>{e.preventDefault();const nv=$('nick').v
   if(!DB){toast('랭킹에 연결되지 않았어요');return}
   if(!canWrite){toast('이 링크에서는 랭킹을 보기만 할 수 있어요');return}
   if(FBM&&!isG()){toast('이름을 바꿨어요. 랭킹에 올리려면 구글 로그인을 해 주세요');return}
+  if(P.rkHide){toast('이름을 바꿨어요. 지금은 랭킹에서 숨겨져 있어요');return}
   pushScore();toast('이름을 바꿨어요. 랭킹에도 바로 반영돼요');renderRank()});
 async function initRank(){
   rtab='stage';renderTabs();
@@ -3607,7 +3628,7 @@ function nkClose(){
   nkFirst=false;
 }
 function nkSkip(){
-  if(nkFirst&&!P.nick){P.nick=autoNick();P.nickAuto=1;toast(`'${P.nick}'(으)로 시작해요. 옵션에서 언제든 바꿀 수 있어요`)}
+  if(nkFirst&&!P.nick){P.nick=autoNick();P.nickAuto=1;toast(`'${P.nick}'(으)로 시작해요. 옵션에서 처음 한 번은 무료로 바꿀 수 있어요`)}
   P.nickAsked=1;saveP();pushScore();renderMe();nkClose();
 }
 $('nkin').addEventListener('input',nkRender);
@@ -3722,13 +3743,16 @@ function fbSaveRef(uid){
 const SYNC_G='☁️ 구글 계정으로 다른 기기와 기록이 이어져요.';
 async function gSyncStart(){
   const a=fbAuthGet();if(!a||!a.google)return;
+  if(wdOn()){syncNote('탈퇴가 아직 끝나지 않았어요. 옵션 → 구글 계정 연결에서 회원 탈퇴를 다시 눌러 주세요.');return}
   SY.note=SYNC_G;SY.ref=fbSaveRef(a.uid);
   try{const d=await SY.ref.get(),rat=d&&typeof d.at==='number'?d.at:0;SY.ready=true;
     if(d&&rat>SY.at){adopt(d);toast('구글 계정에 저장된 기록을 불러왔어요')}else{if(!SY.at)SY.at=Date.now();pushSave()}
     SY.fresh=false;syncNote(SYNC_G);
+    if(P.rkHide)rkDrop().catch(()=>{});   // 다른 기기에서 숨겼을 때
   }catch(e){syncNote('구글 계정 저장소에 연결하지 못했어요.')}
 }
 function gRender(){
+  rkhRender();
   const b=$('oglink');b.hidden=!G_ON||!!window.claude?.use;if(b.hidden)return;
   const a=fbAuthGet();$('ogl').textContent=a&&a.google?('연결됨'+(a.email?' · '+a.email:'')):'안 함';
 }
@@ -3738,12 +3762,17 @@ async function openGoogle(){
   const a=fbAuthGet(),on=a&&a.google;
   $('gmsg').textContent=on?`${a.email||'구글 계정'}에 연결되어 있어요. 다른 기기에서도 같은 계정으로 연결하면 기록이 이어져요.`:'연결하면 휴대폰을 바꾸거나 다른 기기에서 열어도 같은 기록과 아이템으로 이어서 할 수 있어요.';
   try{admSync()}catch(e){}$('gout').hidden=!on;$('gdel').hidden=!on;$('gbtn').hidden=!!on;$('gbtn').textContent='';openModal('gm');
-  if(on)return;
+  $('gage').hidden=$('gagen').hidden=!!on;$('gagec').checked=false;
+}
+$('gagec').onchange=()=>{if($('gagec').checked)gButton(r=>gDone(r.credential).catch(e=>toast('연결하지 못했어요: '+(e.message||e))));else $('gbtn').textContent=''};
+/* 구글 로그인 단추 그리기. cb: 로그인한 뒤 할 일 */
+async function gButton(cb,cancel){
+  const need=()=>cancel?!cancel():$('gagec').checked;
   if(/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent)){$('gbtn').textContent='앱 안 브라우저에서는 구글 로그인이 막혀요. 오른쪽 위 메뉴에서 "다른 브라우저로 열기"를 눌러 주세요.';return}
   $('gbtn').textContent='불러오는 중…';
   try{await loadGIS()}catch(e){$('gbtn').textContent='구글 로그인을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.';return}
-  $('gbtn').textContent='';
-  google.accounts.id.initialize({client_id:G_CID,callback:r=>gDone(r.credential).catch(e=>toast('연결하지 못했어요: '+(e.message||e))),ux_mode:'popup',auto_select:false});
+  $('gbtn').textContent='';if(!need())return;
+  google.accounts.id.initialize({client_id:G_CID,callback:cb,ux_mode:'popup',auto_select:false});
   google.accounts.id.renderButton($('gbtn'),{theme:'filled_blue',size:'large',shape:'pill',text:'continue_with',locale:'ko'});
 }
 async function gDone(cred){
@@ -3762,35 +3791,55 @@ async function gDone(cred){
 }
 $('oglink').onclick=()=>openGoogle();
 $('gclose').onclick=()=>closeModal('gm');
-$('gout').onclick=()=>{setTimeout(()=>{try{admSync();rkgSync()}catch(e){}},50);try{localStorage.setItem(FBK,'null')}catch(e){}SY.ref=null;SY.ready=false;syncNote('');UID=null;synced=false;
+$('gout').onclick=()=>{if(wdOn()){toast('탈퇴가 아직 끝나지 않았어요. 회원 탈퇴를 다시 눌러 주세요');return}setTimeout(()=>{try{admSync();rkgSync()}catch(e){}},50);try{localStorage.setItem(FBK,'null')}catch(e){}SY.ref=null;SY.ready=false;syncNote('');UID=null;synced=false;
   try{google.accounts.id.disableAutoSelect()}catch(e){}
   closeModal('gm');gRender();toast('연결을 끊었어요. 이 기기의 기록은 그대로 남아요');
   fbAuth().then(a=>{UID=a.uid;try{DB.refresh()}catch(e){}}).catch(()=>{})};
 
 /* ---------- 회원 탈퇴: 서버에 있는 내 계정과 기록을 지워요 (이 기기의 게임 기록은 남아요) ---------- */
-$('gdel').onclick=async()=>{
-  if(!confirm('탈퇴할까요?\n\n서버에 있는 구글 연결 계정, 랭킹 기록, 다른 기기로 이어 하기 저장, 선물함이 모두 지워지고 되돌릴 수 없어요.\n이 기기에 있는 게임 기록(코인·아이템·푼 퍼즐)은 그대로 남아요.'))return;
-  const typed=prompt('정말 탈퇴하려면 아래 칸에 "탈퇴"라고 입력해 주세요.');
-  if(typed==null)return;
-  if(typed.replace(/\s/g,'')!=='탈퇴'){toast('"탈퇴"라고 입력하지 않아서 탈퇴하지 않았어요');return}
-  const b=$('gdel');b.disabled=true;b.textContent='탈퇴하는 중…';
+$('gdel').onclick=()=>{
+  if(!wdOn()){   // 다시 시도하는 중이면 확인을 건너뛰고 바로 본인 확인
+    if(!confirm('탈퇴할까요?\n\n서버에 있는 구글 연결 계정, 랭킹 기록, 다른 기기로 이어 하기 저장, 선물함이 모두 지워지고 되돌릴 수 없어요.\n이 기기에 있는 게임 기록(코인·아이템·푼 퍼즐)은 그대로 남아요.'))return;
+    const typed=prompt('정말 탈퇴하려면 아래 칸에 "탈퇴"라고 입력해 주세요.');
+    if(typed==null)return;
+    if(typed.replace(/\s/g,'')!=='탈퇴'){toast('"탈퇴"라고 입력하지 않아서 탈퇴하지 않았어요');return}
+  }
+  // 로그인한 지 오래되면 계정 삭제가 거절돼요. 그래서 지우기 전에 구글 로그인을 한 번 더 받아요
+  $('gmsg').textContent=`마지막 단계예요. 본인 확인을 위해 ${fbAuthGet()?.email||'연결한 구글 계정'}(으)로 한 번 더 로그인하면 바로 탈퇴돼요. 그만두려면 닫기를 눌러 주세요.`;
+  $('gout').hidden=$('gdel').hidden=true;$('gbtn').hidden=false;
+  const open=()=>$('gm').classList.contains('on')&&$('gdel').hidden;
+  gButton(r=>{if(open())gWithdraw(r.credential)},()=>!open());
+};
+let wding=false;
+async function gWithdraw(cred){
+  if(wding)return;
+  const me=fbAuthGet();if(!me||!me.google)return;
+  if(me.email&&(jwtOf(cred).email||'').toLowerCase()!==me.email.toLowerCase()){toast('다른 구글 계정이에요. '+me.email+'(으)로 로그인해 주세요');return}
+  wding=true;$('gbtn').textContent='탈퇴하는 중…';$('gclose').disabled=true;let part=false;
   try{
-    canWrite=false;try{await writing}catch(e){}   // 지우는 동안 랭킹 기록을 다시 올리지 않게
-    const a=await fbAuth(),uid=a.uid;
+    canWrite=false;clearTimeout(SY.t);SY.ready=false;try{await writing;await SY.chain}catch(e){}   // 지우는 동안 기록을 다시 올리지 않게
+    const res=await fbIdp(cred,null);if(!res.ok)throw new Error(res.msg||'본인 확인 실패');
+    const j=res.j;if(j.localId!==me.uid)throw new Error('연결한 계정과 달라요');
+    const a={...me,tok:j.idToken,rt:j.refreshToken,exp:Date.now()+(+j.expiresIn)*1000},uid=me.uid;
+    try{localStorage.setItem(FBK,JSON.stringify(a));localStorage.setItem(WDK,uid)}catch(e){}
+    part=true;
     // 없는 문서를 지워도 성공으로 돌아와요. 그래서 오류는 모두 실패로 알려요
     for(const g of await fsList(`/gifts/${uid}/box`))await fsReq('DELETE',`/gifts/${uid}/box/${g.id}`);
     for(const p of [`/scores/${uid}`,`/saves/${uid}`])await fsReq('DELETE',p);
     const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:delete?key='+FB_CFG.apiKey,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:a.tok})});
     if(!r.ok)throw new Error('계정 '+r.status);
-    try{localStorage.setItem(FBK,'null')}catch(e){}
-    SY.ref=null;SY.ready=false;syncNote('');UID=null;synced=false;P.nick='';P.nickAsked=0;saveP();
+    try{localStorage.setItem(FBK,'null');localStorage.removeItem(WDK)}catch(e){}
+    SY.ref=null;syncNote('');UID=null;synced=false;P.nick='';P.nickAsked=0;P.rkHide=0;saveP();
     try{google.accounts.id.disableAutoSelect()}catch(e){}
     closeModal('gm');gRender();setTimeout(()=>{try{admSync();rkgSync()}catch(e){}},50);
-    toast('탈퇴했어요. 서버의 계정과 기록을 모두 지웠어요');
+    toast('탈퇴했어요. 서버의 계정과 기록을 지웠어요. 쿠폰을 쓴 기록만 남아요');
     fbAuth().then(x=>{UID=x.uid;try{DB.refresh()}catch(e){}}).catch(()=>{});
-  }catch(e){toast('탈퇴하지 못했어요. 잠시 뒤 다시 해 주세요 ('+(e.message||e)+')')}
-  finally{b.disabled=false;b.textContent='회원 탈퇴';canWrite=true}
-};
+  }catch(e){
+    if(!part)SY.ready=!!SY.ref;
+    openGoogle();
+    $('gmsg').textContent=(part?'탈퇴가 끝나지 않았어요. 계정이 아직 남아 있어요. 아래 회원 탈퇴를 다시 눌러 주세요.':'본인 확인을 하지 못해서 탈퇴하지 않았어요. 기록은 그대로 있어요.')+' ('+(e.message||e)+')';
+  }finally{wding=false;$('gclose').disabled=false;canWrite=true}
+}
 
 /* ---------- 기록 옮기기 (아티팩트 ↔ GitHub Pages 등 다른 주소) ---------- */
 const MV_TAG='NYANG1.';
@@ -4000,6 +4049,12 @@ $('adsend').onclick=async()=>{
 
 /* ---------- 업데이트 소식 (새 소식은 맨 위에 추가하고 v를 바꿔요) ---------- */
 const NOTES=[
+  {v:'2026-12-24d',t:'🐱 귤이와 새 첫 화면',items:[
+    '캣타워 첫 화면이 <b>귤이와 친구들</b>로 바뀌었어요. 귤이를 쓰다듬어 보세요!',
+    '옵션에 <b>랭킹에서 나 숨기기</b>가 생겼어요. 무료이고, 언제든 다시 보이게 할 수 있어요.',
+    '구글 계정 연결은 <b>만 14세 이상</b>인지 확인한 뒤에 할 수 있어요.',
+    '회원 탈퇴 전에 구글 로그인을 한 번 더 받아서, 계정까지 확실히 지워요.',
+    '개인정보처리방침을 실제 저장하는 내용에 맞게 자세히 고쳤어요.']},
   {v:'2026-12-24c',t:'🎮 게임마다 타이틀 화면과 새 아이템',items:[
     '게임마다 냥서치 같은 <b>타이틀 화면</b>이 생겼어요.',
     '게임 화면 아래에 <b>아이템 바</b>가 생겼어요. 없으면 코인으로 사서 바로 써요.',
