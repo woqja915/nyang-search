@@ -141,6 +141,7 @@ button{font-family:inherit}
 @media(hover:hover) and (pointer:fine){.tools .btn:not(:disabled):hover .tic{transform:translateY(-2px) rotate(-6deg)}}
 .tools .badge{position:absolute;top:-7px;right:-4px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#ff5a6e;color:#fff;font:400 13px/22px Jua,sans-serif;box-shadow:0 0 0 2px var(--frame)}
 .tools .badge.buy{background:#ffd36b;color:#5a3a00;padding:0 5px;font-size:12px}
+.tools .badge.buy{position:static;min-width:0;height:17px;padding:0 6px;font-size:12px;line-height:17px;border-radius:9px;box-shadow:none}  /* 가격은 아이콘을 가리지 않게 이름 아래 줄에 */
 .tools .badge[hidden]{display:none}
 .tools .btn.pulse{animation:btnNo .35s}
 @keyframes btnNo{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
@@ -150,6 +151,7 @@ button{font-family:inherit}
 .toast{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);z-index:5;max-width:90%;padding:9px 16px;border-radius:16px;background:#2a1608e6;color:#fff7ef;font:400 17px Jua,sans-serif;text-align:center;pointer-events:none;opacity:0;transition:opacity .2s}
 .toast.on{opacity:1;animation:toastIn .3s var(--e-boing)}
 @keyframes toastIn{from{transform:translate(-50%,-30%) scale(.85)}}
+.tools .btn{min-height:74px!important}@media(max-height:680px){.tools .btn{min-height:64px!important}}
 @media (prefers-reduced-motion:reduce){#score.bump,#cv.shake,.toast.on,.tools .btn.pulse{animation:none}.tools .tic{transition:none;transform:none!important}}
 
 /* ---------- 창 ---------- */

@@ -126,6 +126,20 @@ button{touch-action:manipulation}
 .board .bg{position:absolute;border-radius:12px;background:#ff5d8f12}
 .board.shake{animation:shk .35s ease-in-out}
 @keyframes shk{25%{transform:rotate(-1.5deg) scale(.98)}75%{transform:rotate(1.5deg) scale(.98)}}
+/* 세로로 긴 화면: 남는 자리에 응원석과 특수 블록 안내 */
+.cheer{position:relative;flex:none;display:flex;align-items:flex-end;justify-content:center;gap:6px;margin:0 0 12px;border-radius:16px;background:linear-gradient(#6b2a55,#8d3b6c);overflow:hidden;box-shadow:inset 0 0 0 2px #ffffff14}
+.cheer::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:#ffb15e;box-shadow:inset 0 3px 0 #ffffff55}
+.cheer i{display:block;width:clamp(52px,19%,84px);transform-origin:50% 100%;margin-bottom:8px;animation:chIdle 2.4s ease-in-out infinite}
+.cheer i:nth-of-type(2){width:clamp(62px,23%,100px);animation-delay:-.8s}.cheer i:nth-of-type(3){animation-delay:-1.6s}
+.cheer i svg{display:block;width:100%}
+.cheer.yay i{animation:chYay .32s ease-in-out 3}
+.cheer p{position:absolute;top:8px;left:50%;transform:translateX(-50%);margin:0;padding:3px 12px;border-radius:99px;background:#fff7ef;color:#2a1608;font:400 14px/1.4 Jua,sans-serif;white-space:nowrap}
+@keyframes chIdle{50%{transform:scale(1.03,.96)}}
+@keyframes chYay{50%{transform:translateY(-12px) scale(.97,1.05)}}
+.legend{position:relative;flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.legend span{padding:5px 2px;border-radius:12px;background:#ffffff14;color:#fff0f6;text-align:center;font:400 13px/1.25 Jua,sans-serif;white-space:nowrap}
+.legend small{display:block;font:12px/1.25 "Gowun Dodum",sans-serif;opacity:.8}
+.cheer[hidden],.legend[hidden]{display:none}
 /* 아이템 바 */
 .tools{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding-top:14px}
 .tools .btn{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:grid;grid-template-rows:auto auto;align-content:center;justify-items:center;row-gap:2px;min-height:58px;padding:5px 2px 6px;border-radius:14px;background:#fff7ef;color:#2a1608;font:400 clamp(13px,3.7vw,16px)/1.1 Jua,sans-serif;text-align:center;box-shadow:0 5px 0 #1a0510;transition:transform 80ms ease-out,box-shadow 80ms ease-out}
@@ -141,6 +155,7 @@ button{touch-action:manipulation}
 .tools .tl{display:block;white-space:nowrap}
 .badge{position:absolute;top:-7px;right:-4px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#ff3d6e;color:#fff;font:400 13px/22px Jua,sans-serif;box-shadow:0 0 0 2px var(--frame,#4a1838)}
 .badge.price{background:#ffd36b;color:#5a3300}
+.tools .badge.price,.tools .badge.free{position:static;min-width:0;height:17px;padding:0 6px;font-size:12px;line-height:17px;border-radius:9px;box-shadow:none}  /* 가격은 아이콘을 가리지 않게 이름 아래 줄에 */
 .badge.free{background:#4fd18b;color:#0d3b22}
 .badge:empty{display:none}
 .used{animation:usedPop .45s var(--e-boing)}
@@ -152,7 +167,8 @@ button{touch-action:manipulation}
   .case .pill{height:32px;font-size:15px;padding:0 9px 0 6px;gap:4px}.case .pill .coin{width:18px;height:18px}.case .pill.lvp{padding:0 7px;font-size:13px}.case .icon{width:32px;height:32px}
   .tools{gap:6px;padding-top:12px}.tools .btn{min-height:54px;border-radius:12px}.tools .tic{width:24px;height:24px}}
 @media(max-height:680px){.tools .btn{min-height:50px;padding:3px 2px 4px}.tools .tic{width:22px;height:22px}.cbar{padding-bottom:6px}.tbar{margin-bottom:6px}}
-@media(prefers-reduced-motion:reduce){.apaws{display:none}.stat b.bump,.used,.board.shake{animation:none}}
+.tools .btn{min-height:74px!important}@media(max-height:680px){.tools .btn{min-height:64px!important}}
+@media(prefers-reduced-motion:reduce){.apaws{display:none}.stat b.bump,.used,.board.shake,.cheer i{animation:none!important}}
 .tile{position:absolute;left:0;top:0;transition:transform .17s ease-out;will-change:transform}
 .tile.fall{transition:transform .26s cubic-bezier(.3,1.25,.55,1)}
 .tile svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 1.5px #0003);transition:transform .15s}
@@ -246,7 +262,9 @@ button{touch-action:manipulation}
 </div>
 <div class="tbar" id="tbar"><i id="tbari"></i></div>
 <div class="pstrip" id="pstrip" aria-label="이번 판에 쓴 아이템" hidden></div>
+<div class="cheer" id="cheer" aria-hidden="true" hidden><i></i><i></i><i></i><p id="cheert">힘내라냥!</p></div>
 <div class="stage" id="stage"><div class="wrap" id="wrap"><div class="board" id="board" aria-label="고양이 맞추기 게임판"></div></div></div>
+<div class="legend" id="legend" hidden><span>츄르 폭탄<small>4마리</small></span><span>방석 폭탄<small>ㄱ·T 모양</small></span><span>털실 뭉치<small>5마리</small></span></div>
 <div class="tools" id="tools"></div>
 </section>
 </div>
@@ -361,8 +379,12 @@ function showTitle(){document.body.classList.add('attitle');$('title').inert=fal
 function hideTitle(){document.body.classList.remove('attitle');$('title').inert=true;$('app').inert=false}
 
 // 판 크기: 액자 안 너비와, 화면 높이에서 액자의 다른 칸(위 바·시간 막대·아이템 바)을 뺀 높이 중 작은 쪽
-function fitBoard(){const st=$('stage'),cs=$('case'),chrome=cs.offsetHeight-st.offsetHeight,h=$('col').clientHeight-chrome,s=Math.max(200,Math.floor(Math.min(st.clientWidth,h,620)));
-  if(board.style.width!==s+'px'){board.style.width=board.style.height=s+'px'}st.style.height=s+'px'}
+function fitBoard(){const ch=$('cheer'),lg=$('legend');ch.hidden=lg.hidden=true;const st=$('stage'),cs=$('case'),chrome=cs.offsetHeight-st.offsetHeight,h=$('col').clientHeight-chrome,s=Math.max(200,Math.floor(Math.min(st.clientWidth,h,620)));
+  if(board.style.width!==s+'px'){board.style.width=board.style.height=s+'px'}st.style.height=s+'px';
+  let left=h-s;if(left>=170){lg.hidden=false;left-=lg.offsetHeight+12}
+  if(left>=104){ch.style.height=Math.min(170,left-12)+'px';ch.hidden=false}}
+let chT=0;
+function cheer(t){const c=$('cheer');if(c.hidden)return;$('cheert').textContent=t;c.classList.remove('yay');void c.offsetWidth;c.classList.add('yay');clearTimeout(chT);chT=setTimeout(()=>{c.classList.remove('yay');$('cheert').textContent='힘내라냥!'},1100)}
 function layout(){
   fitBoard();cellPx=board.clientWidth/N;
   board.querySelectorAll('.bg').forEach(b=>b.remove());
@@ -427,6 +449,7 @@ async function clearCells(kill,makes){
   combo++;if(playing&&combo>maxC)maxC=combo;
   const n=kill.size,pts=n*10*combo;score+=pts;setScore();
   let cr=0,cc=0;kill.forEach((_,k)=>{const [r,c]=k.split(',').map(Number);cr+=r;cc+=c});floatTxt(Math.round(cr/n),Math.round(cc/n),'+'+pts);
+  if(playing)cheer(combo>=5?'최고다냥!':combo>=3?'우와아!':combo>=2?'좋아좋아!':n>=4?'잘한다냥!':'냥!');
   if(combo>=2)showCombo(combo>=5?`대단해요! ${combo}콤보`:`${combo}콤보!`);
   sPop(Math.min(combo,8));
   kill.forEach((_,k)=>{const [r,c]=k.split(',').map(Number);const o=G[r][c];if(!o)return;const el=tiles.get(o.id);el.classList.add('pop')});
@@ -622,6 +645,7 @@ const TOOLS=[
  {id:'hint',name:'힌트',free:1,icon:ic('<circle cx="24" cy="20" r="18" fill="#ffe56e" opacity=".3"/><circle cx="24" cy="20" r="13" fill="#fff3a6" stroke="#2a1608" stroke-width="2.6"/><path d="M18 34h12v5a3 3 0 0 1-3 3h-6a3 3 0 0 1-3-3z" fill="#baffc9" stroke="#2a1608" stroke-width="2.6" stroke-linejoin="round"/><path d="M24 12v4M18 18l3 2M30 18l-3 2" stroke="#ff8a2a" stroke-width="2.6" stroke-linecap="round"/>')},
  {id:'pause',name:'일시정지',main:1,icon:ic('<rect x="10" y="8" width="11" height="32" rx="4" fill="#fff7ef" stroke="#2a1608" stroke-width="2.6"/><rect x="27" y="8" width="11" height="32" rx="4" fill="#fff7ef" stroke="#2a1608" stroke-width="2.6"/>')}
 ];
+document.querySelectorAll('#cheer i').forEach((e,k)=>e.innerHTML=face([1,0,2][k]));
 $('tools').innerHTML=TOOLS.map(t=>`<button class="btn${t.main?' main':''}" type="button" data-tool="${t.id}" aria-label="${t.name}"><span class="tic" aria-hidden="true">${t.icon}</span><span class="tl">${t.name}</span>${t.main?'':`<span class="badge" id="bd_${t.id}"></span>`}</button>`).join('');
 function canUse(id){if(!playing||paused||busy||over)return false;if(id==='yarn')return G.flat().some(o=>o&&!o.sp);if(id==='hint')return !!findMove();return true}
 function updTools(){const P=NY.load();

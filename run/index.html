@@ -63,6 +63,7 @@ body{background-color:#7cc4ff;color:var(--ink);font:16px/1.5 "Gowun Dodum",syste
 .tbn .tl{display:block;white-space:nowrap}
 .tbn .bd{position:absolute;top:-7px;right:-4px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#ff5a6e;color:#fff;font-size:13px;line-height:22px;box-shadow:0 0 0 2px var(--frame)}
 .tbn .bd.pr{background:#ffd34d;color:#2a1608;font-size:12px;padding:0 5px}
+.tbn .bd.pr{position:static;min-width:0;height:17px;padding:0 6px;font-size:12px;line-height:17px;border-radius:9px;box-shadow:none}  /* 가격은 아이콘을 가리지 않게 이름 아래 줄에 */
 .tbn .bd:empty{display:none}
 @media(min-width:700px){.case{padding:14px 16px 16px;border-radius:28px}.stat b{font-size:24px}.stat span{font-size:13px}.tbn{min-height:62px;font-size:17px}.tbn .tic{width:28px;height:28px}.tools{gap:10px}}
 @media(max-width:380px){.bar{gap:4px;padding-left:2px;padding-right:2px}.stat{gap:9px}.stat b{font-size:19px}.bar .lvb{font-size:11px;padding:1px 6px}.bar .pill{padding:0 8px 0 5px;font-size:15px;gap:3px}.bar .pill .c{width:15px;height:15px}.pills{gap:4px}.bar .mute{width:30px;height:30px}}
@@ -173,6 +174,7 @@ button.chip:active{transform:translateY(2px);box-shadow:none}
   .tcat{width:clamp(70px,24vh,130px)}.tsub{display:none}
   .tmenu{gap:6px}.tbtn{min-height:38px;padding:4px 10px;gap:8px;border-radius:14px}.tbtn.play{min-height:48px}.tbtn .ti{width:28px;height:28px}.tbtn b{font-size:15px}.tbtn small{display:none}
 }
+.tools .tbn{min-height:74px}@media(max-height:680px){.tools .tbn{min-height:64px}}
 </style>
 </head>
 <body class="attitle">
