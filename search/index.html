@@ -946,8 +946,11 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 .tips{list-style:none;padding:0;display:grid;gap:8px}.tips li{line-height:1.45}
 #zoombtn{display:none}
 @media(max-width:600px){
-  #zoombtn:not([hidden]){display:grid;place-items:center;position:sticky;top:6px;left:calc(100% - 52px);z-index:7;width:44px;height:44px;margin:0 6px -44px auto;border:0;border-radius:50%;background:#2a1608d9;color:#fff;font-size:20px;box-shadow:0 0 0 2px #fff7ef88,0 4px 10px #0006;cursor:pointer}
-  #zoombtn[aria-pressed="true"]{background:#ff9f4a;box-shadow:0 0 0 2px #fff,0 4px 10px #0006}
+  /* 판을 가리지 않게 보상 줄 오른쪽에 둬요 */
+  #zoombtn:not([hidden]){display:block;position:absolute;right:10px;z-index:2;height:28px;margin-top:-9px;padding:0 11px;border:0;border-radius:999px;background:#ffffff24;color:#f6ecff;font:400 14px Jua,sans-serif;white-space:nowrap;cursor:pointer}
+  #zoombtn::after{content:"";position:absolute;inset:-6px}
+  #zoombtn[aria-pressed="true"]{background:#ff9f4a;color:#2a1608}
+  #zoombtn:not([hidden])+.tierline{padding-right:84px}
   .boardwrap.zoom{aspect-ratio:1;overflow:auto;overscroll-behavior:contain;border-radius:14px;-webkit-overflow-scrolling:touch}
   .boardwrap.zoom #board{touch-action:pan-x pan-y}
 }
@@ -1043,9 +1046,10 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 </div>
 </div>
 <div class="pstrip" id="pstrip" aria-label="패시브 아이템 상태" hidden></div>
+<button id="zoombtn" type="button" hidden aria-pressed="false" aria-label="판 확대 보기">🔍 확대</button>
 <div class="tierline" id="tierline"></div>
 <div class="size stgline" id="size" aria-live="polite"></div>
-<div class="boardwrap"><button id="zoombtn" type="button" hidden aria-pressed="false" aria-label="판 확대 보기">🔍</button><div id="gen" hidden><span>퍼즐 만드는 중…</span></div><div id="board" tabindex="0" role="grid" aria-label="퍼즐 판. 화살표로 이동, 스페이스는 ✕, 엔터는 고양이"></div></div>
+<div class="boardwrap"><div id="gen" hidden><span>퍼즐 만드는 중…</span></div><div id="board" tabindex="0" role="grid" aria-label="퍼즐 판. 화살표로 이동, 스페이스는 ✕, 엔터는 고양이"></div></div>
 <div class="hintbox" id="hintbox" hidden role="status" aria-live="polite"><div class="hhead"><span class="hbulb">💡</span><b id="hintt">힌트</b><span class="tstep hstep" id="hstep" hidden></span></div><p id="hinttx"></p><div class="hbtns"><button class="btn" id="hok" type="button">알겠어요</button><button class="btn" id="hprev" type="button" hidden>◀ 이전</button><button class="btn main" id="happly" type="button">대신 해 줘요</button></div></div>
 <div class="hintbox tutbox" id="tutbox" hidden role="status" aria-live="polite"><div class="hhead"><span class="tstep" id="tutn"></span><b id="tutbt"></b></div><p id="tutbx"></p><div class="hbtns"><button class="btn" id="tutq" type="button">튜토리얼 끝내기</button><button class="btn main" id="tutnext" type="button">다음</button></div></div>
 <div class="tools">
@@ -3707,7 +3711,7 @@ function tutWin(){
 const ZW=()=>document.querySelector('.boardwrap');
 function setZoom(on){
   const w=ZW(),b=$('zoombtn');on=!!on&&S&&S.n>=12&&innerWidth<=600;
-  w.classList.toggle('zoom',on);b.setAttribute('aria-pressed',on);b.textContent=on?'↙':'🔍';b.setAttribute('aria-label',on?'확대 끄기':'판 확대 보기');
+  w.classList.toggle('zoom',on);b.setAttribute('aria-pressed',on);b.textContent=on?'↙ 전체':'🔍 확대';b.setAttribute('aria-label',on?'확대 끄기':'판 확대 보기');
   board.style.width=on?(S.n*40)+'px':'';
   if(on&&!P.zoomTip){P.zoomTip=1;saveP();toast('확대 중에는 끌면 판이 움직여요. 톡 → ✕, 톡톡 → 고양이')}
 }
