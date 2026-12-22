@@ -843,13 +843,13 @@ claude-share{vertical-align:middle;margin-left:6px}
 @media(min-width:1000px) and (min-aspect-ratio:5/4){.hintbox p{font-size:14px;margin:4px 0 8px}.hintbox{padding:10px 12px}}
 #board.hinting .c:not(.hl-unit):not(.hl-src):not(.hl-key):not(.hl-x){filter:brightness(.45) saturate(.5)}
 #board.hinting.dark .c:not(.hl-unit):not(.hl-src):not(.hl-key):not(.hl-x){filter:brightness(.55)}
-#board .c.hl-unit{box-shadow:inset 0 0 0 3px #fff7d6}
-#board .c.hl-src{box-shadow:inset 0 0 0 4px #4fc3ff;z-index:1}
-#board .c.hl-key{box-shadow:inset 0 0 0 4px #ffd34d;animation:hlBlink 1s ease-in-out infinite;z-index:2}
-#board .c.hl-x{box-shadow:inset 0 0 0 4px #ff4d6d;animation:hlBlink 1s ease-in-out infinite;z-index:2}
-@keyframes hlBlink{0%,100%{filter:brightness(1)}50%{filter:brightness(1.45)}}
+#board .c.hl-unit{filter:none}
+#board .c.hl-src::after{box-shadow:inset 0 0 0 3px #2f9bff}
+#board .c.hl-key::after,#board .c.hl-x::after{z-index:2;box-shadow:inset 0 0 0 3px var(--hc),0 0 10px 2px var(--hc);animation:hlRing 1s ease-in-out infinite}
+#board .c.hl-key{--hc:#ffd34d;z-index:2}#board .c.hl-x{--hc:#ff4d6d;z-index:2}
+@keyframes hlRing{0%,100%{opacity:1}50%{opacity:.35}}
 @keyframes hlBulb{0%,100%{opacity:1}50%{opacity:.45}}
-@media(prefers-reduced-motion:reduce){#board .c.hl-key,#board .c.hl-x,.hbulb{animation:none}}
+@media(prefers-reduced-motion:reduce){#board .c.hl-key::after,#board .c.hl-x::after,.hbulb{animation:none}}
 @media(min-width:1000px) and (min-aspect-ratio:5/4){
   :root:not(.fs) .case{grid-template-rows:auto auto auto auto auto 1fr auto}
   :root:not(.fs) .case>.bar{grid-row:1}:root:not(.fs) .case>#pstrip{grid-row:2}:root:not(.fs) .case>#tierline{grid-row:3}
@@ -921,6 +921,17 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 .hpane>h2:first-child{display:none}
 .how b{font-weight:700}
 .tips{list-style:none;padding:0;display:grid;gap:8px}.tips li{line-height:1.45}
+#zoombtn{display:none}
+@media(max-width:600px){
+  #zoombtn:not([hidden]){display:grid;place-items:center;position:sticky;top:6px;left:calc(100% - 52px);z-index:7;width:44px;height:44px;margin:0 6px -44px auto;border:0;border-radius:50%;background:#2a1608d9;color:#fff;font-size:20px;box-shadow:0 0 0 2px #fff7ef88,0 4px 10px #0006;cursor:pointer}
+  #zoombtn[aria-pressed="true"]{background:#ff9f4a;box-shadow:0 0 0 2px #fff,0 4px 10px #0006}
+  .boardwrap.zoom{aspect-ratio:1;overflow:auto;overscroll-behavior:contain;border-radius:14px;-webkit-overflow-scrolling:touch}
+  .boardwrap.zoom #board{touch-action:pan-x pan-y}
+}
+.hstep{margin-left:auto;background:#ffd34d}
+.hbtns:has(#hprev:not([hidden])){grid-template-columns:1fr 1fr 1.3fr}
+#hprev{background:light-dark(#fff,#4a3a6e);color:light-dark(#2a1608,#fff7ef);box-shadow:inset 0 0 0 2px light-dark(#2a160833,#ffffff33)}
+@media(max-width:600px){.hintbox{position:fixed;left:6px;right:6px;bottom:calc(6px + env(safe-area-inset-bottom));z-index:30;margin:0;max-height:46vh;overflow:auto}}
 </style>
 </head>
 <body>
@@ -973,8 +984,8 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 <div class="pstrip" id="pstrip" aria-label="패시브 아이템 상태" hidden></div>
 <div class="tierline" id="tierline"></div>
 <div class="size stgline" id="size" aria-live="polite"></div>
-<div class="boardwrap"><div id="gen" hidden><span>퍼즐 만드는 중…</span></div><div id="board" tabindex="0" role="grid" aria-label="퍼즐 판. 화살표로 이동, 스페이스는 ✕, 엔터는 고양이"></div></div>
-<div class="hintbox" id="hintbox" hidden role="status" aria-live="polite"><div class="hhead"><span class="hbulb">💡</span><b id="hintt">힌트</b></div><p id="hinttx"></p><div class="hbtns"><button class="btn" id="hok" type="button">알겠어요</button><button class="btn main" id="happly" type="button">대신 해 줘요</button></div></div>
+<div class="boardwrap"><button id="zoombtn" type="button" hidden aria-pressed="false" aria-label="판 확대 보기">🔍</button><div id="gen" hidden><span>퍼즐 만드는 중…</span></div><div id="board" tabindex="0" role="grid" aria-label="퍼즐 판. 화살표로 이동, 스페이스는 ✕, 엔터는 고양이"></div></div>
+<div class="hintbox" id="hintbox" hidden role="status" aria-live="polite"><div class="hhead"><span class="hbulb">💡</span><b id="hintt">힌트</b><span class="tstep hstep" id="hstep" hidden></span></div><p id="hinttx"></p><div class="hbtns"><button class="btn" id="hok" type="button">알겠어요</button><button class="btn" id="hprev" type="button" hidden>◀ 이전</button><button class="btn main" id="happly" type="button">대신 해 줘요</button></div></div>
 <div class="hintbox tutbox" id="tutbox" hidden role="status" aria-live="polite"><div class="hhead"><span class="tstep" id="tutn"></span><b id="tutbt"></b></div><p id="tutbx"></p><div class="hbtns"><button class="btn" id="tutq" type="button">튜토리얼 끝내기</button><button class="btn main" id="tutnext" type="button">다음</button></div></div>
 <div class="tools">
 <button class="btn" id="undo"><span class="tic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M38 40V26a11 11 0 0 0-11-11H17" fill="none" stroke="#2a1608" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 40V26a11 11 0 0 0-11-11H17" fill="none" stroke="#ffb15e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 15L18 3v24z" fill="#ffb15e" stroke="#2a1608" stroke-width="2.6" stroke-linejoin="round"/><path d="M30 19.5a7 7 0 0 1 3.6 3.6" stroke="#fff7ef" stroke-width="2.2" stroke-linecap="round" opacity=".8"/></svg></span><span class="tl">되돌리기</span></button>
@@ -2104,6 +2115,7 @@ function wallsSVG(n,reg){
 }
 function build(){
   const {n,reg}=S;
+  try{zoomSync();if(ZW().classList.contains('zoom'))board.style.width=(n*40)+'px'}catch(e){}
   board.style.gridTemplateColumns=board.style.gridTemplateRows=`repeat(${n},minmax(0,1fr))`;
   board.innerHTML=reg.map((g,i)=>{const r=i/n|0,c=i%n;
     return `<div class="c" data-i="${i}" data-g="${g}" role="gridcell" style="background-color:${theme().c[g]};--d:${((r+c)*0.06).toFixed(2)}s"></div>`}).join('')+wallsSVG(n,reg);
@@ -2325,69 +2337,120 @@ function hintState(){
   S.cells.forEach((v,i)=>{if(v===1&&!isSol(i))st.cand[i]=0});   // 맞게 친 ✕는 믿고 써요
   return{G,st};
 }
-function singleText(n,u,cells,k){
-  if(cells.length===1)return '깜빡이는 칸은 혼자서 한 구역이에요. 구역마다 고양이가 꼭 한 마리 있어야 하니, 여기가 고양이 자리예요.';
-  const others=cells.filter(i=>i!==k),cats=[];S.cells.forEach((v,i)=>{if(v===2&&isSol(i))cats.push(i)});
-  const byCat=others.filter(i=>cats.some(c=>{const r=i/n|0,cc=i%n,rr=c/n|0,c2=c%n;return r===rr||cc===c2||S.reg[i]===S.reg[c]||(Math.abs(r-rr)<2&&Math.abs(cc-c2)<2)})).length;
-  const byX=others.filter(i=>S.cells[i]===1).length;
-  const why=[byCat?'이미 놓인 고양이와 같은 줄·같은 구역이거나 바로 옆(대각선 포함)이라서':'',byX?'✕로 지운 칸이라서':''].filter(Boolean);
-  return `${unitName(n,u)}에서 고양이가 앉을 수 있는 칸은 깜빡이는 칸 하나뿐이에요.`+(why.length?` 나머지 칸은 ${why.join(', 또는 ')} 막혀 있어요.`:'');
-}
+/* 힌트는 몇 단계로 나눠 차례로 빛내며 설명해요 */
+const UN=(n,u)=>u<n?`위에서 ${u+1}번째 가로줄`:u<2*n?`왼쪽에서 ${u-n+1}번째 세로줄`:'밝게 보이는 색 구역';
+const UK=(n,u)=>u<n?'가로줄':u<2*n?'세로줄':'구역';
+const ST=(t,o={})=>({t,unit:[],src:[],key:[],x:[],...o});
+function hintCats(){const a=[];S.cells.forEach((v,i)=>{if(v===2&&isSol(i))a.push(i)});return a}
 function findHint(){
-  const n=S.n;
+  const n=S.n,N=n*n;
   const bad=S.cells.findIndex((v,i)=>v===1&&isSol(i));
-  if(bad>=0)return{type:'fix',key:[bad],unit:[],src:[],x:[],title:'잘못 친 ✕가 있어요',text:'빛나는 칸의 ✕는 잘못 표시됐어요. 이 칸에는 고양이가 앉아야 해요. ✕를 지우고 그 둘레부터 다시 생각해 봐요.'};
-  const {G,st}=hintState(),U=3*n;
-  // 1) 한 칸만 남은 줄·구역
-  for(const order of [[2*n,U],[0,n],[n,2*n]])for(let u=order[0];u<order[1];u++){if(st.done[u])continue;const cs=lsCands(G,st,u);
-    if(cs.length===1)return{type:'place',key:cs,unit:G.units[u],src:[],x:[],title:'여기가 고양이 자리예요',text:singleText(n,u,G.units[u],cs[0])}}
+  if(bad>=0)return{type:'fix',key:[bad],x:[],title:'잘못 친 ✕가 있어요',steps:[
+    ST('노랗게 깜빡이는 칸의 ✕는 잘못 표시됐어요. 사실 이 칸이 고양이 자리예요.',{key:[bad]}),
+    ST('✕를 지우고, 이 칸을 기준으로 둘레부터 다시 생각해 봐요.',{key:[bad]})]};
+  const {G,st}=hintState(),U=3*n,cats=hintCats();
+  // 1) 남은 자리가 한 칸뿐
+  for(const [a,b] of [[2*n,U],[0,n],[n,2*n]])for(let u=a;u<b;u++){if(st.done[u])continue;const cs=lsCands(G,st,u);if(cs.length!==1)continue;
+    const k=cs[0],cells=G.units[u];
+    if(cells.length===1)return{type:'place',key:[k],x:[],title:'여기가 고양이 자리예요',steps:[
+      ST('노랗게 깜빡이는 칸은 혼자서 한 구역이에요.',{key:[k]}),
+      ST('구역마다 고양이가 꼭 한 마리 있어야 하니, 이 칸이 고양이 자리예요!',{key:[k]})]};
+    const others=cells.filter(i=>i!==k),blk=cats.filter(c=>others.some(i=>G.att[c].indexOf(i)>=0)),xs=others.filter(i=>S.cells[i]===1);
+    const why=[blk.length?'파란 테두리 고양이와 같은 줄·같은 구역이거나 바로 옆(대각선 포함)이라서':'',xs.length?'이미 ✕로 지운 칸이라서':''].filter(Boolean).join(', 또는 ');
+    return{type:'place',key:[k],x:[],title:'여기가 고양이 자리예요',steps:[
+      ST(`${UN(n,u)}을 보세요. 이 ${UK(n,u)}에도 고양이가 꼭 한 마리 있어야 해요.`,{unit:cells}),
+      ST(`그런데 이 ${UK(n,u)}의 다른 칸은 모두 안 돼요. ${why||'다른 고양이 때문에 막혀 있어서'}예요.`,{unit:cells,src:blk}),
+      ST(`남은 자리는 노랗게 깜빡이는 칸 하나뿐! 그래서 여기가 고양이 자리예요.`,{unit:cells,key:[k]})]};
+  }
   // 2) 구역이 한 줄에 갇힘 / 줄이 한 구역에 갇힘
-  for(let u=0;u<U;u++){if(st.done[u])continue;const cs=lsCands(G,st,u);if(!cs.length)continue;
-    if(u>=2*n){const g=u-2*n,r0=cs[0]/n|0,c0=cs[0]%n;
-      if(cs.every(i=>(i/n|0)===r0)){const x=G.units[r0].filter(j=>st.cand[j]&&G.reg[j]!==g);
-        if(x.length)return{type:'x',key:[],unit:G.units[u],src:cs,x,title:'이 칸들은 고양이 자리가 아니에요',text:`빛나는 구역의 고양이는 파란 테두리 칸, 즉 ${ROWN(r0)} 안에만 앉을 수 있어요. 그 줄의 고양이는 이 구역 몫이니, 같은 줄의 다른 칸(빨갛게 깜빡이는 칸)에는 고양이가 올 수 없어요.`}}
-      if(cs.every(i=>i%n===c0)){const x=G.units[n+c0].filter(j=>st.cand[j]&&G.reg[j]!==g);
-        if(x.length)return{type:'x',key:[],unit:G.units[u],src:cs,x,title:'이 칸들은 고양이 자리가 아니에요',text:`빛나는 구역의 고양이는 파란 테두리 칸, 즉 ${COLN(c0)} 안에만 앉을 수 있어요. 그 줄의 고양이는 이 구역 몫이니, 같은 줄의 다른 칸(빨갛게 깜빡이는 칸)에는 고양이가 올 수 없어요.`}}
-    }else{const g0=G.reg[cs[0]];
-      if(cs.every(i=>G.reg[i]===g0)){const x=G.units[2*n+g0].filter(j=>st.cand[j]&&G.units[u].indexOf(j)<0);
-        if(x.length)return{type:'x',key:[],unit:G.units[u],src:cs,x,title:'이 칸들은 고양이 자리가 아니에요',text:`${unitName(n,u)}의 고양이는 파란 테두리 칸에만 앉을 수 있는데, 모두 같은 색 구역이에요. 그 구역의 고양이는 이 줄에 앉게 되니, 구역의 나머지 칸(빨갛게 깜빡이는 칸)에는 고양이가 올 수 없어요.`}}
-    }}
-  // 3) 어디에 앉든 막히는 칸
   for(let u=0;u<U;u++){if(st.done[u])continue;const cs=lsCands(G,st,u);if(cs.length<2)continue;
-    const hit=new Uint16Array(n*n);for(const i of cs)for(const j of G.att[i])hit[j]++;
-    const x=[];for(let j=0;j<n*n;j++)if(st.cand[j]&&hit[j]===cs.length)x.push(j);
-    if(x.length)return{type:'x',key:[],unit:G.units[u],src:cs,x,title:'이 칸들은 고양이 자리가 아니에요',text:`${unitName(n,u)}의 고양이는 파란 테두리 칸 중 한 곳에 앉아요. 그런데 어느 칸에 앉든 빨갛게 깜빡이는 칸과 같은 줄·같은 구역이거나 바로 옆이 돼요. 그래서 그 칸에는 고양이가 올 수 없어요.`}}
+    if(u>=2*n){const r0=cs[0]/n|0,c0=cs[0]%n,g=u-2*n;
+      for(const [ok,line] of [[cs.every(i=>(i/n|0)===r0),r0],[cs.every(i=>i%n===c0),n+c0]]){if(!ok)continue;
+        const x=G.units[line].filter(j=>st.cand[j]&&G.reg[j]!==g);if(!x.length)continue;
+        return{type:'x',key:[],x,title:'이 칸들은 고양이 자리가 아니에요',steps:[
+          ST(`밝게 보이는 색 구역의 고양이가 앉을 수 있는 칸(파란 테두리)은 모두 ${UN(n,line)}에 있어요.`,{unit:G.units[u],src:cs}),
+          ST(`그러니 이 ${UK(n,line)}에 들어갈 고양이 한 마리는 바로 그 구역의 고양이예요. ${UK(n,line)}마다 고양이는 한 마리뿐이죠.`,{unit:G.units[line],src:cs}),
+          ST(`그래서 같은 ${UK(n,line)}의 나머지 칸(빨갛게 깜빡이는 칸)에는 고양이가 올 수 없어요.`,{unit:G.units[line],src:cs,x})]}}
+    }else{const g0=G.reg[cs[0]];if(!cs.every(i=>G.reg[i]===g0))continue;
+      const x=G.units[2*n+g0].filter(j=>st.cand[j]&&G.units[u].indexOf(j)<0);if(!x.length)continue;
+      return{type:'x',key:[],x,title:'이 칸들은 고양이 자리가 아니에요',steps:[
+        ST(`${UN(n,u)}에서 고양이가 앉을 수 있는 칸(파란 테두리)은 모두 같은 색 구역 안에 있어요.`,{unit:G.units[u],src:cs}),
+        ST(`그러니 그 구역의 고양이 한 마리는 바로 이 ${UK(n,u)}에 앉게 돼요. 구역마다 고양이는 한 마리뿐이죠.`,{unit:G.units[2*n+g0],src:cs}),
+        ST('그래서 그 구역의 나머지 칸(빨갛게 깜빡이는 칸)에는 고양이가 올 수 없어요.',{unit:G.units[2*n+g0],src:cs,x})]}}
+  }
+  // 3) 어디에 앉든 막히는 칸
+  for(let u=0;u<U;u++){if(st.done[u])continue;const cs=lsCands(G,st,u);if(cs.length<2||cs.length>4)continue;
+    const hit=new Uint16Array(N);for(const i of cs)for(const j of G.att[i])hit[j]++;
+    const x=[];for(let j=0;j<N;j++)if(st.cand[j]&&hit[j]===cs.length)x.push(j);if(!x.length)continue;
+    const steps=[ST(`${UN(n,u)}의 고양이는 파란 테두리 칸 ${cs.length}곳 중 한 곳에 앉아야 해요.`,{unit:G.units[u],src:cs})];
+    cs.forEach((c,k)=>steps.push(ST(`${k+1}번째 경우: 고양이가 노란 칸에 앉으면 빨간 칸은 그 고양이와 같은 줄·같은 구역이거나 바로 옆이라 막혀요.`,{key:[c],x,unit:G.att[c].filter(j=>st.cand[j]).concat([c])})));
+    steps.push(ST(`어느 칸에 앉든 빨간 칸은 늘 막혀요. 그래서 빨간 칸에는 고양이가 올 수 없어요.`,{unit:G.units[u],src:cs,x}));
+    return{type:'x',key:[],x,title:'이 칸들은 고양이 자리가 아니에요',steps}}
   // 4) 여러 구역이 같은 줄들을 나눠 씀
   {const t={cand:st.cand.slice(),cat:st.cat.slice(),done:st.done.slice(),placed:st.placed};
-    if(lsStep(G,t,4)){const x=[];for(let j=0;j<n*n;j++)if(st.cand[j]&&!t.cand[j])x.push(j);
-      if(x.length)return{type:'x',key:[],unit:[],src:[],x,title:'이 칸들은 고양이 자리가 아니에요',text:'몇 개의 구역이 꼭 같은 수의 줄 안에만 들어가야 해서, 그 줄들의 고양이는 모두 그 구역들 몫이에요. 그래서 빨갛게 깜빡이는 칸에는 고양이가 올 수 없어요.'}}}
+    if(lsStep(G,t,4)){const x=[];for(let j=0;j<N;j++)if(st.cand[j]&&!t.cand[j])x.push(j);
+      if(x.length){const groups=pigeonInfo(G,st,x);
+        return{type:'x',key:[],x,title:'이 칸들은 고양이 자리가 아니에요',steps:groups||[
+          ST('구역 몇 개가 꼭 같은 수의 줄 안에만 들어가야 해요. 그러면 그 줄들의 고양이는 모두 그 구역들 몫이에요.',{x}),
+          ST('그래서 빨갛게 깜빡이는 칸에는 고양이가 올 수 없어요.',{x})]}}}}
   // 5) 놓아 보면 막히는 칸
-  for(let i=0;i<n*n;i++){if(!st.cand[i])continue;
+  for(let i=0;i<N;i++){if(!st.cand[i])continue;
     const t={cand:st.cand.slice(),cat:st.cat.slice(),done:st.done.slice(),placed:st.placed};lsPlace(G,t,i);
-    if(lsPropagate(G,t,3)){let bu=-1;for(let u=0;u<U;u++)if(!t.done[u]&&!lsCands(G,t,u).length){bu=u;break}
-      return{type:'x',key:[],unit:bu>=0?G.units[bu]:[],src:[],x:[i],title:'여기는 고양이 자리가 아니에요',text:`깜빡이는 칸에 고양이를 놓았다고 해 볼게요. 그러면 차례로 막히는 칸이 생기다가 ${bu>=0?unitName(n,bu):'어느 줄'}에 고양이가 앉을 자리가 하나도 남지 않아요. 그래서 여기는 고양이 자리가 아니에요.`}}}
-  // 6) 설명하기 어려운 단계: 정답 한 칸을 알려줘요
+    if(!lsPropagate(G,t,3))continue;
+    let bu=-1;for(let u=0;u<U;u++)if(!t.done[u]&&!lsCands(G,t,u).length){bu=u;break}
+    const chain=t.placed-st.placed>1,lost=bu>=0?G.units[bu].filter(j=>st.cand[j]):[];
+    return{type:'x',key:[],x:[i],title:'여기는 고양이 자리가 아니에요',steps:[
+      ST('빨갛게 깜빡이는 칸에 고양이가 있다고 한번 가정해 봐요.',{x:[i]}),
+      ST(chain?'그러면 그 고양이 때문에 다른 줄의 자리가 하나씩 정해지고, 막히는 칸이 계속 늘어나요.':'그러면 그 고양이와 같은 줄·같은 구역, 그리고 바로 옆 칸이 모두 막혀요.',{x:[i],src:G.att[i].filter(j=>st.cand[j])}),
+      ST(bu>=0?`결국 ${UN(n,bu)}의 남은 자리(파란 테두리)가 전부 막혀서 고양이가 앉을 곳이 없어져요.`:'결국 어느 줄에 고양이가 앉을 곳이 없어져요.',{x:[i],unit:bu>=0?G.units[bu]:[],src:lost}),
+      ST('말이 안 되죠? 그러니 빨간 칸은 고양이 자리가 아니에요.',{x:[i]})]}}
+  // 6) 설명하기 어려운 경우
   const rows=[...Array(n).keys()].filter(r=>S.cells[r*n+S.sol[r]]!==2);if(!rows.length)return null;
-  const r=rows[0];return{type:'place',key:[r*n+S.sol[r]],unit:G.units[r],src:[],x:[],title:'여기가 고양이 자리예요',text:'지금은 한 단계로 설명하기 어려운 곳이라 정답 한 칸을 알려 줄게요.'};
+  const k=rows[0]*n+S.sol[rows[0]];
+  return{type:'place',key:[k],x:[],title:'여기가 고양이 자리예요',steps:[ST('지금은 한 단계로 설명하기 어려운 곳이라 정답 한 칸을 알려 줄게요.',{key:[k]})]};
 }
+// 줄 k개 안에 갇힌 구역 k개를 찾아 설명해요
+function pigeonInfo(G,st,x){
+  const n=G.n,regs=[];for(let g=0;g<n;g++){const u=2*n+g;if(st.done[u])continue;const cs=lsCands(G,st,u);if(cs.length)regs.push({g,cs})}
+  for(const axis of [0,1]){const key=i=>axis?i%n:(i/n|0);
+    for(let m=1;m<1<<regs.length;m++){const pick=regs.filter((_,b)=>m>>b&1);if(pick.length<2||pick.length>4)continue;
+      const lines=new Set();pick.forEach(r=>r.cs.forEach(i=>lines.add(key(i))));if(lines.size!==pick.length)continue;
+      const gs=new Set(pick.map(r=>r.g));
+      if(!x.some(i=>lines.has(key(i))&&!gs.has(G.reg[i])))continue;
+      const xx=x.filter(i=>lines.has(key(i))&&!gs.has(G.reg[i]));
+      const ln=[...lines].map(l=>G.units[axis?n+l:l]).flat(),src=pick.flatMap(r=>r.cs),rg=pick.flatMap(r=>G.units[2*n+r.g]);
+      const K=pick.length,LK=axis?'세로줄':'가로줄';
+      return[ST(`밝게 보이는 구역 ${K}개의 고양이가 앉을 수 있는 칸(파란 테두리)은 모두 ${LK} ${K}개 안에만 있어요.`,{unit:rg,src}),
+        ST(`구역 ${K}개에 고양이 ${K}마리, ${LK} ${K}개에도 고양이 ${K}마리. 그러니 이 ${LK}들의 고양이는 모두 이 구역들 몫이에요.`,{unit:ln,src}),
+        ST(`그래서 이 ${LK}들에서 다른 구역의 칸(빨갛게 깜빡이는 칸)에는 고양이가 올 수 없어요.`,{unit:ln,src,x:xx})]}}
+  return null;
+}
+function hintStep(){const h=HL;return h&&(h.steps?h.steps[h.si|0]:ST(h.text||'',{x:h.x,key:h.key,unit:h.unit||[],src:h.src||[]}))}
 function showHint(h){
-  HL=h;
-  $('hintt').textContent=h.title;$('hinttx').textContent=h.text;$('hinttx').hidden=!h.text;
-  $('happly').textContent=h.type==='place'?'고양이 놓아 줘요':h.type==='fix'?'✕ 지워 줘요':'✕ 표시해 줘요';
-  $('hintbox').hidden=false;render();
-  requestAnimationFrame(()=>{const r=$('hintbox').getBoundingClientRect();if(r.bottom>innerHeight)$('hintbox').scrollIntoView({block:'nearest',behavior:'smooth'})});
+  HL=h;h.si=0;hintPaintBox();$('hintbox').hidden=false;render();
+  requestAnimationFrame(()=>{if(innerWidth<=600){const br=board.getBoundingClientRect();if(br.top<0||br.top>innerHeight*.3)scrollTo({top:scrollY+br.top-8,behavior:'smooth'});return}const r=$('hintbox').getBoundingClientRect();if(r.bottom>innerHeight)$('hintbox').scrollIntoView({block:'nearest',behavior:'smooth'})});
+}
+function hintPaintBox(){
+  const h=HL,stp=hintStep(),cnt=h.steps?h.steps.length:1,last=(h.si|0)>=cnt-1;
+  $('hintt').textContent=h.title;$('hinttx').textContent=stp.t;$('hinttx').hidden=!stp.t;
+  $('hstep').textContent=cnt>1?`${(h.si|0)+1}/${cnt}`:'';$('hstep').hidden=cnt<2;
+  $('hprev').hidden=!(h.si|0);
+  $('happly').textContent=!last?'다음 ▶':h.type==='place'?'고양이 놓아 줘요':h.type==='fix'?'✕ 지워 줘요':'✕ 표시해 줘요';
+  try{const k=stp.key[0]??stp.x[0]??stp.src[0];if(k!=null)zoomTo(k)}catch(e){}
 }
 function clearHint(){if(!HL)return;HL=null;$('hintbox').hidden=true;render();try{tutRender()}catch(e){}}
 function hintDone(){if(!HL)return false;const c=S.cells;
   return HL.type==='place'?HL.key.every(i=>c[i]===2):HL.type==='fix'?HL.key.every(i=>c[i]!==1):HL.x.every(i=>c[i]!==0)}
 function paintHint(){
-  const th=typeof TS!=='undefined'&&TS&&S.tut&&TSTEPS[TS.k].hl,H=HL||(th?{key:[],x:[],src:[],unit:[],...th}:null);
+  const th=typeof TS!=='undefined'&&TS&&S.tut&&TSTEPS[TS.k].hl,H=HL?hintStep():(th?ST('',th):null);
   const on=!!H&&!S.done&&!S.over,ks=new Set(on?H.key:[]),xs=new Set(on?H.x:[]),ss=new Set(on?H.src:[]),us=new Set(on?H.unit:[]);
   board.classList.toggle('hinting',on);
-  board.querySelectorAll('.c').forEach((el,i)=>{el.classList.toggle('hl-key',ks.has(i));el.classList.toggle('hl-x',xs.has(i));el.classList.toggle('hl-src',ss.has(i)&&!ks.has(i)&&!xs.has(i));el.classList.toggle('hl-unit',us.has(i))});
+  board.querySelectorAll('.c').forEach((el,i)=>{el.classList.toggle('hl-key',ks.has(i));el.classList.toggle('hl-x',xs.has(i)&&!ks.has(i));el.classList.toggle('hl-src',ss.has(i)&&!ks.has(i)&&!xs.has(i));el.classList.toggle('hl-unit',us.has(i))});
 }
 $('hok').onclick=()=>{clearHint();board.focus({preventScroll:true})};
+$('hprev').onclick=()=>{if(!HL)return;HL.si=Math.max(0,(HL.si|0)-1);sfx('tap');hintPaintBox();render()};
 $('happly').onclick=()=>{const h=HL;if(!h||S.done||S.over){clearHint();return}
+  const cnt=h.steps?h.steps.length:1;if((h.si|0)<cnt-1){h.si=(h.si|0)+1;sfx('tap');hintPaintBox();render();return}
   push();
   if(h.type==='place'){HL=null;$('hintbox').hidden=true;h.key.forEach(i=>{S.cells[i]=0;placeCat(i);boing(i)})}
   else if(h.type==='fix'){h.key.forEach(i=>{S.cells[i]=0;boing(i)});HL=null;$('hintbox').hidden=true}
@@ -3287,6 +3350,23 @@ function tutWin(){
   const before=shownCoins;
   celebrate(board,[...board.querySelectorAll('.c')],5).then(()=>playReward($('win'),rows,$('wtot'),$('coinpill'),$('coins'),before)).then(()=>{shownCoins=P.coins;$('coins').textContent=shownCoins});
 }
+
+
+/* ---------- 폰 확대 보기 (12×12 이상) ---------- */
+const ZW=()=>document.querySelector('.boardwrap');
+function setZoom(on){
+  const w=ZW(),b=$('zoombtn');on=!!on&&S&&S.n>=12&&innerWidth<=600;
+  w.classList.toggle('zoom',on);b.setAttribute('aria-pressed',on);b.textContent=on?'↙':'🔍';b.setAttribute('aria-label',on?'확대 끄기':'판 확대 보기');
+  board.style.width=on?(S.n*40)+'px':'';
+  if(on&&!P.zoomTip){P.zoomTip=1;saveP();toast('확대 중에는 끌면 판이 움직여요. 톡 → ✕, 톡톡 → 고양이')}
+}
+function zoomSync(){const b=$('zoombtn');b.hidden=!(S&&S.n>=12);if(b.hidden||innerWidth>600)setZoom(false)}
+function zoomTo(i){const w=ZW();if(!w.classList.contains('zoom'))return;const el=board.children[i];if(!el)return;
+  w.scrollTo({left:el.offsetLeft-w.clientWidth/2+el.offsetWidth/2,top:el.offsetTop-w.clientHeight/2+el.offsetHeight/2,behavior:'smooth'})}
+$('zoombtn').onclick=()=>{sfx('tap');const w=ZW(),on=!w.classList.contains('zoom');
+  const fx=w.scrollLeft,fy=w.scrollTop;setZoom(on);
+  if(on){const k=HL&&(HL.key[0]??HL.x[0]);if(k!=null)zoomTo(k);else w.scrollTo({left:(w.scrollWidth-w.clientWidth)/2,top:(w.scrollHeight-w.clientHeight)/2})}};
+addEventListener('resize',()=>{if(S)zoomSync()});
 
 /* ---------- boot ---------- */
 function start(d){
