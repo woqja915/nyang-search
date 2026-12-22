@@ -932,6 +932,7 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 .hbtns:has(#hprev:not([hidden])){grid-template-columns:1fr 1fr 1.3fr}
 #hprev{background:light-dark(#fff,#4a3a6e);color:light-dark(#2a1608,#fff7ef);box-shadow:inset 0 0 0 2px light-dark(#2a160833,#ffffff33)}
 @media(max-width:600px){.hintbox{position:fixed;left:6px;right:6px;bottom:calc(6px + env(safe-area-inset-bottom));z-index:30;margin:0;max-height:46vh;overflow:auto}}
+#gm .tools:has(#gout[hidden]){grid-template-columns:1fr!important}
 </style>
 </head>
 <body>
@@ -3437,7 +3438,7 @@ addEventListener('resize',()=>{if(S)zoomSync()});
 
 
 /* ---------- 구글 계정 연결 (Firebase, Claude 밖에서만) ---------- */
-const G_CID='';   // Google OAuth 웹 클라이언트 ID
+const G_CID='698941186931-d6e7rqlu7uoaggs6eobhco474t1g7nou.apps.googleusercontent.com';   // Google OAuth 웹 클라이언트 ID
 const G_ON=FB_ON&&!!G_CID;
 const fbAuthGet=()=>{try{return JSON.parse(localStorage.getItem(FBK)||'null')}catch(e){return null}};
 const jwtOf=t=>{try{return JSON.parse(decodeURIComponent(escape(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))))}catch(e){return{}}};
