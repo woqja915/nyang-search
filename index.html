@@ -855,6 +855,11 @@ claude-share{vertical-align:middle;margin-left:6px}
   :root:not(.fs) .case>.bar{grid-row:1}:root:not(.fs) .case>#pstrip{grid-row:2}:root:not(.fs) .case>#tierline{grid-row:3}
   :root:not(.fs) .case>#size{grid-row:4}:root:not(.fs) .case>#hintbox{grid-row:5}:root:not(.fs) .case>.tools{grid-row:6}:root:not(.fs) .case>#toy{grid-row:7}
 }
+.tutbox{box-shadow:0 0 0 3px #9be15d,0 8px 20px #0003}
+.tstep{display:inline-grid;place-items:center;min-width:44px;height:26px;padding:0 8px;border-radius:999px;background:#9be15d;color:#2a1608;font:400 14px Jua,sans-serif}
+.tutbox #tutq{background:light-dark(#fff,#4a3a6e);color:light-dark(#2a1608,#fff7ef);box-shadow:inset 0 0 0 2px light-dark(#2a160833,#ffffff33)}
+.tutbox .hbtns.one{grid-template-columns:1fr}
+@media(min-width:1000px) and (min-aspect-ratio:5/4){:root:not(.fs) .case>#tutbox{grid-row:5}}
 </style>
 </head>
 <body>
@@ -909,6 +914,7 @@ claude-share{vertical-align:middle;margin-left:6px}
 <div class="size stgline" id="size" aria-live="polite"></div>
 <div class="boardwrap"><div id="gen" hidden><span>퍼즐 만드는 중…</span></div><div id="board" tabindex="0" role="grid" aria-label="퍼즐 판. 화살표로 이동, 스페이스는 ✕, 엔터는 고양이"></div></div>
 <div class="hintbox" id="hintbox" hidden role="status" aria-live="polite"><div class="hhead"><span class="hbulb">💡</span><b id="hintt">힌트</b></div><p id="hinttx"></p><div class="hbtns"><button class="btn" id="hok" type="button">알겠어요</button><button class="btn main" id="happly" type="button">대신 해 줘요</button></div></div>
+<div class="hintbox tutbox" id="tutbox" hidden role="status" aria-live="polite"><div class="hhead"><span class="tstep" id="tutn"></span><b id="tutbt"></b></div><p id="tutbx"></p><div class="hbtns"><button class="btn" id="tutq" type="button">튜토리얼 끝내기</button><button class="btn main" id="tutnext" type="button">다음</button></div></div>
 <div class="tools">
 <button class="btn" id="undo">되돌리기</button>
 <button class="btn" id="hint"><span>힌트<small class="lim" id="hintl"></small></span><span class="badge" id="hintn">0</span></button>
@@ -1024,6 +1030,17 @@ claude-share{vertical-align:middle;margin-left:6px}
 </div>
 <div class="modal" id="helpm" role="dialog" aria-modal="true" aria-label="게임 방법">
 <div class="card" id="helpcard"></div>
+</div>
+
+<div class="modal" id="tutm" role="dialog" aria-modal="true" aria-labelledby="tutt">
+<div class="card center">
+<h2 id="tutt">처음 오셨나요?</h2>
+<p>1분이면 끝나는 튜토리얼로 규칙과 조작을 직접 해 보며 익혀요. 끝내면 코인 50개를 드려요!</p>
+<div class="tools" style="grid-template-columns:1fr 1fr">
+<button class="btn" id="tutskip" style="background:#2a160814;color:inherit">바로 시작</button>
+<button class="btn main" id="tutgo">튜토리얼 하기</button>
+</div>
+</div>
 </div>
 
 <div class="modal" id="quitm" role="dialog" aria-modal="true" aria-labelledby="qt">
@@ -1992,7 +2009,7 @@ async function newGame(si,paid){
   if(!p||!p.reg)p=gFallback(n,st.target)||makePuzzle(Math.min(n,9));
   S={...p,stage:si,cells:[],time:0,hints:0,miss:0,aids:0,pk:0,rv:0,ax:{},lives:maxL(),done:false,over:false,paid:paid?1:0};
   S.cells=Array(n*n).fill(0);
-  HL=null;$('hintbox').hidden=true;
+  HL=null;$('hintbox').hidden=true;TS=null;$('tutbox').hidden=true;
   undo=[];cur=-1;build();render();save();
   setTimeout(()=>pregen(Math.min(si+1,MASTER)),400);
 }
@@ -2037,7 +2054,7 @@ function render(){
     el.setAttribute('aria-label',`${(i/n|0)+1}행 ${i%n+1}열 ${v===2?'고양이':v===1?'✕':'빈칸'}`);
   });
   if(HL&&hintDone()){HL=null;$('hintbox').hidden=true}
-  paintHint();
+  paintHint();try{tutCheck()}catch(e){}
   if(S.done)board.classList.add('won');
   board.classList.toggle('over',S.over);
   const cnt=`${cats.length}/${n}`;
@@ -2146,12 +2163,14 @@ const tierOfN=n=>n<=7?0:n<=10?1:n<=12?2:3;
 const curTier=()=>{const st=S&&stgOf(S.stage);return st?st.t:tierOfN(S?S.n:6)};
 const baseCoin=()=>TIERS[curTier()].base;
 function rewardLine(){
+  if(S&&S.tut)return P.tutDone?'튜토리얼 · 연습 판':'튜토리얼을 끝내면 코인 50개';
   const st=S&&stgOf(S.stage);if(!st)return `다시 풀기 보상 · 코인 ${baseCoin()}+`;
   const first=!st.master&&!starsOf(st.i),it=FIRST_ITEMS[st.i]||[];
   return first?`첫 클리어 보상 · 코인 ${baseCoin()}+${TIERS[st.t].first}`+(it.length?' · '+it.map(([k,c])=>`${RNAME[k]} ${c}`).join(' · '):''):`다시 풀기 보상 · 코인 ${baseCoin()}+`;
 }
 function renderStageLine(){
   const st=S&&stgOf(S.stage),el=$('size');if(!el)return;
+  if(S&&S.tut){el.innerHTML=`<span class="sl" style="--tc:#9be15d">🐾 튜토리얼</span><b>처음 배우기</b><span class="sn">5×5</span>`;return}
   el.innerHTML=st?`<span class="sl" style="--tc:${TIERS[st.t].col}">${stgLabel(st)}</span><b>${st.name}</b><span class="sn">${st.n}×${st.n}${st.master?'':' · '+starTxt(starsOf(st.i))}</span>`:`<b>${S?S.n+'×'+S.n:''}</b>`;
 }
 const starTxt=k=>'★'.repeat(k)+'☆'.repeat(3-k);
@@ -2169,6 +2188,7 @@ function giveItem(k,c,quiet){
   return 0;
 }
 function win(){
+  if(S.tut){tutWin();return}
   S.done=true;
   const n=S.n,t=S.time,b=baseCoin(),helped=S.hints>0||(S.aids|0)>0,st=stgOf(S.stage);
   // 보너스는 기본 코인의 퍼센트로: 빠를수록, 도움 없이, 실수 없이 풀수록 더 받아요
@@ -2194,6 +2214,7 @@ function win(){
       rows.push(['첫 클리어 보너스',TIERS[st.t].first,'first']);
       items=FIRST_ITEMS[st.i]||[];
       const nx=stgOf(st.i+1);if(nx&&nx.t!==st.t)promo=nx.t;
+      if(nx)P.stage=nx.i;   // 다음에 플레이를 누르면 바로 다음 단계
     }
     // 등급 별 상자: 한 등급의 별 15개를 다 모으면 한 번
     const tierSt=STAGES.filter(x=>x.t===st.t&&!x.master);
@@ -2215,12 +2236,12 @@ function win(){
     (items.length?`<div class="witems"><span>첫 클리어 선물</span>${items.map(([k,c],q)=>`<em>${RNAME[k]} +${c}${swapped[q]?` → 가방이 꽉 차 코인 ${swapped[q]}`:''}</em>`).join('')}</div>`:'')+
     (promo!=null?`<div class="wpromo" style="--tc:${TIERS[promo].col}"><b>${TIERS[promo].k} 집사로 승급!</b><small>랭킹에서 이름 옆에 ${TIERS[promo].ic} ${TIERS[promo].k} 배지가 붙어요.</small></div>`:'')+
     (st&&!st.master&&firstClear&&stgOf(st.i+1)?`<p class="wnext">다음 단계가 열렸어요: ${stgFull(stgOf(st.i+1))}</p>`:'');
-  $('wnext').textContent=st&&nextStage()!==st.i?'다음 단계':'한 판 더';
+  {const ns=st?nextStage():null;$('wnext').textContent=st&&ns!==st.i?`다음 단계 ▶ ${stgLabel(stgOf(ns))}`:'한 판 더'}
   const before=shownCoins;
   celebrate(board,[...board.querySelectorAll('.c')],n).then(()=>playReward($('win'),rows,$('wtot'),$('coinpill'),$('coins'),before)).then(()=>{shownCoins=P.coins;$('coins').textContent=shownCoins});
 }
-// 도움 아이템은 한 판에 몇 번까지만: 힌트·투시경은 8×8까지 1회, 9×9부터 2회 / 하트 물약은 2회, 9×9부터 3회
-const capUse=(k='rv')=>k==='rv'?(S&&S.n>=9?3:2):(S&&S.n>=9?2:1);
+// 도움 아이템은 한 판에 몇 번까지만: 힌트는 8×8까지 2회·9×9부터 3회, 투시경은 1회·2회 / 하트 물약은 2회, 9×9부터 3회
+const capUse=(k='rv')=>k==='rv'?(S&&S.n>=9?3:2):k==='hint'?(S&&S.n>=9?3:2):(S&&S.n>=9?2:1);
 const usedOf=k=>k==='hint'?S.hints|0:k==='peek'?S.pk|0:S.rv|0;
 const leftOf=k=>Math.max(0,capUse(k)-usedOf(k));
 /* ---------- 점등식 힌트: 다음에 논리로 알 수 있는 한 수를 빛내고 이유를 알려줘요 ---------- */
@@ -2285,11 +2306,12 @@ function showHint(h){
   $('hintbox').hidden=false;render();
   requestAnimationFrame(()=>{const r=$('hintbox').getBoundingClientRect();if(r.bottom>innerHeight)$('hintbox').scrollIntoView({block:'nearest',behavior:'smooth'})});
 }
-function clearHint(){if(!HL)return;HL=null;$('hintbox').hidden=true;render()}
+function clearHint(){if(!HL)return;HL=null;$('hintbox').hidden=true;render();try{tutRender()}catch(e){}}
 function hintDone(){if(!HL)return false;const c=S.cells;
   return HL.type==='place'?HL.key.every(i=>c[i]===2):HL.type==='fix'?HL.key.every(i=>c[i]!==1):HL.x.every(i=>c[i]!==0)}
 function paintHint(){
-  const on=!!HL&&!S.done&&!S.over,ks=new Set(on?HL.key:[]),xs=new Set(on?HL.x:[]),ss=new Set(on?HL.src:[]),us=new Set(on?HL.unit:[]);
+  const th=typeof TS!=='undefined'&&TS&&S.tut&&TSTEPS[TS.k].hl,H=HL||(th?{key:[],x:[],src:[],unit:[],...th}:null);
+  const on=!!H&&!S.done&&!S.over,ks=new Set(on?H.key:[]),xs=new Set(on?H.x:[]),ss=new Set(on?H.src:[]),us=new Set(on?H.unit:[]);
   board.classList.toggle('hinting',on);
   board.querySelectorAll('.c').forEach((el,i)=>{el.classList.toggle('hl-key',ks.has(i));el.classList.toggle('hl-x',xs.has(i));el.classList.toggle('hl-src',ss.has(i)&&!ks.has(i)&&!xs.has(i));el.classList.toggle('hl-unit',us.has(i))});
 }
@@ -2303,6 +2325,7 @@ $('happly').onclick=()=>{const h=HL;if(!h||S.done||S.over){clearHint();return}
 function hint(){
   if(S.done||S.over||busy)return;
   if(HL){toast('빛나는 칸을 먼저 확인해 봐요');replay($('hintbox'),'pulse');return}
+  if(S.tut){const h=findHint();if(!h){toast('더 알려 줄 칸이 없어요');return}tutHinted=true;sfx('chime');showHint(h);tutRender();return}
   if(!leftOf('hint')){toast(`힌트는 한 판에 ${capUse('hint')}번까지만 쓸 수 있어요`);return}
   if(!P.hints){toast('힌트가 없어요. 다음 판 시작 전에 상점에서 준비해요');return}
   const h=findHint();if(!h){toast('더 알려 줄 칸이 없어요');return}
@@ -2676,9 +2699,9 @@ const nextStage=()=>{const c=S&&S.stage!=null?S.stage:(P.stage|0);return c<MASTE
 $('wnext').onclick=()=>{if(startPuzzle(nextStage()))closeModal('win')};
 $('revive').onclick=revive;
 $('retry').onclick=()=>{if(!spendFish())return;closeModal('over');restart();S.paid=1;save()};
-$('onew').onclick=()=>{if(startPuzzle(S.stage!=null?S.stage:(P.stage|0)))closeModal('over')};
+$('onew').onclick=()=>{if(S.tut){closeModal('over');startTutorial();return}if(startPuzzle(S.stage!=null?S.stage:(P.stage|0)))closeModal('over')};
 $('sclose').onclick=()=>closeModal('shop');
-addEventListener('keydown',e=>{if(e.key==='Escape')(document.querySelector('#oddsm.on')?['oddsm']:['win','shop','vol','recm','rankm','helpm','quitm','attm','diffm','ttlm']).forEach(closeModal);if(e.key==='Escape'&&document.querySelector('#nickm.on'))nkSkip()});
+addEventListener('keydown',e=>{if(e.key==='Escape')(document.querySelector('#oddsm.on')?['oddsm']:['win','shop','vol','recm','rankm','helpm','quitm','attm','diffm','ttlm','tutm']).forEach(closeModal);if(e.key==='Escape'&&document.querySelector('#nickm.on'))nkSkip()});
 /* 기기 뒤로가기(안드로이드 하단 버튼·뒤로 제스처)를 게임 안의 '뒤로'와 똑같이 처리 */
 function navGuard(){try{if(!(history.state&&history.state.nyang))history.pushState({nyang:1},'')}catch(e){}}
 function topModal(){const o=$('oddsm');if(o.classList.contains('on')&&!o.classList.contains('out'))return o;
@@ -2826,6 +2849,7 @@ function startPuzzle(i){if(genBusy){toast('퍼즐을 만드는 중이에요. 잠
 const inGame=()=>!!(S&&S.paid&&!S.done&&!S.over);
 function forfeit(){
   if(!S||S.done||!S.paid)return;
+  if(S.tut){S.over=true;S.quit=1;TS=null;try{tutRender()}catch(e){}save();return}
   if(!S.logged){S.logged=1;addHist({n:S.n,t:S.time,ok:0})}
   stInc('quit');P.streak=0;S.over=true;S.quit=1;saveP();save();renderRec();
 }
@@ -2981,6 +3005,7 @@ function hideTitle(){
 $('tplay').onclick=()=>{
   if(inGame()){hideTitle();board.focus({preventScroll:true});return}   // 이미 생선을 쓴 판은 그냥 이어하기
   if(P.fish<=0){spendFish();return}
+  if(!P.tutDone&&!P.tutAsked&&clearedCount()===0){openModal('tutm');return}
   renderDiff();openModal('diffm');
 };
 const STARS=n=>'★'.repeat(Math.min(5,Math.max(1,n-5)))+'☆'.repeat(5-Math.min(5,Math.max(1,n-5)));
@@ -3054,7 +3079,7 @@ function itemGuide(){
     `<li>${(ITEMS.find(it=>it.tab==='music')||{}).icon||''}`+'<span><b>음악</b><small>배경음악을 바꿔요. 사기 전에 미리 들어볼 수 있어요</small></span></li></ul>';
 }
 $('itemguide').innerHTML=itemGuide();
-$('helpcard').innerHTML=[...document.querySelectorAll('aside .howto:not(#itemguide)')].map(c=>c.innerHTML).join('')+itemGuide()+'<div class="tools" style="grid-template-columns:1fr;padding-top:14px"><button class="btn main" id="hclose">닫기</button></div>';
+$('helpcard').innerHTML=[...document.querySelectorAll('aside .howto:not(#itemguide)')].map(c=>c.innerHTML).join('')+itemGuide()+'<button class="btn main" id="tutagain" type="button" style="width:100%;margin-top:12px">🐾 튜토리얼 다시 하기</button><div class="tools" style="grid-template-columns:1fr;padding-top:14px"><button class="btn main" id="hclose">닫기</button></div>';
 $('hclose').onclick=()=>closeModal('helpm');
 $('sclose').addEventListener('click',()=>{if(onTitle)renderTitle()});
 // 메뉴 창: 위쪽에 고정된 '뒤로' 버튼 (아래 닫기 버튼 대신)
@@ -3139,6 +3164,57 @@ $('tme').onclick=()=>{if(!P.nick){openNick(false);return}renderRank?.();openModa
 $('onick').onclick=()=>openNick(false);
 const syncPat=()=>{$('opatl').textContent=P.pat?'켜짐':'꺼짐';board.classList.toggle('pat',!!P.pat)};
 $('opat').onclick=()=>{P.pat=!P.pat;saveP();syncPat();sfx('tap')};
+
+
+/* ---------- 튜토리얼: 처음 하는 사람이 직접 해 보며 익혀요 ---------- */
+const TUT={reg:[3,3,3,0,0,3,4,4,4,0,3,4,4,0,0,3,2,2,0,0,3,2,2,1,0],sol:[0,2,4,1,3]};
+let TS=null,tutHinted=false;
+const TSTEPS=[
+  {t:'냥서치에 온 걸 환영해요!',x:'고양이 다섯 마리를 찾으면 돼요. 규칙은 세 가지예요. ① 가로줄·세로줄마다 고양이는 딱 한 마리 ② 색 구역마다 딱 한 마리 ③ 고양이끼리는 닿으면 안 돼요(대각선도).',btn:'좋아요'},
+  {t:'✕ 표시하기',x:'고양이가 없다고 생각되는 칸은 ✕로 지워 두면 편해요. 깜빡이는 칸을 한 번 톡(클릭) 눌러 보세요. 한 번 더 누르면 지워져요.',hl:{x:[24]},ok:()=>S.cells[24]===1},
+  {t:'고양이 놓기',x:'깜빡이는 칸은 혼자서 한 구역이에요. 구역마다 고양이가 한 마리 있어야 하니 여기가 고양이 자리! 두 번 톡톡(더블클릭) 눌러 고양이를 놓아요.',hl:{key:[23],unit:[23]},ok:()=>S.cells[23]===2},
+  {t:'한꺼번에 ✕',x:'고양이와 같은 가로줄에는 다른 고양이가 올 수 없어요. 빨갛게 깜빡이는 칸을 누른 채로 옆으로 쭉 끌어서 ✕를 한꺼번에 쳐 보세요.',hl:{x:[20,21,22],unit:[20,21,22,23,24]},ok:()=>[20,21,22].every(i=>S.cells[i]===1)},
+  {t:'막히면 힌트',x:'어디에 놓을지 모르겠으면 아래 [힌트] 버튼을 눌러 보세요. 왜 그 칸인지 불을 켜서 알려 줘요. 튜토리얼에서는 공짜예요! 설명을 읽고 [알겠어요]나 [대신 해 줘요]를 누르면 돼요.',ok:()=>tutHinted&&!HL},
+  {t:'이제 직접 풀어 봐요!',x:'나머지 고양이를 모두 찾으면 끝이에요. 틀린 칸에 고양이를 놓으면 하트가 하나 깨지니 조심해요. 막히면 힌트를 또 눌러도 돼요.',btn:'시작!'}
+];
+function startTutorial(){
+  forfeit();
+  S={n:5,reg:TUT.reg.slice(),sol:TUT.sol.slice(),tut:1,stage:null,cells:Array(25).fill(0),time:0,hints:0,miss:0,aids:0,pk:0,rv:0,ax:{},lives:maxL(),done:false,over:false,paid:1};
+  undo=[];cur=-1;HL=null;$('hintbox').hidden=true;tutHinted=false;TS={k:0};
+  build();render();save();tutRender();
+}
+function tutRender(){
+  const b=$('tutbox');
+  if(!TS||!S||!S.tut||S.done){b.hidden=true;return}
+  const st=TSTEPS[TS.k];
+  $('tutn').textContent=`${TS.k+1}/${TSTEPS.length}`;$('tutbt').textContent=st.t;$('tutbx').textContent=st.x;
+  $('tutnext').hidden=!st.btn;$('tutnext').textContent=st.btn||'';b.querySelector('.hbtns').classList.toggle('one',!st.btn);
+  b.hidden=!!HL;
+}
+function tutCheck(){
+  if(!TS||!S||!S.tut||S.done)return;
+  const st=TSTEPS[TS.k];
+  if(st.ok&&st.ok()){TS.k++;sfx('chime');if(TS.k>=TSTEPS.length)TS=null;setTimeout(()=>{tutRender();render()},250)}
+  else tutRender();
+}
+$('tutnext').onclick=()=>{if(!TS)return;TS.k++;if(TS.k>=TSTEPS.length)TS=null;sfx('tap');tutRender();render();board.focus({preventScroll:true})};
+$('tutq').onclick=()=>{TS=null;tutRender();render();toast('튜토리얼 안내를 껐어요. 이 판은 끝까지 풀어도 돼요')};
+document.addEventListener('click',e=>{if(e.target.id!=='tutagain')return;if(inGame()&&!S.tut){toast('지금 풀던 판을 끝내거나 그만둔 뒤에 할 수 있어요');return}closeModal('helpm');startTutorial();hideTitle()});
+$('tutgo').onclick=()=>{P.tutAsked=1;saveP();closeModal('tutm');startTutorial();hideTitle()};
+$('tutskip').onclick=()=>{P.tutAsked=1;saveP();closeModal('tutm');renderDiff();openModal('diffm')};
+function tutWin(){
+  S.done=true;TS=null;tutRender();
+  const first=!P.tutDone;P.tutDone=1;P.tutAsked=1;
+  const rows=[['튜토리얼 완료',first?50:0,'first']];if(first)P.coins+=50;
+  P.stage=P.stage|0;saveP();save();
+  $('wincat').innerHTML=catBody(P.skin);
+  $('wt').textContent='튜토리얼 완료!';
+  $('wmsg').textContent=first?'조작을 다 익혔어요. 이제 초보 1단계부터 진짜 퍼즐을 풀어 봐요!':'다시 해 봐도 잘하네요! 이제 단계에 도전해 봐요.';
+  $('wrows').innerHTML=rows.map(([k,v,fx])=>`<div class="rw-row fx-${fx}" data-v="${v}" data-fx="${fx}"><span>${BIC[fx]||''}${k}</span><b>0</b></div>`).join('')+`<div class="rw-total">${COIN}<b id="wtot">0</b></div>`;
+  $('wnext').textContent=`${stgLabel(stgOf(nextStage()))} 시작 ▶`;
+  const before=shownCoins;
+  celebrate(board,[...board.querySelectorAll('.c')],5).then(()=>playReward($('win'),rows,$('wtot'),$('coinpill'),$('coins'),before)).then(()=>{shownCoins=P.coins;$('coins').textContent=shownCoins});
+}
 
 /* ---------- boot ---------- */
 function start(d){
