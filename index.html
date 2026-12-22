@@ -860,6 +860,60 @@ claude-share{vertical-align:middle;margin-left:6px}
 .tutbox #tutq{background:light-dark(#fff,#4a3a6e);color:light-dark(#2a1608,#fff7ef);box-shadow:inset 0 0 0 2px light-dark(#2a160833,#ffffff33)}
 .tutbox .hbtns.one{grid-template-columns:1fr}
 @media(min-width:1000px) and (min-aspect-ratio:5/4){:root:not(.fs) .case>#tutbox{grid-row:5}}
+
+/* ===== 등급별 배경 (게임 중) ===== */
+html[data-scene] body{background-attachment:fixed;background-size:auto;transition:background-color .6s}
+html[data-scene="0"] body{background-color:light-dark(#ffad66,#3a2418);background-image:
+  url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22%3E%3Cg fill=%22%23a85a2233%22%3E%3Cellipse cx=%2230%22 cy=%2238%22 rx=%229%22 ry=%227%22/%3E%3Ccircle cx=%2220%22 cy=%2227%22 r=%224%22/%3E%3Ccircle cx=%2227%22 cy=%2222%22 r=%224%22/%3E%3Ccircle cx=%2235%22 cy=%2222%22 r=%224%22/%3E%3Ccircle cx=%2241%22 cy=%2228%22 r=%224%22/%3E%3C/g%3E%3Cg fill=%22%23a85a2226%22 transform=%22translate%2862 62%29 rotate%28-20%29%22%3E%3Cpath d=%22M6 10c6-8 18-8 24 0-6 8-18 8-24 0zM30 10l8-6v12z%22/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22220%22 height=%22220%22%3E%3Cg fill=%22none%22 stroke=%22%23c2410c40%22 stroke-width=%223%22%3E%3Ccircle cx=%22160%22 cy=%2260%22 r=%2216%22/%3E%3Cpath d=%22M146 52c10 4 20 4 28-2M146 66c10-4 20-4 28 2M160 44c-6 10-6 22 0 32%22/%3E%3Cpath d=%22M176 64c20 10 10 40 30 50%22 stroke-dasharray=%224 6%22/%3E%3C/g%3E%3C/svg%3E"),
+  linear-gradient(to top,light-dark(#b36a35,#2a160c) 0 12vh,light-dark(#8a4c22,#1c0e06) 12vh calc(12vh + 6px),transparent calc(12vh + 6px)),
+  repeating-linear-gradient(90deg,light-dark(#ffffff1f,#ffffff08) 0 34px,transparent 34px 68px);
+  background-size:120px 120px,220px 220px,auto,auto}
+html[data-scene="1"] body{background-color:light-dark(#8fd3ff,#16314a);background-image:
+  url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22520%22 height=%22300%22%3E%3Cg fill=%22%23fff%22 opacity=%22.85%22%3E%3Cellipse cx=%2290%22 cy=%2270%22 rx=%2260%22 ry=%2222%22/%3E%3Cellipse cx=%22120%22 cy=%2256%22 rx=%2234%22 ry=%2224%22/%3E%3Cellipse cx=%2270%22 cy=%2258%22 rx=%2226%22 ry=%2218%22/%3E%3Cellipse cx=%22380%22 cy=%22190%22 rx=%2270%22 ry=%2224%22/%3E%3Cellipse cx=%22410%22 cy=%22174%22 rx=%2238%22 ry=%2226%22/%3E%3Cellipse cx=%22350%22 cy=%22178%22 rx=%2228%22 ry=%2218%22/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22160%22%3E%3Cg fill=%22%233f9e4a%22 opacity=%22.35%22%3E%3Cpath d=%22M20 130c10-20 30-24 40-20-6 16-22 26-40 20z%22/%3E%3Cpath d=%22M110 40c14-14 32-12 40-6-10 12-28 16-40 6z%22/%3E%3C/g%3E%3Cg fill=%22%23ffe36e%22 opacity=%22.55%22%3E%3Ccircle cx=%2280%22 cy=%22100%22 r=%223%22/%3E%3Ccircle cx=%22140%22 cy=%22130%22 r=%222.5%22/%3E%3C/g%3E%3C/svg%3E"),
+  radial-gradient(120% 40% at 20% 108%,light-dark(#7ccf6b,#1f4a2a) 0 60%,transparent 61%),
+  radial-gradient(120% 34% at 85% 110%,light-dark(#5fb85a,#173c22) 0 60%,transparent 61%),
+  linear-gradient(light-dark(#7cc8ff,#0f2238),light-dark(#d6f1ff,#24485f));
+  background-size:520px 300px,160px 160px,auto,auto,auto}
+html[data-scene="2"] body{background-color:#1b2154;background-image:
+  url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22%3E%3Ccircle cx=%22100%22 cy=%22100%22 r=%2240%22 fill=%22%23fff4c2%22/%3E%3Ccircle cx=%22118%22 cy=%2288%22 r=%2236%22 fill=%22%23262a63%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22240%22 height=%22240%22%3E%3Cg fill=%22%23fff%22%3E%3Ccircle cx=%2220%22 cy=%2230%22 r=%221.4%22/%3E%3Ccircle cx=%2290%22 cy=%2212%22 r=%221%22/%3E%3Ccircle cx=%22160%22 cy=%2260%22 r=%221.6%22/%3E%3Ccircle cx=%22210%22 cy=%2220%22 r=%221%22/%3E%3Ccircle cx=%2260%22 cy=%22110%22 r=%221.1%22/%3E%3Ccircle cx=%22130%22 cy=%22150%22 r=%221.5%22/%3E%3Ccircle cx=%22200%22 cy=%22120%22 r=%221%22/%3E%3Ccircle cx=%2230%22 cy=%22200%22 r=%221.3%22/%3E%3Ccircle cx=%22110%22 cy=%22220%22 r=%221%22/%3E%3Ccircle cx=%22190%22 cy=%22200%22 r=%221.4%22/%3E%3C/g%3E%3Cg fill=%22%23fff6c0%22%3E%3Cpath d=%22M150 100l2 6 6 2-6 2-2 6-2-6-6-2 6-2z%22/%3E%3Cpath d=%22M50 160l1.5 4.5 4.5 1.5-4.5 1.5-1.5 4.5-1.5-4.5-4.5-1.5 4.5-1.5z%22/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22170%22 height=%22170%22%3E%3Cg fill=%22%23fff%22 opacity=%22.7%22%3E%3Ccircle cx=%2212%22 cy=%2280%22 r=%22.9%22/%3E%3Ccircle cx=%2270%22 cy=%2240%22 r=%221.2%22/%3E%3Ccircle cx=%22120%22 cy=%22100%22 r=%22.8%22/%3E%3Ccircle cx=%22150%22 cy=%2210%22 r=%221%22/%3E%3Ccircle cx=%2240%22 cy=%22150%22 r=%221%22/%3E%3Ccircle cx=%22100%22 cy=%22160%22 r=%22.7%22/%3E%3C/g%3E%3C/svg%3E"),
+  radial-gradient(80% 50% at 50% 110%,#3b2f7a 0,transparent 70%),
+  linear-gradient(#0f1440,#262a63 70%,#3a3477);
+  background-size:200px 200px,240px 240px,170px 170px,auto,auto;background-position:calc(100% - 20px) 10px,0 0,40px 60px,0 0,0 0;background-repeat:no-repeat,repeat,repeat,no-repeat,no-repeat}
+html[data-scene="3"] body{background-color:#0b0620;background-image:
+  url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22700%22 height=%22600%22%3E%3Ccircle cx=%22600%22 cy=%22110%22 r=%2246%22 fill=%22%23ff9ec7%22/%3E%3Ccircle cx=%22586%22 cy=%2296%22 r=%2246%22 fill=%22%23ffc0dc%22 opacity=%22.5%22/%3E%3Cellipse cx=%22600%22 cy=%22110%22 rx=%2280%22 ry=%2216%22 fill=%22none%22 stroke=%22%23ffe08a%22 stroke-width=%225%22 transform=%22rotate%28-18 600 110%29%22/%3E%3Ccircle cx=%2290%22 cy=%22500%22 r=%2226%22 fill=%22%237fe0cf%22/%3E%3Ccircle cx=%2282%22 cy=%22492%22 r=%2226%22 fill=%22%23b8f0e6%22 opacity=%22.5%22/%3E%3Cg fill=%22%23fff%22%3E%3Cpath d=%22M300 60l3 9 9 3-9 3-3 9-3-9-9-3 9-3z%22/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22240%22 height=%22240%22%3E%3Cg fill=%22%23fff%22%3E%3Ccircle cx=%2220%22 cy=%2230%22 r=%221.4%22/%3E%3Ccircle cx=%2290%22 cy=%2212%22 r=%221%22/%3E%3Ccircle cx=%22160%22 cy=%2260%22 r=%221.6%22/%3E%3Ccircle cx=%22210%22 cy=%2220%22 r=%221%22/%3E%3Ccircle cx=%2260%22 cy=%22110%22 r=%221.1%22/%3E%3Ccircle cx=%22130%22 cy=%22150%22 r=%221.5%22/%3E%3Ccircle cx=%22200%22 cy=%22120%22 r=%221%22/%3E%3Ccircle cx=%2230%22 cy=%22200%22 r=%221.3%22/%3E%3Ccircle cx=%22110%22 cy=%22220%22 r=%221%22/%3E%3Ccircle cx=%22190%22 cy=%22200%22 r=%221.4%22/%3E%3C/g%3E%3Cg fill=%22%23fff6c0%22%3E%3Cpath d=%22M150 100l2 6 6 2-6 2-2 6-2-6-6-2 6-2z%22/%3E%3Cpath d=%22M50 160l1.5 4.5 4.5 1.5-4.5 1.5-1.5 4.5-1.5-4.5-4.5-1.5 4.5-1.5z%22/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22170%22 height=%22170%22%3E%3Cg fill=%22%23fff%22 opacity=%22.7%22%3E%3Ccircle cx=%2212%22 cy=%2280%22 r=%22.9%22/%3E%3Ccircle cx=%2270%22 cy=%2240%22 r=%221.2%22/%3E%3Ccircle cx=%22120%22 cy=%22100%22 r=%22.8%22/%3E%3Ccircle cx=%22150%22 cy=%2210%22 r=%221%22/%3E%3Ccircle cx=%2240%22 cy=%22150%22 r=%221%22/%3E%3Ccircle cx=%22100%22 cy=%22160%22 r=%22.7%22/%3E%3C/g%3E%3C/svg%3E"),
+  radial-gradient(50% 40% at 15% 30%,#7b2fbf66,transparent 70%),
+  radial-gradient(45% 40% at 85% 75%,#1fb5a855,transparent 70%),
+  radial-gradient(60% 50% at 60% 20%,#d94fa044,transparent 70%),
+  linear-gradient(#0b0620,#1a0d3d);
+  background-size:700px 600px,240px 240px,170px 170px,auto,auto,auto,auto;background-position:right top,0 0,30px 50px,0 0,0 0,0 0,0 0;background-repeat:no-repeat,repeat,repeat,no-repeat,no-repeat,no-repeat,no-repeat}
+html[data-scene="4"] body{background-color:#7a4a00;background-image:
+  url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22180%22 height=%22180%22%3E%3Cg fill=%22%23fff3b0%22 opacity=%22.45%22%3E%3Cpath d=%22M30 60l10-18 10 12 10-12 10 18v8H30z%22/%3E%3Ccircle cx=%2240%22 cy=%2240%22 r=%222.5%22/%3E%3Ccircle cx=%2260%22 cy=%2240%22 r=%222.5%22/%3E%3C/g%3E%3Cg fill=%22%23fff%22 opacity=%22.7%22%3E%3Cpath d=%22M130 120l3 9 9 3-9 3-3 9-3-9-9-3 9-3z%22/%3E%3Cpath d=%22M110 40l1.5 4.5 4.5 1.5-4.5 1.5-1.5 4.5-1.5-4.5-4.5-1.5 4.5-1.5z%22/%3E%3C/g%3E%3C/svg%3E"),
+  repeating-conic-gradient(from 0deg at 50% 0,#ffffff14 0 6deg,transparent 6deg 18deg),
+  radial-gradient(90% 70% at 50% 0,#ffe27a,#e0a020 45%,#8a5300 100%);
+  background-size:180px 180px,auto,auto}
+html[data-scene="2"] main>header,html[data-scene="3"] main>header,html[data-scene="4"] main>header{color:#fff7ef;text-shadow:0 2px 6px #0008}
+html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8px 24px #0006}
+
+/* ===== 도움 버튼 아이콘 ===== */
+/* ---------- tool button icons ---------- */
+.case>.tools .btn{grid-template-rows:auto auto;align-content:center;row-gap:1px;padding:3px 2px 4px;min-height:56px}
+.tools .tic{display:block;width:24px;height:24px;line-height:0;justify-self:center;
+  filter:drop-shadow(0 0 .6px #fff7efcc) drop-shadow(0 1.5px 0 #0000004d);transition:transform 90ms ease-out}
+.tools .tic svg{width:100%;height:100%;overflow:visible}
+.case>.tools .tl{display:block;line-height:1.05}
+.case>.tools .btn .lim{font-size:11.5px;line-height:1;margin-top:2px}
+.tools .btn.main .tic{filter:drop-shadow(0 1px 0 #7a3a0040)}
+.tools .btn:disabled .tic,.tools .btn.spent .tic{filter:grayscale(.9)}
+.tools .btn:not(:disabled):active .tic{transform:scale(.88)}
+@media(hover:hover) and (pointer:fine){.tools .btn:not(:disabled):hover .tic{transform:translateY(-2px) rotate(-6deg)}}
+@media(prefers-reduced-motion:reduce){.tools .tic{transition:none;transform:none!important}}
+@media(min-width:1000px) and (min-aspect-ratio:5/4){
+  :root:not(.fs) .case>.tools .btn{grid-template-columns:auto minmax(0,1fr);grid-template-rows:none;justify-content:start;justify-items:start;align-items:center;column-gap:9px;padding:8px 10px 8px 12px;min-height:56px;text-align:left}
+  :root:not(.fs) .case>.tools .tic{width:30px;height:30px}
+  :root:not(.fs) .case>.tools #new{grid-template-columns:auto auto;justify-content:center;justify-items:center;min-height:52px}
+}
+.case>.tools .badge{box-sizing:border-box;min-width:22px;padding:0 6px;top:-7px;right:-5px}
+
 </style>
 </head>
 <body>
@@ -916,11 +970,11 @@ claude-share{vertical-align:middle;margin-left:6px}
 <div class="hintbox" id="hintbox" hidden role="status" aria-live="polite"><div class="hhead"><span class="hbulb">💡</span><b id="hintt">힌트</b></div><p id="hinttx"></p><div class="hbtns"><button class="btn" id="hok" type="button">알겠어요</button><button class="btn main" id="happly" type="button">대신 해 줘요</button></div></div>
 <div class="hintbox tutbox" id="tutbox" hidden role="status" aria-live="polite"><div class="hhead"><span class="tstep" id="tutn"></span><b id="tutbt"></b></div><p id="tutbx"></p><div class="hbtns"><button class="btn" id="tutq" type="button">튜토리얼 끝내기</button><button class="btn main" id="tutnext" type="button">다음</button></div></div>
 <div class="tools">
-<button class="btn" id="undo">되돌리기</button>
-<button class="btn" id="hint"><span>힌트<small class="lim" id="hintl"></small></span><span class="badge" id="hintn">0</span></button>
-<button class="btn" id="peek"><span>투시경<small class="lim" id="peekl"></small></span><span class="badge" id="peekn">0</span></button>
-<button class="btn" id="homebtn">메뉴</button>
-<button class="btn main" id="new">새 퍼즐</button>
+<button class="btn" id="undo"><span class="tic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M38 40V26a11 11 0 0 0-11-11H17" fill="none" stroke="#2a1608" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 40V26a11 11 0 0 0-11-11H17" fill="none" stroke="#ffb15e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 15L18 3v24z" fill="#ffb15e" stroke="#2a1608" stroke-width="2.6" stroke-linejoin="round"/><path d="M30 19.5a7 7 0 0 1 3.6 3.6" stroke="#fff7ef" stroke-width="2.2" stroke-linecap="round" opacity=".8"/></svg></span><span class="tl">되돌리기</span></button>
+<button class="btn" id="hint"><span class="tic" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="20" r="18" fill="#ffe56e" opacity=".28"/><circle cx="24" cy="20" r="13" fill="#fff3a6" stroke="#2a1608" stroke-width="2.5"/><path d="M18 34h12v5a3 3 0 0 1-3 3h-6a3 3 0 0 1-3-3z" fill="#bae1ff" stroke="#2a1608" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 12v4M18 18l3 2M30 18l-3 2" stroke="#ff8a2a" stroke-width="2.5" stroke-linecap="round"/></svg></span><span class="tl">힌트<small class="lim" id="hintl"></small></span><span class="badge" id="hintn">0</span></button>
+<button class="btn" id="peek"><span class="tic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M30 30l11 11" stroke="#2a1608" stroke-width="9" stroke-linecap="round"/><path d="M30 30l11 11" stroke="#ffb15e" stroke-width="4" stroke-linecap="round"/><circle cx="20" cy="20" r="14" fill="#bae1ff" stroke="#2a1608" stroke-width="2.5"/><path d="M10 20q10-10 20 0q-10 10-20 0z" fill="#fff" stroke="#2a1608" stroke-width="2.2" stroke-linejoin="round"/><circle cx="20" cy="20" r="3.6" fill="#2a1608"/><circle cx="21.3" cy="18.7" r="1.1" fill="#fff"/></svg></span><span class="tl">투시경<small class="lim" id="peekl"></small></span><span class="badge" id="peekn">0</span></button>
+<button class="btn" id="homebtn"><span class="tic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 41V19l4-13 9 8h8l9-8 4 13v22z" fill="#ffd6a8" stroke="#2a1608" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 12l1.5-3 3 2.6M36 12l-1.5-3-3 2.6" fill="none" stroke="#ff9fb0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="24" r="2.6" fill="#2a1608"/><circle cx="31" cy="24" r="2.6" fill="#2a1608"/><path d="M19 41V34a5 5 0 0 1 10 0v7" fill="#ff8a2a" stroke="#2a1608" stroke-width="2.5" stroke-linejoin="round"/></svg></span><span class="tl">메뉴</span></button>
+<button class="btn main" id="new"><span class="tic" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="5" y="11" width="31" height="31" rx="7" fill="#baffc9" stroke="#2a1608" stroke-width="2.5"/><path d="M20.5 12v29M6 26.5h29" stroke="#2a1608" stroke-width="2" opacity=".45"/><circle cx="13" cy="34" r="3.4" fill="#2a1608"/><path d="M37 3l2.6 6.4L46 12l-6.4 2.6L37 21l-2.6-6.4L28 12l6.4-2.6z" fill="#ffe56e" stroke="#2a1608" stroke-width="2.3" stroke-linejoin="round"/></svg></span><span class="tl">새 퍼즐</span></button>
 </div>
 <div id="toy" hidden aria-hidden="true"></div>
 </section>
@@ -1353,7 +1407,8 @@ const THEMES={
   sakura:{name:'벚꽃 피크닉',price:100,c:['#fab8c3','#f8e183','#c8f8b5','#9ceafe','#d5b0d8','#eebd6c','#bad3ad','#bca6e9','#faaf99','#abccf9','#d9a779','#f5cee4','#e9f0cd','#f7a072','#9fd8cb','#d7d27a']},
   sea:{name:'바닷가 낮잠',price:100,c:['#9bcedf','#a9d68e','#f4f4a6','#aea6d9','#6cb9b5','#f6dbbd','#b0c7fe','#acf0dc','#f2c2c2','#d6eefc','#c0b090','#7dccac','#d8d8fd','#e8a9d0','#8fb3d9','#f9c784']},
   matcha:{name:'말차 숲',price:120,c:['#e3f491','#eee0b0','#89b892','#dfbc84','#bdd8b8','#e4cf74','#81ceb9','#e9efc8','#f5c0a0','#afc4e3','#d4a27c','#a2bd64','#efe3d0','#d9b8e0','#9fd3e0','#f2a7a7']},
-  night:{name:'별밤 지붕',price:180,dark:1,c:['#326bb3','#805867','#244c58','#5d3b7e','#5e7862','#7b6a92','#797ecb','#b6769f','#505b77','#546f16','#943842','#444a2d','#8a8340','#2f7f7a','#a0663a','#6a4fb0']}
+  night:{name:'별밤 지붕',price:180,dark:1,c:['#326bb3','#805867','#244c58','#5d3b7e','#5e7862','#7b6a92','#797ecb','#b6769f','#505b77','#546f16','#943842','#444a2d','#8a8340','#2f7f7a','#a0663a','#6a4fb0']},
+  mono:{name:'고수의 흑백판',price:300,mono:1,c:Array(16).fill('#efe8dc')}
 };
 const theme=()=>THEMES[P.eq?.theme]||THEMES.base;
 const STV=k=>(P.st&&P.st[k])|0;
@@ -2038,7 +2093,7 @@ function build(){
   board.innerHTML=reg.map((g,i)=>{const r=i/n|0,c=i%n;
     return `<div class="c" data-i="${i}" data-g="${g}" role="gridcell" style="background-color:${theme().c[g]};--d:${((r+c)*0.06).toFixed(2)}s"></div>`}).join('')+wallsSVG(n,reg);
   renderStageLine();
-  renderRec();renderHearts();board.classList.remove('won','over','shake');board.classList.toggle('dark',!!theme().dark);board.classList.toggle('pat',!!P.pat);
+  renderRec();renderHearts();board.classList.remove('won','over','shake');board.classList.toggle('dark',!!theme().dark);board.classList.toggle('pat',!!P.pat&&!theme().mono);board.classList.toggle('mono',!!theme().mono);
 }
 function render(){
   const {n,cells}=S;
@@ -2170,6 +2225,7 @@ function rewardLine(){
 }
 function renderStageLine(){
   const st=S&&stgOf(S.stage),el=$('size');if(!el)return;
+  document.documentElement.dataset.scene=S&&S.tut?0:st?st.t:0;
   if(S&&S.tut){el.innerHTML=`<span class="sl" style="--tc:#9be15d">🐾 튜토리얼</span><b>처음 배우기</b><span class="sn">5×5</span>`;return}
   el.innerHTML=st?`<span class="sl" style="--tc:${TIERS[st.t].col}">${stgLabel(st)}</span><b>${st.name}</b><span class="sn">${st.n}×${st.n}${st.master?'':' · '+starTxt(starsOf(st.i))}</span>`:`<b>${S?S.n+'×'+S.n:''}</b>`;
 }
@@ -2301,7 +2357,7 @@ function findHint(){
 }
 function showHint(h){
   HL=h;
-  $('hintt').textContent=h.title;$('hinttx').textContent=h.text;
+  $('hintt').textContent=h.title;$('hinttx').textContent=h.text;$('hinttx').hidden=!h.text;
   $('happly').textContent=h.type==='place'?'고양이 놓아 줘요':h.type==='fix'?'✕ 지워 줘요':'✕ 표시해 줘요';
   $('hintbox').hidden=false;render();
   requestAnimationFrame(()=>{const r=$('hintbox').getBoundingClientRect();if(r.bottom>innerHeight)$('hintbox').scrollIntoView({block:'nearest',behavior:'smooth'})});
@@ -2378,7 +2434,7 @@ const ITEMS=[
   EQ('title','칭호','title','','칭호 없음','칭호를 떼요',0,tile('#eee','<circle cx="24" cy="24" r="10" fill="none" stroke="#2a160855" stroke-width="2.4" stroke-dasharray="4 4"/>')),
   ...TT.filter(t=>t.price).map(t=>EQ('title','🪙 상점 칭호 · 코인으로 사서 바로 달아요 (업적 보상 없음)','title',t.id,t.name,`${TIER_KO[t.tier]} · ${t.desc}`,t.price,ttlTile(t.tier),{nameHTML:ttlHTML(t.name,t.tier)})),
   ...Object.entries(NAMECOL).map(([k,[nm,pr,c]])=>EQ('title','이름표 색 · 랭킹에 보이는 내 이름 색','name',k,nm,k==='base'?'기본 이름표':'랭킹에서 내 이름이 이 색 이름표에 담겨요',pr,tile(c||'#eee',`<rect x="8" y="16" width="32" height="16" rx="8" fill="${c||'#fff'}" stroke="#2a1608" stroke-width="2.4"/><path d="M15 24h18" stroke="${k==='night'?'#fff':'#2a1608'}" stroke-width="2.4" stroke-linecap="round"/>`))),
-  ...Object.entries(THEMES).map(([k,t])=>EQ('deco','보드 테마','theme',k,t.name,k==='base'?'기본 색':'퍼즐판 색이 바뀌어요',t.price,miniBoard(t.c))),
+  ...Object.entries(THEMES).map(([k,t])=>EQ('deco','보드 테마','theme',k,t.name,k==='base'?'기본 색':t.mono?'색 구별 없이 굵은 경계선만 보여요 · 고수용':'퍼즐판 색이 바뀌어요',t.price,miniBoard(t.c))),
   ...Object.entries(XS).map(([k,t])=>EQ('deco','✕ 모양','xs',k,t.name,k==='x'?'기본 ✕ 표시':'✕ 대신 이 모양이 그려져요',t.price,tile('#fff3a6',`<g transform="translate(9 9) scale(3)" color="#2a1608">${t.g}</g>`))),
   ...Object.entries(FXS).map(([k,t])=>EQ('deco','클리어 축하 효과','fx',k,t.name,k==='base'?'기본 축하 효과':'풀었을 때 이 효과가 터져요',t.price,t.icon)),
   EQ('deco','장난감','toy','','장난감 없음','판 옆을 비워둬요',0,tile('#eee','<circle cx="24" cy="24" r="10" fill="none" stroke="#2a160855" stroke-width="2.4" stroke-dasharray="4 4"/>')),
@@ -2467,8 +2523,7 @@ function peek(){
   if(!pool.length){toast('더 밝혀줄 칸이 없어요');return}
   P.peeks--;S.aids=(S.aids|0)+1;S.pk=(S.pk|0)+1;stInc('peek');saveP();save();
   // 점등식: 바로 ✕를 치지 않고 칸을 깜빡여 보여 줘요
-  sfx('cat');showHint({type:'x',peek:1,key:[],unit:[],src:[],x:pool,title:`투시경 · 고양이 없는 칸 ${pool.length}개`,
-    text:`빨갛게 깜빡이는 ${pool.length}칸에는 고양이가 없어요. 직접 ✕를 쳐도 되고, [대신 해 줘요]를 누르면 한꺼번에 ✕로 표시해 줘요. 칸이 왜 비었는지 생각해 보면 다음 수가 보일 거예요.`});
+  sfx('cat');showHint({type:'x',peek:1,key:[],unit:[],src:[],x:pool,title:`투시경 · 고양이 없는 칸 ${pool.length}개`,text:''});
 }
 function celebFx(r,small){
   const k=P.eq.fx,cx=r.left+r.width/2,cy=r.top+r.height*.4,m=small?.35:1;
