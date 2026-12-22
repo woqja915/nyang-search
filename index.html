@@ -914,6 +914,13 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 }
 .case>.tools .badge{box-sizing:border-box;min-width:22px;padding:0 6px;top:-7px;right:-5px}
 
+.htabs{position:sticky;top:-1px;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:-4px 0 10px;padding:4px 0 8px;background:var(--panel)}
+.htab{border:0;border-radius:12px;padding:9px 2px;font:400 16px Jua,sans-serif;background:light-dark(#2a160812,#ffffff14);color:var(--ink);cursor:pointer}
+.htab.on{background:#ffb15e;color:#2a1608;box-shadow:0 3px 0 #c2410c}
+.hpane[hidden]{display:none}
+.hpane>h2:first-child{display:none}
+.how b{font-weight:700}
+.tips{list-style:none;padding:0;display:grid;gap:8px}.tips li{line-height:1.45}
 </style>
 </head>
 <body>
@@ -991,18 +998,23 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 <div class="card howto">
 <h2>조작</h2>
 <ol class="how">
-<li>한 번 톡(클릭) → ✕, 한 번 더 → 지우기</li>
-<li>두 번 톡톡(더블클릭) → 고양이 · PC는 오른쪽 클릭도 고양이</li>
-<li>누른 채로 끌면 ✕를 한꺼번에 · ✕ 칸에서 시작하면 지우개 · 끄는 중에 Esc나 오른쪽 클릭을 누르면 취소</li>
-<li>틀린 자리에 고양이를 놓으면 하트가 하나 깨져요. 하트 3개를 다 잃으면 끝!</li>
-<li>플레이를 누르면 단계를 골라요. 🌱 초보 → 🐾 중급 → ⭐ 고급 → 🔥 초고수 → 👑 마스터 순서로 열려요. 처음 깰 때 보상이 가장 커요.</li>
-<li>보너스: 번개 +50% · 빠르게 +25% · 도움 없이 +20% · 실수 없이 +15% · 완벽 +25% · 연속 판마다 +5%(최대 +25%)</li>
-<li>아이템은 종류마다 9개까지 가질 수 있어요. 넘치면 코인으로 바꿔 드려요.</li>
-<li id="fishrule">새 판을 시작할 때마다 생선 1마리를 써요. 생선은 최대 5마리, 10분마다 1마리씩 다시 차요.</li>
-<li>게임 도중 메뉴로 나가거나 새 판을 시작하면 지금 판은 포기로 처리돼요. 생선은 돌려받지 못하고 연속 기록도 끊겨요.</li>
+<li><b>한 번 톡</b> → ✕ · 한 번 더 → 지우기</li>
+<li><b>두 번 톡톡</b> → 고양이 (PC는 오른쪽 클릭도)</li>
+<li><b>누른 채 끌기</b> → ✕ 한꺼번에 · Esc로 취소</li>
 </ol>
 </div>
-<div class="card howto" id="itemguide"></div>
+<div class="card howto" id="moreguide" hidden>
+<h2>알아두면 좋아요</h2>
+<ul class="how tips">
+<li>❤️ 틀린 자리에 고양이를 놓으면 하트가 하나 깨져요. 3개를 다 잃으면 끝!</li>
+<li>🪜 단계는 🌱 초보 → 🐾 중급 → ⭐ 고급 → 🔥 초고수 → 👑 마스터 순서로 열려요. 처음 깰 때 보상이 가장 커요.</li>
+<li>⚡ 보너스: 번개 +50% · 빠르게 +25% · 도움 없이 +20% · 실수 없이 +15% · 완벽 +25% · 연속 판마다 +5%(최대 +25%)</li>
+<li>🎒 아이템은 종류마다 9개까지. 넘치면 코인으로 바꿔 드려요.</li>
+<li id="fishrule">🐟 새 판을 시작할 때마다 생선 1마리를 써요. 생선은 최대 5마리, 10분마다 1마리씩 다시 차요.</li>
+<li>🏳️ 게임 도중 나가거나 새 판을 시작하면 지금 판은 포기로 처리돼요.</li>
+</ul>
+</div>
+<div class="card howto" id="itemguide" hidden></div>
 </aside>
 </main>
 
@@ -1425,6 +1437,7 @@ const TT=[
 {id:"coin_tycoon",name:"냥코인 재벌",tier:'legendary',desc:"발바닥 코인으로 빌딩 샀냥",cond:()=>(P.coinsEarned|0)>=50000,text:"누적 코인 50000개 획득",prog:()=>P.coinsEarned|0,goal:()=>50000},
 {id:"crowned",name:"왕관 쓴 냥",tier:'epic',desc:"이 집의 진짜 주인",price:650},
 {id:"night_guardian",name:"밤하늘 수호냥",tier:'epic',desc:"별빛 아래 집을 지킨다",price:800},
+{id:"mono_eye",name:"색을 넘어선 냥",tier:'epic',desc:"색이 없어도 구역이 보인다",rw:'theme-mono',cond:()=>STAGES.filter(s=>s.t<=2&&!s.master).every(s=>starsOf(s.i)>0),text:"고급 단계까지 모두 깨기 · 흑백판 테마 보상",prog:()=>STAGES.filter(s=>s.t<=2&&!s.master&&starsOf(s.i)>0).length,goal:()=>STAGES.filter(s=>s.t<=2&&!s.master).length},
 {id:"master",name:"냥냥 마스터",tier:'epic',desc:"냥서치의 진정한 고수",cond:()=>(P.solved|0)>=50&&(P.perfect|0)>=20,text:"50판 풀기 + 완벽 클리어 20회"},
 {id:"artisan",name:"퍼즐 장인",tier:'epic',desc:"손끝에서 퍼즐이 풀린다",cond:()=>(P.solved|0)>=300,text:"퍼즐 300판 풀기",prog:()=>P.solved|0,goal:()=>300},
 {id:"perfectionist",name:"완벽주의냥",tier:'epic',desc:"완벽하지 않으면 안 돼",cond:()=>(P.perfect|0)>=100,text:"완벽 클리어 100회",prog:()=>P.perfect|0,goal:()=>100},
@@ -1558,7 +1571,9 @@ const ttlTile=(tier)=>{
 const ttOwned=t=>!!(P.own&&P.own['title-'+t.id]);
 const ttClaimable=t=>!t.price&&ttOwned(t)&&!(P.ttlRw&&P.ttlRw[t.id]);
 function claimAch(t){if(!ttClaimable(t))return false;P.ttlRw=P.ttlRw||{};P.ttlRw[t.id]=1;
-  ACH_RW[t.tier].forEach(([k,c])=>giveItem(k,c));return true}
+  ACH_RW[t.tier].forEach(([k,c])=>giveItem(k,c));
+  if(t.rw){P.own=P.own||{};if(P.own[t.rw])P.coins+=300;else{P.own[t.rw]=1;toast('🎁 고수의 흑백판 테마를 받았어요! 상점 꾸미기에서 쓸 수 있어요')}}
+  return true}
 const ttCos=()=>ITEMS.filter(it=>it.kind==='equip'&&it.slot!=='title'&&it.slot!=='name'&&it.price>0&&isOwn(it)).length;
 const ttShopItems=()=>ITEMS.filter(it=>it.kind==='equip'&&it.price>0);   // 게임 중에 쓰는 도구·패시브는 빼고: 고양이 스킨·꾸미기·음악·상점 칭호
 const ttShop=()=>ttShopItems().filter(isOwn).length;
@@ -2434,7 +2449,7 @@ const ITEMS=[
   EQ('title','칭호','title','','칭호 없음','칭호를 떼요',0,tile('#eee','<circle cx="24" cy="24" r="10" fill="none" stroke="#2a160855" stroke-width="2.4" stroke-dasharray="4 4"/>')),
   ...TT.filter(t=>t.price).map(t=>EQ('title','🪙 상점 칭호 · 코인으로 사서 바로 달아요 (업적 보상 없음)','title',t.id,t.name,`${TIER_KO[t.tier]} · ${t.desc}`,t.price,ttlTile(t.tier),{nameHTML:ttlHTML(t.name,t.tier)})),
   ...Object.entries(NAMECOL).map(([k,[nm,pr,c]])=>EQ('title','이름표 색 · 랭킹에 보이는 내 이름 색','name',k,nm,k==='base'?'기본 이름표':'랭킹에서 내 이름이 이 색 이름표에 담겨요',pr,tile(c||'#eee',`<rect x="8" y="16" width="32" height="16" rx="8" fill="${c||'#fff'}" stroke="#2a1608" stroke-width="2.4"/><path d="M15 24h18" stroke="${k==='night'?'#fff':'#2a1608'}" stroke-width="2.4" stroke-linecap="round"/>`))),
-  ...Object.entries(THEMES).map(([k,t])=>EQ('deco','보드 테마','theme',k,t.name,k==='base'?'기본 색':t.mono?'색 구별 없이 굵은 경계선만 보여요 · 고수용':'퍼즐판 색이 바뀌어요',t.price,miniBoard(t.c))),
+  ...Object.entries(THEMES).map(([k,t])=>EQ('deco','보드 테마','theme',k,t.name,k==='base'?'기본 색':t.mono?'색 구별 없이 굵은 경계선만 보여요 · 고수용 · 업적 「색을 넘어선 냥」으로도 받아요':'퍼즐판 색이 바뀌어요',t.price,miniBoard(t.c))),
   ...Object.entries(XS).map(([k,t])=>EQ('deco','✕ 모양','xs',k,t.name,k==='x'?'기본 ✕ 표시':'✕ 대신 이 모양이 그려져요',t.price,tile('#fff3a6',`<g transform="translate(9 9) scale(3)" color="#2a1608">${t.g}</g>`))),
   ...Object.entries(FXS).map(([k,t])=>EQ('deco','클리어 축하 효과','fx',k,t.name,k==='base'?'기본 축하 효과':'풀었을 때 이 효과가 터져요',t.price,t.icon)),
   EQ('deco','장난감','toy','','장난감 없음','판 옆을 비워둬요',0,tile('#eee','<circle cx="24" cy="24" r="10" fill="none" stroke="#2a160855" stroke-width="2.4" stroke-dasharray="4 4"/>')),
@@ -2878,7 +2893,7 @@ async function initRank(){
 const FISH_MAX=5,FISH_MS=10*60*1000,FISH_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3-5 9-6 13-3l4-3v12l-4-3c-4 3-10 2-13-3z" fill="#7ec8f2" stroke="#2a1608" stroke-width="1.6" stroke-linejoin="round"/><circle cx="8" cy="11" r="1.2" fill="#2a1608"/><path d="M12 9.5q1.2 2.5 0 5" fill="none" stroke="#2a1608" stroke-width="1.2" stroke-linecap="round"/></svg>';
 // 개발 단계: 생선(플레이 횟수) 무제한. 출시 때 false로 바꾸면 5마리·10분 충전으로 돌아가요.
 const FISH_UNLIMITED=true;
-if(FISH_UNLIMITED){const fr=document.getElementById('fishrule');if(fr)fr.textContent='개발 중이라 생선이 무제한이에요. 마음껏 풀어 보세요!'}
+if(FISH_UNLIMITED){const fr=document.getElementById('fishrule');if(fr)fr.textContent='🐟 개발 중이라 생선이 무제한이에요. 마음껏 풀어 보세요!'}
 function regen(){
   if(FISH_UNLIMITED){P.fish=Math.max(P.fish|0,FISH_MAX);return}
   const now=Date.now();if(P.fish==null){P.fish=FISH_MAX;P.fishAt=now}
@@ -3008,7 +3023,7 @@ function ttTrack(){
 function ttlPop(){
   if(ttlBusy||!ttlQ.length)return;ttlBusy=true;
   const t=ttlQ.shift(),el=$('ttlpop');
-  el.innerHTML=`<b>🏆 업적 달성! 새 칭호</b>${ttlHTML(t.name,t.tier,1)}<small>${t.text||''}</small><small>보상 ${rwText(t.tier)} · 칭호·업적에서 받아요</small>`;
+  el.innerHTML=`<b>🏆 업적 달성! 새 칭호</b>${ttlHTML(t.name,t.tier,1)}<small>${t.text||''}</small><small>보상 ${rwText(t.tier)}${t.rw?' · 흑백판 테마':''} · 칭호·업적에서 받아요</small>`;
   requestAnimationFrame(()=>el.classList.add('on'));
   try{sfx(t.tier==='mythic'||t.tier==='legendary'?'fanfare':'chime')}catch(e){}
   setTimeout(()=>{el.classList.remove('on');setTimeout(()=>{ttlBusy=false;ttlPop()},450)},2600);
@@ -3042,7 +3057,7 @@ function renderTtl(){
       else{right=`<span class="tst">잠김</span>`;sub=`🔒 ${t.text}`;
         if(t.prog&&t.goal){const v=+t.prog()||0,gl=+t.goal()||1;bar=`<div class="ttlbar"><i style="width:${Math.min(100,v/gl*100)}%"></i></div>`;right=`<span class="tst">${Math.min(v,gl)}/${gl}</span>`}}
       if(own&&t.text)sub=`${t.desc} · ✔ ${t.text}`;
-      const rw=isA?`<div class="trw${own&&!can?' done':''}"><span class="rl">${own&&!can?'보상 받음 ✔':'보상'}</span>${rwChips(t.tier)}</div>`:'';
+      const rw=isA?`<div class="trw${own&&!can?' done':''}"><span class="rl">${own&&!can?'보상 받음 ✔':'보상'}</span>${rwChips(t.tier)}${t.rw?'<span class="rc">🎨 흑백판 테마</span>':''}</div>`:'';
       h+=`<div class="trow${own?'':' lock'}${can?' claimable':''}${ttlSeen&&ttlSeen.has(t.id)?' new':''}"><div class="tw"><span>${ttlHTML(t.name,t.tier)}${ttlF==='got'?kt:''}</span><small>${sub}</small></div>${right}${bar}${rw}</div>`})});
   $('ttllist').innerHTML=h||'<p class="note">아직 없어요. 퍼즐을 풀어 칭호를 모아 보세요!</p>';
 }
@@ -3127,7 +3142,7 @@ $('thelp').onclick=()=>openModal('helpm');
 $('rcclose').onclick=()=>closeModal('recm');$('rkclose').onclick=()=>closeModal('rankm');
 function itemGuide(){
   const li=it=>`<li>${it.icon}<span><b>${it.name}</b><small>${it.desc}</small></span></li>`;
-  return '<h2>아이템 설명</h2><p class="note" style="margin-top:0">아이템은 메뉴의 상점에서 게임 시작 전에 살 수 있어요. 힌트·투시경은 한 판에 1번(9×9부터는 2번), 하트 물약은 2번(9×9부터는 3번)까지 쓸 수 있어요.</p>'+'<h3 class="oh">액티브 — 게임 중에 직접 눌러 써요</h3><ul class="iguide">'+ITEMS.filter(it=>it.act).map(li).join('')+'</ul>'+
+  return '<h2>아이템 설명</h2><p class="note" style="margin-top:0">아이템은 메뉴의 상점에서 게임 시작 전에 살 수 있어요. 한 판에 힌트는 2번(9×9부터 3번), 투시경은 1번(9×9부터 2번), 하트 물약은 2번(9×9부터 3번)까지 쓸 수 있어요.</p>'+'<h3 class="oh">액티브 — 게임 중에 직접 눌러 써요</h3><ul class="iguide">'+ITEMS.filter(it=>it.act).map(li).join('')+'</ul>'+
     '<h3 class="oh">뽑기 — 상점에서 사는 순간 바로 열려요</h3><ul class="iguide">'+ITEMS.filter(it=>it.gacha).map(li).join('')+'</ul>'+
     '<h3 class="oh">패시브 — 가지고 있으면 저절로 효과가 나요 (옵션에서 켜고 끌 수 있어요)</h3><ul class="iguide">'+ITEMS.filter(it=>it.pas).map(li).join('')+'</ul>'+
     '<h3 class="oh">꾸미기 아이템</h3><ul class="iguide">'+
@@ -3136,7 +3151,7 @@ function itemGuide(){
     `<li>${(ITEMS.find(it=>it.tab==='music')||{}).icon||''}`+'<span><b>음악</b><small>배경음악을 바꿔요. 사기 전에 미리 들어볼 수 있어요</small></span></li></ul>';
 }
 $('itemguide').innerHTML=itemGuide();
-$('helpcard').innerHTML=[...document.querySelectorAll('aside .howto:not(#itemguide)')].map(c=>c.innerHTML).join('')+itemGuide()+'<button class="btn main" id="tutagain" type="button" style="width:100%;margin-top:12px">🐾 튜토리얼 다시 하기</button><div class="tools" style="grid-template-columns:1fr;padding-top:14px"><button class="btn main" id="hclose">닫기</button></div>';
+{const sec=id=>document.querySelector(id).innerHTML;const H=[['규칙',sec('aside .howto:nth-of-type(1)')],['조작',sec('aside .howto:nth-of-type(2)')],['알아두기',sec('#moreguide')],['아이템',itemGuide()]];$('helpcard').innerHTML='<div class="htabs" role="tablist">'+H.map(([k],x)=>`<button class="htab${x?'':' on'}" role="tab" data-ht="${x}" type="button">${k}</button>`).join('')+'</div>'+H.map(([k,h],x)=>`<div class="hpane" data-hp="${x}"${x?' hidden':''}>${h}</div>`).join('')+'<button class="btn main" id="tutagain" type="button" style="width:100%;margin-top:12px">🐾 튜토리얼 다시 하기</button><div class="tools" style="grid-template-columns:1fr;padding-top:14px"><button class="btn main" id="hclose">닫기</button></div>';$('helpcard').addEventListener('click',e=>{const b=e.target.closest('[data-ht]');if(!b)return;sfx('tap');$('helpcard').querySelectorAll('[data-ht]').forEach(t=>t.classList.toggle('on',t===b));$('helpcard').querySelectorAll('[data-hp]').forEach(p=>p.hidden=p.dataset.hp!==b.dataset.ht);$('helpcard').scrollTop=0})}
 $('hclose').onclick=()=>closeModal('helpm');
 $('sclose').addEventListener('click',()=>{if(onTitle)renderTitle()});
 // 메뉴 창: 위쪽에 고정된 '뒤로' 버튼 (아래 닫기 버튼 대신)
