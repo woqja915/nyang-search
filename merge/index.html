@@ -88,30 +88,69 @@ button{font-family:inherit}
 }
 @media(max-height:580px) and (orientation:portrait){.tinner{gap:6px}.tcat{max-width:10vh}.tname .ko{font-size:17px}.tmenu{gap:6px}.tbtn{min-height:40px;padding:4px 10px}.tbtn.play{min-height:50px}.tbtn .ti{width:28px;height:28px}.tbtn b{font-size:16px}}
 
-/* ---------- 인게임 ---------- */
+/* ---------- 인게임 (냥서치처럼 어두운 액자 안에 판) ---------- */
 .app{position:fixed;inset:0;overflow:hidden;background:var(--bg);padding:max(10px,env(safe-area-inset-top)) 10px max(12px,env(safe-area-inset-bottom))}
 .beta .app{padding-bottom:calc(max(12px,env(safe-area-inset-bottom)) + 16px)}
-.col{height:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
-.top{display:flex;align-items:center;gap:6px}
-.sp{flex:1}
-.hud{display:grid;grid-template-columns:1fr 1fr auto auto;gap:8px}
-.hud>div{background:var(--panel);border-radius:16px;padding:4px 10px;text-align:center;box-shadow:0 4px 0 #0002}
-.hud small{display:block;font-size:12px;opacity:.7}.hud b{font:400 22px/1.1 Jua,sans-serif}
-.next{display:flex;align-items:center;gap:6px;position:relative;cursor:pointer}.next canvas{width:38px;height:38px}
-.next .bd,.ham .bd{position:absolute;top:-6px;right:-6px;min-width:20px;padding:0 5px;border-radius:999px;background:#ff9f4a;color:#fff;font:400 12px/20px Jua,sans-serif;box-shadow:0 0 0 2px #fff7ef}
+.apaws{position:absolute;inset:0;pointer-events:none;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%232a1608'%3E%3Cellipse cx='30' cy='36' rx='9' ry='7.5'/%3E%3Ccircle cx='19' cy='26' r='3.8'/%3E%3Ccircle cx='26' cy='20' r='3.8'/%3E%3Ccircle cx='34' cy='20' r='3.8'/%3E%3Ccircle cx='41' cy='26' r='3.8'/%3E%3Cellipse cx='90' cy='96' rx='9' ry='7.5'/%3E%3Ccircle cx='79' cy='86' r='3.8'/%3E%3Ccircle cx='86' cy='80' r='3.8'/%3E%3Ccircle cx='94' cy='80' r='3.8'/%3E%3Ccircle cx='101' cy='86' r='3.8'/%3E%3C/g%3E%3C/svg%3E")}
+.col{position:relative;height:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column}
+.case{--frame:#2b4a17;position:relative;flex:1;min-height:0;display:flex;flex-direction:column;background:var(--frame);border-radius:28px;padding:12px 12px 14px;box-shadow:0 18px 40px #0004,inset 0 0 0 2px #ffffff14}
+.bar{display:flex;justify-content:space-between;align-items:center;color:#f1fbe6;padding:0 2px 10px;gap:8px}
+.stat{display:flex;gap:14px;align-items:end;min-width:0}
+.stat>div>span{font-size:13px;opacity:.8;display:block;line-height:1.2}
+.stat b{font:400 22px/1 Jua,sans-serif;display:block;white-space:nowrap}
+#score{display:inline-block;transform-origin:50% 80%}
+#score.bump{animation:bump .28s var(--e-boing)}
+@keyframes bump{40%{transform:scale(1.28);color:#ffe27a}}
+.pills{display:flex;gap:6px;align-items:center;flex:none}
+.case .pill{background:#ffffff1a;color:#f1fbe6}
+.case .pill.lv{background:#b5e35a33}
+.case .icon{background:#ffffff1a;color:#f1fbe6}
+.case :is(.icon,.pill,.next,.btn):focus-visible{outline:3px solid #ffd36e;outline-offset:2px}
+.next{all:unset;position:relative;cursor:pointer;display:grid;justify-items:center}
+.next>span:first-child{font-size:13px;opacity:.8;line-height:1.2}
+.next canvas{width:30px;height:30px;margin-top:-4px}
+.next .bd{position:absolute;top:-6px;right:-18px;min-width:20px;padding:0 5px;border-radius:999px;background:#ff9f4a;color:#fff;font:400 12px/20px Jua,sans-serif;box-shadow:0 0 0 2px var(--frame)}
 .next .bd[hidden]{display:none}
-.hud>.ham{all:unset;position:relative;cursor:pointer;width:52px;box-sizing:border-box;background:var(--panel);border-radius:16px;box-shadow:0 4px 0 #0002;display:grid;place-items:center;font-size:24px}
-.hud>.ham small{font-size:11px;line-height:1}
-.hud>.ham[hidden]{display:none}
-.hud:has(>.ham[hidden]){grid-template-columns:1fr 1fr auto}
-.hud>.ham:disabled{opacity:.45;cursor:default}
-.wrap{flex:1;display:grid;place-items:center;min-height:0}
-#cv{display:block;border-radius:0 0 26px 26px;background:linear-gradient(#fff7ef 0%,#fff1dd 100%);box-shadow:0 10px 30px #0003,inset 0 0 0 4px #2a1608;touch-action:none;cursor:pointer}
-.evo{display:flex;justify-content:center;gap:2px;flex-wrap:nowrap}
-.evo canvas{width:24px;height:24px;flex:none}
-.evo span{align-self:center;font-size:11px;opacity:.5}
-@media(max-width:380px){.evo canvas{width:21px;height:21px}.evo span{font-size:9px}}
-@media(max-height:600px){.evo{display:none}}
+.pstrip{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 8px}
+.pstrip[hidden]{display:none}
+.pstrip span{padding:2px 10px;border-radius:999px;background:#ffffff1a;color:#f1fbe6;font:400 13px Jua,sans-serif}
+.wrap{position:relative;flex:1;display:grid;place-items:center;min-height:0}
+#cv{display:block;border-radius:14px;background:linear-gradient(#fff7ef 0%,#fff1dd 100%);box-shadow:inset 0 0 0 4px #1a3009,0 0 0 4px #1a3009;touch-action:none;cursor:pointer}
+#cv.shake{animation:cvShake .5s ease-in-out}
+@keyframes cvShake{15%{transform:translateX(-7px) rotate(-1deg)}35%{transform:translateX(7px) rotate(1deg)}55%{transform:translateX(-5px)}75%{transform:translateX(4px)}}
+.pz{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.pz[hidden]{display:none}
+.pz span{padding:8px 18px;border-radius:999px;background:#2a1608cc;color:#fff7ef;font:400 22px Jua,sans-serif}
+.evo{display:flex;justify-content:center;gap:2px;flex-wrap:nowrap;margin-top:8px;padding:2px 6px;border-radius:999px;background:#ffffff12}
+.evo canvas{width:22px;height:22px;flex:none}
+.evo span{align-self:center;font-size:11px;color:#f1fbe6;opacity:.5}
+@media(max-width:380px){.evo canvas{width:20px;height:20px}.evo span{font-size:9px}}
+@media(max-height:720px){.evo{display:none}}
+@media(max-height:660px){.pstrip{display:none!important}}
+/* 아이템 바 */
+.tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;padding-top:12px}
+.tools .btn{all:unset;box-sizing:border-box;position:relative;cursor:pointer;display:grid;grid-template-rows:auto auto;justify-items:center;align-content:center;row-gap:2px;min-height:58px;padding:5px 2px 4px;border-radius:14px;background:#fff7ef;color:var(--ink);font:400 clamp(13px,3.6vw,16px)/1.05 Jua,sans-serif;text-align:center;box-shadow:0 5px 0 #0f2205;transition:transform 90ms ease-out,box-shadow 90ms ease-out;white-space:nowrap}
+.tools .btn:not(:disabled):active{transform:translateY(4px);box-shadow:0 1px 0 #0f2205}
+.tools .btn.main{background:#b5e35a;color:#1f4a0c;box-shadow:0 5px 0 #6a9a2a}
+.tools .btn.main:not(:disabled):active{box-shadow:0 1px 0 #6a9a2a}
+.tools .btn:disabled{opacity:.45;cursor:default}
+.tools .tic{display:block;width:26px;height:26px;line-height:0;filter:drop-shadow(0 1.5px 0 #0000003a);transition:transform 90ms ease-out}
+.tools .tic svg{width:100%;height:100%;overflow:visible}
+.tools .btn:disabled .tic{filter:grayscale(.9)}
+.tools .btn:not(:disabled):active .tic{transform:scale(.88)}
+@media(hover:hover) and (pointer:fine){.tools .btn:not(:disabled):hover .tic{transform:translateY(-2px) rotate(-6deg)}}
+.tools .badge{position:absolute;top:-7px;right:-4px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#ff5a6e;color:#fff;font:400 13px/22px Jua,sans-serif;box-shadow:0 0 0 2px var(--frame)}
+.tools .badge.buy{background:#ffd36b;color:#5a3a00;padding:0 5px;font-size:12px}
+.tools .badge[hidden]{display:none}
+.tools .btn.pulse{animation:btnNo .35s}
+@keyframes btnNo{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@media(min-width:700px) and (min-height:700px){.tools .btn{min-height:62px;font-size:16px}.tools .tic{width:30px;height:30px}}
+@media(max-height:640px){.tools{padding-top:10px;gap:6px}.tools .btn{min-height:50px;padding:3px 2px}.tools .tic{width:22px;height:22px}.bar{padding-bottom:8px}.case{padding:10px 10px 12px}}
+@media(max-width:400px){.stat{gap:10px}.stat b{font-size:20px}.case .pill.lv{display:none}}
+.toast{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);z-index:5;max-width:90%;padding:9px 16px;border-radius:16px;background:#2a1608e6;color:#fff7ef;font:400 17px Jua,sans-serif;text-align:center;pointer-events:none;opacity:0;transition:opacity .2s}
+.toast.on{opacity:1;animation:toastIn .3s var(--e-boing)}
+@keyframes toastIn{from{transform:translate(-50%,-30%) scale(.85)}}
+@media (prefers-reduced-motion:reduce){#score.bump,#cv.shake,.toast.on,.tools .btn.pulse{animation:none}.tools .tic{transition:none;transform:none!important}}
 
 /* ---------- 창 ---------- */
 .modal{position:fixed;inset:0;display:none;place-items:center;background:#2a160866;padding:16px;z-index:10}
@@ -132,6 +171,19 @@ button{font-family:inherit}
 .mini{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:10px}
 .mini button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:8px 2px;border-radius:14px;background:#fff;color:var(--ink);font:400 14px Jua,sans-serif;box-shadow:0 3px 0 #2a160822;white-space:nowrap}
 .mini button i{display:block;font-style:normal;font-size:20px;line-height:1.2}
+.rw>.two{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0;background:none}
+.rw>.two>div{display:flex;justify-content:space-between;padding:8px 12px;border-radius:12px;background:#fff1c9}
+.newb{display:inline-block;margin:2px 0 4px;padding:3px 12px;border-radius:999px;background:linear-gradient(135deg,#ffd36b,#ff9f4a);color:#2a1608;font:400 15px Jua,sans-serif;animation:tPop .6s var(--e-boing) both}
+.newb[hidden]{display:none}
+.ecat{display:flex;align-items:center;justify-content:center;gap:8px;margin:4px 0;font:400 16px Jua,sans-serif}
+.ecat canvas{width:44px;height:44px}
+.big{animation:bigIn .5s var(--e-boing) both}
+@keyframes bigIn{from{transform:scale(.5);opacity:0}}
+.bicon{width:64px;height:64px;margin:0 auto 4px}
+.bicon svg{width:100%;height:100%}
+.bprice{font:400 20px Jua,sans-serif}
+.bhave{font-size:14px;opacity:.75}
+.btn.coin{background:#f0a500;box-shadow:0 4px 0 #a86a00}
 </style>
 </head>
 <body>
@@ -161,17 +213,33 @@ button{font-family:inherit}
 </section>
 
 <div class="app" id="app">
+<div class="apaws" aria-hidden="true"></div>
 <div class="col">
-<div class="top">
-<button class="back" id="back" type="button" aria-label="타이틀로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>타이틀</button>
-<span class="sp"></span>
+<section class="case" id="case" aria-label="고양이 키우기 판">
+<div class="bar">
+<div class="stat">
+<button class="icon" id="back" type="button" aria-label="멈추고 메뉴 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div><span>점수</span><b id="score">0</b></div>
+<div><span>최고</span><b id="best">0</b></div>
+<button class="next" id="nxb" type="button" title="다음 고양이"><span>다음</span><canvas id="nx" width="76" height="76"></canvas><span class="bd" id="swn" hidden></span></button>
+</div>
+<div class="pills">
 <span class="pill" aria-label="코인"><span class="c"></span><b id="coins" style="font-weight:400">0</b></span>
 <span class="pill lv" id="lv">Lv.1</span>
 <button class="icon snd" id="mute" type="button" aria-label="소리 켜기/끄기"></button>
 </div>
-<div class="hud"><div><small>점수</small><b id="score">0</b></div><div><small>최고 점수</small><b id="best">0</b></div><div class="next" id="nxb" title="다음 고양이"><small>다음</small><canvas id="nx" width="76" height="76"></canvas><span class="bd" id="swn" hidden></span></div><button class="ham" id="ham" type="button" hidden aria-label="콩 망치 쓰기"><span>🔨<small>망치</small></span><span class="bd" id="hmn">0</span></button></div>
-<div class="wrap" id="wrap"><canvas id="cv" aria-label="고양이 키우기 게임판"></canvas></div>
+</div>
+<div class="pstrip" id="pstrip" hidden></div>
+<div class="wrap" id="wrap"><canvas id="cv" aria-label="고양이 키우기 게임판"></canvas><div class="pz" id="pz" hidden><span>⏸ 쉬는 중</span></div><div class="toast" id="toast" role="status" aria-live="polite"></div></div>
 <div class="evo" id="evo"></div>
+<div class="tools" id="tools">
+<button class="btn" id="t-hammer" type="button" data-it="hammer"><span class="tic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M23 25L7 41" stroke="#2a1608" stroke-width="9" stroke-linecap="round"/><path d="M23 25L7 41" stroke="#e2a86e" stroke-width="4.5" stroke-linecap="round"/><rect x="15" y="11" width="26" height="15" rx="4.5" transform="rotate(45 28 18.5)" fill="#ffb3c7" stroke="#2a1608" stroke-width="2.6"/><path d="M24 9.5l6 6" stroke="#fff7ef" stroke-width="2.2" stroke-linecap="round" opacity=".8"/></svg></span><span class="tl">망치</span><span class="badge" id="b-hammer">0</span></button>
+<button class="btn" id="t-swap" type="button" data-it="swap"><span class="tic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 21a14 14 0 0 1 23-8" fill="none" stroke="#2a1608" stroke-width="9.5" stroke-linecap="round"/><path d="M10 21a14 14 0 0 1 23-8" fill="none" stroke="#bae1ff" stroke-width="4.5" stroke-linecap="round"/><path d="M39 5l1 13-12-3z" fill="#bae1ff" stroke="#2a1608" stroke-width="2.4" stroke-linejoin="round"/><path d="M38 27a14 14 0 0 1-23 8" fill="none" stroke="#2a1608" stroke-width="9.5" stroke-linecap="round"/><path d="M38 27a14 14 0 0 1-23 8" fill="none" stroke="#ffd6a8" stroke-width="4.5" stroke-linecap="round"/><path d="M9 43l-1-13 12 3z" fill="#ffd6a8" stroke="#2a1608" stroke-width="2.4" stroke-linejoin="round"/></svg></span><span class="tl">바꾸기</span><span class="badge" id="b-swap">0</span></button>
+<button class="btn" id="t-shake" type="button" data-it="shake"><span class="tic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M13 21l1-13 8 7M35 21l-1-13-8 7" fill="#ffb15e" stroke="#2a1608" stroke-width="2.4" stroke-linejoin="round"/><circle cx="24" cy="27" r="13" fill="#ffd6a8" stroke="#2a1608" stroke-width="2.6"/><path d="M17 26l3 2-3 2M31 26l-3 2 3 2" fill="none" stroke="#2a1608" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 34q3 2 6 0" fill="none" stroke="#2a1608" stroke-width="2" stroke-linecap="round"/><path d="M5 19q-3 7 0 14M43 19q3 7 0 14M1 23q-1 3 0 6M47 23q1 3 0 6" fill="none" stroke="#2a1608" stroke-width="2.6" stroke-linecap="round"/></svg></span><span class="tl">흔들기</span><span class="badge" id="b-shake">0</span></button>
+<button class="btn" id="t-sweep" type="button" data-it="sweep"><span class="tic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M38 4L25 25" stroke="#2a1608" stroke-width="8.5" stroke-linecap="round"/><path d="M38 4L25 25" stroke="#e2a86e" stroke-width="4" stroke-linecap="round"/><path d="M19 22l13 8-4 14c-8 0-19-5-22-12z" fill="#ffe56e" stroke="#2a1608" stroke-width="2.6" stroke-linejoin="round"/><path d="M19 22l13 8" stroke="#ff8a2a" stroke-width="4" stroke-linecap="round"/><path d="M13 33l7 5M18 30l6 5" stroke="#2a1608" stroke-width="2" stroke-linecap="round" opacity=".45"/><path d="M40 33l3-2M42 39h4M38 42l2 3" stroke="#2a1608" stroke-width="2.4" stroke-linecap="round"/></svg></span><span class="tl">위 정리</span><span class="badge" id="b-sweep">0</span></button>
+<button class="btn main" id="t-pause" type="button"><span class="tic" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="#fff7ef" stroke="#2a1608" stroke-width="2.6"/><rect x="16" y="14" width="6" height="20" rx="2.5" fill="#2a1608"/><rect x="26" y="14" width="6" height="20" rx="2.5" fill="#2a1608"/></svg></span><span class="tl">멈춤</span></button>
+</div>
+</section>
 </div>
 </div>
 <div class="betabar" id="beta" hidden>🧪 시험판 · 기록은 진짜 게임과 따로 저장돼요</div>
@@ -184,10 +252,33 @@ button{font-family:inherit}
 <li>화면을 좌우로 움직여 자리를 정하고, 손을 떼면 떨어져요. PC는 ← → 와 스페이스로도 돼요.</li>
 <li>아기 고양이부터 <b>뚱냥왕</b>까지 11단계로 커져요.</li>
 <li>고양이가 <b>빨간 선</b> 위로 넘친 채 3초가 지나면 끝나요.</li>
-<li>상점 물건: 🔨 콩 망치는 게임 중 망치 버튼, 🔄 바꾸기는 '다음' 칸을 눌러 써요.</li>
+<li>판 아래 아이템: 🔨 망치(작은 고양이 치우기), 🔄 바꾸기(다음 고양이), 🫨 흔들기(엉킨 고양이 풀기), 🧹 맨 위 정리(가장 위 고양이 1마리 치우기). 없으면 코인으로 사서 바로 써요.</li>
 </ul>
 <p style="font-size:14px;opacity:.8">점수만큼 코인과 경험치를 받아요. 캣타워의 다른 게임과 같은 코인이에요.</p>
 <button class="btn" id="howx" type="button">알겠어요</button>
+</div>
+</div>
+
+<div class="modal" id="buym" role="dialog" aria-modal="true" aria-labelledby="bt">
+<div class="card">
+<div class="bicon" id="bicon" aria-hidden="true"></div>
+<h2 id="bt">아이템</h2>
+<p id="bdesc" style="font-size:14px;opacity:.85"></p>
+<p class="bprice" id="bprice"></p>
+<p class="bhave" id="bhave"></p>
+<button class="btn coin" id="bok" type="button">사서 쓰기</button>
+<button class="btn sub" id="bno" type="button">그만두기</button>
+</div>
+</div>
+
+<div class="modal" id="pausem" role="dialog" aria-modal="true" aria-labelledby="pt">
+<div class="card">
+<h2 id="pt">잠깐 쉬어요</h2>
+<p id="pmsg">지금 점수 0점</p>
+<button class="btn" id="presume" type="button">계속하기</button>
+<button class="btn sub" id="pretry" type="button">처음부터</button>
+<button class="btn sub" id="ptitle" type="button">타이틀로</button>
+<p style="font-size:13px;opacity:.7;margin-top:10px">처음부터·타이틀로 가면 이번 판 점수는 받지 못해요.</p>
 </div>
 </div>
 
@@ -195,6 +286,8 @@ button{font-family:inherit}
 <div class="card">
 <h2 id="et">꽉 찼어요!</h2>
 <div class="big" id="escore">0</div>
+<span class="newb" id="enew" hidden>🏆 새 기록!</span>
+<div class="ecat"><canvas id="ecv" width="88" height="88"></canvas><span id="ecn"></span></div>
 <p id="emsg"></p>
 <div class="rw" id="erw"></div>
 <button class="btn" id="again" type="button">한 판 더</button>
@@ -275,7 +368,7 @@ try{new ResizeObserver(()=>{fit();draw()}).observe(document.querySelector('.wrap
 addEventListener('load',()=>{fit();draw()});document.fonts?.ready?.then(()=>{fit();draw()});
 
 /* ---------- 물리 ---------- */
-let kings=0,hasGuide=false,balls=[],aimX=BW/2,cur=0,nxt=0,score=0,playing=false,over=false,canDrop=true,danger=0,pops=[],uid=1,last=0,raf=0,maxT=0;
+let paused=false,combo=0,lastMg=0,kings=0,hasGuide=false,balls=[],aimX=BW/2,cur=0,nxt=0,score=0,playing=false,over=false,canDrop=true,danger=0,pops=[],uid=1,last=0,raf=0,maxT=0;
 const rnd=n=>Math.floor(Math.random()*n);
 const pick=()=>{const top=Math.min(4,Math.max(2,maxT-1));return rnd(top+1)};   // 떨어뜨리는 고양이는 1~5단계
 function drawNext(){const n=$('nx').getContext('2d');n.clearRect(0,0,76,76);drawCat(n,nxt,38,42,Math.min(26,T[nxt].r*.9+6))}
@@ -286,12 +379,12 @@ function topUI(){const P=NY.load();itemUI(P);const lv='<span class="k">키우기
   const got=(P.ach||{}).merge||{},can=CFG.ach.some(a=>!got[a.id]&&a.ok(P));$('tachdot').hidden=!can;
   $('tachs').textContent=can?'받을 칭호가 있어요!':`모은 칭호 ${CFG.ach.filter(a=>got[a.id]).length}/${CFG.ach.length}`;
   const gt=typeof P.gtitle==='string'?P.gtitle.trim():'';$('tttl').hidden=!gt;$('tttl').textContent='🏅 '+gt.slice(0,30);
-  const h=NY.inv('merge','hammer',P),w=NY.inv('merge','swap',P),gd=NY.inv('merge','guide',P);
-  $('tbag').innerHTML=(h?`<span>🔨 망치 ${h}</span>`:'')+(w?`<span>🔄 바꾸기 ${w}</span>`:'')+(gd?'<span>🎯 안내선</span>':'')}
+  const gd=NY.inv('merge','guide',P);
+  $('tbag').innerHTML=ITEMS.map(it=>{const n=NY.inv('merge',it.id,P);return n?`<span>${it.icon} ${it.short} ${n}</span>`:''}).join('')+(gd?'<span>🎯 안내선</span>':'')}
 if(NY.BETA){$('beta').hidden=false;document.body.classList.add('beta')}
 function addBall(k,x,y,vx=0,vy=0,r0){const b={id:uid++,k,r:r0||T[k].r,tr:T[k].r,hi:0,x,y,px:x-vx,py:y-vy,a:0,born:performance.now(),m:T[k].r*T[k].r,merged:false,blink:0};balls.push(b);return b}
 function drop(){
-  if(!playing||!canDrop)return;canDrop=false;
+  if(!playing||paused||!canDrop)return;canDrop=false;
   const r=T[cur].r;const x=Math.max(r+4,Math.min(BW-r-4,aimX));
   addBall(cur,x,TOP-r-6,0,0);sDrop();
   cur=nxt;nxt=pick();drawNext();
@@ -323,8 +416,12 @@ function merge(a,b){
   const vx=((a.x-a.px)+(b.x-b.px))/2,vy=((a.y-a.py)+(b.y-b.py))/2;
   if(a.k===T.length-1){score+=PTS(a.k)*10;sKing();pops.push({x,y,r:a.r*1.6,t:0,txt:'뚱냥왕 둘이 만나 하늘로! +'+PTS(a.k)*10})}
   else{const k=a.k+1;const nb=addBall(k,x,y,vx,vy,Math.max(a.r,b.r));nb.born=performance.now()-2000;nb.pop=1;score+=PTS(k);maxT=Math.max(maxT,k);sMerge(k);pops.push({x,y,r:T[k].r,t:0,txt:'+'+PTS(k)});
-    if(k===T.length-1){kings++;pops.push({x:BW/2,y:BH*.4,r:0,t:0,txt:'👑 뚱냥왕 탄생!',big:1})}}
-  $('score').textContent=score.toLocaleString();
+    if(k===T.length-1){kings++;pops.push({x:BW/2,y:BH*.4,r:0,t:0,txt:'👑 뚱냥왕 탄생!',big:1})}
+    else if(k===7||k===9)pops.push({x,y:y-T[k].r-14,r:0,t:0,txt:k===9?'통통냥이에요!':'멋져요!',big:1,col:'#ff8a2a'})}
+  // 잇달아 합치면 콤보 글자 (점수는 그대로)
+  const now=performance.now();combo=now-lastMg<900?combo+1:1;lastMg=now;
+  if(combo>=3&&combo<=12)pops.push({x,y:y-28,r:0,t:0,txt:'콤보 ×'+combo+'!',big:1,col:'#ff8a2a'});
+  setScore();
 }
 function checkDanger(dt){
   const now=performance.now();
@@ -349,29 +446,31 @@ function draw(){
     if(Math.random()<.002)b.blink=now+160;drawCat(g,b.k,b.x,b.y,r,b.a,b.blink>now)}
   for(const p of pops){p.t+=1;const al=Math.max(0,1-p.t/45);g.globalAlpha=al;
     if(p.r){g.strokeStyle='#fff';g.lineWidth=4;g.beginPath();g.arc(p.x,p.y,p.r*(1+p.t/30),0,Math.PI*2);g.stroke()}
-    g.fillStyle=p.big?'#c2185b':'#3d7d22';g.font=`${p.big?30:18}px Jua, sans-serif`;g.textAlign='center';g.fillText(p.txt,p.x,p.y-p.t*.8-(p.r?p.r*.2:0));g.globalAlpha=1}
+    g.fillStyle=p.col||(p.big?'#c2185b':'#3d7d22');if(p.big){g.strokeStyle='#fff7ef';g.lineWidth=5;g.lineJoin='round';g.font=`30px Jua, sans-serif`;g.textAlign='center';g.strokeText(p.txt,p.x,p.y-p.t*.8-(p.r?p.r*.2:0))}g.font=`${p.big?30:18}px Jua, sans-serif`;g.textAlign='center';g.fillText(p.txt,p.x,p.y-p.t*.8-(p.r?p.r*.2:0));g.globalAlpha=1}
   pops=pops.filter(p=>p.t<45);
   if(danger>0&&playing){g.fillStyle=`rgba(224,36,58,${Math.min(.18,danger/12)})`;g.fillRect(0,0,BW,TOP)}
 }
 function loop(t){
   const dt=Math.min(.1,(t-last)/1000||0);last=t;
-  if(playing){const n=Math.max(1,Math.ceil(dt/(1/60)-.01));for(let i=0;i<n&&playing;i++)step(dt/n);checkDanger(dt)}
+  if(playing&&!paused){const n=Math.max(1,Math.ceil(dt/(1/60)-.01));for(let i=0;i<n&&playing;i++)step(dt/n);checkDanger(dt)}
   draw();raf=requestAnimationFrame(loop);
 }
 /* ---------- 조작 ---------- */
 const toX=e=>{const b=cv.getBoundingClientRect();return (e.clientX-b.left)/S};
 let held=false;
-cv.addEventListener('pointerdown',e=>{if(!playing)return;e.preventDefault();held=true;aimX=toX(e);cv.setPointerCapture?.(e.pointerId)});
+cv.addEventListener('pointerdown',e=>{if(!playing||paused)return;e.preventDefault();held=true;aimX=toX(e);cv.setPointerCapture?.(e.pointerId)});
 cv.addEventListener('pointermove',e=>{if(!playing)return;if(held||e.pointerType==='mouse')aimX=toX(e)});
 cv.addEventListener('pointerup',e=>{if(!held)return;held=false;aimX=toX(e);drop()});
 cv.addEventListener('pointercancel',()=>{held=false});
-addEventListener('keydown',e=>{if(!playing)return;if(e.key==='ArrowLeft'){aimX-=14;e.preventDefault()}else if(e.key==='ArrowRight'){aimX+=14;e.preventDefault()}else if(e.key===' '||e.key==='Enter'){drop();e.preventDefault()}aimX=Math.max(0,Math.min(BW,aimX))});
+addEventListener('keydown',e=>{if(!playing)return;if(e.key==='Escape'||e.key==='p'||e.key==='P'){if(!document.querySelector('.modal.on:not(#pausem)'))paused?resume():pause();e.preventDefault();return}if(paused)return;if(e.key==='ArrowLeft'){aimX-=14;e.preventDefault()}else if(e.key==='ArrowRight'){aimX+=14;e.preventDefault()}else if(e.key===' '||e.key==='Enter'){drop();e.preventDefault()}aimX=Math.max(0,Math.min(BW,aimX))});
 
 /* ---------- 시작·끝 ---------- */
 function start(){
   $('title').hidden=true;$('howm').classList.remove('on');$('endm').classList.remove('on');fit();
-  balls=[];pops=[];score=0;danger=0;maxT=0;kings=0;hasGuide=NY.inv('merge','guide')>0;itemUI();over=false;canDrop=true;aimX=BW/2;$('score').textContent=0;
-  cur=pick();nxt=pick();drawNext();playing=true;itemUI();
+  $('pausem').classList.remove('on');$('buym').classList.remove('on');paused=false;$('pz').hidden=true;combo=0;
+  balls=[];pops=[];score=0;danger=0;maxT=0;kings=0;hasGuide=NY.inv('merge','guide')>0;over=false;canDrop=true;aimX=BW/2;$('score').textContent=0;
+  $('pstrip').hidden=!hasGuide;$('pstrip').innerHTML=hasGuide?'<span>🎯 안내선 켜짐</span>':'';
+  cur=pick();nxt=pick();drawNext();playing=true;topUI();
 }
 function finish(){
   if(over)return;over=true;playing=false;sEnd();
@@ -380,21 +479,28 @@ function finish(){
   const P=NY.update(p=>{best0=p.mergeBest|0;p.mergeBest=Math.max(best0,score);p.mergePlays=(p.mergePlays|0)+1;p.mergeTop=Math.max(p.mergeTop|0,maxT);p.mergeKings=(p.mergeKings|0)+kings;p.mergeSum=(p.mergeSum|0)+score;res=NY.reward(p,coins,xp,'merge')});
   const x=NY.xpInfo(P.xp),gx=NY.xpInfo(P.gxp.merge);
   $('escore').textContent=score.toLocaleString();
-  $('et').textContent=score>best0&&best0>0?'최고 점수 경신!':'꽉 찼어요!';
-  $('emsg').textContent=`가장 크게 키운 고양이: ${T[maxT].n}`+(score>best0?(best0?` · 이전 최고 ${best0.toLocaleString()}점을 넘었어요!`:' · 첫 기록이에요!'):` · 최고 ${best0.toLocaleString()}점`);
-  $('erw').innerHTML=`<div><span>코인</span><b>+${coins}</b></div><div><span>경험치</span><b>+${xp}</b></div>`+
+  $('et').textContent=score>best0&&best0>0?'최고 점수 경신!':'꽉 찼어요!';$('enew').hidden=!(score>best0&&score>0);
+  {const e=$('ecv').getContext('2d');e.clearRect(0,0,88,88);drawCat(e,maxT,44,50,30)}$('ecn').textContent=T[maxT].n+'까지 키웠어요';
+  $('emsg').textContent=score>best0?(best0?`이전 최고 ${best0.toLocaleString()}점을 넘었어요!`:'첫 기록이에요!'):`최고 ${best0.toLocaleString()}점`;
+  $('erw').innerHTML=`<div class="two"><div><span>🪙 코인</span><b>+${coins}</b></div><div><span>⭐ 경험치</span><b>+${xp}</b></div></div>`+
     (res.lv1>res.lv0?`<div class="up"><span>종합 레벨 업! Lv.${res.lv1}</span><b>코인 +${res.up}</b></div>`:'')+
     (res.g1>res.g0?`<div class="up g"><span>고양이 키우기 레벨 업! Lv.${res.g1}</span><b>코인 +${res.gup}</b></div>`:'')+
     `<div style="display:block"><span>종합 Lv.${x.L} · ${x.cur}/${x.need}</span><div class="xpb"><i style="width:${x.pct}%"></i></div></div>`+
     `<div style="display:block"><span>고양이 키우기 Lv.${gx.L} · ${gx.cur}/${gx.need}</span><div class="xpb g"><i style="width:${gx.pct}%"></i></div></div>`;
+  $('pausem').classList.remove('on');$('buym').classList.remove('on');paused=false;$('pz').hidden=true;
   topUI();setTimeout(()=>$('endm').classList.add('on'),700);
 }
 $('tplay').onclick=()=>{tone(660,.06);start()};
 $('again').onclick=()=>{tone(660,.06);start()};
 const home=()=>{location.href=NY.home};
 // 타이틀로: 게임을 멈추고 타이틀을 다시 보여요
-function showTitle(){playing=false;held=false;$('endm').classList.remove('on');$('howm').classList.remove('on');topUI();$('title').hidden=false;$('title').scrollTop=0}
-$('back').onclick=()=>{if(playing&&balls.length&&!confirm('지금 판을 그만두고 타이틀로 갈까요? 이번 판 점수는 받지 못해요.'))return;tone(520,.05);showTitle()};
+function showTitle(){playing=false;paused=false;held=false;$('pz').hidden=true;$('pausem').classList.remove('on');$('buym').classList.remove('on');$('endm').classList.remove('on');$('howm').classList.remove('on');topUI();$('title').hidden=false;$('title').scrollTop=0}
+// ‹ 버튼과 멈춤 버튼: 판을 멈추고 메뉴(계속하기·처음부터·타이틀로)를 보여요
+$('back').onclick=()=>{if(playing&&!over&&balls.length){pause();return}tone(520,.05);showTitle()};
+$('t-pause').onclick=()=>{if(!playing)return;paused?resume():pause()};
+$('presume').onclick=()=>resume();
+$('pretry').onclick=()=>{tone(660,.06);start()};
+$('ptitle').onclick=()=>{tone(520,.05);showTitle()};
 $('ehome').onclick=()=>{tone(520,.05);showTitle()};
 $('thome').onclick=home;
 $('thelp').onclick=()=>{tone(660,.05);$('howm').classList.add('on')};
@@ -404,30 +510,84 @@ $('howm').onclick=e=>{if(e.target===$('howm'))$('howm').classList.remove('on')};
 /* ---------- 상점 · 칭호 · 기록 ---------- */
 // 떨어질 자리: 지금 판의 고양이에 처음 닿는 높이 (안내선 물건)
 function landY(x,r){let y=BH-r;for(const b of balls){const dx=b.x-x,rr=r+b.r;if(Math.abs(dx)<rr){const yy=b.y-Math.sqrt(rr*rr-dx*dx);if(yy<y)y=yy}}return Math.max(TOP-r-6,y)}
-function itemUI(P){P=P||NY.load();const h=NY.inv('merge','hammer',P),w=NY.inv('merge','swap',P);
-  $('ham').hidden=!h;$('hmn').textContent=h;$('ham').disabled=!playing||!balls.some(b=>b.k<=2);
-  $('swn').hidden=!w;$('swn').textContent='🔄'+w;$('nxb').title=w?`눌러서 다음 고양이 바꾸기 (${w}개)`:'다음 고양이'}
-// 콩 망치: 판 위에서 가장 작은 단계의 고양이(치즈냥까지)를 모두 치워요. 점수는 없어요
-function useHammer(){
-  if(!playing)return;const small=balls.filter(b=>!b.merged&&b.k<=2);if(!small.length)return;
-  const k=Math.min(...small.map(b=>b.k));if(!NY.use('merge','hammer'))return itemUI();
-  for(const b of balls)if(b.k===k){b.merged=true;pops.push({x:b.x,y:b.y,r:b.r,t:0,txt:'콩!'})}
-  balls=balls.filter(b=>!b.merged);
-  [520,390,260].forEach((f,i)=>tone(f,.07,'square',.06,i*.04));topUI();
+/* ---------- 판 중 아이템 (냥서치처럼 아래 바) ---------- */
+const ITEMS=[
+  {id:'hammer',short:'망치',name:'콩 망치',icon:'🔨',price:50,desc:'판 위의 가장 작은 고양이(치즈냥까지)를 모두 콩 치워요.'},
+  {id:'swap',short:'바꾸기',name:'다음 고양이 바꾸기',icon:'🔄',price:20,desc:'다음에 떨어질 고양이를 다른 작은 고양이로 바꿔요.'},
+  {id:'shake',short:'흔들기',name:'판 흔들기',icon:'🫨',price:25,desc:'판을 살짝 흔들어서 엉켜 있는 고양이들을 풀어 줘요.'},
+  {id:'sweep',short:'맨 위 정리',name:'맨 위 정리',icon:'🧹',price:40,desc:'빨간 선에 가장 가까운 맨 위 고양이 1마리를 치워요.'}
+];
+const IT=Object.fromEntries(ITEMS.map(it=>[it.id,it]));
+const settled=()=>{const now=performance.now();return balls.filter(b=>!b.merged&&now-b.born>600)};
+// 지금 쓸 수 있는지
+function canUse(id){
+  if(!playing||paused||over)return false;
+  if(id==='hammer')return balls.some(b=>!b.merged&&b.k<=2);
+  if(id==='swap')return true;
+  if(id==='shake')return balls.length>=2;
+  if(id==='sweep')return settled().length>0;
+  return false;
 }
-// 다음 고양이 바꾸기: 다른 작은 단계로 바꿔요
-function useSwap(){
-  if(!playing||NY.inv('merge','swap')<=0)return;
-  const top=Math.min(4,Math.max(2,maxT-1));let k=rnd(top);if(k>=nxt)k++;
-  if(!NY.use('merge','swap'))return;nxt=k;drawNext();tone(880,.06,'triangle',.1);tone(1175,.08,'sine',.07,.05);topUI();
+function itemUI(P){P=P||NY.load();const coins=P.coins|0;
+  for(const it of ITEMS){const n=NY.inv('merge',it.id,P),bt=$('t-'+it.id),bd=$('b-'+it.id);
+    bt.disabled=!canUse(it.id);bd.classList.toggle('buy',!n);bd.textContent=n?n:'🪙'+it.price;
+    bt.setAttribute('aria-label',`${it.name} (${n?n+'개 있어요':'🪙'+it.price+' 코인'})`)}
+  $('t-pause').disabled=!playing||over;
+  const w=NY.inv('merge','swap',P);$('swn').hidden=!w;$('swn').textContent='🔄'+w;$('nxb').title=w?`눌러서 다음 고양이 바꾸기 (${w}개)`:'다음 고양이'}
+let toastT=0;
+function toast(t){const e=$('toast');e.textContent=t;e.classList.remove('on');void e.offsetWidth;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),1400)}
+function setScore(){const e=$('score');e.textContent=score.toLocaleString();e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}
+// 효과만 (개수는 따로 줄여요)
+const FX={
+  hammer(){const small=balls.filter(b=>!b.merged&&b.k<=2);if(!small.length)return false;const k=Math.min(...small.map(b=>b.k));
+    for(const b of balls)if(b.k===k){b.merged=true;pops.push({x:b.x,y:b.y,r:b.r,t:0,txt:'콩!'})}
+    balls=balls.filter(b=>!b.merged);[520,390,260].forEach((f,i)=>tone(f,.07,'square',.06,i*.04));toast(`🔨 ${T[k].n}을 모두 치웠어요`);return true},
+  swap(){const top=Math.min(4,Math.max(2,maxT-1));let k=rnd(top);if(k>=nxt)k++;nxt=k;drawNext();tone(880,.06,'triangle',.1);tone(1175,.08,'sine',.07,.05);toast('🔄 다음 고양이를 바꿨어요');return true},
+  // 흔들기: 고양이마다 작은 속도만 줘요 (한 걸음 최대 속도 MX=4 보다 훨씬 작게, 살짝 위로)
+  shake(){if(balls.length<2)return false;
+    for(const b of balls){if(b.merged)continue;const vx=(Math.random()*2-1)*1.6,vy=-(.5+Math.random()*.8);b.px=b.x-vx;b.py=b.y-vy}
+    const c=$('cv');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');
+    [200,260,200,300].forEach((f,i)=>tone(f,.07,'sawtooth',.05,i*.08));toast('🫨 흔들흔들!');return true},
+  sweep(){const s=settled();if(!s.length)return false;let t=s[0];for(const b of s)if(b.y-b.r<t.y-t.r)t=b;
+    t.merged=true;balls=balls.filter(b=>!b.merged);pops.push({x:t.x,y:t.y,r:t.r,t:0,txt:'슝!'});
+    [700,900,1200].forEach((f,i)=>tone(f,.06,'triangle',.08,i*.04));toast(`🧹 ${T[t.k].n}을 치웠어요`);return true}
+};
+// 가진 것 쓰기 (시험 훅용으로도 써요). 없으면 false
+function useOwned(id){if(!canUse(id)||NY.inv('merge',id)<=0)return false;if(!NY.use('merge',id))return false;FX[id]();topUI();return true}
+// 버튼: 있으면 바로 쓰고, 없으면 사서 쓸지 물어봐요
+let buyId=null;
+function tool(id){
+  const bt=$('t-'+id);
+  if(!canUse(id)){bt.classList.remove('pulse');void bt.offsetWidth;bt.classList.add('pulse');return}
+  if(NY.inv('merge',id)>0){useOwned(id);return}
+  const it=IT[id],coins=NY.load().coins|0;
+  if(coins<it.price){tone(220,.12,'square',.05);toast(`코인이 모자라요 (🪙${it.price} 필요, 지금 ${coins.toLocaleString()})`);return}
+  buyId=id;paused=true;
+  $('bicon').innerHTML=bt.querySelector('.tic').innerHTML;$('bt').textContent=it.name;$('bdesc').textContent=it.desc;
+  $('bprice').textContent=`🪙${it.price} 코인으로 사서 바로 쓸까요?`;$('bhave').textContent=`가진 코인 ${coins.toLocaleString()}`;
+  $('buym').classList.add('on');tone(660,.05);
 }
-$('ham').onclick=useHammer;$('nxb').onclick=useSwap;
+function closeBuy(){$('buym').classList.remove('on');buyId=null;if(!$('pausem').classList.contains('on'))paused=false;last=performance.now()}
+$('bno').onclick=closeBuy;
+$('buym').onclick=e=>{if(e.target===$('buym'))closeBuy()};
+$('bok').onclick=()=>{const id=buyId;closeBuy();if(!id||!canUse(id))return;const it=IT[id];let ok=false;
+  NY.update(p=>{if((p.coins|0)>=it.price){p.coins=(p.coins|0)-it.price;ok=true}});
+  if(!ok){toast('코인이 모자라요');topUI();return}
+  FX[id]();topUI()};
+// 멈춤
+function pause(){if(!playing||over)return;paused=true;held=false;$('pz').hidden=false;$('pmsg').textContent=`지금 점수 ${score.toLocaleString()}점`;$('pausem').classList.add('on');tone(440,.06);itemUI()}
+function resume(){$('pausem').classList.remove('on');$('pz').hidden=true;if($('buym').classList.contains('on'))return;paused=false;last=performance.now();tone(660,.05);itemUI()}
+const useHammer=()=>useOwned('hammer'),useSwap=()=>useOwned('swap');
+ITEMS.forEach(it=>$('t-'+it.id).onclick=()=>tool(it.id));
+$('nxb').onclick=()=>{if(NY.inv('merge','swap')>0)useOwned('swap')};
 setInterval(()=>{if(playing)itemUI()},500);   // 망치 쓸 수 있는지 (작은 고양이가 있는지) 표시
 const catName=k=>T[Math.max(0,Math.min(T.length-1,k|0))].n;
 const CFG={
   shop:[
     {id:'hammer',name:'콩 망치',desc:'게임 중 🔨 버튼으로 판 위의 가장 작은 고양이(치즈냥까지)를 모두 콩 치워요. 점수는 없어요',price:50,icon:'🔨',kind:'cons',max:9},
-    {id:'swap',name:'다음 고양이 바꾸기',desc:'게임 중 \'다음\' 칸을 누르면 다음 고양이가 다른 작은 고양이로 바뀌어요',price:20,icon:'🔄',kind:'cons',max:9},
+    {id:'swap',name:'다음 고양이 바꾸기',desc:'게임 중 🔄 버튼이나 \'다음\' 칸을 누르면 다음 고양이가 다른 작은 고양이로 바뀌어요',price:20,icon:'🔄',kind:'cons',max:9},
+    {id:'shake',name:'판 흔들기',desc:'게임 중 🫨 버튼으로 판을 살짝 흔들어 엉킨 고양이들을 풀어 줘요',price:25,icon:'🫨',kind:'cons',max:9},
+    {id:'sweep',name:'맨 위 정리',desc:'게임 중 🧹 버튼으로 빨간 선에 가장 가까운 맨 위 고양이 1마리를 치워요',price:40,icon:'🧹',kind:'cons',max:9},
     {id:'guide',name:'떨어질 자리 안내선',desc:'고양이가 떨어져 닿을 자리를 미리 흐릿하게 보여 줘요. 한 번 사면 계속 써요',price:250,icon:'🎯',kind:'perm'}
   ],
   ach:[
@@ -444,13 +604,13 @@ const CFG={
 };
 NY.panel.init('merge',CFG);
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{tone(660,.05);NY.panel.open(b.dataset.p,topUI)});
-document.addEventListener('visibilitychange',()=>{last=performance.now()});
+document.addEventListener('visibilitychange',()=>{last=performance.now();if(document.hidden&&playing&&!over&&!paused&&balls.length)pause()});
 /* 타이틀 고양이: 통통냥 위에 작은 고양이들 */
 function drawTitleCat(bl){const c=$('tcat'),t=c.getContext('2d');t.setTransform(2,0,0,2,0,0);t.clearRect(0,0,190,190);
   drawCat(t,9,95,124,58,0,bl===1);drawCat(t,2,142,56,25,.22,bl===2);drawCat(t,0,46,66,17,-.25)}
 drawTitleCat(0);setInterval(()=>{if($('title').hidden)return;const w=1+(Math.random()*2|0);drawTitleCat(w);setTimeout(()=>drawTitleCat(0),170)},2600);
 fit();topUI();raf=requestAnimationFrame(loop);
-window.__M={get balls(){return balls},get score(){return score},get playing(){return playing},drop:x=>{aimX=x;drop()},add:(k,x,y)=>addBall(k,x,y),get nxt(){return nxt},get hasGuide(){return hasGuide},useHammer,useSwap,get canDrop(){return canDrop},finish,T,start,showTitle};
+window.__M={get balls(){return balls},get score(){return score},get playing(){return playing},drop:x=>{aimX=x;drop()},add:(k,x,y)=>addBall(k,x,y),get nxt(){return nxt},get hasGuide(){return hasGuide},useHammer,useSwap,useOwned,tool,canUse,pause,resume,get paused(){return paused},get canDrop(){return canDrop},finish,T,start,showTitle};
 }
 </script>
 </body>
