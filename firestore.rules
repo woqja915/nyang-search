@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 랭킹: 누구나 읽고, 각자 자기 기록만 쓸 수 있어요.
+    match /scores/{uid} {
+      allow read: if true;
+      allow delete: if false;
+      allow create, update: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['nick','title','best','solved','perfect','stars','stg','stgl','tier','gold','nc','at'])
+        && request.resource.data.nick is string && request.resource.data.nick.size() <= 12
+        && request.resource.data.title is string && request.resource.data.title.size() <= 30
+        && request.resource.data.stgl is string && request.resource.data.stgl.size() <= 30
+        && request.resource.data.nc is string && request.resource.data.nc.size() <= 20
+        && request.resource.data.best is map
+        && request.resource.data.solved is int && request.resource.data.solved >= 0 && request.resource.data.solved < 1000000
+        && request.resource.data.perfect is int && request.resource.data.perfect >= 0 && request.resource.data.perfect < 1000000
+        && request.resource.data.stars is int && request.resource.data.stars >= 0 && request.resource.data.stars <= 200
+        && request.resource.data.stg is int && request.resource.data.stg >= 0 && request.resource.data.stg <= 100
+        && request.resource.data.tier is int && request.resource.data.tier >= -1 && request.resource.data.tier <= 10
+        && request.resource.data.gold is int && request.resource.data.gold >= 0 && request.resource.data.gold < 100000
+        && request.resource.data.at is int;
+    }
+    // 그 밖의 경로는 모두 막아요.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

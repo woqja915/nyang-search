@@ -2861,6 +2861,49 @@ document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if
 
 
 /* ---------- ranking (shared db) ---------- */
+
+/* ---------- Firebase 랭킹 (Claude 밖, 예: GitHub Pages에서 열었을 때) ----------
+   공개해도 되는 웹 설정값이에요. 쓰기 권한은 Firestore 보안 규칙이 막아 줘요. */
+const FB_CFG={apiKey:'AIzaSyCitxoK-FH7qMIrYMeAjjbm-xoqLETCDV0',projectId:'open-server-39879'};
+const FB_ON=!!(FB_CFG.apiKey&&FB_CFG.projectId);
+const fbEnc=v=>v===null||v===undefined?{nullValue:null}:typeof v==='string'?{stringValue:v}:typeof v==='boolean'?{booleanValue:v}
+  :typeof v==='number'?(Number.isInteger(v)?{integerValue:String(v)}:{doubleValue:v}):Array.isArray(v)?{arrayValue:{values:v.map(fbEnc)}}
+  :{mapValue:{fields:Object.fromEntries(Object.entries(v).map(([k,x])=>[k,fbEnc(x)]))}};
+const fbDec=f=>'stringValue'in f?f.stringValue:'integerValue'in f?+f.integerValue:'doubleValue'in f?f.doubleValue:'booleanValue'in f?f.booleanValue
+  :'mapValue'in f?Object.fromEntries(Object.entries(f.mapValue.fields||{}).map(([k,x])=>[k,fbDec(x)])):'arrayValue'in f?(f.arrayValue.values||[]).map(fbDec):null;
+const FBK='nyang-fb-auth';
+async function fbAuth(){
+  let a=null;try{a=JSON.parse(localStorage.getItem(FBK)||'null')}catch(e){}
+  if(a&&a.tok&&a.exp>Date.now()+60000)return a;
+  let r;
+  if(a&&a.rt){r=await fetch('https://securetoken.googleapis.com/v1/token?key='+FB_CFG.apiKey,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(a.rt)});
+    if(r.ok){const j=await r.json();a={uid:j.user_id,tok:j.id_token,rt:j.refresh_token,exp:Date.now()+(+j.expires_in)*1000}}else a=null}
+  if(!a){r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+FB_CFG.apiKey,{method:'POST',headers:{'Content-Type':'application/json'},body:'{"returnSecureToken":true}'});
+    if(!r.ok)throw new Error('auth '+r.status);const j=await r.json();a={uid:j.localId,tok:j.idToken,rt:j.refreshToken,exp:Date.now()+(+j.expiresIn)*1000}}
+  try{localStorage.setItem(FBK,JSON.stringify(a))}catch(e){}
+  return a;
+}
+function fbDB(){
+  const base=`https://firestore.googleapis.com/v1/projects/${FB_CFG.projectId}/databases/(default)/documents/`;
+  const subs=[];let timer=0;
+  const snapOf=docs=>({metadata:{fromCache:false,hasPendingWrites:false},docs:docs.map(d=>{const id=d.name.split('/').pop(),data=fbDec({mapValue:d});return{id,exists:true,data:()=>data}})});
+  async function pull(sub){
+    let all=[],pt='';
+    do{const r=await fetch(base+sub.path+'?pageSize=300'+(pt?'&pageToken='+encodeURIComponent(pt):'')+'&key='+FB_CFG.apiKey);if(!r.ok)throw new Error('read '+r.status);
+      const j=await r.json();all=all.concat(j.documents||[]);pt=j.nextPageToken||''}while(pt&&all.length<3000);
+    sub.cb(snapOf(all));
+  }
+  const refresh=()=>subs.forEach(x=>pull(x).catch(e=>x.err&&x.err(e)));
+  const loop=()=>{clearTimeout(timer);timer=setTimeout(()=>{if(!document.hidden)refresh();loop()},45000)};
+  addEventListener('visibilitychange',()=>{if(!document.hidden&&subs.length)refresh()});
+  return{
+    doc:path=>({set:async body=>{const a=await fbAuth();
+      const r=await fetch(base+path+'?key='+FB_CFG.apiKey,{method:'PATCH',headers:{'Content-Type':'application/json',Authorization:'Bearer '+a.tok},body:JSON.stringify({fields:fbEnc(body).mapValue.fields})});
+      if(!r.ok){const e=new Error('write '+r.status);e.code=r.status===400||r.status===403?'invalid_argument':'x';throw e}
+      setTimeout(refresh,400)},onSnapshot:()=>()=>{}}),
+    collection:path=>({onSnapshot:(cb,err)=>{const x={path,cb,err};subs.push(x);pull(x).catch(e=>err&&err(e));loop();return()=>{}}})
+  };
+}
 let DB=null,UA=null,UID=null,rows=[],rtab='stage',canWrite=true,writing=Promise.resolve(),synced=false,live=false;
 const okT=v=>typeof v==='number'&&v>0&&v<360000;
 function rnote(t){$('rnote').textContent=t;$('rnote').hidden=!t}
@@ -2892,7 +2935,7 @@ async function renderRank(){
     v.textContent=rtab==='solved'?`${r.solved|0}판`:rtab==='stage'?`${r.stgl||''} · ★${r.stars|0}`:rtab==='gold'?`🐟 ${r.gold|0}`:fmt(r.best[rtab]);
     li.append(no,nm,v);ol.append(li);
   });
-  if(live)rnote(list.length?(canWrite?'':'이 링크에서는 랭킹을 보기만 할 수 있어요.'):`아직 ${typeof rtab==='number'?rtab+'×'+rtab+' ':''}기록이 없어요. 첫 번째가 되어보세요!`);
+  if(live)rnote(list.length?(canWrite?'':'이 링크로 들어온 사람은 랭킹을 보기만 할 수 있어요. 내 기록은 이 기기에만 저장돼요.'):`아직 ${typeof rtab==='number'?rtab+'×'+rtab+' ':''}기록이 없어요. 첫 번째가 되어보세요!`);
 }
 function myDoc(){const best={};SIZES.forEach(s=>{if(okT(P.best[s]))best[s]=P.best[s]});
   let top=-1;STAGES.forEach(st=>{if(!st.master&&starsOf(st.i)>0)top=st.i});
@@ -2923,6 +2966,14 @@ $('nickf').addEventListener('submit',e=>{e.preventDefault();const nv=$('nick').v
 async function initRank(){
   rtab='stage';renderTabs();
   const use=window.claude?.use;
+  if(!use&&FB_ON){
+    DB=fbDB();UA=null;
+    try{UID=(await fbAuth()).uid}catch(e){UID=null}
+    if(!UID){canWrite=false;$('nickf').hidden=true}
+    const to=setTimeout(()=>rnote('랭킹을 아직 불러오지 못했어요. 인터넷 연결을 확인해 주세요.'),10000);
+    DB.collection('scores').onSnapshot(snap=>{rows=snap.docs.map(x=>({id:x.id,...x.data()}));clearTimeout(to);live=true;if(!synced&&UID)syncMine();renderRank()},
+      ()=>{clearTimeout(to);rnote('랭킹을 불러오지 못했어요.')});
+    return}
   if(!use){rnote('랭킹은 Claude 안에서 열었을 때 볼 수 있어요.');$('nickf').hidden=true;return}
   const [d,u]=await Promise.all([use('db').catch(()=>null),use('user').catch(()=>null)]);
   if(!d){rnote('랭킹은 Claude에 로그인해야 볼 수 있어요.');$('nickf').hidden=true;return}
