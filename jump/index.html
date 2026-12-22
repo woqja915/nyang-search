@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <title>고양이 대포</title>
 <meta name="theme-color" content="#7fd6c2">
 <link rel="icon" href="../icon-192.png">
@@ -12,19 +12,20 @@
 :root{--ink:#2a1608;--panel:#fff7ef;--e-boing:cubic-bezier(.34,1.56,.64,1);color-scheme:light}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
-html{height:calc(100% + env(safe-area-inset-top));background-color:#7fd6c2}   /* 아이폰 홈 화면 앱: 상태 표시줄 높이만큼 짧게 잡혀 아래가 비던 문제 */
-html{overflow:hidden;overscroll-behavior:none}  /* 아이폰: 화면이 살짝 밀려 위쪽이 흐려지던 문제 */
-body{background:radial-gradient(circle at 50% 0%,#e6f8ff,#bfe9ff 45%,#7fd6c2);color:var(--ink);font:16px/1.5 "Gowun Dodum",system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
-.app{height:100%;box-sizing:border-box;max-width:520px;margin:0 auto;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 14px max(8px,env(safe-area-inset-bottom))}
-.top{display:flex;align-items:center;gap:8px}
-.back{all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;background:#2a1608;color:#fff7ef;font:400 15px Jua,sans-serif}
-.pill{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:999px;background:#2a1608cc;color:#fff7ef;font:400 15px Jua,sans-serif}
-.pill .c{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe58a,#f0a500);box-shadow:inset 0 0 0 1.5px #a86a00}
-.lvb{padding:1px 8px;border-radius:999px;background:#2f9bb0;color:#fff;font:400 13px Jua,sans-serif;white-space:nowrap}
+body{background-color:#7fd6c2;color:var(--ink);font:16px/1.5 "Gowun Dodum",system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;word-break:keep-all}
+/* 화면 층은 모두 position:fixed (냥서치와 같은 방식: 아이폰 홈 화면 앱에서 위쪽이 흐려지지 않게) */
+.app{position:fixed;inset:0;overflow:hidden;background:radial-gradient(circle at 50% 0%,#e6f8ff,#bfe9ff 45%,#7fd6c2);padding:max(10px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom))}
+.ain{height:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:6px}
+.back{all:unset;cursor:pointer;display:inline-flex;align-items:center;height:38px;padding:0 14px;border-radius:19px;background:#2a1608;color:#fff7ef;font:400 16px Jua,sans-serif;white-space:nowrap;box-shadow:0 3px 0 #0003}
+.back:active{transform:translateY(2px);box-shadow:0 1px 0 #0003}
+.pill{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 12px 0 8px;border-radius:19px;background:#2a1608d9;color:#fff7ef;font:400 17px Jua,sans-serif;white-space:nowrap}
+.pill .c{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe58a,#f0a500);box-shadow:inset 0 0 0 2px #a86a00}
+.lvb{display:inline-flex;align-items:center;height:38px;padding:0 12px;border-radius:19px;background:#2f9bb0;color:#fff;font:400 15px Jua,sans-serif;white-space:nowrap}
 .sp{flex:1}
-.mute{all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;background:#2a1608cc;color:#fff;display:grid;place-items:center;font-size:16px}
-h1{margin:4px 0 0;text-align:center;font:400 30px/1.1 Jua,sans-serif;color:#fff;-webkit-text-stroke:1.5px #1d6e7e;paint-order:stroke fill;text-shadow:0 3px 0 #1d6e7e,0 5px 10px #0003}
-.beta{margin:4px auto 0;padding:3px 10px;border-radius:999px;background:#2a1608;color:#ffd36b;font-size:12px;width:max-content;max-width:100%}
+.mute{all:unset;cursor:pointer;width:38px;height:38px;flex:none;border-radius:19px;background:#2a1608d9;color:#fff;display:grid;place-items:center}
+.mute svg{width:20px;height:20px}
+.beta{margin:6px auto 0;padding:2px 10px;border-radius:999px;background:#2a1608;color:#ffd36b;font-size:12px;width:max-content;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hud{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.9fr) minmax(0,1fr) auto;gap:6px;margin:8px 0 6px;align-items:stretch}
 .hud>div{background:var(--panel);border-radius:14px;padding:4px 8px;text-align:center;box-shadow:0 3px 0 #0002;overflow:hidden}
 .hud small{display:block;font-size:11px;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -33,7 +34,9 @@ h1{margin:4px 0 0;text-align:center;font:400 30px/1.1 Jua,sans-serif;color:#fff;
 #cq canvas{width:18px;height:18px;flex:none}
 #cq canvas.cur{outline:2px solid #2f9bb0;border-radius:50%}
 .tools{display:flex!important;flex-direction:row;align-items:center;gap:6px;padding:0!important;background:none!important;box-shadow:none!important}
-.tools button{all:unset;cursor:pointer;width:40px;height:40px;border-radius:10px;background:#2a1608cc;color:#fff;display:grid;place-items:center;font:400 15px Jua,sans-serif}
+.tools button{all:unset;cursor:pointer;width:42px;height:42px;border-radius:12px;background:#2a1608d9;color:#fff;display:grid;place-items:center;box-shadow:0 3px 0 #0003}
+.tools button svg{width:22px;height:22px}
+.tools button:active{transform:translateY(2px);box-shadow:0 1px 0 #0003}
 .sbar{position:relative;height:10px;border-radius:999px;background:#ffffff88;margin:2px 0 14px;box-shadow:inset 0 0 0 1.5px #2a160822}
 .sbar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#2f9bb0,#7fd6c2);transition:width .3s}
 .sbar span{position:absolute;top:-4px;transform:translateX(-50%);line-height:0}
@@ -74,36 +77,120 @@ h1{margin:4px 0 0;text-align:center;font:400 30px/1.1 Jua,sans-serif;color:#fff;
 .pbar button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:7px 2px;border-radius:12px;background:#fff;color:var(--ink);font:400 14px Jua,sans-serif;box-shadow:0 2px 0 #2a160822,inset 0 0 0 1.5px #2a160822;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pbar button:active{transform:translateY(1px)}
 .askcat{display:block;margin:6px auto 2px;width:84px;height:84px}
-@media (max-height:700px){h1{display:none}.hud{margin-top:6px}#bone{max-height:52vh}.selcard .btn.sub{padding:10px}
+@media (max-height:700px){.hud{margin-top:6px}#bone{max-height:52vh}.selcard .btn.sub{padding:10px}
   #endm .card{padding:16px 16px}#endm .rw{margin:8px 0;gap:4px}#endm .rw>div{padding:5px 12px}#endm .btn{padding:10px;margin-top:7px}#endm .stars svg{height:34px}#endm .big{font-size:38px}}
-@media (prefers-reduced-motion:reduce){.card,.stars svg.on,#bone .pulse{animation:none}}
+.tlist{text-align:left;padding-left:1.1em;margin:8px 0}.tlist li{margin:5px 0}
+/* ===== 타이틀 (냥서치 타이틀을 본뜬 모양 · 하늘·민트 색) ===== */
+.title{position:fixed;inset:0;z-index:8;display:none;overflow:auto;overscroll-behavior:contain;background:radial-gradient(circle at 50% 0%,#effbff,#c4ecff 45%,#7fd6c2);color:var(--ink);touch-action:pan-y}
+.attitle .title{display:block}
+.attitle .app{visibility:hidden}
+.tpaws{position:fixed;inset:-40px;pointer-events:none;opacity:.11;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%231d6e7e'%3E%3Cellipse cx='30' cy='36' rx='9' ry='7.5'/%3E%3Ccircle cx='19' cy='26' r='3.8'/%3E%3Ccircle cx='26' cy='20' r='3.8'/%3E%3Ccircle cx='34' cy='20' r='3.8'/%3E%3Ccircle cx='41' cy='26' r='3.8'/%3E%3Cellipse cx='90' cy='96' rx='9' ry='7.5'/%3E%3Ccircle cx='79' cy='86' r='3.8'/%3E%3Ccircle cx='86' cy='80' r='3.8'/%3E%3Ccircle cx='94' cy='80' r='3.8'/%3E%3Ccircle cx='101' cy='86' r='3.8'/%3E%3C/g%3E%3C/svg%3E");animation:pawDrift 30s linear infinite}
+@keyframes pawDrift{to{transform:translate(120px,-120px)}}
+.tinner{position:relative;min-height:100%;max-width:520px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 18px max(24px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:clamp(12px,3vh,28px)}
+.ttop{display:flex;align-items:center;gap:6px}
+.tbeta{margin:-6px auto 0;padding:2px 10px;border-radius:999px;background:#2a1608;color:#ffd36b;font-size:12px;width:max-content;max-width:100%}
+.tlogo{display:grid;justify-items:center;text-align:center;margin-top:clamp(0px,2vh,30px);container-type:inline-size;width:100%}
+.tcat{width:clamp(150px,44vw,230px);max-width:26vh;aspect-ratio:6/5;height:auto;filter:drop-shadow(0 10px 0 #0002);animation:tBob 2.8s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes tBob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+.tname{margin:6px 0 0;display:grid;line-height:.95;font-weight:400;font-family:Jua,sans-serif}
+.tname .en{font-size:min(13cqi,84px,10vh);white-space:nowrap;color:#fff7ef;letter-spacing:.5px;text-shadow:0 4px 0 #1d4e58,3px 0 0 #1d4e58,-3px 0 0 #1d4e58,0 -3px 0 #1d4e58,3px 4px 0 #1d4e58,-3px 4px 0 #1d4e58,0 10px 0 #0002;transform:rotate(-2deg);animation:tPop 700ms var(--e-boing) both}
+.tname .ko{font-size:clamp(22px,6vw,30px);color:#1d4e58;margin-top:12px}
+@keyframes tPop{0%{transform:scale(.6) rotate(-8deg);opacity:0}100%{transform:scale(1) rotate(-2deg);opacity:1}}
+.tsub{margin:4px 0 0;color:#2d5d66;text-shadow:0 0 3px #d9f4ff,0 0 8px #d9f4ff}
+.tttl{display:inline-block;margin-top:6px;padding:2px 10px;border-radius:999px;background:linear-gradient(135deg,#ffd36b,#ff9f4a);color:#2a1608;font:400 13px Jua,sans-serif}
+.tttl:empty{display:none}
+.tmenu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
+.tmenu .wide{grid-column:1/-1}
+.tbtn{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;align-items:center;gap:10px;min-height:64px;padding:10px 14px;border-radius:20px;background:#fff7ef;color:var(--ink);box-shadow:0 5px 0 #1d4e5833;transition:transform 90ms ease-out,box-shadow 90ms ease-out;animation:tIn 500ms cubic-bezier(.2,.8,.3,1) both}
+.tbtn:nth-child(2){animation-delay:60ms}.tbtn:nth-child(3){animation-delay:110ms}.tbtn:nth-child(4){animation-delay:160ms}.tbtn:nth-child(5){animation-delay:210ms}.tbtn:nth-child(6){animation-delay:260ms}
+@keyframes tIn{from{opacity:0;transform:translateY(16px)}}
+.tbtn:active{transform:translateY(4px);box-shadow:0 1px 0 #1d4e5833}
+.tbtn:focus-visible{outline:3px solid #1d4e58;outline-offset:2px}
+.tbtn .ti{flex:none;width:40px;height:40px;border-radius:14px;display:grid;place-items:center;background:#2f9bb026;color:#1d6e7e}
+.tbtn .ti svg{width:24px;height:24px}
+.tbtn .tl{display:grid;line-height:1.2;text-align:left}
+.tbtn b{font:400 20px Jua,sans-serif}
+.tbtn small{font-size:12.5px;color:#4a5f63}
+.tbtn.play{grid-column:1/-1;min-height:84px;background:#1d6e7e;color:#fff7ef;box-shadow:0 6px 0 #0f434d}
+.tbtn.play:active{box-shadow:0 2px 0 #0f434d}
+.tbtn.play .ti{width:52px;height:52px;border-radius:26px;background:#7fd6c2;color:#12424b}
+.tbtn.play .ti svg{width:30px;height:30px}
+.tbtn.play b{font-size:28px}.tbtn.play small{color:#d4f3ec}
+.tbtn .dot{position:absolute;top:10px;right:12px;width:12px;height:12px;border-radius:50%;background:#e0243a;box-shadow:0 0 0 3px #fff7ef;animation:tapPulse 1.2s ease-in-out infinite}
+.tbtn .dot[hidden]{display:none}
+@keyframes tapPulse{50%{opacity:.55}}
+@media(max-width:520px){.tname .ko{margin-top:8px}.tbtn{min-height:58px;padding:8px 12px;gap:8px}.tbtn .ti{width:36px;height:36px}.tbtn b{font-size:18px}.tbtn small{font-size:12px}.tbtn.play{min-height:74px}}
+@media(min-width:700px){.tinner{max-width:640px}}
+@media(orientation:landscape) and (min-width:600px){
+  .tinner{max-width:1120px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:clamp(24px,5vw,64px);align-items:center}
+  .ttop,.tbeta{grid-column:1/-1}
+  .tlogo{grid-column:1;grid-row:3;margin-top:0}
+  .tmenu{grid-column:2;grid-row:3;margin-top:0;align-self:center}
+  .tcat{width:clamp(150px,30vh,260px);max-width:none}
+}
+@media(max-height:780px){.tinner{gap:10px}.tmenu{gap:8px}.tbtn{min-height:52px;padding:7px 12px}.tbtn.play{min-height:64px}.tname .ko{margin-top:6px;font-size:clamp(18px,3.4vh,30px)}}
+@media(max-height:700px){.tsub{display:none}}
+@media(max-height:640px){.tbtn small{display:none}.tbtn{min-height:44px}.tbtn.play{min-height:54px}.tbtn .ti{width:32px;height:32px}.tcat{max-width:20vh}.tbtn.play small{display:block}}
+@media(orientation:landscape) and (min-width:600px) and (max-height:540px){
+  .tinner{row-gap:6px;padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(10px,env(safe-area-inset-bottom))}
+  .tcat{width:clamp(60px,26vh,140px)}.tname .ko{font-size:18px;margin-top:4px}
+  .tmenu{gap:6px}.tbtn{min-height:38px;padding:4px 10px;gap:8px;border-radius:14px}.tbtn.play{min-height:48px}.tbtn .ti{width:28px;height:28px}.tbtn b{font-size:15px}.tbtn small{display:none}
+}
+@media (prefers-reduced-motion:reduce){.card,.stars svg.on,#bone .pulse,.tcat,.tpaws,.tname .en,.tbtn{animation:none}}
 </style>
 </head>
-<body>
-<div class="app">
+<body class="attitle">
+<section id="title" class="title" aria-label="고양이 대포 타이틀">
+<div class="tpaws" aria-hidden="true"></div>
+<div class="tinner">
+<div class="ttop">
+<button class="back" id="thome" type="button">‹ 캣타워</button>
+<span class="sp"></span>
+<span class="pill"><span class="c"></span><b id="tcoins">0</b></span>
+<span class="lvb" id="tlv">대포 Lv.1</span>
+<button class="mute" id="tmute" type="button" aria-label="소리 켜기/끄기"></button>
+</div>
+<div class="tbeta" id="tbeta" hidden>🧪 시험판 · 기록은 진짜 게임과 따로 저장돼요</div>
+<div class="tlogo">
+<canvas class="tcat" id="tcat" aria-hidden="true"></canvas>
+<h1 class="tname"><span class="en">CAT CANNON</span><span class="ko">고양이 대포</span></h1>
+<p class="tsub">캣타워에서 슝! 찍찍단이 훔친 생선을 되찾아요.</p>
+<span class="tttl" id="tttl"></span>
+</div>
+<nav class="tmenu" aria-label="메인 메뉴">
+<button class="tbtn play" id="tplay" type="button"><span class="ti"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="tl"><b>플레이</b><small id="tplays">레벨을 골라 시작해요</small></span></button>
+<button class="tbtn" id="trank" type="button"><span class="ti"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 14v3M8 20h8M9.5 17h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span class="tl"><b>랭킹</b><small>다른 집사들과 겨뤄요</small></span></button>
+<button class="tbtn" id="tshop" type="button"><span class="ti"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span class="tl"><b>상점</b><small>한 마리 더 · 조준선</small></span></button>
+<button class="tbtn" id="tach" type="button"><span class="ti"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 19l1-5.8L3.6 9.1l5.8-.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="tl"><b>칭호</b><small id="tachs">업적과 칭호</small></span><span class="dot" id="tachdot" hidden></span></button>
+<button class="tbtn" id="trec" type="button"><span class="ti"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><span class="tl"><b>기록</b><small>내 별과 점수</small></span></button>
+<button class="tbtn wide" id="thelp" type="button"><span class="ti"><svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="tl"><b>게임 방법</b><small>끌었다 놓아 고양이를 날려요</small></span></button>
+</nav>
+</div>
+</section>
+
+<div class="app"><div class="ain">
 <div class="top">
-<button class="back" id="back" type="button">‹ 캣타워</button>
+<button class="back" id="back" type="button" aria-label="타이틀로">‹ 타이틀</button>
 <span class="sp"></span>
 <span class="pill"><span class="c"></span><b id="coins">0</b></span>
-<span class="lvb" id="lv">냥슝 Lv.1</span>
-<button class="mute" id="mute" type="button" aria-label="소리 켜기/끄기">🔊</button>
+<span class="lvb" id="lv">대포 Lv.1</span>
+<button class="mute" id="mute" type="button" aria-label="소리 켜기/끄기"></button>
 </div>
-<h1>고양이 대포</h1>
 <div class="beta" id="beta" hidden>🧪 시험판 · 기록은 진짜 게임과 따로 저장돼요</div>
 <div class="hud">
 <div><small id="area">거실</small><b id="lname">1. 첫 점프</b></div>
 <div><small>점수</small><b id="score">0</b></div>
 <div><small>남은 냥이</small><div id="cq"></div></div>
-<div class="tools"><button id="rs" type="button" title="이 레벨 다시 하기" aria-label="다시 하기">↻</button><button id="ls" type="button" title="레벨 고르기" aria-label="레벨 고르기">☰</button></div>
+<div class="tools"><button id="rs" type="button" title="이 레벨 다시 하기" aria-label="다시 하기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.05-4.95" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M17.5 3.5v4.2h-4.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="ls" type="button" title="레벨 고르기" aria-label="레벨 고르기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
 </div>
 <div class="sbar" id="sbar"><i id="sbi"></i><span id="t1"></span><span id="t2"></span><span id="t3"></span></div>
 <div class="wrap" id="wrap"><canvas id="cv" aria-label="고양이 대포 게임판"></canvas></div>
 <p class="help" id="help"></p>
-</div>
+</div></div>
 
-<div class="modal on" id="startm" role="dialog" aria-modal="true" aria-labelledby="st">
+<div class="modal" id="howm" role="dialog" aria-modal="true" aria-labelledby="howt">
 <div class="card">
-<h2 id="st">고양이 대포</h2>
+<h2 id="howt">게임 방법</h2>
 <p>찍찍단이 부엌에서 생선을 몽땅 훔쳐 상자 탑에 숨었어요! 캣타워 발판에서 고양이를 뛰어오르게 해 탑을 무너뜨리고 생선을 되찾아요.</p>
 <ul class="how">
 <li>화면을 누른 채 <b>뒤로 끌었다가 놓으면</b> 고양이가 반대쪽으로 슝 뛰어올라요.</li>
@@ -112,9 +199,7 @@ h1{margin:4px 0 0;text-align:center;font:400 30px/1.1 Jua,sans-serif;color:#fff;
 <li>남은 고양이 1마리마다 <b>2,000점</b>! 점수만큼 <b>생선 별</b>을 받아요.</li>
 </ul>
 <p style="font-size:14px;opacity:.8">레벨을 깨면 코인과 경험치를 받아요. 캣타워의 다른 게임과 같은 코인이에요.</p>
-<button class="btn" id="go" type="button">시작하기</button>
-<button class="btn sub" id="shome" type="button">캣타워로 돌아가기</button>
-<div class="pbar"><button type="button" data-p="rank">🏆 랭킹</button><button type="button" data-p="shop">🛒 상점</button><button type="button" data-p="ach">🏅 칭호</button><button type="button" data-p="rec">📊 기록</button></div>
+<button class="btn" id="howok" type="button">알겠어요</button>
 </div>
 </div>
 
@@ -123,9 +208,7 @@ h1{margin:4px 0 0;text-align:center;font:400 30px/1.1 Jua,sans-serif;color:#fff;
 <h2 id="selt" style="margin-bottom:0">레벨 고르기</h2>
 <p class="tot" id="tot">생선 별 0 / 24</p>
 <svg id="bone" viewBox="0 0 320 600" aria-label="생선뼈 길 레벨 지도"></svg>
-<button class="btn sub" id="selhow" type="button" style="margin-top:6px">규칙 보기</button>
-<button class="btn sub" id="selhome" type="button" style="margin-top:4px">캣타워로 돌아가기</button>
-<div class="pbar"><button type="button" data-p="rank">🏆 랭킹</button><button type="button" data-p="shop">🛒 상점</button><button type="button" data-p="ach">🏅 칭호</button><button type="button" data-p="rec">📊 기록</button></div>
+<div class="btn2"><button class="btn sub" id="selhow" type="button">게임 방법</button><button class="btn sub" id="seltitle" type="button">타이틀로</button></div>
 </div>
 </div>
 
@@ -138,7 +221,7 @@ h1{margin:4px 0 0;text-align:center;font:400 30px/1.1 Jua,sans-serif;color:#fff;
 <div class="rw" id="erw"></div>
 <button class="btn" id="enext" type="button">다음 레벨</button>
 <div class="btn2"><button class="btn sub" id="eagain" type="button">다시 하기</button><button class="btn sub" id="esel" type="button">레벨 고르기</button></div>
-<button class="btn sub" id="ehome" type="button">캣타워로 돌아가기</button>
+<button class="btn sub" id="ehome" type="button">타이틀로</button>
 <div class="pbar two"><button type="button" data-p="rank">🏆 랭킹</button><button type="button" data-p="ach">🏅 칭호</button></div>
 </div>
 </div>
@@ -376,6 +459,7 @@ const SOLUTIONS=[null,
  [{a:-45,p:.85,ab:.45}]
 ];
 const PLAT={x:110,y:738};
+const TOPX=520;   // 위로 더 보여 줄 수 있는 최대 높이
 
 /* =====================================================================
    3. 소리 (WebAudio로 직접 만든 짧은 음)
@@ -393,8 +477,11 @@ const sSqueak=()=>{sweep(1500,2300,.06,'square',.045);sweep(1700,2500,.06,'squar
 const sPang=()=>sweep(400,900,.1,'square',.06);
 const sWin=()=>[523,659,784,1047].forEach((f,i)=>tone(f,.2,'triangle',.12,i*.09));
 const sLose=()=>[392,330,262].forEach((f,i)=>tone(f,.25,'triangle',.12,i*.15));
-$('mute').textContent=muted?'🔇':'🔊';
-$('mute').onclick=()=>{muted=!muted;localStorage.setItem('nyang-mute',muted?'1':'0');$('mute').textContent=muted?'🔇':'🔊';if(!muted)sNyang()};
+const SND_ON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  SND_OFF='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const muteUI=()=>{for(const id of ['mute','tmute']){$(id).innerHTML=muted?SND_OFF:SND_ON;$(id).setAttribute('aria-pressed',muted?'true':'false')}};
+muteUI();
+$('mute').onclick=$('tmute').onclick=()=>{muted=!muted;localStorage.setItem('nyang-mute',muted?'1':'0');muteUI();if(!muted)sNyang()};
 
 /* =====================================================================
    4. 그림
@@ -520,9 +607,11 @@ function drawBody(g,b){
 function drawRoom(g,area,t){
   if(area===0){
     // 거실: 줄무늬 벽지 + 창문
-    g.fillStyle='#fff1dc';g.fillRect(0,0,WORLD_W,FLOOR);
-    g.fillStyle='#ffe4c2';for(let x=0;x<WORLD_W;x+=48)g.fillRect(x,0,22,FLOOR);
-    g.fillStyle='#ffd7a8';for(let x=11;x<WORLD_W;x+=48)for(let y=40;y<FLOOR;y+=96){g.beginPath();g.arc(x,y,3,0,7);g.fill()}
+    g.fillStyle='#fff1dc';g.fillRect(0,-TOPX,WORLD_W,FLOOR+TOPX);
+    g.fillStyle='#ffe4c2';for(let x=0;x<WORLD_W;x+=48)g.fillRect(x,-TOPX,22,FLOOR+TOPX);
+    g.fillStyle='#ffd7a8';for(let x=11;x<WORLD_W;x+=48)for(let y=40-96*6;y<FLOOR;y+=96){g.beginPath();g.arc(x,y,3,0,7);g.fill()}
+    // 천장 몰딩 (위를 더 보여 줄 때만 보여요)
+    g.fillStyle='#f3d3a6';g.fillRect(0,-TOPX,WORLD_W,18);g.fillStyle='#e8c08c';g.fillRect(0,-TOPX+18,WORLD_W,5);
     // 창문
     g.save();rr(g,400,110,240,200,12);g.fillStyle='#cdeefe';g.fill();g.lineWidth=8;g.strokeStyle='#fffaf2';g.stroke();g.lineWidth=3;g.strokeStyle=INK;g.stroke();
     g.beginPath();g.moveTo(520,114);g.lineTo(520,306);g.moveTo(404,210);g.lineTo(636,210);g.lineWidth=6;g.strokeStyle='#fffaf2';g.stroke();
@@ -536,7 +625,7 @@ function drawRoom(g,area,t){
     g.fillStyle='#eef7f7';g.fillRect(0,0,WORLD_W,FLOOR);
     g.strokeStyle='#cfe3e6';g.lineWidth=2;g.beginPath();
     for(let x=0;x<=WORLD_W;x+=40){g.moveTo(x,380);g.lineTo(x,FLOOR)}for(let y=380;y<=FLOOR;y+=40){g.moveTo(0,y);g.lineTo(WORLD_W,y)}g.stroke();
-    g.fillStyle='#fde9c9';g.fillRect(0,0,WORLD_W,380);g.fillStyle='#f6d9a9';g.fillRect(0,372,WORLD_W,8);
+    g.fillStyle='#fde9c9';g.fillRect(0,-TOPX,WORLD_W,380+TOPX);g.fillStyle='#f6d9a9';g.fillRect(0,372,WORLD_W,8);
     // 냉장고
     g.fillStyle='#d7e2ea';rr(g,190,300,140,600,16);g.fill();g.lineWidth=3;g.strokeStyle='#b6c5d1';g.stroke();
     g.beginPath();g.moveTo(190,520);g.lineTo(330,520);g.stroke();g.fillStyle='#b6c5d1';rr(g,306,380,8,80,4);g.fill();rr(g,306,560,8,90,4);g.fill();
@@ -571,10 +660,13 @@ function drawTower(g){
    ===================================================================== */
 const cv=$('cv'),g=cv.getContext('2d');
 let S=.5,dpr=1;
+let OY=0;   // 판 자리가 세로로 길면 방 위쪽(천장 쪽)을 더 보여 줘서 위아래 빈 곳 없이 채워요 (게임 세계는 그대로)
 function fit(){
   const wr=$('wrap').getBoundingClientRect();
   const w=Math.max(120,Math.min(wr.width,wr.height*WORLD_W/WORLD_H));S=w/WORLD_W;dpr=Math.min(2.5,devicePixelRatio||1);
-  cv.style.width=w+'px';cv.style.height=(w*WORLD_H/WORLD_W)+'px';cv.width=Math.round(w*dpr);cv.height=Math.round(w*WORLD_H/WORLD_W*dpr);
+  OY=Math.max(0,Math.min(TOPX,Math.floor(wr.height/S-WORLD_H)));
+  const h=(WORLD_H+OY)*S;
+  cv.style.width=w+'px';cv.style.height=h+'px';cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
 }
 addEventListener('resize',fit);
 // 폰 주소창이 줄거나 글꼴이 늦게 들어와 판 자리 크기가 바뀌어도 다시 맞춰요
@@ -589,8 +681,11 @@ let extraUsed=0,lastType='cheese',longAim=false;
 let mice=[],fx=[],debris=[],runners=[],pops=[],shake=0,simT=0,manual=false,aim=null,catPoof=null;
 function loadP(){const P=NY.load();const j=P.jump&&P.jump.v===1?P.jump:{v:1,stars:[],best:[],plays:0};if(!Array.isArray(j.stars))j.stars=[];if(!Array.isArray(j.best))j.best=[];for(let i=0;i<8;i++){j.stars[i]=j.stars[i]|0;j.best[i]=j.best[i]|0}j.plays=j.plays|0;return {P,J:j}}
 const unlocked=(J,i)=>i===0||J.stars[i-1]>=1;
-function topUI(){const {P,J}=loadP();longAim=NY.inv('jump','aim',P)>0;$('coins').textContent=P.coins|0;$('lv').textContent='대포 Lv.'+NY.lvOf((P.gxp||{}).jump|0);$('lv').title='종합 Lv.'+NY.lvOf(P.xp);return J}
-if(NY.BETA)$('beta').hidden=false;
+function topUI(){const {P,J}=loadP();longAim=NY.inv('jump','aim',P)>0;
+  const lvT='대포 Lv.'+NY.lvOf((P.gxp||{}).jump|0);
+  for(const [c,l] of [['coins','lv'],['tcoins','tlv']]){$(c).textContent=(P.coins|0).toLocaleString();$(l).textContent=lvT;$(l).title='종합 Lv.'+NY.lvOf(P.xp)}
+  return J}
+if(NY.BETA){$('beta').hidden=false;$('tbeta').hidden=false}
 
 function startLevel(n){
   lv=n;const L=LEVELS[n];bodies=[];cmap=new Map();uid=1;fx=[];debris=[];runners=[];pops=[];mice=[];
@@ -608,7 +703,7 @@ function startLevel(n){
   queue=L.cats.slice();extraUsed=0;cat=null;shotT=0;shots=0;score=0;endT=-1;ended=false;lastResult=null;aim=null;abUsed=false;armed=false;catPoof=null;simT=0;
   nextCat();
   $('lname').textContent=(n+1)+'. '+L.n;$('area').textContent=AREA(n)+' · 레벨 '+(n+1);
-  ['startm','selm','endm','askm'].forEach(id=>$(id).classList.remove('on'));
+  hideTitle();['howm','selm','endm','askm'].forEach(id=>$(id).classList.remove('on'));
   hud();fit();
 }
 function nextCat(){curType=queue.shift()||null;state=curType?'aim':state;abUsed=false;armed=false;shotT=0;help()}
@@ -748,7 +843,7 @@ let lastResult=null;
 /* =====================================================================
    7. 조작 (누르고 뒤로 끌기 → 놓기)
    ===================================================================== */
-const toWorld=e=>{const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)/S,y:(e.clientY-r.top)/S}};
+const toWorld=e=>{const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)/S,y:(e.clientY-r.top)/S-OY}};
 const area=$('wrap');
 area.addEventListener('pointerdown',e=>{
   if(state==='fly'){e.preventDefault();ability();return}
@@ -785,7 +880,7 @@ function updFx(dt){
   shake=Math.max(0,shake-dt*30);
 }
 function draw(t){
-  g.setTransform(S*dpr,0,0,S*dpr,0,0);
+  g.setTransform(S*dpr,0,0,S*dpr,0,OY*S*dpr);
   if(shake>0)g.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
   drawRoom(g,lv<4?0:1,t);drawTower(g);
   // 줄 선 고양이들 (다음 차례가 앞)
@@ -849,7 +944,7 @@ function showSelect(){
     s+=`</g>`}
   $('bone').innerHTML=s;
   $('bone').querySelectorAll('.nd').forEach(n=>{const go=()=>{const i=+n.dataset.i;if(!unlocked(loadP().J,i)){tone(200,.08,'square',.05);return}tone(660,.06);startLevel(i)};n.onclick=go;n.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')go()}});
-  ['startm','endm'].forEach(id=>$(id).classList.remove('on'));$('selm').classList.add('on');
+  hideTitle();['howm','endm'].forEach(id=>$(id).classList.remove('on'));$('selm').classList.add('on');
 }
 
 /* =====================================================================
@@ -859,10 +954,13 @@ function showSelect(){
 const settle=()=>{if(!ended&&state==='ask'){$('askm').classList.remove('on');state='lose'}if(!ended&&(state==='win'||state==='lose')){finish();$('endm').classList.remove('on')}};
 const home=()=>{settle();location.href=NY.home};
 const inPlay=()=>['fly','settle'].includes(state)||(state==='aim'&&shots>0);
-$('back').onclick=()=>{if(inPlay()&&!confirm('지금 레벨을 그만두고 나갈까요? 이번 판 보상은 받지 못해요.'))return;home()};
-$('go').onclick=()=>{tone(660,.06);showSelect()};
-$('shome').onclick=$('selhome').onclick=$('ehome').onclick=home;
-$('selhow').onclick=()=>{$('selm').classList.remove('on');$('startm').classList.add('on')};
+$('back').onclick=()=>{if(inPlay()&&!confirm('지금 레벨을 그만두고 타이틀로 갈까요? 이번 판 보상은 받지 못해요.'))return;showTitle()};
+$('thome').onclick=home;
+$('tplay').onclick=()=>{tone(660,.06);showSelect()};
+$('seltitle').onclick=$('ehome').onclick=()=>showTitle();
+$('selhow').onclick=$('thelp').onclick=()=>{tone(660,.06);$('howm').classList.add('on')};
+$('howok').onclick=()=>$('howm').classList.remove('on');
+$('howm').onclick=e=>{if(e.target===$('howm'))$('howm').classList.remove('on')};
 $('rs').onclick=()=>{if(state==='menu')return;settle();startLevel(lv)};
 $('ls').onclick=()=>{if(inPlay()&&!confirm('레벨 고르기로 갈까요? 지금 판은 기록되지 않아요.'))return;settle();showSelect()};
 $('eagain').onclick=()=>{tone(660,.06);startLevel(lv)};
@@ -871,6 +969,7 @@ $('esel').onclick=()=>showSelect();
 $('askyes').onclick=()=>answerExtra(true);$('askno').onclick=()=>answerExtra(false);
 
 /* 상점 · 칭호 · 기록 · 랭킹 (common.js의 NY.panel) */
+let ACH=[];
 const jget=P=>{const j=P.jump&&P.jump.v===1?P.jump:{};const st=Array.isArray(j.stars)?j.stars:[],be=Array.isArray(j.best)?j.best:[];
   return{clear:st.filter(x=>(x|0)>0).length,stars:st.reduce((a,b)=>a+(b|0),0),best:be.reduce((a,b)=>a+(b|0),0),plays:j.plays|0,wins:j.wins|0,solo:j.solo|0,extra:j.extra|0}};
 NY.panel.init('jump',{
@@ -878,7 +977,7 @@ NY.panel.init('jump',{
     {id:'extra',name:'한 마리 더',icon:'🐾',kind:'cons',price:60,max:9,desc:'고양이를 다 날렸는데 쥐가 남으면 1마리 더 쓸지 물어봐요 (남은 냥이 보너스 없음)'},
     {id:'aim',name:'긴 조준선',icon:'🎯',kind:'perm',price:300,desc:'조준할 때 날아갈 길 점선이 2.5배 길게 보여요'}
   ],
-  ach:[
+  ach:ACH=[
     {id:'first',title:'대포 입문',desc:'레벨 하나를 처음 깨요',coins:20,ok:P=>jget(P).clear>=1},
     {id:'lv4',title:'거실 정복자',desc:'레벨 4개를 깨요',coins:40,ok:P=>jget(P).clear>=4},
     {id:'all',title:'생선 탈환',desc:'8레벨을 모두 깨요',coins:100,ok:P=>jget(P).clear>=8},
@@ -890,13 +989,44 @@ NY.panel.init('jump',{
   ],
   rec:P=>{const r=jget(P);return[['깬 레벨',r.clear+' / 8'],['생선 별',r.stars+' / 24'],['최고 점수 합계',r.best.toLocaleString()+'점'],['한 판 수',r.plays.toLocaleString()+'판'],['깬 판 수',r.wins.toLocaleString()+'판'],['한 마리로 깬 판',r.solo.toLocaleString()+'판'],['한 마리 더 쓴 횟수',r.extra.toLocaleString()+'번']]}
 });
-const panelClosed=()=>{topUI();if($('selm').classList.contains('on'))showSelect()};
-document.querySelectorAll('.pbar [data-p]').forEach(b=>b.onclick=()=>{tone(660,.06);NY.panel.open(b.dataset.p,panelClosed)});
+const panelClosed=()=>{topUI();titleUI();if($('selm').classList.contains('on'))showSelect()};
+const openPanel=k=>{tone(660,.06);NY.panel.open(k,panelClosed)};
+document.querySelectorAll('.pbar [data-p]').forEach(b=>b.onclick=()=>openPanel(b.dataset.p));
+$('trank').onclick=()=>openPanel('rank');$('tshop').onclick=()=>openPanel('shop');$('tach').onclick=()=>openPanel('ach');$('trec').onclick=()=>openPanel('rec');
 
-topUI();fit();startLevelPreview();requestAnimationFrame(loop);
-function startLevelPreview(){ // 시작 창 뒤에 보일 첫 레벨 그림
-  const J=loadP().J;let i=0;for(let k=0;k<8;k++)if(unlocked(J,k))i=k;startLevel(i);state='menu';$('startm').classList.add('on');hud();help();
+/* =====================================================================
+   10-1. 타이틀 화면
+   ===================================================================== */
+function titleUI(){
+  const {P,J}=loadP();
+  const tot=J.stars.reduce((a,b)=>a+b,0),cl=J.stars.filter(x=>x>0).length;
+  $('tplays').textContent=cl?`생선 별 ${tot} / 24 · ${cl}/8 레벨 깸`:'레벨을 골라 시작해요';
+  const got=(P.ach||{}).jump||{},can=ACH.some(a=>!got[a.id]&&a.ok(P));
+  $('tachdot').hidden=!can;$('tachs').textContent=can?'받을 보상이 있어요!':`업적 ${ACH.filter(a=>got[a.id]).length} / ${ACH.length}`;
+  $('tttl').textContent=typeof P.gtitle==='string'&&P.gtitle.trim()?'🏅 '+P.gtitle.trim().slice(0,30):'';
 }
+function drawTitleCat(){
+  const c=$('tcat'),r=c.getBoundingClientRect(),d=Math.min(3,devicePixelRatio||1),W=240,H=200;
+  c.width=Math.round(Math.max(120,r.width||200)*d);c.height=Math.round(c.width*H/W);
+  const t=c.getContext('2d');t.setTransform(c.width/W,0,0,c.width/W,0,0);t.clearRect(0,0,W,H);
+  // 날아온 길(점선) + 생선 + 고양이
+  t.fillStyle='#1d6e7e';for(let i=0;i<7;i++){const k=i/7,x=18+k*92,y=172-Math.sin(k*Math.PI*.62)*88;t.globalAlpha=.25+k*.6;t.beginPath();t.arc(x,y,3+k*2.5,0,7);t.fill()}
+  t.globalAlpha=1;drawFish(t,200,58,1.5,-.35);drawFish(t,214,118,1.1,.3);
+  drawCat(t,'cheese',132,104,58,-.18,{fly:true});
+}
+function showTitle(){
+  settle();['howm','selm','endm','askm'].forEach(id=>$(id).classList.remove('on'));
+  if(['aim','fly','settle','ask'].includes(state)){startLevel(lv);}   // 하던 판은 접고 미리보기로 둬요
+  state='menu';aim=null;topUI();titleUI();hud();help();
+  document.body.classList.add('attitle');drawTitleCat();
+}
+function hideTitle(){if(document.body.classList.contains('attitle')){document.body.classList.remove('attitle');requestAnimationFrame(fit)}}
+addEventListener('resize',()=>{if(document.body.classList.contains('attitle'))drawTitleCat()});
+
+topUI();
+{const J=loadP().J;let i=0;for(let k=0;k<8;k++)if(unlocked(J,k))i=k;startLevel(i)}   // 타이틀 뒤(레벨 고르기 창 뒤)에 보일 레벨
+showTitle();fit();requestAnimationFrame(loop);
+document.fonts?.ready?.then(()=>{if(document.body.classList.contains('attitle'))drawTitleCat()});
 
 /* =====================================================================
    11. 시험 훅
@@ -911,7 +1041,7 @@ window.__J={
   get mice(){return mice.map(m=>({x:+m.x.toFixed(1),y:+m.y.toFixed(1),gone:!!m.gone}))},
   get score(){return score},get state(){return state},get level(){return lv+1},get cur(){return curType},get queue(){return queue.slice()},
   get fps(){return fps},get result(){return lastResult},get levels(){return LEVELS},
-  solutions:SOLUTIONS,showSelect,
+  solutions:SOLUTIONS,showSelect,showTitle,get atTitle(){return document.body.classList.contains('attitle')},
   answerExtra,get longAim(){return longAim},get extraUsed(){return extraUsed},
   _wakeAll(){bodies.forEach(wake)},
   _stress(){ // 성능 시험: 움직이는 물체를 40개까지 채워요
@@ -920,6 +1050,5 @@ window.__J={
 };
 }
 </script>
-<script>addEventListener('scroll',()=>{if(scrollY)scrollTo(0,0)},{passive:true});</script>
 </body>
 </html>

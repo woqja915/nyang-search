@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>고양이 방</title>
 <meta name="theme-color" content="#e8b27a">
 <link rel="icon" href="../icon-192.png">
@@ -11,30 +11,32 @@
 <style>
 :root{--ink:#2a1608;--panel:#fff7ef;--wood:#c98b5a;--e-boing:cubic-bezier(.34,1.56,.64,1);color-scheme:light}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;min-height:100%}
-html{height:calc(100% + env(safe-area-inset-top));background-color:#e0a872}   /* 아이폰 홈 화면 앱 */
-html{overflow:hidden;overscroll-behavior:none}body{overflow-y:auto;overscroll-behavior:none}  /* 아이폰: 화면이 살짝 밀려 위쪽이 흐려지던 문제 */
-body{height:100%}
-body{background:#f3d3a8 radial-gradient(circle at 50% 0%,#fff1dc,#f3d3a8 55%,#e0a872);color:var(--ink);font:16px/1.5 "Gowun Dodum",system-ui,sans-serif;touch-action:manipulation;user-select:none;-webkit-user-select:none}
-.app{max-width:520px;margin:0 auto;display:flex;flex-direction:column;min-height:100%;box-sizing:border-box;justify-content:center;padding:max(10px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom))}
-.top{display:flex;align-items:center;gap:8px}
-.back{all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;background:#2a1608;color:#fff7ef;font:400 15px Jua,sans-serif}
-.pill{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:999px;background:#2a1608cc;color:#fff7ef;font:400 15px Jua,sans-serif}
+html,body{margin:0;height:100%}
+body{background-color:#e0a872;color:var(--ink);font:16px/1.5 "Gowun Dodum",system-ui,sans-serif;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+/* 인게임(방) 화면: 고정 층. 작은 화면에서는 이 안쪽만 스크롤돼요 */
+.app{position:fixed;inset:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;container-type:size;background:#f3d3a8 radial-gradient(circle at 50% 0%,#fff1dc,#f3d3a8 55%,#e0a872);padding:max(10px,env(safe-area-inset-top)) 14px max(12px,env(safe-area-inset-bottom))}
+.attitle .app{visibility:hidden}
+.ain{width:100%;max-width:min(760px,max(520px,calc((100cqh - 352px)*4/3)));margin:0 auto;min-height:100%;display:flex;flex-direction:column;justify-content:center}
+.top{display:flex;align-items:center;gap:6px}
+.back{all:unset;cursor:pointer;box-sizing:border-box;height:34px;padding:0 14px;display:inline-flex;align-items:center;border-radius:999px;background:#2a1608;color:#fff7ef;font:400 15px Jua,sans-serif}
+.pill{display:inline-flex;align-items:center;gap:5px;height:34px;box-sizing:border-box;padding:0 12px;border-radius:999px;background:#2a1608cc;color:#fff7ef;font:400 15px Jua,sans-serif}
 .pill .c,.cn{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe58a,#f0a500);box-shadow:inset 0 0 0 1.5px #a86a00;display:inline-block;flex:none}
 .cn{width:14px;height:14px;vertical-align:-2px}
-.lvb{padding:1px 8px;border-radius:999px;background:linear-gradient(135deg,#c98b5a,#e8862a);color:#fff;font:400 13px Jua,sans-serif;white-space:nowrap}
+.lvb{display:inline-flex;align-items:center;height:34px;box-sizing:border-box;padding:0 12px;border-radius:999px;background:linear-gradient(135deg,#c98b5a,#e8862a);color:#fff;font:400 13px Jua,sans-serif;white-space:nowrap}
 .sp{flex:1}
 .mute{all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;background:#2a1608cc;color:#fff;display:grid;place-items:center;font-size:16px}
-.beta{margin:6px auto 0;padding:3px 10px;border-radius:999px;background:#2a1608;color:#ffd36b;font-size:12px;width:max-content;max-width:100%}
-.head{display:flex;align-items:center;gap:6px;margin:8px 0 8px;flex-wrap:wrap}
-h1{margin:0;font:400 26px/1.1 Jua,sans-serif;color:#8a4a1c;text-shadow:0 2px 0 #fff7ef,0 4px 8px #8a4a1c33;white-space:nowrap}
-.tools{display:flex;align-items:center;gap:6px;margin-left:auto}
+.beta{margin:0 auto;padding:3px 10px;border-radius:999px;background:#2a1608;color:#ffd36b;font-size:12px;width:max-content;max-width:100%}
+.betai{display:inline-flex;align-items:center;height:34px;padding:0 9px;border-radius:999px;background:#2a1608;color:#ffd36b;font:400 13px Jua,sans-serif;white-space:nowrap}
+.head{display:flex;align-items:center;gap:6px;margin:8px 0}
+.tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;width:100%}
+.tools .sp{flex:1}
 .chip{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;background:#fff7ef;box-shadow:0 3px 0 #8a4a1c33;font:400 14px Jua,sans-serif;white-space:nowrap}
 button.chip{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;background:#2a1608;color:#fff7ef;box-shadow:0 3px 0 #0003;font:400 14px Jua,sans-serif;white-space:nowrap}
 button.chip.done{background:#2a160855;color:#fff7ef}
 button.chip:focus-visible,.back:focus-visible,.mute:focus-visible{outline:3px solid #fff;outline-offset:2px}
-@media(max-width:400px){.chip .lbl{display:none}h1{font-size:23px}}
-.stage{position:relative;width:100%;aspect-ratio:4/3;border-radius:20px;overflow:hidden;box-shadow:0 8px 0 #8a4a1c44,0 14px 28px #0003;border:3px solid #2a1608;background:#fff1dc;touch-action:manipulation}
+@media(max-width:340px){.chip .lbl{display:none}}
+@media(max-width:400px){.betai .lbl{display:none}}
+.stage{position:relative;width:100%;flex:none;aspect-ratio:4/3;border-radius:20px;overflow:hidden;box-shadow:0 8px 0 #8a4a1c44,0 14px 28px #0003;border:3px solid #2a1608;background:#fff1dc;touch-action:manipulation}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .deco{all:unset;cursor:pointer;position:absolute;left:8px;top:8px;padding:4px 12px;border-radius:999px;background:#fff7efee;border:2px solid #2a1608;font:400 14px Jua,sans-serif;z-index:2}
 .deco.on{background:#2a1608;color:#ffd36b}
@@ -95,27 +97,91 @@ button.chip:focus-visible,.back:focus-visible,.mute:focus-visible{outline:3px so
 .gc small{display:block;font-size:11.5px;line-height:1.3;color:#2a1608bb;word-break:keep-all}
 .gc .ok{color:#3d7d22;font:400 12px Jua,sans-serif}
 @media(max-width:360px){.gb{grid-template-columns:repeat(2,1fr)}}
-.gbar{display:flex;justify-content:center;gap:6px;margin-top:10px;flex-wrap:wrap}
-.gbar button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:3px;padding:5px 12px;border-radius:999px;background:#fff7ef;color:var(--ink);box-shadow:0 3px 0 #8a4a1c33;font:400 14px Jua,sans-serif;white-space:nowrap}
-.gbar button:focus-visible{outline:2px solid #2a1608;outline-offset:2px}
-@media(max-height:860px){.app{padding-top:max(6px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom))}.beta{margin-top:4px}.head{margin:4px 0}.panel{margin-top:8px}.list{padding:6px 2px 4px}.act{min-height:50px}.gbar{margin-top:5px}.gbar button{padding:3px 11px}}
+/* 세로로 긴 폰: 위아래 빈 공간 대신 물건 목록을 넓게 펼쳐요 */
+@container (min-height:720px) and (max-width:620px){.ain{justify-content:flex-start}.panel{flex:1 1 auto;display:flex;flex-direction:column}
+ .list{flex:1 1 0;min-height:150px;display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));align-content:start;overflow-x:hidden;overflow-y:auto;scroll-snap-type:y proximity}
+ .list .it{width:auto}}
+@media(max-height:700px){.head{margin:6px 0}.panel{margin-top:8px}.list{padding:6px 2px 4px}.act{min-height:50px}}
+/* ---------- 타이틀 (냥서치 타이틀을 본떠요) ---------- */
+:root{--e-out:cubic-bezier(.22,1,.36,1);--soft:#6b3a14}
+.title{position:fixed;inset:0;z-index:8;display:none;overflow:auto;overscroll-behavior:contain;background:linear-gradient(180deg,#ffe9cc 0%,#f9cf9a 50%,#e8a468 100%);color:var(--ink)}
+.attitle .title{display:block}
+.tpaws{position:fixed;inset:-40px;pointer-events:none;opacity:.1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%232a1608'%3E%3Cellipse cx='30' cy='36' rx='9' ry='7.5'/%3E%3Ccircle cx='19' cy='26' r='3.8'/%3E%3Ccircle cx='26' cy='20' r='3.8'/%3E%3Ccircle cx='34' cy='20' r='3.8'/%3E%3Ccircle cx='41' cy='26' r='3.8'/%3E%3Cellipse cx='90' cy='96' rx='9' ry='7.5'/%3E%3Ccircle cx='79' cy='86' r='3.8'/%3E%3Ccircle cx='86' cy='80' r='3.8'/%3E%3Ccircle cx='94' cy='80' r='3.8'/%3E%3Ccircle cx='101' cy='86' r='3.8'/%3E%3C/g%3E%3C/svg%3E");animation:pawDrift 30s linear infinite}
+@keyframes pawDrift{to{transform:translate(120px,-120px)}}
+.tinner{position:relative;min-height:100%;max-width:520px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 18px max(24px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:clamp(12px,3vh,28px)}
+.ttop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tpills{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.ttop .pill,.ttop .mute{background:#3a1f0b}
+.tlogo{display:grid;justify-items:center;text-align:center;margin-top:clamp(0px,2vh,30px)}
+.tcat{width:clamp(150px,44vw,230px);height:auto;aspect-ratio:220/170;filter:drop-shadow(0 10px 0 #0002);animation:tBob 2.8s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes tBob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+.tname{margin:6px 0 0;display:grid;line-height:.95;font-weight:400;font-family:Jua,sans-serif}
+.tname .en{font-size:clamp(46px,14vw,84px);color:#fff7ef;letter-spacing:.5px;text-shadow:0 4px 0 #3a1f0b,3px 0 0 #3a1f0b,-3px 0 0 #3a1f0b,0 -3px 0 #3a1f0b,3px 4px 0 #3a1f0b,-3px 4px 0 #3a1f0b,0 10px 0 #0002;transform:rotate(-2deg);animation:tPop 700ms var(--e-boing) both}
+.tname .ko{font-size:clamp(22px,6vw,30px);color:#3a1f0b;margin-top:12px}
+.tsub{margin:4px 0 0;color:var(--soft)}
+@keyframes tPop{0%{transform:scale(.6) rotate(-8deg);opacity:0}100%{transform:scale(1) rotate(-2deg);opacity:1}}
+.tttl{margin-top:6px;padding:3px 12px;border-radius:999px;background:linear-gradient(135deg,#ffd36b,#ff9f4a);color:#3a1f0b;font:400 14px Jua,sans-serif;box-shadow:0 3px 0 #3a1f0b33}
+.tlogo .beta{margin-top:8px}
+.tmenu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
+.tbtn{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;align-items:center;gap:10px;min-height:64px;padding:10px 14px;border-radius:20px;background:var(--panel);color:var(--ink);box-shadow:0 5px 0 #3a1f0b33;transition:transform 90ms ease-out,box-shadow 90ms ease-out;animation:tIn 500ms var(--e-out) both}
+.tbtn:nth-child(2){animation-delay:60ms}.tbtn:nth-child(3){animation-delay:110ms}.tbtn:nth-child(4){animation-delay:160ms}.tbtn:nth-child(5){animation-delay:210ms}
+@keyframes tIn{from{opacity:0;transform:translateY(16px)}}
+.tbtn:active{transform:translateY(4px);box-shadow:0 1px 0 #3a1f0b33}
+.tbtn:focus-visible{outline:3px solid #3a1f0b;outline-offset:2px}
+.tbtn .ti{flex:none;width:40px;height:40px;border-radius:14px;display:grid;place-items:center;background:#ffb15e33;color:#c25e00}
+.tbtn .ti svg{width:24px;height:24px}
+.tbtn .tl{display:grid;line-height:1.2}
+.tbtn b{font:400 20px Jua,sans-serif}
+.tbtn small{font-size:12.5px;color:var(--soft)}
+.tbtn.play{grid-column:1/-1;min-height:84px;background:#3a1f0b;color:#fff7ef;box-shadow:0 6px 0 #1a0d04}
+.tbtn.play:active{box-shadow:0 2px 0 #1a0d04}
+.tbtn.play .ti{width:52px;height:52px;border-radius:26px;background:#ffb15e;color:#3a1f0b}
+.tbtn.play .ti svg{width:30px;height:30px}
+.tbtn.play b{font-size:28px}.tbtn.play small{color:#f6dcc0}
+.tbtn .dot{position:absolute;top:10px;right:12px;width:12px;height:12px;border-radius:50%;background:#e0243a;box-shadow:0 0 0 3px var(--panel);animation:tapPulse 1.2s ease-in-out infinite}
+.tbtn .dot[hidden]{display:none}
+@keyframes tapPulse{50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.tcat,.tpaws,.tname .en,.tbtn{animation:none}}
+@media(max-width:370px){.tbtn{padding:10px 10px;gap:8px}.tbtn .ti{width:36px;height:36px}.tbtn b{font-size:18px}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
-<body>
-<div class="app">
+<body class="attitle">
+<section id="title" class="title" aria-label="타이틀">
+<div class="tpaws" aria-hidden="true"></div>
+<div class="tinner">
+<div class="ttop"><button class="back" id="back" type="button">‹ 캣타워</button>
+<span class="tpills"><span class="pill"><span class="c"></span><b id="tcoins">0</b></span><span class="lvb" id="tlv">방 Lv.1</span><button class="mute" id="tmute" type="button" aria-label="소리 켜기/끄기">🔊</button></span></div>
+<div class="tlogo">
+<canvas id="tcat" class="tcat" width="440" height="340" aria-hidden="true"></canvas>
+<h1 class="tname"><span class="en">CAT ROOM</span><span class="ko">고양이 방</span></h1>
+<p class="tsub">모은 코인으로 냥이 방을 꾸며요.</p>
+<div class="tttl" id="tgt" hidden></div>
+<div class="beta" id="beta" hidden>🧪 시험판 · 기록은 진짜 게임과 따로 저장돼요</div>
+</div>
+<nav class="tmenu" aria-label="메인 메뉴">
+<button class="tbtn play" id="tplay" type="button"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2 12 4l8.5 7.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v9.5h4.2v-5.5h3.6v5.5H18V10" fill="currentColor"/></svg></span><span class="tl"><b>방 꾸미기</b><small id="tplays"></small></span></button>
+<button class="tbtn" id="trank" type="button"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 14v3M8 20h8M9.5 17h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span class="tl"><b>랭킹</b><small>아늑함 겨루기</small></span></button>
+<button class="tbtn" id="tach" type="button"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 19l1-5.8L3.6 9.1l5.8-.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="tl"><b>칭호</b><small id="tachs">모은 칭호</small></span><span class="dot" id="tachdot" hidden></span></button>
+<button class="tbtn" id="trec" type="button"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><span class="tl"><b>기록</b><small>내 방 이야기</small></span></button>
+<button class="tbtn" id="thelp" type="button"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="tl"><b>방법</b><small>꾸미는 법</small></span></button>
+</nav>
+</div>
+</section>
+<div class="app" id="app">
+<div class="ain">
 <div class="top">
-<button class="back" id="back" type="button">‹ 캣타워</button>
+<button class="back" id="ttl" type="button" aria-label="타이틀로">‹</button>
+<span class="betai" id="betai" hidden title="시험판 · 기록은 진짜 게임과 따로 저장돼요">🧪<span class="lbl">&nbsp;시험판</span></span>
 <span class="sp"></span>
 <span class="pill"><span class="c"></span><b id="coins">0</b></span>
 <span class="lvb" id="lv">방 Lv.1</span>
 <button class="mute" id="mute" type="button" aria-label="소리 켜기/끄기">🔊</button>
 </div>
-<div class="beta" id="beta" hidden>🧪 시험판 · 기록은 진짜 게임과 따로 저장돼요</div>
 <div class="head">
-<h1>고양이 방</h1>
 <div class="tools">
 <span class="chip" id="cozy" title="아늑함: 놓인 물건 점수의 합">🛋 <span class="lbl">아늑함</span> <b id="cozyN">0</b></span>
+<span class="sp"></span>
 <button class="chip" id="feed" type="button">🍚 <span class="lbl">밥 주기</span><span class="sr">밥 주기</span></button>
 <button class="chip" id="book" type="button">📖 도감</button>
 </div>
@@ -135,25 +201,21 @@ button.chip:focus-visible,.back:focus-visible,.mute:focus-visible{outline:3px so
 <div class="list" id="list"></div>
 <div class="act" id="act"></div>
 </div>
-<div class="gbar" id="gbar">
-<button type="button" id="gRank">🏆 랭킹</button>
-<button type="button" id="gAch">🏅 칭호</button>
-<button type="button" id="gRec">📊 기록</button>
 </div>
 </div>
 <div class="toast" id="toast" aria-live="polite"></div>
 
-<div class="modal" id="introm" role="dialog" aria-modal="true" aria-labelledby="it">
+<div class="modal" id="howm" role="dialog" aria-modal="true" aria-labelledby="it">
 <div class="card">
-<h2 id="it">고양이 방</h2>
+<h2 id="it">꾸미는 방법</h2>
 <p>다른 게임에서 모은 코인으로 고양이 방을 꾸며요.</p>
 <ul class="how">
 <li>아래에서 물건을 골라 <b>사고</b>, 방에 <b>놓거나 빼요</b>. 뺀 물건은 다시 공짜로 놓을 수 있어요.</li>
 <li>고양이가 물건마다 다르게 놀아요. 고양이를 <b>눌러서 쓰다듬어</b> 줘요.</li>
 <li>하루 한 번 <b>밥</b>을 주고 <b>냥이 선물</b>을 열어요. 방이 아늑해지면 <b>손님 고양이</b>가 놀러 와요.</li>
 </ul>
-<button class="btn" id="igo" type="button">꾸미러 가기</button>
-<button class="btn sub" id="ihome" type="button">캣타워로 돌아가기</button>
+<button class="btn" id="hgo" type="button">방 꾸미러 가기</button>
+<button class="btn sub" id="hok" type="button">닫기</button>
 </div>
 </div>
 
@@ -264,15 +326,16 @@ const sCoin=()=>{tone(988,.08,'square',.05);tone(1319,.18,'square',.05,.08)};
 const sPlace=()=>{tone(330,.07,'triangle',.12);tone(495,.1,'triangle',.1,.06)};
 const sNo=()=>{tone(220,.08,'square',.05);tone(180,.1,'square',.04,.07)};
 const sYay=()=>[523,659,784,1047].forEach((f,i)=>tone(f,.18,'triangle',.11,i*.1));
-$('mute').textContent=muted?'🔇':'🔊';
-$('mute').onclick=()=>{muted=!muted;localStorage.setItem('nyang-mute',muted?'1':'0');$('mute').textContent=muted?'🔇':'🔊';if(!muted)sPlace()};
+const muteUI=()=>['mute','tmute'].forEach(id=>$(id).textContent=muted?'🔇':'🔊');muteUI();
+$('mute').onclick=$('tmute').onclick=()=>{muted=!muted;localStorage.setItem('nyang-mute',muted?'1':'0');muteUI();if(!muted)sPlace()};
 
 /* ---------- 알림·위쪽 ---------- */
 function toast(msg,ms=2600){const d=document.createElement('div');d.textContent=msg;$('toast').appendChild(d);setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),450)},ms);while($('toast').children.length>2)$('toast').firstChild.remove()}
-function topUI(){const P=NY.load();$('coins').textContent=P.coins|0;$('lv').textContent='방 Lv.'+NY.lvOf((P.gxp||{}).room|0);$('lv').title='종합 Lv.'+NY.lvOf(P.xp);
+function topUI(){const P=NY.load(),lvT='방 Lv.'+NY.lvOf((P.gxp||{}).room|0);$('coins').textContent=$('tcoins').textContent=P.coins|0;$('lv').textContent=$('tlv').textContent=lvT;$('lv').title=$('tlv').title='종합 Lv.'+NY.lvOf(P.xp);
+  if(typeof titleUI==='function')titleUI(P);
   $('cozyN').textContent=cozyOf(R);const fed=R.fed===today();$('feed').classList.toggle('done',fed);$('feed').title=fed?'오늘은 밥을 먹었어요':'하루 한 번 밥을 줄 수 있어요'}
 const roomLv=()=>NY.lvOf((NY.load().gxp||{}).room|0);
-if(NY.BETA)$('beta').hidden=false;
+if(NY.BETA){$('beta').hidden=false;$('betai').hidden=false}
 function xpNote(g,label){if(!g)return;if(g.xp>0)toast(`${label} · 방 경험치 +${g.xp}`+(g.capped?' (오늘 방 경험치는 다 받았어요)':''));else toast(`${label} · 오늘 방 경험치는 다 받았어요`);if(g.res)lvUp(g.res)}
 function lvUp(res){
   if(!(res.lv1>res.lv0||res.g1>res.g0))return;
@@ -285,8 +348,8 @@ function lvUp(res){
   $('lvm').classList.add('on');renderList();
 }
 $('lok').onclick=()=>$('lvm').classList.remove('on');
-['lvm','bookm'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target.id===id)$(id).classList.remove('on')}));
-addEventListener('keydown',e=>{if(e.key==='Escape')['lvm','bookm'].forEach(id=>$(id).classList.remove('on'))});
+['lvm','bookm','howm'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target.id===id)$(id).classList.remove('on')}));
+addEventListener('keydown',e=>{if(e.key==='Escape')['lvm','bookm','howm'].forEach(id=>$(id).classList.remove('on'))});
 
 /* ---------- 그림 도우미 ---------- */
 function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
@@ -577,7 +640,7 @@ function drawRoom(g){
 let last=performance.now();
 function frame(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;
-  if(!document.hidden){time+=dt;stepCat(dt);parts.forEach(p=>{p.age+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt});parts=parts.filter(p=>p.age<p.life);
+  if(!document.hidden&&!onTitle()){time+=dt;stepCat(dt);parts.forEach(p=>{p.age+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt});parts=parts.filter(p=>p.age<p.life);
     cx.setTransform(SC*DPR,0,0,SC*DPR,0,0);cx.clearRect(0,0,400,300);drawRoom(cx)}
   requestAnimationFrame(frame);
 }
@@ -713,32 +776,53 @@ const REC=P=>{const r=rOf(P),placed=SK.filter(k=>r.slots[k]&&r.slots[k]!==DEF_SL
     ['만난 손님',`${nGuest(r)} / ${GUESTS.length}마리`],['밥 준 날',(r.fedN|0)+'일']]};
 NY.panel.init('room',{shop:[],ach:ACH,rec:REC});
 const panelBack=()=>{R=norm(NY.load().room);topUI();renderList()};
-$('gRank').onclick=()=>{tone(660,.06);NY.panel.open('rank',panelBack)};
-$('gAch').onclick=()=>{tone(660,.06);NY.panel.open('ach',panelBack)};
-$('gRec').onclick=()=>{tone(660,.06);NY.panel.open('rec',panelBack)};
+$('trank').onclick=()=>{tone(660,.06);NY.panel.open('rank',panelBack)};
+$('tach').onclick=()=>{tone(660,.06);NY.panel.open('ach',panelBack)};
+$('trec').onclick=()=>{tone(660,.06);NY.panel.open('rec',panelBack)};
+$('thelp').onclick=()=>{tone(660,.06);$('howm').classList.add('on')};
+$('hok').onclick=()=>$('howm').classList.remove('on');
+$('hgo').onclick=()=>{$('howm').classList.remove('on');enterRoom()};
 
-/* ---------- 시작 ---------- */
-const home=()=>{location.href=NY.home};
-$('back').onclick=home;$('ihome').onclick=home;
+/* ---------- 타이틀 ---------- */
+function onTitle(){return document.body.classList.contains('attitle')}
+function titleUI(P){
+  const r=rOf(P),g=(P.ach||{}).room||{},nGot=ACH.filter(a=>g[a.id]).length;
+  $('tplays').textContent=`아늑함 ${cozyOf(r)} · 물건 ${r.own.length}/${ITEMS.length}개 · 손님 ${nGuest(r)}/${GUESTS.length}`;
+  $('tachs').textContent=`모은 칭호 ${nGot}/${ACH.length}`;
+  $('tachdot').hidden=!ACH.some(a=>!g[a.id]&&a.ok(P));
+  $('tgt').hidden=!P.gtitle;$('tgt').textContent=P.gtitle?'🏅 '+P.gtitle:'';
+}
+// 타이틀 고양이: 동그란 방석 위에 앉은 냥이
+function drawTitleCatScaled(){const c=$('tcat'),g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);
+  g.save();g.translate(220,324);g.scale(4,4);g.fillStyle='#2a160822';ell(g,0,2,44,5);g.fill();DRAW.bed(g,{t:0});g.translate(0,-6);drawCat(g,{x:0,y:0,dir:1,pose:'sit',t2:0,eyes:'happy',blush:1});g.restore()}
+let welcomed=false;
+function showTitle(){document.body.classList.add('attitle');$('howm').classList.remove('on');setDeco(false);topUI();$('title').scrollTop=0}
+function enterRoom(){
+  $('howm').classList.remove('on');if(!onTitle())return;document.body.classList.remove('attitle');tone(660,.06);
+  R=norm(NY.load().room);if(!R.seen)save((p,r)=>{r.seen=1});topUI();renderList();last=performance.now();
+  if(!welcomed){welcomed=true;welcome()}else checkGuests();
+}
+$('tplay').onclick=enterRoom;
+$('back').onclick=()=>{location.href=NY.home};
+$('ttl').onclick=()=>{tone(520,.05);showTitle()};
 $('feed').onclick=()=>{feed();topUI()};
-$('igo').onclick=()=>{$('introm').classList.remove('on');save((p,r)=>{r.seen=1});tone(660,.06);welcome()};
 function welcome(){
   const ng=checkGuests();
   if(R.gift!==today())setTimeout(()=>toast('🎁 냥이가 선물을 가져왔어요! 왼쪽 상자를 눌러 봐요'),ng.length?1800:300);
 }
 save(()=>{});   // 처음이면 기본 방을 만들어 저장해요
 listReady=true;topUI();renderList();
-if(!R.seen)$('introm').classList.add('on');else welcome();
+try{drawTitleCatScaled()}catch(e){}
+if(!R.seen)setTimeout(()=>{if(onTitle()&&!R.seen)$('howm').classList.add('on')},500);   // 처음 온 집사에게 방법을 보여 줘요
 addEventListener('pageshow',()=>{R=norm(NY.load().room);topUI();renderList()});
 addEventListener('storage',()=>{R=norm(NY.load().room);topUI();renderList()});
 requestAnimationFrame(frame);
 
-window.__R={get P(){return norm(NY.load().room)},items:ITEMS,buy,place,remove:removeSlot,feed,openGift,get cozy(){return cozyOf(R)},
+window.__R={play:enterRoom,title:showTitle,get onTitle(){return onTitle()},get P(){return norm(NY.load().room)},items:ITEMS,buy,place,remove:removeSlot,feed,openGift,get cozy(){return cozyOf(R)},
   get cat(){return {x:cat.x,y:cat.y,state:cat.st,target:cat.target,pose:cat.pose}},checkGuests,act:forceAct,pet:petCat,
-  setToday(d){dayOverride=d;topUI();renderList()},get today(){return today()},select(id){selId=id;setDeco(true,true)},deco:setDeco,
+  setToday(d){dayOverride=d;topUI();renderList()},get today(){return today()},select(id){enterRoom();selId=id;setDeco(true,true)},deco(on,keep){enterRoom();setDeco(on,keep)},
   get xpDay(){return norm(NY.load().room).xpDay},guests:GUESTS,ach:ACH,rec:REC};
 }
 </script>
-<script>addEventListener('scroll',()=>{if(scrollY)scrollTo(0,0)},{passive:true});</script>
 </body>
 </html>

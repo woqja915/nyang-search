@@ -2,38 +2,118 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <title>고양이 키우기</title>
 <meta name="theme-color" content="#8fd16b">
 <link rel="icon" href="../icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#2a1608;--panel:#fff7ef;--e-boing:cubic-bezier(.34,1.56,.64,1);color-scheme:light}
+:root{--ink:#2a1608;--soft:#3f5a2a;--panel:#fff7ef;--e-boing:cubic-bezier(.34,1.56,.64,1);--e-out:cubic-bezier(.22,1,.36,1);--bg:radial-gradient(circle at 50% 0%,#e9ffd6,#a8e07f 50%,#6fbf4a);color-scheme:light}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
-html{height:calc(100% + env(safe-area-inset-top));background-color:#6fbf4a}   /* 아이폰 홈 화면 앱: 상태 표시줄 높이만큼 짧게 잡혀 아래가 비던 문제 */
-html{overflow:hidden;overscroll-behavior:none}  /* 아이폰: 화면이 살짝 밀려 위쪽이 흐려지던 문제 */
-body{background:radial-gradient(circle at 50% 0%,#e9ffd6,#a8e07f 50%,#6fbf4a);color:var(--ink);font:16px/1.5 "Gowun Dodum",system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
-.app{height:100%;box-sizing:border-box;max-width:520px;margin:0 auto;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 14px max(10px,env(safe-area-inset-bottom))}
-.top{display:flex;align-items:center;gap:8px}
-.back{all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;background:#2a1608;color:#fff7ef;font:400 15px Jua,sans-serif}
-.pill{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:999px;background:#2a1608cc;color:#fff7ef;font:400 15px Jua,sans-serif}
-.pill .c{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe58a,#f0a500);box-shadow:inset 0 0 0 1.5px #a86a00}
-.lvb{padding:1px 8px;border-radius:999px;background:#3d7d22;color:#fff;font:400 13px Jua,sans-serif}
+body{background-color:#6fbf4a;color:var(--ink);font:16px/1.5 "Gowun Dodum",system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+button{font-family:inherit}
+/* ---------- 공통 작은 단추 ---------- */
+.pill{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 12px 0 8px;border-radius:19px;background:#2a1608;color:#fff7ef;font:400 18px Jua,sans-serif;white-space:nowrap}
+.pill .c{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe58a,#f0a500);box-shadow:inset 0 0 0 1.5px #a86a00}
+.pill.lv{padding:0 12px;font-size:15px;background:#3d7d22}
+.icon{all:unset;cursor:pointer;width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:19px;background:#2a1608;color:#fff7ef}
+.icon svg{width:20px;height:20px}
+.icon:focus-visible,.back:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.back{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:4px;height:38px;padding:0 14px 0 10px;border-radius:19px;background:#2a1608;color:#fff7ef;font:400 16px Jua,sans-serif;white-space:nowrap}
+.back svg{width:18px;height:18px}
+.betabar{position:fixed;left:50%;bottom:max(2px,env(safe-area-inset-bottom));opacity:.85;transform:translateX(-50%);z-index:50;padding:2px 10px;border-radius:999px;background:#2a1608;color:#ffd36b;font-size:12px;pointer-events:none;white-space:nowrap;max-width:96vw;overflow:hidden;text-overflow:ellipsis}
+.betabar[hidden]{display:none}
+
+/* ---------- 타이틀 (냥서치 타이틀과 같은 모양, 초록 테마) ---------- */
+.title{position:fixed;inset:0;z-index:8;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;background:var(--bg);color:var(--ink)}
+.title[hidden]{display:none}
+.tpaws{position:fixed;inset:-40px;pointer-events:none;opacity:.1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%232a1608'%3E%3Cellipse cx='30' cy='36' rx='9' ry='7.5'/%3E%3Ccircle cx='19' cy='26' r='3.8'/%3E%3Ccircle cx='26' cy='20' r='3.8'/%3E%3Ccircle cx='34' cy='20' r='3.8'/%3E%3Ccircle cx='41' cy='26' r='3.8'/%3E%3Cellipse cx='90' cy='96' rx='9' ry='7.5'/%3E%3Ccircle cx='79' cy='86' r='3.8'/%3E%3Ccircle cx='86' cy='80' r='3.8'/%3E%3Ccircle cx='94' cy='80' r='3.8'/%3E%3Ccircle cx='101' cy='86' r='3.8'/%3E%3C/g%3E%3C/svg%3E");animation:pawDrift 30s linear infinite}
+@keyframes pawDrift{to{transform:translate(120px,-120px)}}
+.tinner{position:relative;min-height:100%;max-width:520px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 18px max(24px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:clamp(12px,3vh,28px)}
+.ttop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tpills{display:flex;gap:6px;align-items:center;justify-content:flex-end}
+@media(max-width:400px){.pill{height:34px;font-size:16px;padding:0 10px 0 6px}.pill.lv{padding:0 10px;font-size:14px}.pill .c{width:20px;height:20px}.icon{width:34px;height:34px}.back{height:34px;padding:0 11px 0 7px;font-size:15px}.pill.lv .k{display:none}}
+.tlogo{display:grid;justify-items:center;text-align:center;margin-top:clamp(0px,2vh,30px);container-type:inline-size;width:100%}
+.tcat{width:clamp(130px,38vw,210px);max-width:24vh;aspect-ratio:1;height:auto;filter:drop-shadow(0 10px 0 #0002);animation:tBob 2.8s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes tBob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+.tname{margin:6px 0 0;display:grid;line-height:.95;font-weight:400;font-family:Jua,sans-serif}
+.tname .en{font-size:min(13cqi,84px,10vh);white-space:nowrap;color:#fff7ef;letter-spacing:.5px;text-shadow:0 4px 0 #2a1608,3px 0 0 #2a1608,-3px 0 0 #2a1608,0 -3px 0 #2a1608,3px 4px 0 #2a1608,-3px 4px 0 #2a1608,0 10px 0 #0002;transform:rotate(-2deg);animation:tPop 700ms var(--e-boing) both}
+.tname .ko{font-size:clamp(22px,6vw,30px);color:#2a1608;margin-top:12px}
+@keyframes tPop{0%{transform:scale(.6) rotate(-8deg);opacity:0}100%{transform:scale(1) rotate(-2deg);opacity:1}}
+.tsub{margin:4px 0 0;color:var(--soft);text-shadow:0 0 3px #c9ef9f,0 0 8px #c9ef9f}
+.tttl{margin-top:6px;padding:3px 12px;border-radius:999px;background:#fff7efcc;color:#3d7d22;font:400 14px Jua,sans-serif;box-shadow:inset 0 0 0 1.5px #5aa63a}
+.tttl[hidden]{display:none}
+.tbag{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;grid-column:1/-1;margin-bottom:-2px}
+.tbag:empty{display:none}
+.tbag span{padding:3px 10px;border-radius:999px;background:#fff7efcc;color:#2a1608;font:400 13px Jua,sans-serif;box-shadow:inset 0 0 0 1.5px #2a160822}
+.tmenu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
+.tbtn{all:unset;position:relative;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:64px;padding:10px 14px;border-radius:20px;background:var(--panel);color:var(--ink);box-shadow:0 5px 0 #2a160833;transition:transform 90ms ease-out,box-shadow 90ms ease-out;animation:tIn 500ms var(--e-out) both}
+.tbtn:nth-child(2){animation-delay:60ms}.tbtn:nth-child(3){animation-delay:110ms}.tbtn:nth-child(4){animation-delay:160ms}.tbtn:nth-child(5){animation-delay:210ms}.tbtn:nth-child(6){animation-delay:260ms}.tbtn:nth-child(7){animation-delay:310ms}
+@keyframes tIn{from{opacity:0;transform:translateY(16px)}}
+.tbtn:active{transform:translateY(4px);box-shadow:0 1px 0 #2a160833}
+.tbtn:focus-visible{outline:3px solid #2a1608;outline-offset:2px}
+.tbtn .ti{flex:none;width:40px;height:40px;border-radius:14px;display:grid;place-items:center;background:#5aa63a2e;color:#3d7d22}
+.tbtn .ti svg{width:24px;height:24px}
+.tbtn .tl{display:grid;line-height:1.2}
+.tbtn b{font:400 20px Jua,sans-serif}
+.tbtn small{font-size:12.5px;color:var(--soft)}
+.tbtn.play{grid-column:1/-1;min-height:84px;background:#3d7d22;color:#fff7ef;box-shadow:0 6px 0 #24500f}
+.tbtn.play:active{box-shadow:0 2px 0 #24500f}
+.tbtn.play .ti{width:52px;height:52px;border-radius:26px;background:#b5e35a;color:#1f4a0c}
+.tbtn.play .ti svg{width:30px;height:30px}
+.tbtn.play b{font-size:28px}.tbtn.play small{color:#e3f6d6}
+.tbtn.wide{grid-column:1/-1}
+.tbtn .dot{position:absolute;top:10px;right:12px;width:12px;height:12px;border-radius:50%;background:#e0243a;box-shadow:0 0 0 3px var(--panel);animation:tapPulse 1.2s ease-in-out infinite}
+.tbtn .dot[hidden]{display:none}
+@keyframes tapPulse{50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.tcat,.tpaws,.tname .en,.tbtn{animation:none}}
+@media(max-width:520px){.tcat{width:clamp(110px,40vw,170px)}.tname .ko{margin-top:8px}.tbtn{min-height:58px;padding:8px 12px;gap:8px}.tbtn .ti{width:36px;height:36px}.tbtn b{font-size:18px}.tbtn small{font-size:12px}.tbtn.play{min-height:74px}}
+@media(max-height:700px){.tcat{width:110px}.tsub{display:none}}
+@media(min-width:700px){.tinner{max-width:640px}}
+@media(orientation:landscape) and (min-width:600px){
+  .tinner{max-width:1120px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:clamp(24px,5vw,64px);align-items:center}
+  .ttop{grid-column:1/-1}
+  .tlogo{grid-column:1;grid-row:2;margin-top:0}
+  .tmenu{grid-column:2;grid-row:2;margin-top:0;align-self:center}
+  .tcat{width:clamp(130px,28vh,240px);max-width:none}
+}
+@media(max-height:780px){.tinner{gap:10px}.tmenu{gap:8px}.tbtn{min-height:52px;padding:7px 12px}.tbtn.play{min-height:64px}.tname .ko{margin-top:6px;font-size:clamp(18px,3.4vh,30px)}}
+@media(max-height:640px){.tbtn small{display:none}.tbtn{min-height:44px}.tbtn.play{min-height:54px}.tbtn .ti{width:32px;height:32px}.tcat{max-width:16vh}}
+@media(orientation:landscape) and (min-width:600px) and (max-height:540px){
+  .tinner{row-gap:6px;padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(10px,env(safe-area-inset-bottom))}
+  .tcat{width:clamp(48px,18vh,110px)}.tname .ko{font-size:18px;margin-top:4px}.tsub{display:none}
+  .tmenu{gap:6px}.tbtn{min-height:38px;padding:4px 10px;gap:8px;border-radius:14px}.tbtn.play{min-height:48px}.tbtn .ti{width:28px;height:28px}.tbtn b{font-size:15px}.tbtn small{display:none}
+}
+@media(max-height:580px) and (orientation:portrait){.tinner{gap:6px}.tcat{max-width:10vh}.tname .ko{font-size:17px}.tmenu{gap:6px}.tbtn{min-height:40px;padding:4px 10px}.tbtn.play{min-height:50px}.tbtn .ti{width:28px;height:28px}.tbtn b{font-size:16px}}
+
+/* ---------- 인게임 ---------- */
+.app{position:fixed;inset:0;overflow:hidden;background:var(--bg);padding:max(10px,env(safe-area-inset-top)) 10px max(12px,env(safe-area-inset-bottom))}
+.beta .app{padding-bottom:calc(max(12px,env(safe-area-inset-bottom)) + 16px)}
+.col{height:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
+.top{display:flex;align-items:center;gap:6px}
 .sp{flex:1}
-.mute{all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;background:#2a1608cc;color:#fff;display:grid;place-items:center;font-size:16px}
-h1{margin:4px 0 0;text-align:center;font:400 30px/1.1 Jua,sans-serif;color:#fff;text-shadow:0 3px 0 #3d7d22,0 5px 10px #0003}
-.beta{margin:4px auto 0;padding:3px 10px;border-radius:999px;background:#2a1608;color:#ffd36b;font-size:12px;width:max-content;max-width:100%}
-.hud{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin:8px 0}
-.hud>div{background:var(--panel);border-radius:16px;padding:5px 10px;text-align:center;box-shadow:0 4px 0 #0002}
+.hud{display:grid;grid-template-columns:1fr 1fr auto auto;gap:8px}
+.hud>div{background:var(--panel);border-radius:16px;padding:4px 10px;text-align:center;box-shadow:0 4px 0 #0002}
 .hud small{display:block;font-size:12px;opacity:.7}.hud b{font:400 22px/1.1 Jua,sans-serif}
-.next{display:flex;align-items:center;gap:6px}.next canvas{width:38px;height:38px}
+.next{display:flex;align-items:center;gap:6px;position:relative;cursor:pointer}.next canvas{width:38px;height:38px}
+.next .bd,.ham .bd{position:absolute;top:-6px;right:-6px;min-width:20px;padding:0 5px;border-radius:999px;background:#ff9f4a;color:#fff;font:400 12px/20px Jua,sans-serif;box-shadow:0 0 0 2px #fff7ef}
+.next .bd[hidden]{display:none}
+.hud>.ham{all:unset;position:relative;cursor:pointer;width:52px;box-sizing:border-box;background:var(--panel);border-radius:16px;box-shadow:0 4px 0 #0002;display:grid;place-items:center;font-size:24px}
+.hud>.ham small{font-size:11px;line-height:1}
+.hud>.ham[hidden]{display:none}
+.hud:has(>.ham[hidden]){grid-template-columns:1fr 1fr auto}
+.hud>.ham:disabled{opacity:.45;cursor:default}
 .wrap{flex:1;display:grid;place-items:center;min-height:0}
 #cv{display:block;border-radius:0 0 26px 26px;background:linear-gradient(#fff7ef 0%,#fff1dd 100%);box-shadow:0 10px 30px #0003,inset 0 0 0 4px #2a1608;touch-action:none;cursor:pointer}
-.evo{display:flex;justify-content:center;gap:2px;margin-top:8px;flex-wrap:wrap}
-.evo canvas{width:26px;height:26px}
+.evo{display:flex;justify-content:center;gap:2px;flex-wrap:nowrap}
+.evo canvas{width:24px;height:24px;flex:none}
 .evo span{align-self:center;font-size:11px;opacity:.5}
+@media(max-width:380px){.evo canvas{width:21px;height:21px}.evo span{font-size:9px}}
+@media(max-height:600px){.evo{display:none}}
+
+/* ---------- 창 ---------- */
 .modal{position:fixed;inset:0;display:none;place-items:center;background:#2a160866;padding:16px;z-index:10}
 .modal.on{display:grid}
 .card{max-height:calc(100dvh - 32px);overflow:auto;width:min(100%,380px);background:var(--panel);border-radius:24px;padding:22px 20px;text-align:center;box-shadow:0 12px 40px #0005;animation:cardIn .3s var(--e-boing)}
@@ -49,49 +129,65 @@ h1{margin:4px 0 0;text-align:center;font:400 30px/1.1 Jua,sans-serif;color:#fff;
 .xpb{height:10px;border-radius:999px;background:#e5dcff;overflow:hidden;margin-top:6px}.xpb i{display:block;height:100%;background:linear-gradient(90deg,#7c4dff,#2f9bff);border-radius:inherit}
 .xpb.g{background:#d6f0c6}.xpb.g i{background:linear-gradient(90deg,#5aa63a,#b5e35a)}
 .how{text-align:left;padding-left:1.1em;margin:8px 0}.how li{margin:4px 0}
-.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
-.mini.two{grid-template-columns:repeat(2,1fr)}
+.mini{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:10px}
 .mini button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:8px 2px;border-radius:14px;background:#fff;color:var(--ink);font:400 14px Jua,sans-serif;box-shadow:0 3px 0 #2a160822;white-space:nowrap}
 .mini button i{display:block;font-style:normal;font-size:20px;line-height:1.2}
-.hud{grid-template-columns:1fr 1fr auto auto}
-.next{position:relative;cursor:pointer}
-.next .bd,.ham .bd{position:absolute;top:-6px;right:-6px;min-width:20px;padding:0 5px;border-radius:999px;background:#ff9f4a;color:#fff;font:400 12px/20px Jua,sans-serif;box-shadow:0 0 0 2px #fff7ef}
-.hud>.ham{all:unset;position:relative;cursor:pointer;width:52px;box-sizing:border-box;background:var(--panel);border-radius:16px;box-shadow:0 4px 0 #0002;display:grid;place-items:center;font-size:24px}
-.hud>.ham small{font-size:11px;line-height:1}
-.hud>.ham[hidden]{display:none}
-.hud:has(>.ham[hidden]){grid-template-columns:1fr 1fr auto}
-.hud>.ham:disabled{opacity:.45;cursor:default}
 </style>
 </head>
 <body>
-<div class="app">
-<div class="top">
-<button class="back" id="back" type="button">‹ 캣타워</button>
-<span class="sp"></span>
-<span class="pill"><span class="c"></span><b id="coins">0</b></span>
-<span class="lvb" id="lv">Lv.1</span>
-<button class="mute" id="mute" type="button" aria-label="소리 켜기/끄기">🔊</button>
+<section class="title" id="title" aria-label="고양이 키우기 타이틀">
+<div class="tpaws" aria-hidden="true"></div>
+<div class="tinner">
+<div class="ttop">
+<button class="back" id="thome" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>캣타워</button>
+<span class="tpills"><span class="pill" aria-label="코인"><span class="c"></span><span id="tcoins">0</span></span><span class="pill lv" id="tlv">키우기 Lv.1</span><button class="icon snd" type="button" aria-label="소리 켜기/끄기"></button></span>
 </div>
-<h1>고양이 키우기</h1>
-<div class="beta" id="beta" hidden>🧪 시험판 · 기록은 진짜 게임과 따로 저장돼요</div>
+<div class="tlogo">
+<canvas class="tcat" id="tcat" width="380" height="380" aria-hidden="true"></canvas>
+<h1 class="tname"><span class="en">CAT GROW</span><span class="ko">고양이 키우기</span></h1>
+<p class="tsub">같은 고양이를 합쳐서 뚱냥왕까지 키워요.</p>
+<span class="tttl" id="tttl" hidden></span>
+</div>
+<nav class="tmenu" aria-label="메뉴">
+<div class="tbag" id="tbag"></div>
+<button class="tbtn play" id="tplay" type="button"><span class="ti"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="tl"><b>플레이</b><small id="tplays">처음 해 봐요</small></span></button>
+<button class="tbtn" type="button" data-p="rank"><span class="ti"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 14v3M8 20h8M9.5 17h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span class="tl"><b>랭킹</b><small>집사들과 겨뤄요</small></span></button>
+<button class="tbtn" type="button" data-p="shop"><span class="ti"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span class="tl"><b>상점</b><small>게임 전에 준비해요</small></span></button>
+<button class="tbtn" type="button" data-p="ach"><span class="ti"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 19l1-5.8L3.6 9.1l5.8-.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="tl"><b>칭호</b><small id="tachs">업적과 칭호</small></span><span class="dot" id="tachdot" hidden></span></button>
+<button class="tbtn" type="button" data-p="rec"><span class="ti"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><span class="tl"><b>기록</b><small>내가 키운 고양이</small></span></button>
+<button class="tbtn wide" type="button" id="thelp"><span class="ti"><svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="tl"><b>방법</b><small>규칙과 조작</small></span></button>
+</nav>
+</div>
+</section>
+
+<div class="app" id="app">
+<div class="col">
+<div class="top">
+<button class="back" id="back" type="button" aria-label="타이틀로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>타이틀</button>
+<span class="sp"></span>
+<span class="pill" aria-label="코인"><span class="c"></span><b id="coins" style="font-weight:400">0</b></span>
+<span class="pill lv" id="lv">Lv.1</span>
+<button class="icon snd" id="mute" type="button" aria-label="소리 켜기/끄기"></button>
+</div>
 <div class="hud"><div><small>점수</small><b id="score">0</b></div><div><small>최고 점수</small><b id="best">0</b></div><div class="next" id="nxb" title="다음 고양이"><small>다음</small><canvas id="nx" width="76" height="76"></canvas><span class="bd" id="swn" hidden></span></div><button class="ham" id="ham" type="button" hidden aria-label="콩 망치 쓰기"><span>🔨<small>망치</small></span><span class="bd" id="hmn">0</span></button></div>
 <div class="wrap" id="wrap"><canvas id="cv" aria-label="고양이 키우기 게임판"></canvas></div>
 <div class="evo" id="evo"></div>
 </div>
+</div>
+<div class="betabar" id="beta" hidden>🧪 시험판 · 기록은 진짜 게임과 따로 저장돼요</div>
 
-<div class="modal on" id="startm" role="dialog" aria-modal="true" aria-labelledby="st">
+<div class="modal" id="howm" role="dialog" aria-modal="true" aria-labelledby="ht">
 <div class="card">
-<h2 id="st">고양이 키우기</h2>
+<h2 id="ht">게임 방법</h2>
 <p>고양이를 떨어뜨려서 <b>같은 고양이 두 마리</b>가 닿으면 한 단계 큰 고양이가 돼요.</p>
 <ul class="how">
-<li>화면을 좌우로 움직여 자리를 정하고, 손을 떼면 떨어져요.</li>
+<li>화면을 좌우로 움직여 자리를 정하고, 손을 떼면 떨어져요. PC는 ← → 와 스페이스로도 돼요.</li>
 <li>아기 고양이부터 <b>뚱냥왕</b>까지 11단계로 커져요.</li>
 <li>고양이가 <b>빨간 선</b> 위로 넘친 채 3초가 지나면 끝나요.</li>
+<li>상점 물건: 🔨 콩 망치는 게임 중 망치 버튼, 🔄 바꾸기는 '다음' 칸을 눌러 써요.</li>
 </ul>
 <p style="font-size:14px;opacity:.8">점수만큼 코인과 경험치를 받아요. 캣타워의 다른 게임과 같은 코인이에요.</p>
-<button class="btn" id="go" type="button">시작하기</button>
-<button class="btn sub" id="shome" type="button">캣타워로 돌아가기</button>
-<div class="mini"><button type="button" data-p="rank"><i>🏆</i>랭킹</button><button type="button" data-p="shop"><i>🛒</i>상점</button><button type="button" data-p="ach"><i>🏅</i>칭호</button><button type="button" data-p="rec"><i>📊</i>기록</button></div>
+<button class="btn" id="howx" type="button">알겠어요</button>
 </div>
 </div>
 
@@ -102,8 +198,8 @@ h1{margin:4px 0 0;text-align:center;font:400 30px/1.1 Jua,sans-serif;color:#fff;
 <p id="emsg"></p>
 <div class="rw" id="erw"></div>
 <button class="btn" id="again" type="button">한 판 더</button>
-<button class="btn sub" id="ehome" type="button">캣타워로 돌아가기</button>
-<div class="mini two"><button type="button" data-p="rank"><i>🏆</i>랭킹</button><button type="button" data-p="ach"><i>🏅</i>칭호</button></div>
+<button class="btn sub" id="ehome" type="button">타이틀로</button>
+<div class="mini"><button type="button" data-p="rank"><i>🏆</i>랭킹</button><button type="button" data-p="ach"><i>🏅</i>칭호</button></div>
 </div>
 </div>
 
@@ -158,8 +254,11 @@ const sDrop=()=>tone(300,.06,'sine',.08);
 const sMerge=k=>{const f=330*Math.pow(1.12,k);tone(f,.12,'triangle',.14);tone(f*1.5,.12,'sine',.07,.05)};
 const sKing=()=>[523,659,784,1047,1319].forEach((f,i)=>tone(f,.2,'triangle',.13,i*.08));
 const sEnd=()=>[392,330,262].forEach((f,i)=>tone(f,.25,'triangle',.12,i*.15));
-$('mute').textContent=muted?'🔇':'🔊';
-$('mute').onclick=()=>{muted=!muted;localStorage.setItem('nyang-mute',muted?'1':'0');$('mute').textContent=muted?'🔇':'🔊';if(!muted)sDrop()};
+const SND_ON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+      SND_OFF='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const sndUI=()=>document.querySelectorAll('.snd').forEach(b=>{b.innerHTML=muted?SND_OFF:SND_ON;b.setAttribute('aria-pressed',muted?'true':'false')});
+sndUI();
+document.querySelectorAll('.snd').forEach(b=>b.onclick=()=>{muted=!muted;localStorage.setItem('nyang-mute',muted?'1':'0');sndUI();if(!muted)sDrop()});
 
 /* ---------- 판 크기 ---------- */
 const cv=$('cv'),g=cv.getContext('2d');
@@ -180,8 +279,16 @@ let kings=0,hasGuide=false,balls=[],aimX=BW/2,cur=0,nxt=0,score=0,playing=false,
 const rnd=n=>Math.floor(Math.random()*n);
 const pick=()=>{const top=Math.min(4,Math.max(2,maxT-1));return rnd(top+1)};   // 떨어뜨리는 고양이는 1~5단계
 function drawNext(){const n=$('nx').getContext('2d');n.clearRect(0,0,76,76);drawCat(n,nxt,38,42,Math.min(26,T[nxt].r*.9+6))}
-function topUI(){const P=NY.load();itemUI(P);$('coins').textContent=P.coins|0;$('lv').textContent='키우기 Lv.'+NY.lvOf((P.gxp||{}).merge|0);$('best').textContent=(P.mergeBest|0).toLocaleString()}
-if(NY.BETA)$('beta').hidden=false;
+function topUI(){const P=NY.load();itemUI(P);const lv='<span class="k">키우기 </span>Lv.'+NY.lvOf((P.gxp||{}).merge|0);
+  $('coins').textContent=$('tcoins').textContent=(P.coins|0).toLocaleString();$('lv').innerHTML=$('tlv').innerHTML=lv;$('best').textContent=(P.mergeBest|0).toLocaleString();
+  // 타이틀 정보
+  $('tplays').textContent=P.mergePlays?`최고 ${(P.mergeBest|0).toLocaleString()}점 · ${catName(P.mergeTop)}까지 키웠어요`:'처음 해 봐요';
+  const got=(P.ach||{}).merge||{},can=CFG.ach.some(a=>!got[a.id]&&a.ok(P));$('tachdot').hidden=!can;
+  $('tachs').textContent=can?'받을 칭호가 있어요!':`모은 칭호 ${CFG.ach.filter(a=>got[a.id]).length}/${CFG.ach.length}`;
+  const gt=typeof P.gtitle==='string'?P.gtitle.trim():'';$('tttl').hidden=!gt;$('tttl').textContent='🏅 '+gt.slice(0,30);
+  const h=NY.inv('merge','hammer',P),w=NY.inv('merge','swap',P),gd=NY.inv('merge','guide',P);
+  $('tbag').innerHTML=(h?`<span>🔨 망치 ${h}</span>`:'')+(w?`<span>🔄 바꾸기 ${w}</span>`:'')+(gd?'<span>🎯 안내선</span>':'')}
+if(NY.BETA){$('beta').hidden=false;document.body.classList.add('beta')}
 function addBall(k,x,y,vx=0,vy=0,r0){const b={id:uid++,k,r:r0||T[k].r,tr:T[k].r,hi:0,x,y,px:x-vx,py:y-vy,a:0,born:performance.now(),m:T[k].r*T[k].r,merged:false,blink:0};balls.push(b);return b}
 function drop(){
   if(!playing||!canDrop)return;canDrop=false;
@@ -262,7 +369,7 @@ addEventListener('keydown',e=>{if(!playing)return;if(e.key==='ArrowLeft'){aimX-=
 
 /* ---------- 시작·끝 ---------- */
 function start(){
-  $('startm').classList.remove('on');$('endm').classList.remove('on');
+  $('title').hidden=true;$('howm').classList.remove('on');$('endm').classList.remove('on');fit();
   balls=[];pops=[];score=0;danger=0;maxT=0;kings=0;hasGuide=NY.inv('merge','guide')>0;itemUI();over=false;canDrop=true;aimX=BW/2;$('score').textContent=0;
   cur=pick();nxt=pick();drawNext();playing=true;itemUI();
 }
@@ -282,11 +389,17 @@ function finish(){
     `<div style="display:block"><span>고양이 키우기 Lv.${gx.L} · ${gx.cur}/${gx.need}</span><div class="xpb g"><i style="width:${gx.pct}%"></i></div></div>`;
   topUI();setTimeout(()=>$('endm').classList.add('on'),700);
 }
-$('go').onclick=()=>{tone(660,.06);start()};
+$('tplay').onclick=()=>{tone(660,.06);start()};
 $('again').onclick=()=>{tone(660,.06);start()};
 const home=()=>{location.href=NY.home};
-$('back').onclick=()=>{if(playing&&balls.length&&!confirm('지금 판을 그만두고 나갈까요? 이번 판 점수는 받지 못해요.'))return;home()};
-$('ehome').onclick=$('shome').onclick=home;
+// 타이틀로: 게임을 멈추고 타이틀을 다시 보여요
+function showTitle(){playing=false;held=false;$('endm').classList.remove('on');$('howm').classList.remove('on');topUI();$('title').hidden=false;$('title').scrollTop=0}
+$('back').onclick=()=>{if(playing&&balls.length&&!confirm('지금 판을 그만두고 타이틀로 갈까요? 이번 판 점수는 받지 못해요.'))return;tone(520,.05);showTitle()};
+$('ehome').onclick=()=>{tone(520,.05);showTitle()};
+$('thome').onclick=home;
+$('thelp').onclick=()=>{tone(660,.05);$('howm').classList.add('on')};
+$('howx').onclick=()=>$('howm').classList.remove('on');
+$('howm').onclick=e=>{if(e.target===$('howm'))$('howm').classList.remove('on')};
 
 /* ---------- 상점 · 칭호 · 기록 ---------- */
 // 떨어질 자리: 지금 판의 고양이에 처음 닿는 높이 (안내선 물건)
@@ -311,7 +424,7 @@ function useSwap(){
 $('ham').onclick=useHammer;$('nxb').onclick=useSwap;
 setInterval(()=>{if(playing)itemUI()},500);   // 망치 쓸 수 있는지 (작은 고양이가 있는지) 표시
 const catName=k=>T[Math.max(0,Math.min(T.length-1,k|0))].n;
-NY.panel.init('merge',{
+const CFG={
   shop:[
     {id:'hammer',name:'콩 망치',desc:'게임 중 🔨 버튼으로 판 위의 가장 작은 고양이(치즈냥까지)를 모두 콩 치워요. 점수는 없어요',price:50,icon:'🔨',kind:'cons',max:9},
     {id:'swap',name:'다음 고양이 바꾸기',desc:'게임 중 \'다음\' 칸을 누르면 다음 고양이가 다른 작은 고양이로 바뀌어요',price:20,icon:'🔄',kind:'cons',max:9},
@@ -328,13 +441,17 @@ NY.panel.init('merge',{
   ],
   rec:P=>[['최고 점수',(P.mergeBest|0).toLocaleString()+'점'],['한 판 수',(P.mergePlays|0).toLocaleString()+'판'],['쌓은 점수',(P.mergeSum|0).toLocaleString()+'점'],
     ['가장 크게 키운 고양이',P.mergePlays?catName(P.mergeTop):'아직 없어요'],['뚱냥왕 만든 횟수',(P.mergeKings|0).toLocaleString()+'번']]
-});
+};
+NY.panel.init('merge',CFG);
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{tone(660,.05);NY.panel.open(b.dataset.p,topUI)});
 document.addEventListener('visibilitychange',()=>{last=performance.now()});
+/* 타이틀 고양이: 통통냥 위에 작은 고양이들 */
+function drawTitleCat(bl){const c=$('tcat'),t=c.getContext('2d');t.setTransform(2,0,0,2,0,0);t.clearRect(0,0,190,190);
+  drawCat(t,9,95,124,58,0,bl===1);drawCat(t,2,142,56,25,.22,bl===2);drawCat(t,0,46,66,17,-.25)}
+drawTitleCat(0);setInterval(()=>{if($('title').hidden)return;const w=1+(Math.random()*2|0);drawTitleCat(w);setTimeout(()=>drawTitleCat(0),170)},2600);
 fit();topUI();raf=requestAnimationFrame(loop);
-window.__M={get balls(){return balls},get score(){return score},get playing(){return playing},drop:x=>{aimX=x;drop()},add:(k,x,y)=>addBall(k,x,y),get nxt(){return nxt},get hasGuide(){return hasGuide},useHammer,useSwap,get canDrop(){return canDrop},finish,T};
+window.__M={get balls(){return balls},get score(){return score},get playing(){return playing},drop:x=>{aimX=x;drop()},add:(k,x,y)=>addBall(k,x,y),get nxt(){return nxt},get hasGuide(){return hasGuide},useHammer,useSwap,get canDrop(){return canDrop},finish,T,start,showTitle};
 }
 </script>
-<script>addEventListener('scroll',()=>{if(scrollY)scrollTo(0,0)},{passive:true});</script>
 </body>
 </html>
