@@ -610,6 +610,10 @@ claude-share{vertical-align:middle;margin-left:6px}
 .tmenu:has(#tgift:not([hidden])) #tatt{grid-column:auto}
 .tbtn.att.gift{background:light-dark(#ffe1ec,#4a1f35)}.tbtn.att.gift .ti{background:light-dark(#ff6b9a33,#ff6b9a40);color:light-dark(#c2185b,#ff9cc0)}.tbtn.att.gift .dot{box-shadow:0 0 0 3px light-dark(#ffe1ec,#4a1f35)}
 .tbtn[hidden]{display:none!important}
+.tbtn.pulse{animation:pulse 420ms var(--e-boing)}
+.tbtn.gift.has .ti{animation:gfWig 1.6s ease-in-out infinite}
+@keyframes gfWig{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-14deg) scale(1.1)}80%{transform:rotate(12deg) scale(1.1)}90%{transform:rotate(-6deg)}}
+@media (prefers-reduced-motion:reduce){.tbtn.gift.has .ti{animation:none}}
 .tbtn.att{min-height:56px;background:light-dark(#fff3c4,#4d3a1c);position:relative}
 .tbtn.att .ti{background:light-dark(#ffb15e33,#ffb15e40);color:light-dark(#c25e00,#ffc27a)}
 .tbtn .dot{position:absolute;top:10px;right:12px;width:12px;height:12px;border-radius:50%;background:#e0243a;box-shadow:0 0 0 3px light-dark(#fff3c4,#4d3a1c);animation:tapPulse 1.2s ease-in-out infinite}
@@ -3743,28 +3747,33 @@ $('cpgo').onclick=async()=>{
     const root=c.name.slice(0,c.name.indexOf('/documents/')+11);
     try{await fsReq('POST',':commit',{writes:[
       {update:{name:root+'coupons/'+code+'/used/'+UID,fields:fsFields({at:Date.now()})},currentDocument:{exists:false}},
-      {transform:{document:c.name,fieldTransforms:[{fieldPath:'n',increment:{integerValue:'1'}}]},currentDocument:{exists:true}}]})}
+      {transform:{document:c.name,fieldTransforms:[{fieldPath:'n',increment:{integerValue:'1'}}]},currentDocument:{exists:true}},
+      {update:{name:root+'gifts/'+UID+'/box/c_'+code,fields:fsFields({r:c.r,msg:'쿠폰 '+code,at:Date.now(),got:false,cp:code})},currentDocument:{exists:false}}]})}
     catch(e){toast(e.status===409||/exist/i.test(e.message)?'이미 받은 쿠폰이에요':'쿠폰을 받지 못했어요. 이미 받았거나 마감됐을 수 있어요');return}
-    const sw=gfGive(c.r);closeModal('cpm');sfx('fanfare');
-    toast(`🎟️ 쿠폰 선물을 받았어요! ${gfText(c.r)}`+(sw?` (가방이 꽉 차서 코인 ${sw}개로 바꿨어요)`:''));
+    closeModal('cpm');closeModal('vol');sfx('fanfare');gfSeen.add('c_'+code);
+    toast(`🎟️ 쿠폰 선물이 선물함에 들어갔어요! ${gfText(c.r)}`);
+    await giftCheck(true);
   }catch(e){toast('쿠폰을 확인하지 못했어요. 인터넷 연결을 확인해 주세요')}
   finally{b.disabled=false;b.textContent='받기'}
 };
 
 /* 선물함 */
-let gifts=[];
+let gifts=[],gfFirst=true;const gfSeen=new Set();
 async function giftCheck(pop){
-  if(!(FBM&&isG()&&UID))return;
+  if(!(FBM&&UID))return;
   try{gifts=(await fsList('/gifts/'+UID+'/box')).filter(g=>!g.got).sort((a,b)=>(a.at|0)-(b.at|0))}catch(e){return}
+  const fresh=gifts.filter(g=>!gfSeen.has(g.id));gifts.forEach(g=>gfSeen.add(g.id));
+  if(fresh.length&&!gfFirst){sfx('chime');toast(`🎁 선물이 ${fresh.length}개 도착했어요! 선물함에서 받아 가세요`);replay($('tgift'),'pulse');replay($('tgiftdot'),'pulse');if(!inGame())pop=true}
+  gfFirst=false;
   $('ogiftn').textContent=gifts.length?`🎁 ${gifts.length}개 도착`:'비어 있어요';
-  $('tgifts').textContent=gifts.length?`🎁 ${gifts.length}개 도착했어요!`:'비어 있어요';$('tgiftdot').hidden=!gifts.length;
-  if(pop&&gifts.length){giftRender();const t=()=>{if(document.querySelector('.modal.on'))setTimeout(t,1500);else openModal('gfm')};setTimeout(t,800)}
+  $('tgifts').textContent=gifts.length?`🎁 ${gifts.length}개 도착했어요!`:'비어 있어요';$('tgiftdot').hidden=!gifts.length;$('tgift').classList.toggle('has',!!gifts.length);
+  if(pop&&gifts.length){giftRender();const t=()=>{if(document.querySelector('.modal.on')||inGame())setTimeout(t,1500);else{openModal('gfm');sfx('chime')}};setTimeout(t,600)}
 }
 function giftRender(){
   const ul=$('gflist');ul.textContent='';
   if(!gifts.length){const li=document.createElement('li');li.textContent='받을 선물이 없어요.';ul.append(li)}
   gifts.forEach(g=>{const li=document.createElement('li'),d=document.createElement('div'),b=document.createElement('b'),sm=document.createElement('small');
-    b.textContent=gfText(g.r);sm.textContent=(typeof g.msg==='string'&&g.msg?g.msg+' · ':'')+'운영자가 보냈어요';d.append(b,sm);li.append('🎁',d);ul.append(li)});
+    b.textContent=gfText(g.r);sm.textContent=typeof g.cp==='string'&&g.cp?`🎟️ 쿠폰 ${g.cp} 선물`:(typeof g.msg==='string'&&g.msg?g.msg+' · ':'')+'운영자가 보냈어요';d.append(b,sm);li.append('🎁',d);ul.append(li)});
   $('gfall').hidden=!gifts.length;
 }
 async function giftTake(g){
@@ -3773,6 +3782,7 @@ async function giftTake(g){
 $('ogift').onclick=async()=>{await giftCheck(false);giftRender();openModal('gfm')};
 $('gfclose').onclick=()=>closeModal('gfm');
 $('tgift').onclick=()=>{sfx('tap');$('ogift').onclick()};
+setInterval(()=>{if(!document.hidden)giftCheck(false)},120000);
 $('gfall').onclick=async()=>{
   const b=$('gfall');if(b.disabled)return;b.disabled=true;let n=0,sw=0;
   for(const g of gifts.slice()){const r=await giftTake(g);if(r!==null){n++;sw+=r}}
@@ -3783,7 +3793,7 @@ $('gfall').onclick=async()=>{
 /* 운영자 화면 */
 function admSync(){
   const on=FBM&&FB_ON,g=on&&isG();
-  $('ocpn').hidden=!on;$('ogift').hidden=!g;$('tgift').hidden=!g;$('oadm').hidden=!isAdmin();
+  $('ocpn').hidden=!on;$('ogift').hidden=!(on&&UID);$('tgift').hidden=!(on&&UID);$('oadm').hidden=!isAdmin();
   const a=fbAuthGet();$('gid').hidden=!(a&&a.google);if(a&&a.google)$('gid').textContent='내 계정 ID: '+a.uid;
 }
 const admTab=t=>{$('admtabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));document.querySelectorAll('.admp').forEach(p=>p.hidden=p.dataset.p!==t);if(t==='ls')admList();if(t==='gf')admTo()};

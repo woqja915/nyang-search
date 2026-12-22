@@ -54,10 +54,19 @@ service cloud.firestore {
         allow update, delete: if false;
       }
     }
-    // 선물함: 운영자가 보내고, 받는 사람만 보고 "받았음"으로 바꿀 수 있어요.
+    // 선물함: 받는 사람만 보고 "받았음"으로 바꿀 수 있어요.
     match /gifts/{uid}/box/{gid} {
       allow read: if isAdmin() || (request.auth != null && request.auth.uid == uid);
-      allow create, delete: if isAdmin();
+      allow delete: if isAdmin();
+      // 운영자가 보내거나, 쿠폰을 쓴 사람이 그 쿠폰 선물을 자기 선물함에 넣을 때만 만들 수 있어요.
+      allow create: if isAdmin() || (request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['r','msg','at','got','cp'])
+        && request.resource.data.cp is string && gid == 'c_' + request.resource.data.cp
+        && request.resource.data.got == false && request.resource.data.at is int
+        && request.resource.data.msg is string && request.resource.data.msg.size() <= 60
+        && request.resource.data.r == get(/databases/$(database)/documents/coupons/$(request.resource.data.cp)).data.r
+        && !exists(/databases/$(database)/documents/coupons/$(request.resource.data.cp)/used/$(uid))
+        && existsAfter(/databases/$(database)/documents/coupons/$(request.resource.data.cp)/used/$(uid)));
       allow update: if isAdmin() || (request.auth != null && request.auth.uid == uid
         && resource.data.got == false && request.resource.data.got == true
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['got']));
