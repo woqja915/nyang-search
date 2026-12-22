@@ -3599,7 +3599,10 @@ $('mvgo').onclick=async()=>{
 
 /* ---------- 새 주소 안내 (GitHub Pages가 아닌 곳, 예: Claude 아티팩트에서 열었을 때) ---------- */
 const HOME_URL='https://woqja915.github.io/nyang-search/';
-if(location.hostname!=='woqja915.github.io'){$('tgo').hidden=false}
+if(location.hostname!=='woqja915.github.io'){$('tgo').hidden=false;
+  /* 아티팩트 등 옛 링크로 들어오면 새 주소 안내 창을 바로 띄워요 (튜토리얼·출석 창이 먼저 떠 있으면 그 뒤에) */
+  const goAuto=(n=0)=>{if(document.querySelector('.modal.on')&&n<20){setTimeout(()=>goAuto(n+1),1500);return}if(!document.querySelector('.modal.on'))openModal('gom')};
+  setTimeout(goAuto,1200)}
 $('tgo').onclick=()=>{sfx('tap');openModal('gom')};
 $('goclose').onclick=()=>closeModal('gom');
 $('gocopy').onclick=async()=>{try{await navigator.clipboard.writeText(mvMake());toast('기록 코드를 복사했어요! 새 주소의 옵션 → 기록 가져오기에 붙여 넣으세요');sfx('buy')}
