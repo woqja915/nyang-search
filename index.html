@@ -3158,6 +3158,7 @@ function syncMine(){
     if((mine.perfect|0)>(P.perfect|0))P.perfect=mine.perfect|0;
     if((!P.nick||P.nickAuto)&&typeof mine.nick==='string'&&mine.nick.trim()){P.nick=mine.nick.slice(0,12);delete P.nickAuto;try{renderMe()}catch(e){}}
     migrateStages();saveP();renderRec();
+    if((mine.lv|0)!==lvOf(P.xp))changed=true;   // 레벨이 랭킹과 다르면 바로 올려요
   }
   $('nick').value=P.nick||'';
   synced=true;
