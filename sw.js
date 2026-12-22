@@ -1,5 +1,5 @@
 // 오프라인 캐시. 게임을 고치면 build_pwa.py를 다시 돌려 버전을 바꾼다.
-const V='nyang-62f3970a3b';
+const V='nyang-bce8293659';
 const CORE=['./','index.html','search/','search/index.html','common.js','privacy.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

@@ -968,7 +968,9 @@ function drawRunner(X,h){const k=MATE[runner],air=!onGround,fly=vt-jumpT,ld=vt-l
   if(magT>0){const q=(vt/500)%1;g.strokeStyle='#ff5a6e';g.lineWidth=3;for(let i=0;i<2;i++){const e=(q+i*.5)%1;g.globalAlpha=(1-e)*.8*(magT<2&&Math.floor(vt/150)&1?.3:1);g.beginPath();g.arc(X+18,-h-30,98-e*62,-.7,.7);g.stroke()}g.globalAlpha=1}}
 /* 첫 안내: 말 대신 손가락 그림으로 */
 let hints=null;
-function drawHints(camX){if(!hints||E)return;for(const o of obs){const need=o.need==='jump'?'tap':o.need==='high'?'hold':'swipe';if(!hints[need]||o.gone||o.base)continue;if(hints[need]!==true&&hints[need]!==o.id)continue;const x=obsX(o)-camX,d=x-CAT_SX;if(d>vAt(t)*({tap:.6,hold:.72}[need]||1.25))continue;if(d<-10){hints[need]=0;continue}hints[need]=o.id;hintAt(need,clamp(x+o.w/2,150,330),-Math.max(150,o.y0+o.h+84))}
+// 첫 판의 '쓱' 안내를 보고 쓸면, 일찍 쓸었어도 그 장애물을 지날 때까지 미끄러져요
+const slideMin=()=>{const o=hints&&obs.find(o=>o.id===hints.swipe&&!o.gone);return o?Math.max(SLIDE_MIN,(obsX(o)+o.w-catX-CB)/(vAt(t)+o.vb)+.1):SLIDE_MIN};
+function drawHints(camX){if(!hints||E)return;for(const o of obs){const need=o.need==='jump'?'tap':o.need==='high'?'hold':'swipe';if(!hints[need]||o.gone||o.base)continue;if(hints[need]!==true&&hints[need]!==o.id)continue;const x=obsX(o)-camX,d=x-CAT_SX;if(d>vAt(t)*({tap:.6,hold:.72}[need]||1.25))continue;if(d<-10){if(d<-o.w-14)hints[need]=0;continue}hints[need]=o.id;hintAt(need,clamp(x+o.w/2,150,330),-Math.max(150,o.y0+o.h+84))}
   if(hints.up){const p=plats[0];if(p&&!plat){const x=p.x0-camX,d=p.Ta-t;if(d<1.5&&d>-.1)hintAt('up',clamp(x+20,190,330),-PLAT_H-88);if(d<-.4)hints.up=0}}}
 function hintAt(k,x,y){const s={tap:'톡!',hold:'꾹~',swipe:'아래로 쓱!',up:'꾹~ 위로!'}[k],b=txt(s,27,'#e0457a','#fffdf4',6),q=(vt%700)/700;g.drawImage(b,x-b.w/2,y-b.h/2-54,b.w,b.h);
   const h=spr('hand',50,54,z=>{z.fillStyle='#fff';z.strokeStyle=INK;z.lineWidth=3;const d=new Path2D('M-5 0V-14A5 5 0 0 1 5 -14V0L14 3Q19 5 18 11L15 20Q14 25 9 25H-3Q-7 25 -9 22L-17 13Q-19 9 -15 7Q-12 6 -9 9L-5 13Z');z.fill(d);z.stroke(d)});let dy=0,r=0;
@@ -1064,7 +1066,7 @@ function showTitle(){ // 판 도중이면 기록 없이 그만둬요
   document.body.classList.add('attitle');topUI();$('title').scrollTop=0;bgm.low(false);bgm.start('title')}
 function start(s,o){
   leave();const P=NY.load();o=o||{};bestM=nz(P.runBest);runner=normCat(P).pick;FL=[1,2,3,4,5].map(i=>i===runner?0:i);
-  const first=!nz(P.runPlays)||bestM<60;resetCore(s,s==null&&first);warped=false;reviveOK=o.revive!==false;hints=s==null&&first?{tap:true,hold:true,swipe:true,up:true}:null;
+  const first=!nz(P.runPlays)||bestM<60;resetCore(s,s==null&&first);warped=false;reviveOK=o.revive!==false;hints=s==null&&first?{tap:true,hold:true,swipe:true,up:true,grace:true}:null;
   if((o.magnet!=null?o.magnet:useMag)&&NY.use('run','magnet')){magT=20;used.magnet=1}
   if((o.boost!=null?o.boost:useBoost)&&NY.inv('run','boost')>0){boost=true;used.boost=1}
   if(!NY.inv('run','magnet'))useMag=false;
@@ -1081,6 +1083,8 @@ function hud(){const m=dist();if(m===distK)return;distK=m;$('dist').textContent=
 
 /* ---------- 부딪힘 ---------- */
 function die(o){
+  // 첫 판 연습: 안내가 뜬 장애물에 처음 걸리면 한 번은 봐주고, 같은 안내를 다시 보여 줘요
+  if(hints&&hints.grace){const n=['tap','hold','swipe'].find(n=>hints[n]===o.id);if(n){hints.grace=false;hints[n]=true;invT=1.2;o.gone=true;ev('smash',o);pop('괜찮다냥! 한 번 더!',CAT_SX+70,-y-92,24,'#1b6fb0',{l:1100,up:12,one:'say'});return false}}
   // 부활 방석: 한 판에 한 번, 그 자리(윗길이면 윗길)에서 1.5초 무적으로 이어 달려요. 가까운 장애물은 치워요
   if(!revived&&reviveOK&&NY.use('run','revive')){
     revived=true;used.revive=1;invT=1.5;holding=false;for(const q of obs)if(q===o||q.T<t+2.1)q.gone=true;
@@ -1176,7 +1180,7 @@ addEventListener('resize',()=>{if($('endm').classList.contains('on'))photoFit()}
    ===================================================================== */
 let ptr=null;
 $('wrap').addEventListener('pointerdown',e=>{if(state!=='run'||paused)return;e.preventDefault();ptr={id:e.pointerId,y:e.clientY,x:e.clientX,sw:false};try{$('wrap').setPointerCapture(e.pointerId)}catch(_){}press()});
-$('wrap').addEventListener('pointermove',e=>{if(!ptr||e.pointerId!==ptr.id||ptr.sw)return;const dy=e.clientY-ptr.y,dx=e.clientX-ptr.x;if(dy>=18&&dy>Math.abs(dx)){ptr.sw=true;duck(true)}});   // 손을 떼지 않으면 계속 미끄러져요
+$('wrap').addEventListener('pointermove',e=>{if(!ptr||e.pointerId!==ptr.id||ptr.sw)return;const dy=e.clientY-ptr.y,dx=e.clientX-ptr.x;if(dy>=18&&dy>Math.abs(dx)){ptr.sw=true;duck(true,slideMin())}});   // 손을 떼지 않으면 계속 미끄러져요
 const pend=e=>{if(!ptr||e.pointerId!==ptr.id)return;const s=ptr.sw;ptr=null;release();if(s)duck(false)};
 for(const k of['pointerup','pointercancel','lostpointercapture'])$('wrap').addEventListener(k,pend);
 const upKey=k=>k===' '||k==='ArrowUp'||k==='w'||k==='W',dnKey=k=>k==='ArrowDown'||k==='s'||k==='S';
@@ -1186,7 +1190,7 @@ addEventListener('keydown',e=>{const k=e.key;
     if(state==='run'&&!paused){e.preventDefault();if(!e.repeat)press();return}
     if(e.repeat||k!==' ')return;if(state==='dead'){e.preventDefault();$('scene').click();return}
     if(document.activeElement&&document.activeElement.tagName==='BUTTON'&&document.activeElement.offsetParent)return;const m=document.querySelector('.modal.on .btn')||(titleOn()?$('tplay'):null);if(m){e.preventDefault();m.click()}return}
-  if(dnKey(k)){if(state==='run'&&!paused){e.preventDefault();if(!e.repeat)duck(true)}return}
+  if(dnKey(k)){if(state==='run'&&!paused){e.preventDefault();if(!e.repeat)duck(true,slideMin())}return}
   if((k==='p'||k==='P')&&state==='run'&&!isOn('askm')){if(isOn('pausem'))resumeCD();else if(!paused)pause()}
   if(state==='run'&&!paused&&!e.repeat){const it={'1':'shield','2':'magnet'}[k];if(it){e.preventDefault();tapItem(it)}}});
 addEventListener('keyup',e=>{if(upKey(e.key))release();if(dnKey(e.key))duckHeld=false});
@@ -1357,10 +1361,10 @@ window.__RUN={
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   62f3970a3b 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   bce8293659 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='62f3970a3b',BASE='../';let last=0,skip='',bar=null;
+  const VER='bce8293659',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;
