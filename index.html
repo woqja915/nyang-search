@@ -974,6 +974,12 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 .wxp small{font-size:12px;opacity:.7}
 .wxpb{height:10px;border-radius:999px;background:light-dark(#d9ccff,#463a70);overflow:hidden}.wxpb i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#7c4dff,#2f9bff);transition:width .8s}
 .wxp.up{box-shadow:0 0 0 2px #7c4dff inset;animation:pulse 500ms var(--e-boing)}
+#pncard{max-height:min(86vh,720px);overflow:auto}
+.pn{margin:0 0 14px;padding:12px 14px;border-radius:16px;background:light-dark(#fff3e0,#2e2450)}
+.pn h3{margin:0 0 6px;font:400 17px Jua,sans-serif;display:flex;align-items:center;gap:8px}
+.pn h3 .new{padding:1px 8px;border-radius:999px;background:#e0243a;color:#fff;font-size:12px}
+.pn ul{margin:0;padding-left:1.1em}.pn li{margin:3px 0;line-height:1.5}
+.pn.old{opacity:.75;background:light-dark(#2a16080a,#ffffff0d)}
 </style>
 </head>
 <body>
@@ -1114,6 +1120,7 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 <button class="orow" id="ofs" type="button"><span>전체화면</span><b id="ofsl">끔</b></button>
 <button class="orow" id="opat" type="button" style="margin-top:8px"><span>구역 무늬 (색 구분 도움)</span><b id="opatl">꺼짐</b></button>
 <button class="orow" id="onick" type="button" style="margin-top:8px"><span>내 이름</span><b id="onickl"></b></button>
+<button class="orow" id="onote" type="button" style="margin-top:8px"><span>업데이트 소식</span><b id="onotev"></b></button>
 <button class="orow" id="ocpn" type="button" style="margin-top:8px" hidden><span>쿠폰 입력</span><b>코드 넣기</b></button>
 <button class="orow" id="ogift" type="button" style="margin-top:8px" hidden><span>선물함</span><b id="ogiftn">열기</b></button>
 <button class="orow" id="oadm" type="button" style="margin-top:8px" hidden><span>🛠️ 운영자 화면</span><b>쿠폰 · 선물</b></button>
@@ -1262,6 +1269,14 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 <p class="note">랭킹에 이름이 보이는 사람(구글 로그인한 사람)에게만 보낼 수 있어요.</p>
 </section>
 <div class="tools" style="grid-template-columns:1fr;padding-top:12px"><button class="btn" id="adclose" type="button" style="background:#2a160814;color:inherit">닫기</button></div>
+</div>
+</div>
+
+<div class="modal" id="pnm" role="dialog" aria-modal="true" aria-labelledby="pnt">
+<div class="card" id="pncard">
+<h2 id="pnt">📢 업데이트 소식</h2>
+<div id="pnbody"></div>
+<div class="tools" style="grid-template-columns:1fr;padding-top:12px"><button class="btn main" id="pnok" type="button">확인했어요</button></div>
 </div>
 </div>
 
@@ -3007,7 +3022,7 @@ $('revive').onclick=revive;
 $('retry').onclick=()=>{if(!spendFish())return;closeModal('over');restart();S.paid=1;save()};
 $('onew').onclick=()=>{if(S.tut){closeModal('over');startTutorial();return}if(startPuzzle(S.stage!=null?S.stage:(P.stage|0)))closeModal('over')};
 $('sclose').onclick=()=>closeModal('shop');
-addEventListener('keydown',e=>{if(e.key==='Escape')(document.querySelector('#oddsm.on')?['oddsm']:['win','shop','vol','recm','rankm','helpm','quitm','attm','diffm','ttlm','tutm','gm','mvm','gom','cpm','gfm','adm']).forEach(closeModal);if(e.key==='Escape'&&document.querySelector('#nickm.on'))nkSkip()});
+addEventListener('keydown',e=>{if(e.key==='Escape')(document.querySelector('#oddsm.on')?['oddsm']:['win','shop','vol','recm','rankm','helpm','quitm','attm','diffm','ttlm','tutm','gm','mvm','gom','cpm','gfm','adm','pnm']).forEach(closeModal);if(e.key==='Escape'&&document.querySelector('#nickm.on'))nkSkip()});
 /* 기기 뒤로가기(안드로이드 하단 버튼·뒤로 제스처)를 게임 안의 '뒤로'와 똑같이 처리 */
 function navGuard(){try{if(!(history.state&&history.state.nyang))history.pushState({nyang:1},'')}catch(e){}}
 function topModal(){const o=$('oddsm');if(o.classList.contains('on')&&!o.classList.contains('out'))return o;
@@ -3885,6 +3900,34 @@ $('adsend').onclick=async()=>{
   if(ok){sfx('buy');toast(`${ok}명에게 선물을 보냈어요!`);$('adrw2').querySelectorAll('input').forEach(i=>i.value='');$('admsg').value='';if(ids.includes(UID))giftCheck(false)}
   else toast('선물을 보내지 못했어요. 보안 규칙을 게시했는지 확인해 주세요');
 };
+
+
+/* ---------- 업데이트 소식 (새 소식은 맨 위에 추가하고 v를 바꿔요) ---------- */
+const NOTES=[
+  {v:'2026-12-22',t:'12월 22일 업데이트',items:[
+    '⭐ <b>경험치와 레벨</b>이 생겼어요! 판을 깨면 경험치를 받고, 레벨이 오르면 코인 보상도 받아요. 지금까지 푼 기록만큼 경험치를 미리 채워 드렸어요.',
+    '🎟️ <b>쿠폰</b>: 옵션 → 쿠폰 입력에 코드를 넣으면 선물함으로 선물이 와요.',
+    '🎁 <b>선물함</b>이 타이틀 화면에 생겼어요. 선물이 오면 알림으로 알려 드려요.',
+    '🏆 <b>랭킹</b>: 레벨 탭이 생기고, 이름이 잘리지 않게 바뀌었어요. 황금 생선도 진짜 황금색이에요.',
+    '🔐 랭킹에 이름을 올리려면 <b>구글 로그인</b>이 필요해요. 이름을 정하지 않은 기록은 랭킹에 보이지 않아요.',
+    '📦 <b>기록 옮기기</b>: 옵션에서 기록을 코드로 내보내고 다른 기기나 주소에서 가져올 수 있어요.',
+    '🌐 새 주소 <b>woqja915.github.io</b>에서 플레이할 수 있어요. 안드로이드 앱은 woqja915.github.io/app 에서 받아요.']},
+];
+$('onotev').textContent=NOTES[0].t;
+function pnRender(all){
+  const seen=P.seenNote||'';
+  $('pnbody').innerHTML=NOTES.filter((n,i)=>all||i===0||n.v>seen).map((n,i)=>`<section class="pn${!all||n.v>seen||i===0?'':' old'}"><h3>${n.t}${n.v>seen?'<span class="new">NEW</span>':''}</h3><ul>${n.items.map(x=>`<li>${x}</li>`).join('')}</ul></section>`).join('');
+}
+const pnDone=()=>{P.seenNote=NOTES[0].v;saveP()};
+$('pnok').onclick=()=>{closeModal('pnm');pnDone()};
+$('onote').onclick=()=>{pnRender(true);openModal('pnm');pnDone()};
+setTimeout(()=>{
+  if((P.seenNote||'')>=NOTES[0].v)return;
+  // 처음 온 사람에게는 띄우지 않고, 다음 업데이트부터 알려요
+  if(!(P.solved|0)&&!P.tutDone){pnDone();return}
+  const go=(n=0)=>{if((document.querySelector('.modal.on')||inGame())&&n<40){setTimeout(()=>go(n+1),1500);return}if(!document.querySelector('.modal.on')){pnRender(false);openModal('pnm')}};
+  go();
+},1600);
 
 /* ---------- boot ---------- */
 function start(d){
