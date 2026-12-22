@@ -8,7 +8,8 @@ service cloud.firestore {
     // 랭킹: 누구나 읽고, 각자 자기 기록만 쓸 수 있어요.
     match /scores/{uid} {
       allow read: if true;
-      allow delete: if false;
+      // 탈퇴할 때 내 기록만 지울 수 있어요
+      allow delete: if request.auth != null && request.auth.uid == uid;
       allow create, update: if request.auth != null
         && request.auth.uid == uid
         && request.resource.data.keys().hasOnly(['nick','title','best','solved','perfect','stars','stg','stgl','tier','gold','nc','at','lv'])
@@ -33,7 +34,7 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['p','at'])
         && request.resource.data.p is string && request.resource.data.p.size() < 400000
         && request.resource.data.at is int;
-      allow delete: if false;
+      allow delete: if request.auth != null && request.auth.uid == uid;
     }
     // 쿠폰: 코드를 아는 사람은 읽을 수 있고, 만들기·목록·삭제는 운영자만 해요.
     match /coupons/{code} {
@@ -58,7 +59,7 @@ service cloud.firestore {
     // 선물함: 받는 사람만 보고 "받았음"으로 바꿀 수 있어요.
     match /gifts/{uid}/box/{gid} {
       allow read: if isAdmin() || (request.auth != null && request.auth.uid == uid);
-      allow delete: if isAdmin();
+      allow delete: if isAdmin() || (request.auth != null && request.auth.uid == uid);
       // 운영자가 보내거나, 쿠폰을 쓴 사람이 그 쿠폰 선물을 자기 선물함에 넣을 때만 만들 수 있어요.
       allow create: if isAdmin() || (request.auth != null && request.auth.uid == uid
         && request.resource.data.keys().hasOnly(['r','msg','at','got','cp'])
