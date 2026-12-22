@@ -5,14 +5,14 @@ service cloud.firestore {
     function isAdmin() {
       return request.auth != null && request.auth.uid in ['DBLukku6bLXBhtPJIoKjtW42Sux1'];
     }
-    // 랭킹: 누구나 읽고, 각자 자기 기록만 쓸 수 있어요.
+    // 랭킹: 누구나 읽고, 각자 자기 기록만 쓸 수 있어요. g = 다른 게임 최고 기록(퐁퐁·뚱냥·냥슝·방)
     match /scores/{uid} {
       allow read: if true;
       // 탈퇴할 때 내 기록만 지울 수 있어요
       allow delete: if request.auth != null && request.auth.uid == uid;
       allow create, update: if request.auth != null
         && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['nick','title','best','solved','perfect','stars','stg','stgl','tier','gold','nc','at','lv'])
+        && request.resource.data.keys().hasOnly(['nick','title','best','solved','perfect','stars','stg','stgl','tier','gold','nc','at','lv','g'])
         && request.resource.data.nick is string && request.resource.data.nick.size() <= 12
         && request.resource.data.title is string && request.resource.data.title.size() <= 30
         && request.resource.data.stgl is string && request.resource.data.stgl.size() <= 30
@@ -25,6 +25,12 @@ service cloud.firestore {
         && request.resource.data.tier is int && request.resource.data.tier >= -1 && request.resource.data.tier <= 10
         && request.resource.data.gold is int && request.resource.data.gold >= 0 && request.resource.data.gold < 100000
         && (!('lv' in request.resource.data) || (request.resource.data.lv is int && request.resource.data.lv >= 1 && request.resource.data.lv <= 999))
+        && (!('g' in request.resource.data) || (request.resource.data.g is map
+          && request.resource.data.g.keys().hasOnly(['pang','merge','jump','room'])
+          && request.resource.data.g.get('pang', 0) is int && request.resource.data.g.get('pang', 0) >= 0 && request.resource.data.g.get('pang', 0) < 10000000
+          && request.resource.data.g.get('merge', 0) is int && request.resource.data.g.get('merge', 0) >= 0 && request.resource.data.g.get('merge', 0) < 10000000
+          && request.resource.data.g.get('jump', 0) is int && request.resource.data.g.get('jump', 0) >= 0 && request.resource.data.g.get('jump', 0) < 10000000
+          && request.resource.data.g.get('room', 0) is int && request.resource.data.g.get('room', 0) >= 0 && request.resource.data.g.get('room', 0) < 10000000))
         && request.resource.data.at is int;
     }
     // 구글 계정으로 연결한 사람의 기기 간 저장: 본인만 읽고 써요.
