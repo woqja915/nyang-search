@@ -203,7 +203,7 @@ kbd{white-space:nowrap;font:inherit;padding:0 5px;border-radius:5px;background:#
 .efoot .btn:focus-visible,.mini button:focus-visible{outline:3px solid #7c4dff;outline-offset:2px}
 .fcoin{position:fixed;left:0;top:0;width:22px;height:22px;z-index:12;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 35% 35%,#ffe58a,#f0a500);box-shadow:inset 0 0 0 2px #a86a00}
 @media(max-height:760px){.escr{padding-top:20px}.rib{font-size:17px;padding:2px 16px}.big{font-size:44px;margin-top:3px;-webkit-text-stroke-width:8px}#emsg{font-size:14px;margin-bottom:5px}.egain>div{padding:3px}.egain b{font-size:21px}.etwo,.mrow,.er.wide{margin-top:6px}.er{padding:3px 8px}.mrow{padding:5px 10px}.efoot{padding:6px 14px 12px}.efoot .btn{height:48px;font-size:22px}.mini{margin-top:10px}.mini button{height:40px}}
-@media(max-height:700px){.mrow q{display:none!important}}
+@media(max-height:700px){.mrow q{display:none!important}#erw{display:grid;grid-template-columns:1fr 1fr;column-gap:10px}#erw .wide{grid-column:1/-1}}
 @media(orientation:landscape) and (max-height:480px) and (min-width:620px){.ew{flex-direction:row;justify-content:center;width:min(100% - 16px,640px);height:100%}.eph{margin:0 -10px 0 0}.ecard{width:auto;flex:1 1 0;max-height:100%}.escr{padding-top:12px}.efoot .btn{height:42px}.mini button{height:36px}}
 .big small{font-size:.5em;-webkit-text-stroke-width:6px}#escore{display:inline-block}.mini button[hidden]{display:none}
 .rec .ebg{background:radial-gradient(circle at 50% 30%,#ffb457 0,#a83a5e 78%)}.rec .ecard{box-shadow:0 0 0 5px #ffd84a,0 0 0 8px #2a1608,0 18px 40px #0007}.rec .rib{background:linear-gradient(#ffd84a,#ffab2e);color:#2a1608;box-shadow:0 4px 0 #b36b00}
@@ -772,7 +772,7 @@ function crate(x,a,w,h,c='#e3ad69'){ // 왼쪽 a, 바닥 0 에서 위로
   x.fillStyle=c;x.strokeStyle=INK;x.lineWidth=OL;rbox(x,a+1.5,-h+1.5,w-3,h-3,3);x.fill();x.save();x.clip();x.fillStyle='#ffffff40';x.fillRect(a,-h,w,h*.24);x.fillStyle='#2a160822';x.fillRect(a,-h*.2,w,h*.2);x.fillStyle='#fbe2ae';x.fillRect(a+w/2-w*.09,-h,w*.18,h);x.restore();x.stroke();
   x.save();x.translate(a+w/2-.5,-h*.47);const s=Math.min(w,h)*.021;fishPath(x,s);x.strokeStyle='#8a5426';x.lineWidth=3;x.stroke();x.fillStyle='#8a5426';x.fill();x.restore()}
 const ART={
-  box:(x,w,h)=>crate(x,-w/2,w,h),
+  box:(x,w,h)=>crate(x,-w*.6,w*1.2,h*1.2),   // 잘 보이게 그림만 1.2배
   box2:(x,w,h)=>{crate(x,-w/2,w*.52,h*.94,'#d99e58');crate(x,w*.02,w*.48,h)},
   stack:(x,w,h)=>{crate(x,-w/2,w,h*.52,'#d99e58');x.save();x.translate(1,-h*.5);x.rotate(.03);crate(x,-w*.47,w*.94,h*.5);x.restore()},
   pot:(x,w,h)=>{const b=h*.46;x.strokeStyle=INK;x.lineWidth=OL;for(const[dx,dy,a,c]of[[-.3,-.62,-.6,'#4fa04a'],[.3,-.62,.6,'#4fa04a'],[-.13,-.72,-.2,'#63b858'],[.15,-.7,.25,'#63b858']]){x.beginPath();x.ellipse(dx*w,dy*h,w*.17,h*.2,a,0,7);x.fillStyle=c;x.fill();x.stroke()}
@@ -1357,10 +1357,10 @@ window.__RUN={
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   4d03dc2985 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   83ab140b93 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='4d03dc2985',BASE='../';let last=0,skip='',bar=null;
+  const VER='83ab140b93',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

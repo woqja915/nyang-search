@@ -763,8 +763,8 @@ const DRAW={
 /* ---------- 자리 좌표 (세계 폭 360) ---------- */
 const FK=['f1','f2','f3','f4'],IK=['top','w1','w2','win','f1','f4','f2','f3'];
 let G={H:0,FY:0,GY:0,ex:0};
-function geo(H){const ex=(H-440)/234,D=180+47*ex,FY=H-D,F=1+.12*ex,up=82*ex;G={H,ex,D,FY,F,up,GY:FY+160+40*ex};
-  const P={f1:[60,FY+34,1.2],f2:[122,FY+104+20*ex,1.35],f3:[238,FY+104+20*ex,1.35],f4:[300,FY+34,1.2],w1:[146,FY-180-up,1.2],w2:[146,FY-92-66*ex,1.2],win:[276,FY-78-up,1.2],top:[66,0,1.2]};
+function geo(H){const ex=(H-440)/234,D=210+60*ex,FY=H-D,F=1+.12*ex,up=82*ex;G={H,ex,D,FY,F,up,GY:FY+172+50*ex};
+  const P={f1:[60,FY+34,1.2],f2:[122,FY+104+20*ex,1.35],f3:[238,FY+104+20*ex,1.35],f4:[300,FY+34,1.2],w1:[146,FY-162-up,1.2],w2:[146,FY-80-60*ex,1.2],win:[276,FY-78-up,1.2],top:[66,0,1.2]};
   for(const k in P){const[x,y,s]=P[k];Object.assign(SLOTS[k],{key:k,x,y,s:s*F})}}
 const spot=k=>{const s=SLOTS[k];return k==='wall'?[330,G.FY-26]:k==='floor'?[180,G.FY+40]:[s.x,s.y+(s.k==='top'?30:s.k==='f'?-22:-20)*s.s]};
 function itemBox(id,slot){const it=IT[id],s=SLOTS[slot];if(!it.bb||s.x==null)return null;return[s.x+it.bb[0]*s.s,s.y+it.bb[1]*s.s,s.x+it.bb[2]*s.s,s.y+it.bb[3]*s.s]}
@@ -991,6 +991,7 @@ function playUI(){$('playT').textContent=play?'그만 놀기':'놀기';$('play')
 function played(){play.n++;play.idle=time;const all=mark('play');playUI();if(all)setTimeout(()=>{if(play)endPlay(true)},1300)}
 // 마지막 80ms의 손 빠르기로 던져요 (200~900)
 function throwBall(){const p=play,b=p.b,T=p.tr,l=T[T.length-1],a=T.find(q=>l.t-q.t<=.08)||T[0];p.drag=null;p.ph='fly';const dt=Math.max(.016,l.t-a.t);let vx=(l.x-a.x)/dt,vy=(l.y-a.y)/dt;const v=Math.hypot(vx,vy);
+  if(T.length>1&&v<30&&Math.hypot(l.x-T[0].x,l.y-T[0].y)>40){b.vx=(l.x-T[0].x)*4;b.vy=(l.y-T[0].y)*4;fly_();return}   // 멈췄다 놓으면 끈 거리만큼 던져요
   if(T.length<2||v<30){b.vx=b.vy=0;p.ph=b.y>G.GY-BR-30?'ready':'fall';return}const q=clamp(v,200,900)/v;b.vx=vx*q;b.vy=vy*q;fly_()}
 function fly_(){const p=play;p.ph='fly';p.wait=time+.35;snd('whoosh');cat.st='play';cat.pose='crouch';cat.t=0}
 function throwAt(vx,vy){if(!play||play.kind!=='ball'||play.ph!=='ready')return false;play.b.vx=vx;play.b.vy=vy;fly_();return true}
@@ -1118,7 +1119,7 @@ let base=[1,0,0,1,0,0];
 function draw(x=g){
   const z=V.S*DPR;base=[z,0,0,z,V.ox*DPR,V.oy*DPR];G.top=-V.oy/V.S;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);x.setTransform(...base);
   const L=IK.map((k,i)=>[FK.includes(k)?SLOTS[k].y:-90+i*10,()=>drawItem(x,k)]);
-  L.push([play?G.GY+19:cat.z??cat.y,()=>drawCat(x)],[giftAt().y,()=>drawGift(x)]);if(fr)L.push([fr.z??fr.y,()=>drawMate(x,fr)]);if(gu)L.push([gu.y,()=>drawMate(x,gu)]);
+  L.push([play?G.GY+19:cat.z??cat.y,()=>drawCat(x)],[R.gift===today()&&cat.hid!=='gift'?Math.min(giftAt().y,(cat.z??cat.y)-1):giftAt().y,()=>drawGift(x)]);if(fr)L.push([fr.z??fr.y,()=>drawMate(x,fr)]);if(gu)L.push([gu.y,()=>drawMate(x,gu)]);
   if(bowl)L.push([G.GY+2,()=>drawBowl(x)]);if(play)L.push([G.GY+20,()=>drawBall(x)]);
   if(offs.hammock&&R.slots.win==='hammock')L.push([-49,()=>{const s=SLOTS.win;x.save();x.translate(s.x,s.y);x.scale(s.s,s.s);DRAW.hamF(x,offs.hammock);x.restore()}]);
   L.sort((a,b)=>a[0]-b[0]);for(const q of L)q[1]();
@@ -1498,10 +1499,10 @@ window.__R={play:()=>enterRoom(),title:showTitle,get onTitle(){return onTitle()}
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   4d03dc2985 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   83ab140b93 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='4d03dc2985',BASE='../';let last=0,skip='',bar=null;
+  const VER='83ab140b93',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

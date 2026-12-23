@@ -223,6 +223,9 @@ body{background-color:#7fd6c2;color:var(--ink);font:16px/1.5 "Gowun Dodum",syste
 @media(max-height:700px){#endm .mrow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 8px;padding:5px 10px;margin-top:6px}#endm .mrow .hs{margin:0}#endm .mrow q{width:100%}#endm .gain,#endm .escr .two{margin-top:0;margin-bottom:5px}#endm #etip>*{margin-top:0;min-height:38px}.mrow q{display:none}.tip{min-height:40px}.gain>div{padding:3px 6px}.escr .tri .rr2{padding-top:3px;padding-bottom:3px}#erw{display:grid;grid-template-columns:1fr 1fr;column-gap:10px}#erw .wide{grid-column:1/-1}.lbar{font-size:12px;white-space:nowrap}}
 .efoot .btn small{display:block;font:400 13px/1.1 Jua,sans-serif}.efoot .btn:has(small){align-content:center;line-height:1.1}
 @media(max-height:460px){.efoot .btn small{display:none}}
+/* 가로로 든 폰: 점수는 왼쪽, 아이템은 오른쪽에 두고 판을 높게 */
+@media(orientation:landscape) and (max-height:480px) and (min-width:620px){.ain{max-width:840px}.case{display:grid;grid-template:"bar wrap tools" auto "mis wrap tools" 1fr/150px minmax(0,1fr) 110px;gap:0 8px;padding:8px}
+  .bar{grid-area:bar;flex-direction:column;align-items:flex-start}.mis{grid-area:mis;flex-direction:column}.mis .m{flex:none}.wrap{grid-area:wrap}.case>.tools{grid-area:tools;grid-template-columns:1fr;gap:9px;padding-top:4px}.tools .tbn{min-height:0}}
 @media(max-height:760px){.tri .rr2 svg{width:38px;height:25px}.escr .two{margin-bottom:6px}.tip{margin-top:6px}}
 .scene{position:fixed;inset:0;z-index:9;touch-action:none}.scene[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){.rec .rays,.pstrip span,.toast2.on,#score.bump,.tbtn .dot,#tower .pulse,.tri .rr2 svg.on{animation:none!important}}
@@ -1373,10 +1376,10 @@ window.__J={
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   4d03dc2985 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   83ab140b93 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='4d03dc2985',BASE='../';let last=0,skip='',bar=null;
+  const VER='83ab140b93',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

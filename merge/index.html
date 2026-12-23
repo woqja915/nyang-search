@@ -113,8 +113,8 @@ button{font-family:inherit}
 @media(max-height:700px){#endm .mrow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 8px;padding:5px 10px;margin-top:6px}#endm .mrow .hs{margin:0}#endm .mrow q{width:100%}#endm .gain,#endm .escr .two{margin-top:0;margin-bottom:5px}#endm #etip>*{margin-top:0;min-height:38px}}
 .case :is(.icon,.pill,.next,.btn):focus-visible{outline:3px solid #ffd36e;outline-offset:2px}
 .next{all:unset;position:relative;cursor:pointer;display:grid;justify-items:center}
-.next>span:first-child{font-size:13px;opacity:.8;line-height:1.2}
-.next canvas{width:30px;height:30px;margin-top:-4px}
+.next>span:first-child{font-size:15px;line-height:1.1}
+.next canvas{width:40px;height:40px;margin:-6px 0 -4px}
 .next .bd{position:absolute;top:21px;right:-27px;min-width:20px;padding:0 5px;border-radius:999px;background:#ff9f4a;color:#fff;font:400 12px/20px Jua,sans-serif;box-shadow:0 0 0 2px var(--frame)}
 .next .bd[hidden]{display:none}
 .pstrip{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 8px}
@@ -127,7 +127,7 @@ button{font-family:inherit}
 .pz span{padding:8px 18px;border-radius:999px;background:#2a1608cc;color:#fff7ef;font:400 22px Jua,sans-serif}
 .evo{display:flex;justify-content:center;gap:2px;flex-wrap:nowrap;margin-top:8px;padding:2px 6px;border-radius:999px;background:#ffffff12}
 .evo canvas{width:22px;height:22px;flex:none}
-.evo span{align-self:center;font-size:11px;color:#f1fbe6;opacity:.5}
+.evo span{align-self:center;font-size:13px;color:#f1fbe6;opacity:.8}
 @media(max-width:380px){.evo canvas{width:20px;height:20px}.evo span{font-size:9px}}
 @media(max-height:720px){.evo{display:none}}
 @media(max-height:660px){.pstrip{display:none!important}}
@@ -642,7 +642,7 @@ NY.sound.on((b,s)=>{if(SND)SND.master.gain.setTargetAtTime(SFX_G*s/.8,ac.current
 const volUI=()=>{const off=!NY.sound.bgm()&&!NY.sound.sfx();for(const id of['mute','tvol'])$(id).innerHTML=NY.sound.icon(off?'sfx0':'vol')};volUI();
 // 음량 창: 판 중이면 잠깐 세우고, 배경음악을 들으면서 맞춰요
 function openSound(){const live=playing&&!over,hold=live&&!paused;
-  if(hold){paused=true;held=false;want=null}
+  if(hold){paused=true;held=false;want=[]}
   audio();snd('tap');if(!live)bgm.reset();bgm.start();
   NY.sound.open(()=>{last=performance.now();if(hold){paused=false;bgm.start();itemUI()}else bgm.stop(.3,live)})}
 $('mute').onclick=$('tvol').onclick=openSound;
@@ -939,7 +939,7 @@ function loop(t){
   if(playing&&!paused){pace(raw*1000);
     if(frz>0){frz-=dt*1000;frzAcc+=raw*1000;feelRest(balls,dt,false);if(frz<=0)thaw()}
     else{const n=Math.max(1,Math.ceil(dt/(1/60)-.01));for(let i=0;i<n&&playing;i++)step(dt/n);checkDanger(dt);if(playing){feelStep(balls,dt);landFx();dangerUI()}}
-    if(want!==null&&canDrop()){const a=aimX;aimX=want;want=null;drop();if(held)aimX=a}   // 일찍 놓은 한 번은 기억했다가 떨어뜨려요
+    if(want.length&&canDrop()){const a=aimX;aimX=want.shift();drop();if(held)aimX=a}   // 일찍 놓은 것은 기억했다가 떨어뜨려요
     if(playing){const r=T[cur].r;handStep(Math.max(r+4,Math.min(BW-r-4,aimX)),dt)}}
   else if(E)feelRest(balls,dt,E.up);
   if(!paused)mateStep(dt);
@@ -948,17 +948,17 @@ function loop(t){
 }
 /* ---------- 조작 ---------- */
 const toX=e=>{const b=cv.getBoundingClientRect();return (e.clientX-b.left)/S};
-let held=false,want=null;
+let held=false,want=[];   // 일찍 놓은 자리 (두 번까지)
 cv.addEventListener('pointerdown',e=>{if(!playing||paused)return;e.preventDefault();held=true;hand.g=vt;aimX=toX(e);cv.setPointerCapture?.(e.pointerId);snd('press')});
 cv.addEventListener('pointermove',e=>{if(!playing)return;if(held||e.pointerType==='mouse')aimX=toX(e)});
-cv.addEventListener('pointerup',e=>{if(!held)return;held=false;aimX=toX(e);if(canDrop())drop();else want=aimX});
+cv.addEventListener('pointerup',e=>{if(!held)return;held=false;aimX=toX(e);if(canDrop())drop();else if(want.length<2)want.push(aimX)});
 cv.addEventListener('pointercancel',()=>{held=false});
-addEventListener('keydown',e=>{if(!playing)return;if(e.key==='p'||e.key==='P'){if(!document.querySelector('.modal.on:not(#pausem)'))paused?resume():pause();e.preventDefault();return}if(paused)return;if(e.key==='ArrowLeft'){aimX-=14;e.preventDefault()}else if(e.key==='ArrowRight'){aimX+=14;e.preventDefault()}else if(e.key===' '||e.key==='Enter'){if(canDrop())drop();else want=aimX;e.preventDefault()}aimX=Math.max(0,Math.min(BW,aimX))});
+addEventListener('keydown',e=>{if(!playing)return;if(e.key==='p'||e.key==='P'){if(!document.querySelector('.modal.on:not(#pausem)'))paused?resume():pause();e.preventDefault();return}if(paused)return;if(e.key==='ArrowLeft'){aimX-=14;e.preventDefault()}else if(e.key==='ArrowRight'){aimX+=14;e.preventDefault()}else if(e.key===' '||e.key==='Enter'){if(canDrop())drop();else if(want.length<2)want.push(aimX);e.preventDefault()}aimX=Math.max(0,Math.min(BW,aimX))});
 
 /* ---------- 시작·끝 ---------- */
 let P0={};
 function leave(){ // 하던 판과 연출을 완전히 놓아요
-  playing=false;evs=[];fxs=[];ghosts=[];K=E=edge=null;frz=frzAcc=0;dgN=0;held=false;want=null;tut=false;endRes=null;mate.jump=null;mate.mt=0;mate.hh=0;mate.look[2]=0;landT=[];
+  playing=false;evs=[];fxs=[];ghosts=[];K=E=edge=null;frz=frzAcc=0;dgN=0;held=false;want=[];tut=false;endRes=null;mate.jump=null;mate.mt=0;mate.hh=0;mate.look[2]=0;landT=[];
   if(meetA){meetA.cancel();meetA=null}$('meet').hidden=true;hush();$('scene').hidden=true;endJobs();resA.forEach(a=>a.cancel());resA=[];ecStop();document.querySelectorAll('.fcoin').forEach(e=>e.remove());$('endm')._skip=null}
 function start(){
   leave();$('title').hidden=true;$('howm').classList.remove('on');$('endm').classList.remove('on');$('pickm').classList.remove('on');fit();
@@ -1141,7 +1141,7 @@ function tool(id){if(frz>0)return;
   if(NY.inv('merge',id)>0){useOwned(id);return}
   snd('no');toast('상점에서 미리 사요!')}
 // 멈춤
-function pause(){if(!playing||over)return;paused=true;held=false;want=null;$('pz').hidden=false;$('pmsg').textContent=`지금 점수 ${score.toLocaleString()}점`;$('pausem').classList.add('on');snd('tap');bgm.stop(.2,true);itemUI()}
+function pause(){if(!playing||over)return;paused=true;held=false;want=[];$('pz').hidden=false;$('pmsg').textContent=`지금 점수 ${score.toLocaleString()}점`;$('pausem').classList.add('on');snd('tap');bgm.stop(.2,true);itemUI()}
 function resume(){$('pausem').classList.remove('on');$('pz').hidden=true;paused=false;last=performance.now();audio();snd('tap');bgm.start();itemUI()}
 const useHammer=()=>useOwned('hammer'),useSwap=()=>useOwned('swap');
 ITEMS.forEach(it=>$('t-'+it.id).onclick=()=>tool(it.id));
@@ -1214,10 +1214,10 @@ window.__M={goalCat,draw,get balls(){return balls},get score(){return score},set
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   4d03dc2985 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   83ab140b93 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='4d03dc2985',BASE='../';let last=0,skip='',bar=null;
+  const VER='83ab140b93',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;
