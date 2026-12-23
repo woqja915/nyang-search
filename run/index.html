@@ -212,6 +212,8 @@ kbd{white-space:nowrap;font:inherit;padding:0 5px;border-radius:5px;background:#
 .scene{position:fixed;inset:0;z-index:9;touch-action:none}.scene[hidden],.goal[hidden],#goal[hidden]{display:none}
 .fr5{display:flex;justify-content:center;gap:1px}.fr5 canvas{width:30px;height:30px;margin:-1px}.er.fr{display:grid;justify-items:center;gap:1px;padding:5px 4px}.er.fsh{display:grid;justify-items:center;gap:1px;padding:5px 4px}.er.fsh b{display:inline-flex;align-items:center;gap:5px;font-size:21px}.er.fsh canvas{width:34px;height:22px;margin:0}.etwo{grid-template-columns:1fr 1.7fr;margin:0 0 8px}
 @media(prefers-reduced-motion:reduce){.card,.stat b.pop,.tbtn .dot,.rec .rays{animation:none!important}}
+.fev{position:absolute;z-index:2;left:50%;margin-left:-60px;top:48px;width:120px;height:15px;overflow:hidden;border-radius:9px;background:#2a1608;box-shadow:0 0 0 2px #2a1608;color:#fff;font:400 11px/15px Jua,sans-serif;text-align:center;pointer-events:none;text-shadow:0 0 3px #2a1608,0 0 3px #2a1608}.fev i{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,#ff9a2e,#ffe14d);transform:scaleX(0);transform-origin:0 50%}.fev b{position:relative}
+.fever::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:4;pointer-events:none;box-shadow:inset 0 0 0 4px #ffd23f,inset 0 0 14px #ffc83c;animation:fevp .5s ease-in-out infinite alternate}@keyframes fevp{from{opacity:.55}to{opacity:1}}@media(prefers-reduced-motion:reduce){.fever::after{animation:none}}
 </style>
 </head>
 <body class="attitle">
@@ -259,7 +261,7 @@ kbd{white-space:nowrap;font:inherit;padding:0 5px;border-radius:5px;background:#
 <button class="mute" id="vol" type="button" aria-label="음량 조절"></button>
 </div>
 </div>
-<div class="wrap" id="wrap"><div class="stage" id="stage"><canvas id="cv" aria-label="골목 달리기 게임 화면"></canvas><div class="goal" id="goal"><canvas id="gface" width="60" height="60" aria-hidden="true"></canvas><span id="gtx"></span><u><i id="gbar"></i></u></div><span class="betab" id="beta" hidden>🧪 시험판</span><div class="pstrip" id="pstrip" aria-live="polite"></div><div class="toast" id="toast" role="status"></div><div id="fl"></div></div></div>
+<div class="wrap" id="wrap"><div class="stage" id="stage"><canvas id="cv" aria-label="골목 달리기 게임 화면"></canvas><div class="fev" id="fev" aria-hidden="true"><i></i><b>생선 파티</b></div><div class="goal" id="goal"><canvas id="gface" width="60" height="60" aria-hidden="true"></canvas><span id="gtx"></span><u><i id="gbar"></i></u></div><span class="betab" id="beta" hidden>🧪 시험판</span><div class="pstrip" id="pstrip" aria-live="polite"></div><div class="toast" id="toast" role="status"></div><div id="fl"></div></div></div>
 <div class="tools" id="tools" aria-label="아이템">
 <button class="tbn" id="ishield" type="button" data-use="shield"><span class="tic" aria-hidden="true"></span><span class="tl">방패</span><span class="bdg" id="nshield"></span></button>
 <button class="tbn" id="imagnet" type="button" data-use="magnet"><span class="tic" aria-hidden="true"></span><span class="tl">자석</span><span class="bdg" id="nmagnet"></span></button>
@@ -601,13 +603,14 @@ const RECOV={jump:.42,high:.66,duck:.42},snap=x=>Math.ceil(x/.2-1e-6)*.2;   // �
 let state='menu',t=0,ticks=0,catX=0,y=0,vy=0,onGround=true,plat=null,fromPlat=false,holding=false,holdT=0,jumpBuf=0,jumpQ=false,jumpAt=-9,jumpBase=0,coyT=0,cancelT=0,duckHeld=false,duckT=0,ducking=false,hiJump=false;
 let obs=[],coins=[],plats=[],groups={},gid=1,uid=1,got=0,nextT=0,nextU=9,teach=9,nearT=0,zoneN=0,bestDone=false,bestM=0;
 let result=null,paused=false,manual=false,auto=false,autoMode='ground',autoHoldT=0,autoOffAt=0,deathCause='',met=[];
+const FEV={need:12,sec:6};let fevG=0,fevT=0,fevN=0;   // 생선 파티: 생선 12개를 모으면 6초 동안 끌려오고 2개로 세요
 let invT=0,revived=false,reviveOK=true,magT=0,boost=false,shieldOn=false,used={};
 
 function resetCore(s,first){
   seed=(s==null?(Math.random()*2**31)|0:s|0);rs=seed;
   t=0;ticks=0;catX=0;y=0;vy=0;onGround=true;plat=null;fromPlat=false;holding=false;holdT=0;jumpBuf=0;jumpQ=false;jumpAt=-9;jumpBase=0;coyT=0;cancelT=0;duckHeld=false;duckT=0;ducking=false;hiJump=false;
   obs=[];coins=[];plats=[];groups={};got=0;nextT=2;nextU=9;teach=first?0:9;nearT=0;zoneN=0;bestDone=false;met=[];
-  result=null;paused=false;deathCause='';autoHoldT=0;autoOffAt=0;invT=0;revived=false;magT=0;boost=false;shieldOn=false;used={magnet:0,boost:0,revive:0,shield:0};
+  fevG=fevT=fevN=0;result=null;paused=false;deathCause='';autoHoldT=0;autoOffAt=0;invT=0;revived=false;magT=0;boost=false;shieldOn=false;used={magnet:0,boost:0,revive:0,shield:0};
   coinRow(.7,1.2);   // 출발하자마자 생선 4개: 일찍 끝나도 빈손은 아니에요
 }
 
@@ -634,7 +637,7 @@ function group(A){const g=gid++;groups[g]={n:A.length,got:0};for(const c of A)co
 function coinRow(T0,T1){const n=Math.min(6,Math.floor((T1-T0)/.11));if(n<3)return;const a=DAt(T0)+CF,b=DAt(T1)+CF;group(Array.from({length:n},(_,i)=>({x:a+(b-a)*(i+.5)/n,y:18})))}
 function coinArc(o){const m=midT(o);group([-3,-2,-1,0,1,2,3].map(i=>({x:DAt(m+i*.06)+3,y:hopAt(i*.06)+20})))}
 function chunk(){
-  const T=nextT,d=Math.min(1,T/90),cm=magT>0?2:1;      // 자석이 켜져 있으면 생선이 2배 자주 (난수는 똑같이 써서 길은 그대로)
+  const T=nextT,d=Math.min(1,T/90),cm=magT>0||fevT>0?2:1;      // 자석이 켜져 있으면 생선이 2배 자주 (난수는 똑같이 써서 길은 그대로)
   if(teach>1&&T>=nextU){                                // 윗길: 높은 점프로만 올라가요
     const Ta=T+.4,Tb=Ta+2.4+Math.floor(rnd()*4)*.2,p={id:uid++,Ta,Tb,x0:DAt(Ta),x1:DAt(Tb),k:['awning','plank','wall'][Math.floor(rnd()*3)],sq:0,sv:0};plats.push(p);
     let q=Ta+.6;
@@ -698,8 +701,9 @@ function tick(){
   }
   // 생선
   const h=ducking?DUCK_H:CAT_H,ccx=catX+(CB+CF)/2,ccy=y+h/2;
-  if(magT>0){magT=Math.max(0,magT-DT);for(const c of coins){if(c.got)continue;const dx=c.x-ccx;if(dx<136&&dx>-32){c.x+=(ccx-c.x)*.2;c.y+=(ccy-c.y)*.2}}}
-  for(const c of coins)if(!c.got&&Math.abs(c.x-ccx)<CW/2+10&&Math.abs(c.y-ccy)<h/2+10){c.got=true;got++;const q=groups[c.g];q.got++;ev('coin',c,q.got===q.n)}
+  if(fevT>0)fevT=Math.max(0,fevT-DT);
+  if(magT>0||fevT>0){magT=Math.max(0,magT-DT);for(const c of coins){if(c.got)continue;const dx=c.x-ccx;if(dx<136&&dx>-32){c.x+=(ccx-c.x)*.2;c.y+=(ccy-c.y)*.2}}}
+  for(const c of coins)if(!c.got&&Math.abs(c.x-ccx)<CW/2+10&&Math.abs(c.y-ccy)<h/2+10){c.got=true;got+=fevT>0?2:1;const q=groups[c.g];q.got++;ev('coin',c,q.got===q.n);if(!(fevT>0)&&++fevG>=FEV.need){fevG=0;fevT=FEV.sec;fevN++;ev('fever')}}
   // 지나간 것 치우기
   const back=catX-CAT_SX-90;
   if(ticks%30===0){obs=obs.filter(o=>!o.gone&&obsX(o)+o.w>back);coins=coins.filter(c=>c.x>back&&!c.got);plats=plats.filter(p=>p.x1>back-60)}
@@ -938,7 +942,8 @@ function ev(k,a,b){const h=nowY,X=CAT_SX;
   else if(k==='duck'){snd('slip');slideD=0}
   else if(k==='land'){landT=vt;landK=b?1:clamp(-a/900,.5,1.1);dust(catX,-y,4);if(b){b.sv=(b.sv||0)+9;snd('land',0,1,24,.3);snd('pip',30,2);buzz(6);if(!b.seen){b.seen=1;pop('윗길!',X+40,-y-92,22,'#1b6fb0',{l:700,up:12,one:'say'})}}else snd('land',0,1,24,clamp(-a/2600,.12,.3))}
   else if(k==='coin'){$('got').textContent=got;if(!b)popNum('got');fx({f:'s',x:a.x-catX+CAT_SX,y:-a.y,l:150});if(vt-noteT>50){noteT=vt;snd('coin')}if(b){popNum('got');snd('chord',60,3);buzz(8);ring(X+16,-y-30);pop('싹쓸이!',X+46,-y-88,24,'#e07a00',{l:800,up:16,one:'say'});popT=vt}
-    else pop('+1',X+44,-y-66,17,'#a86a00',{l:420,up:18,one:'p1',pk:1.1,pt:90})}
+    else pop(fevT>0?'+2':'+1',X+44,-y-66,17,'#a86a00',{l:420,up:18,one:'p1',pk:1.1,pt:90})}
+  else if(k==='fever'){snd('best');buzz(18);confetti(X+40,-90,20,2.2,.8);pop('생선 파티!',VIEW_W/2,-gyTop()+96,32,'#e07a00',{l:1300,sw:6,one:'big'})}
   else if(k==='near'){snd('whoosh');buzz(6);popT=vt;wind(X+10,-y-20,3);pop('아슬아슬!',X+50,-y-88,22,'#e0457a',{l:700,up:12,one:'say'})}
   else if(k==='smash'||k==='shield'){snd('rattle');buzz(20);const x=obsX(a)-catX+CAT_SX+a.w/2,c=a.k==='bird'?birdImg(1,0):a.k==='balloon'?balloonImg(0):obsImg(a.k,a.w,a.h,0);if(a.k==='puddle')drops(x,-6,12);else fx({f:'o',img:c,x,y:-a.y0-a.h/2,vx:180+vr()*90,vy:-420,l:650});ring(x,-a.y0-a.h/2,'#fff');if(k==='shield'){pop('막았다냥!',X+50,-y-88,24,'#1b6fb0',{l:900,up:12,one:'say'});ring(X+10,-y-28,'#7cc4ff',30)}}
   else if(k==='boostEnd'){pop('로켓 끝!',X+60,-y-88,22,'#1b6fb0',{l:900,one:'say'});bgm.sync(t)}
@@ -966,7 +971,7 @@ function drawRunner(X,h){const k=MATE[runner],air=!onGround,fly=vt-jumpT,ld=vt-l
   if(boost){g.save();g.translate(X-34,-h-26);const q=1+Math.sin(vt*.05)*.16;for(const[c,l,w]of[['#ff7a3a',46,13],['#ffd34d',28,8]]){g.fillStyle=c;g.beginPath();g.moveTo(8,-w);g.quadraticCurveTo(-l*q*1.2,0,8,w);g.fill()}g.restore();if(!RM.matches&&!slow&&!paused&&vr()<.5)wind(vr()*VIEW_W,-20-vr()*220,1,'#fff6c0')}
   const tw=invT>0&&!boost;if(tw&&Math.floor(vt/80)&1)g.globalAlpha=.5;putCat(g,k,X,h+dy,p,m,{a,sx,sy});g.globalAlpha=1;
   if(shieldOn||tw){const c=spr('bub'+(shieldOn?1:0),104,104,x=>{const q=x.createRadialGradient(0,0,26,0,0,48);q.addColorStop(0,'#fff0');q.addColorStop(1,shieldOn?'#7cc4ff90':'#ff9fc470');x.fillStyle=q;x.beginPath();x.arc(0,0,47,0,7);x.fill();x.strokeStyle=shieldOn?'#fff':'#ffd0e0';x.lineWidth=3;x.stroke();x.lineWidth=4;x.beginPath();x.arc(0,0,38,3.6,4.5);x.stroke()});g.drawImage(c,X-50,-h-82,104,104)}
-  if(magT>0){const q=(vt/500)%1;g.strokeStyle='#ff5a6e';g.lineWidth=3;for(let i=0;i<2;i++){const e=(q+i*.5)%1;g.globalAlpha=(1-e)*.8*(magT<2&&Math.floor(vt/150)&1?.3:1);g.beginPath();g.arc(X+18,-h-30,98-e*62,-.7,.7);g.stroke()}g.globalAlpha=1}}
+  fevUI();if(magT>0){const q=(vt/500)%1;g.strokeStyle='#ff5a6e';g.lineWidth=3;for(let i=0;i<2;i++){const e=(q+i*.5)%1;g.globalAlpha=(1-e)*.8*(magT<2&&Math.floor(vt/150)&1?.3:1);g.beginPath();g.arc(X+18,-h-30,98-e*62,-.7,.7);g.stroke()}g.globalAlpha=1}}
 /* 첫 안내: 말 대신 손가락 그림으로 */
 let hints=null;
 // 첫 판의 '쓱' 안내를 보고 쓸면, 일찍 쓸었어도 그 장애물을 지날 때까지 미끄러져요
@@ -1105,25 +1110,27 @@ const HP='M12 21C4 15 1.5 11 1.5 7.2A5.4 5.4 0 0 1 12 5.4 5.4 5.4 0 0 1 22.5 7.2
 function hearts(v){let h='<span class="hs" role="img" aria-label="하트 '+loveLv(v)+'칸">';for(let i=0;i<5;i++){const a=i?LOVE[i-1]:0,f=clamp((v-a)/(LOVE[i]-a),0,1);
   h+=`<svg viewBox="0 0 24 24"><path d="${HP}" fill="#fff"/>${f>0?`<path d="${HP}" fill="${f<1?'#ffb0c6':'#ff4f7d'}" style="clip-path:inset(${(100-f*100).toFixed(0)}% 0 0 0)"/>`:''}<path d="${HP}" fill="none" stroke="#c2185b" stroke-width="2.4" stroke-linejoin="round"/></svg>`}return h+'</span>'}
 const dayKey=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let fevK='';function fevUI(){const on=fevT>0,v=(on?fevT/FEV.sec:fevG/FEV.need).toFixed(2),k=on+v;if(k===fevK)return;fevK=k;const e=$('fev');e.firstChild.style.transform=`scaleX(${v})`;e.lastChild.textContent=on?'생선 2배!':'생선 파티';$('stage').classList.toggle('fever',on)}
 function finish(cause){ // 저장과 보상은 부딪힌 그 순간, 판마다 딱 한 번
   if(result||state!=='run')return;state='dead';deathCause=cause||'';paused=false;cdT=0;holding=false;duckHeld=false;ptr=null;
-  const m=dist(),coins=Math.min(COIN_CAP,got),xp=Math.min(XP_CAP,Math.floor(m/20));let res,b0=0,k=0,l0=0,l1=0;
+  fevG=fevT=0;fevUI();
+  const m=dist(),bonus=m<20?0:3+Math.floor(m/20),coins=Math.min(COIN_CAP,got+bonus),xp=Math.min(XP_CAP,(m<20?0:3)+Math.floor(m/15));let res,b0=0,k=0,l0=0,l1=0;
   const fn=p=>{b0=nz(p.runBest);p.runBest=Math.max(b0,m);p.runPlays=nz(p.runPlays)+1;p.runTotal=nz(p.runTotal)+m;p.runCoinMax=Math.max(nz(p.runCoinMax),got);p.runCoinSum=nz(p.runCoinSum)+got;if(used.revive)p.runRevives=nz(p.runRevives)+1;
     const s=normCat(p),d=dayKey();k=s.pick;l0=s.love[k];if(m>=(used.boost?150:100)){s.love[k]+=2+(s.day[k]!==d?2:0)+(m>b0?2:0);s.day[k]=d;p.pangCat=s}l1=s.love[k];
     res=NY.reward(p,coins,xp,'run')};
   let P;if(warped){P=NY.load();fn(P)}else P=NY.update(fn);
   const rec=m>b0&&m>0;result={dist:m,got,coins,xp,best:Math.max(b0,m),newRecord:rec,cause:deathCause,ticks,seed,used:{...used}};
-  endRes={P,coins,xp,res,b0,rec,k,l0,l1,num:m,got,met:[...met],zoneN,shot:null};
+  endRes={P,coins,xp,bonus,res,b0,rec,k,l0,l1,num:m,got,met:[...met],zoneN,shot:null};
   topUI();fillResult();updTools(true);endScene(cause)}
-function fillResult(){const{P,coins,xp,res,b0,k,l0,l1,rec,num,got,met}=endRes,x=NY.xpInfo(P.xp),gx=NY.xpInfo(P.gxp.run),n_=v=>v.toLocaleString(),nx=zoneN+1,left=zoneM(nx)-num,nf=CNAME[friendOf(nx)];
+function fillResult(){const{P,coins,xp,bonus,res,b0,k,l0,l1,rec,num,got,met}=endRes,x=NY.xpInfo(P.xp),gx=NY.xpInfo(P.gxp.run),n_=v=>v.toLocaleString(),nx=zoneN+1,left=zoneM(nx)-num,nf=CNAME[friendOf(nx)];
   $('endm').classList.toggle('rec',rec);$('et').textContent=rec&&b0?'새 기록이다냥!':met.length?'잘 달렸다냥!':rec?'첫 기록이다냥!':'다음엔 더 멀리다냥!';$('et').className='rib'+(rec||met.length?'':' calm');
   $('emsg').textContent=rec&&b0?`이전 최고보다 ${n_(num-b0)}m 더 갔어요`:nf?`${nf}까지 ${n_(left)}m 남았어요`:`최고 기록 ${n_(b0)}m`;
   $('eg').innerHTML=`<div class="er fsh"><span>주운 생선</span><b><canvas width="68" height="44"></canvas>${n_(got)}</b></div><div class="er fr"><span>${met.length?`만난 친구 ${met.length}마리`:'만날 친구'}</span><div class="fr5">${FL.map(f=>`<canvas width="60" height="60" role="img" aria-label="${met.includes(f)?CNAME[f]:'아직 못 만난 친구'}"></canvas>`).join('')}</div></div>`;
   {const c=$('eg').querySelector('.fsh canvas').getContext('2d');c.setTransform(1.75,0,0,1.75,33,22);drawFish(c,.95);$('eg').querySelectorAll('.fr5 canvas').forEach((c,i)=>{const m=met.includes(FL[i]);faceTo(c,MATE[FL[i]],m?'pop':'idle',m?'':'#cdb798')})}
-  $('escore').textContent=n_(num);$('ecoin').textContent='+'+coins;$('exp').textContent='+'+xp;
+  $('escore').textContent=n_(num);$('ecoin').parentNode.querySelector('small').textContent=bonus?`생선 ${got} + 거리 ${bonus}`:'받은 코인';$('ecoin').textContent='+'+coins;$('exp').textContent='+'+xp;
   const a=loveLv(l0),b=loveLv(l1);$('mrow').innerHTML=`${hearts(l1)}<div>${l1===l0?`${CNAME[k]}가 신나게 달렸어요`:b>a?`${CNAME[k]}의 하트가 하나 찼어요!`:l0>=LOVE[4]?`${CNAME[k]}는 언제나 내 편이에요`:`${CNAME[k]}와 조금 더 친해졌어요`}</div><q>${b>a?STORY[k][b-1]:''}</q>`;
   const U=[['shield','방패'],['magnet','자석'],['boost','로켓'],['revive','부활']].filter(q=>result.used[q[0]]).map(q=>q[1]);
-  $('erw').innerHTML=(got>COIN_CAP?`<div class="er wide"><span>코인은 한 판에 ${COIN_CAP}개까지 받아요</span></div>`:'')+(U.length?`<div class="er wide"><span>쓴 아이템</span><b>${U.join(' · ')}</b></div>`:'')+
+  $('erw').innerHTML=(got+bonus>=COIN_CAP?`<div class="er wide"><span>코인은 한 판에 ${COIN_CAP}개까지 받아요</span></div>`:'')+(U.length?`<div class="er wide"><span>쓴 아이템</span><b>${U.join(' · ')}</b></div>`:'')+
     (res.lv1>res.lv0?`<div class="er wide up"><span>종합 레벨 업! Lv.${res.lv1}</span><b>코인 +${res.up}</b></div>`:'')+
     (res.g1>res.g0?`<div class="er wide up p"><span>달리기 레벨 업! Lv.${res.g1}</span><b>코인 +${res.gup}</b></div>`:'')+
     `<div class="elv"><span>종합 Lv.${x.L} · ${x.cur}/${x.need}</span><div class="xpb"><i style="width:${x.pct}%"></i></div></div><div class="elv"><span>골목 달리기 Lv.${gx.L} · ${gx.cur}/${gx.need}</span><div class="xpb g"><i style="width:${gx.pct}%"></i></div></div>`;
@@ -1347,7 +1354,7 @@ window.__RUN={
   get y(){return y},get vy(){return vy},get ducking(){return ducking},get onGround(){return onGround},get onPlat(){return!!plat},get got(){return got},get result(){return result},get fps(){return fps},get slow(){return slow},get seed(){return seed},
   get obs(){return obs.filter(o=>!o.gone).map(o=>({k:o.k,need:o.need,x:+obsX(o).toFixed(1),w:+o.w.toFixed(1),h:+o.h.toFixed(1),y0:o.y0,base:o.base,T:+o.T.toFixed(3)}))},
   get coins(){return coins.filter(c=>!c.got).length},set autoOffAt(v){autoOffAt=v|0},
-  get invT(){return invT},get magT(){return magT},get boost(){return boost},get revived(){return revived},get used(){return{...used}},
+  get invT(){return invT},get magT(){return magT},get fevT(){return fevT},get fevN(){return fevN},get boost(){return boost},get revived(){return revived},get used(){return{...used}},
   set useMag(v){useMag=!!v;renderItems(NY.load())},get useMag(){return useMag},set useBoost(v){useBoost=!!v},get useBoost(){return useBoost},
   coinPos(){return coins.filter(c=>!c.got).map(c=>({x:+c.x.toFixed(1),y:+c.y.toFixed(1)}))},get catX(){return catX},
   useItem(id){tapItem(id);return{shieldOn,magT,ask:isOn('askm')}},confirmAsk(yes=true){$(yes?'aok':'ano').click()},get shieldOn(){return shieldOn},get cd(){return cdT},resumeCD,
@@ -1361,10 +1368,10 @@ window.__RUN={
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   2c35fb59c0 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   769546fb31 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='2c35fb59c0',BASE='../';let last=0,skip='',bar=null;
+  const VER='769546fb31',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

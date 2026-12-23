@@ -1205,10 +1205,11 @@ function feed(){
   return true;
 }
 function openGift(){
-  let coins=0,res=null;save((p,r)=>{if(r.gift===today())return;coins=r.gift?5+rnd(11):25;r.gift=today();res=NY.reward(p,coins,0,'room');});
+  let coins=0,res=null,big=false;save((p,r)=>{if(r.gift===today())return;big=!!r.gift&&rnd(5)===0;coins=!r.gift?25:big?50:8+rnd(11);   // 다섯 번에 한 번쯤 대박
+    r.gift=today();res=NY.reward(p,coins,0,'room');});
   if(!coins){return 0}
-  const s=giftAt();giftFx=time;snd('grow',0,3);snd('coin',180);snd('coin',300);buzz(15);confetti(s.x,s.y-46,18);for(let i=0;i<6;i++)spark(s.x+(vr()-.5)*60,s.y-40-vr()*24);
-  label(`+${coins}코인`,s.x+6,s.y-70);$('toast').textContent='';toast(`귤이가 선물을 가져왔어요! 코인 +${coins}`);
+  const s=giftAt();giftFx=time;snd('grow',0,3);snd('coin',180);snd('coin',300);buzz(15);confetti(s.x,s.y-46,big?46:18);if(big)snd('chord',420,5);for(let i=0;i<6;i++)spark(s.x+(vr()-.5)*60,s.y-40-vr()*24);
+  label(`+${coins}코인`,s.x+6,s.y-70);$('toast').textContent='';toast(`${big?'대박 선물이에요!':'귤이가 선물을 가져왔어요!'} 코인 +${coins}`);
   if(cat.st==='rest'||cat.st==='walk'&&!cat.target){say('선물이다냥!',cat,1.2);setTimeout(()=>{if(cat.st==='rest'&&!pet.on&&!play&&!onTitle()&&!decoOn)forceAct('gift')},900)}
   return coins;
 }
@@ -1518,10 +1519,10 @@ window.__R={play:()=>enterRoom(),title:showTitle,get onTitle(){return onTitle()}
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   2c35fb59c0 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   769546fb31 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='2c35fb59c0',BASE='../';let last=0,skip='',bar=null;
+  const VER='769546fb31',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

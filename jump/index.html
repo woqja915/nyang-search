@@ -311,6 +311,7 @@ body{background-color:#7fd6c2;color:var(--ink);font:16px/1.5 "Gowun Dodum",syste
 <li>날아가는 중에 한 번 누르면 <b>활짝</b> 펴서 속도를 줄여요.</li>
 <li>방석을 놓치면 다음 고양이가 이어받아요. <b>세 마리</b>가 함께해요.</li>
 <li>별 3개 임무: <b>꼭대기 도착 · 친구에게 배달 · 한가운데 착지</b></li>
+<li>깬 스테이지도 <b>하루 첫 배달</b>은 코인을 넉넉히 받아요.</li>
 </ul>
 <p style="font-size:14px;opacity:.8">스테이지 3을 깨면 끝없는 탑이 열려요. 코인은 캣타워 게임이 함께 써요.</p>
 <button class="btn" id="howok" type="button">알겠어요</button>
@@ -660,7 +661,7 @@ function land(p,dx,vy){
   cur=p;offX=dx;cat=null;state='land';stT=0;landD=LANDT;p.sv=Math.min(9,2+Math.abs(vy)/110);
   const hang=!floor&&ax>p.w/2-4,mid=!floor&&ax<=CEN;landAt={t:vt,hang,mid,dx};
   if(hang)landD=HANGT;
-  if(mid&&!p.used){streak++;center++;const n=Math.min(250,50*streak);gain(n);midFx(p,n)}
+  if(mid&&!p.used){streak++;center++;const n=streak<3?50*streak:Math.min(1000,150*streak);gain(n);midFx(p,n)}
   else{if(!mid)streak=0;landFx(p,hang,Math.min(1,Math.abs(vy)/900),mid)}
   if(!floor)p.used=true;
   if(p.kind==='m'&&p.i>top){gain(100*(p.i-top));const t0=top;top=p.i;if(mode==='sky'){floorUp(t0)}}
@@ -942,7 +943,7 @@ function landFx(p,hang,f,mid){const x=padX(p)+offX;
   if(hang){snd('rattle');snd('phew',300);p.tv=(offX>0?1:-1)*.9;fx({f:'i',img:sweat(),x:x+(offX>0?20:-20),y:-p.h-34,vx:offX>0?26:-26,vy:-60,g:260,w:0,p:0,s:1,l:560})}
   else{snd('land',0,1,24,f);if(mid)snd('pop',0,1);dust(x,-p.h,4)}}
 function midFx(p,n){const s=streak>=5?'솜사탕이다냥!':streak>=3?'폭신폭신!':'폭신!',x=padX(p);snd('land',0,1,24,.5);snd('pop',0,streak);buzz(8);freeze(40);ring(x,-p.h-6,'#ffd23f',26);dust(x,-p.h,4);
-  popAt(p,s,streak>=5?27:streak>=3?25:23,'#e0457a',{l:760,one:'mid',sw:5});popAt(p,'+'+n,17,'#1d6e7e',{l:760,dy:60,one:'midn'})}
+  popAt(p,s,streak>=5?27:streak>=3?25:23,'#e0457a',{l:760,one:'mid',sw:5});if(streak>2)confetti(x,-p.h-20,8+2*Math.min(streak,8));popAt(p,'+'+n,streak>2?23:17,'#1d6e7e',{l:760,dy:60,one:'midn'})}
 function feedFx(p){p.fedT=vt;const x=padX(p)+p.seat*(p.w/2-9);snd('heart');snd('meow',120,MATE[p.fr]);buzz(10);if(!RM.matches)for(let i=0;i<3;i++)fx({f:'i',img:heartImg(),x:x+(i-1)*13,y:-p.h-38,vx:(i-1)*26,vy:-70-i*14,g:40,w:0,p:(i-1)*.2,s:.8,l:820,wait:i*70});
   pop('배달 +1,000',x,-p.h-78,18,'#c2185b',{l:1000,up:12,wait:120})}
 function backFx(p){pop(`${CNAME[MATE.indexOf(line.at(-1))]??'통통냥'} 돌아왔다냥!`,180,-p.h-112,20,'#6b4fd0',{l:1200,wait:350});snd('plus',300)}
@@ -1056,32 +1057,34 @@ const HP='M12 21C4 15 1.5 11 1.5 7.2A5.4 5.4 0 0 1 12 5.4 5.4 5.4 0 0 1 22.5 7.2
 function hearts(v){let h='<span class="hs" role="img" aria-label="하트 '+loveLv(v)+'칸">';for(let i=0;i<5;i++){const a=i?LOVE[i-1]:0,f=clamp((v-a)/(LOVE[i]-a),0,1);
   h+=`<svg viewBox="0 0 24 24"><path d="${HP}" fill="#fff"/>${f>0?`<path d="${HP}" fill="${f<1?'#ffb0c6':'#ff4f7d'}" style="clip-path:inset(${(100-f*100).toFixed(0)}% 0 0 0)"/>`:''}<path d="${HP}" fill="none" stroke="#c2185b" stroke-width="2.4" stroke-linejoin="round"/></svg>`}return h+'</span>'}
 const dayKey=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const jday=j=>j.dd&&j.dd.d===dayKey()?{d:j.dd.d,m:j.dd.m|0}:{d:dayKey(),m:0};   // 오늘 배달한 스테이지
 function finish(){ // 저장과 보상은 맨 먼저, 판마다 딱 한 번
   if(ended)return;ended=true;aim=null;
-  const win=state==='win',sky=mode==='sky',f=sky?top:0;let coins=0,xp=3,res,prev=0,b0=0,k=0,l0=0,l1=0;
+  const win=state==='win',sky=mode==='sky',f=sky?top:0;let why=[],coins=0,xp=3,res,prev=0,b0=0,k=0,l0=0,l1=0;
   const M=[win,frN>0&&fed>=frN,center>=need],st=win?M.filter(Boolean).length:0,used=extraUsed;
-  if(sky){coins=f<3?0:Math.min(60,f);xp=f<3?0:Math.min(30,Math.floor(f/2))}
+  if(sky){coins=f<3?0:Math.min(80,Math.floor(f*1.5));xp=f<3?0:Math.min(30,Math.floor(f/2))}
   const P=NY.update(p=>{
     const j=isJ(p.jump)?p.jump:{v:1,stars:[],best:[],plays:0};p.jump=j;j.stars=arr8(j.stars).map(v=>Math.min(3,v));j.best=arr8(j.best);if(!sky||f>=3)j.plays=int(j.plays)+1;
     if(used)j.extra=int(j.extra)+used;
     if(sky){b0=int(j.sky);j.sky=Math.max(b0,f)}
     else{prev=j.stars[lv];b0=j.best[lv];
       if(win){j.wins=int(j.wins)+1;if(lostN===0&&!used)j.solo=int(j.solo)+1;const nw=Math.max(0,st-prev);
-        if(prev===0){coins=30+15*st;xp=20+5*st}else{coins=3+15*nw;xp=3+5*nw}   // 새 별 없이 다시 깨면 조금만
+        if(prev===0){coins=30+15*st;xp=20+5*st}else{const td=jday(j),first=!(td.m>>lv&1),rec=score>b0;coins=(first?8+4*st:5)+15*nw+(rec?10:0);xp=(first?5+2*st:3)+5*nw+(rec?3:0);if(first)why.push('오늘 첫 배달');if(rec)why.push('신기록')}   // 스테이지마다 하루 한 번은 넉넉히
+        {const td=jday(j);td.m|=1<<lv;j.dd=td}
         j.stars[lv]=Math.max(prev,st);j.best[lv]=Math.max(b0,score)}}
     const s=normCat(p),d=dayKey(),rec=sky?f>b0:win&&score>b0;k=s.pick;l0=s.love[k];if(top>=(sky?3:1)){s.love[k]+=2+(s.day[k]!==d?2:0)+(rec?2:0);s.day[k]=d}l1=s.love[k];p.pangCat=s;
     res=NY.reward(p,coins,xp,'jump')});
-  endRes={P,coins,xp,res,b0,prev,k,l0,l1,st,M,good:win,sky,f,num:sky?f:score,rec:sky?f>b0&&f>0:win&&score>b0,shot:null};
+  endRes={P,why,coins,xp,res,b0,prev,k,l0,l1,st,M,good:win,sky,f,num:sky?f:score,rec:sky?f>b0&&f>0:win&&score>b0,shot:null};
   lastResult={win,stars:st,score,coins,xp,floor:top,sky};
   fillResult();topUI();hud();toolsUI(true);endScene()}
-function fillResult(){const{P,coins,xp,res,b0,k,l0,l1,rec,good,sky,f,st,M,num}=endRes,x=NY.xpInfo(P.xp),gx=NY.xpInfo(P.gxp.jump),left=last_-top,n_=v=>v.toLocaleString();
+function fillResult(){const{P,why,coins,xp,res,b0,k,l0,l1,rec,good,sky,f,st,M,num}=endRes,x=NY.xpInfo(P.xp),gx=NY.xpInfo(P.gxp.jump),left=last_-top,n_=v=>v.toLocaleString();
   $('endm').classList.toggle('rec',rec);$('et').textContent=rec&&(sky||b0>0)?'새 기록이다냥!':good?(st===3?'완벽한 배달이다냥!':'배달 완료다냥!'):'다음엔 닿는다냥!';$('et').className='rib'+(good||rec?'':' calm');
   $('endm').classList.toggle('lose',!good&&!rec);$('eunit').textContent=sky?'층':'';
   $('emsg').textContent=sky?(rec?(b0?`이전 최고 ${b0}층보다 ${f-b0}층 더 올랐어요`:f?'첫 기록이에요!':''):b0-f<=3&&b0>f?`아깝다냥! 최고 층까지 ${b0-f}층 남았어요`:b0===f&&f?'최고 층과 똑같아요!':`최고 ${b0}층`)
     :good?(rec?(b0?`이전 최고보다 ${n_(score-b0)}점 높아요`:'첫 배달 기록이에요!'):(score===b0?'최고 점수와 똑같아요!':`최고 ${n_(b0)}점까지 ${n_(b0-score)}점 남았어요`)):`꼭대기까지 ${left}칸 남았어요`;
   $('eg').innerHTML=sky?`<div class="rr2"><span>최고 층</span><b>${Math.max(b0,f)}층</b></div><div class="rr2"><span>친구 배달</span><b>${fed}번</b></div>`
     :[['꼭대기',good?'도착':top+'/'+last_,M[0]],['친구',fed+'/'+frN,M[1]],['가운데',Math.min(center,need)+'/'+need,M[2]]].map(([a,b,c])=>`<div class="rr2${c?' g':''}">${fishSVG(c)}<span>${a}</span><b>${b}</b></div>`).join('');$('eg').className='two'+(sky?'':' tri');
-  $('escore').textContent=n_(num);$('ecoin').textContent='+'+coins;$('exp').textContent='+'+xp;
+  $('escore').textContent=n_(num);$('ecoin').parentNode.querySelector('small').textContent=why.length?why.join('·')+' 코인':'받은 코인';$('ecoin').textContent='+'+coins;$('exp').textContent='+'+xp;
   const a=loveLv(l0),b=loveLv(l1);$('mrow').innerHTML=`${hearts(l1)}<div>${l1===l0?`${CNAME[k]}가 옆에 있었어요`:b>a?`${CNAME[k]}의 하트가 하나 찼어요!`:l0>=LOVE[4]?`${CNAME[k]}는 언제나 내 편이에요`:`${CNAME[k]}와 조금 더 친해졌어요`}</div><q>${b>a?STORY[k][b-1]:''}</q>`;
   $('erw').innerHTML=(res.lv1>res.lv0?`<div class="rr2 wide up"><span>종합 레벨 업! Lv.${res.lv1}</span><b>코인 +${res.up}</b></div>`:'')+
     (res.g1>res.g0?`<div class="rr2 wide up p"><span>대포 레벨 업! Lv.${res.g1}</span><b>코인 +${res.gup}</b></div>`:'')+
@@ -1261,7 +1264,7 @@ document.addEventListener('visibilitychange',()=>{last=performance.now();acc=0;a
    ===================================================================== */
 const catURL=(k,pose,mood)=>catImg(k,pose,mood).toDataURL();
 function showSelect(){
-  state='menu';leave();bgm.start('title');const J=topUI(),tot=J.stars.reduce((a,b)=>a+b,0);$('tot').textContent=`생선 별 ${tot} / 24 · ${J.stars[7]?`${J.stars.filter(s=>s>0).length}/8 스테이지`:'첫 클리어 코인 최대 75'}`;
+  state='menu';leave();bgm.start('title');const J=topUI(),tot=J.stars.reduce((a,b)=>a+b,0);$('tot').textContent=`${J.stars[7]?'별':'생선 별'} ${tot}/24 · ${J.stars[7]?`오늘 배달 ${[0,1,2,3,4,5,6,7].filter(i=>jday(J).m>>i&1).length}/8 · 하나에 20코인`:'첫 클리어 코인 최대 75'}`;
   let c=7;for(let i=0;i<8;i++)if(unlocked(J,i)&&J.stars[i]===0){c=i;break}
   const X=i=>i%2?232:88,Y=i=>556-i*58,so=skyOpen(J),me=MATE[normCat(NY.load()).pick];let s='';
   s+=`<rect x="6" y="84" width="308" height="262" rx="16" fill="#e2f3f4"/><rect x="6" y="351" width="308" height="232" rx="16" fill="#fdeed6"/>`;
@@ -1393,10 +1396,10 @@ window.__J={
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   2c35fb59c0 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   769546fb31 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='2c35fb59c0',BASE='../';let last=0,skip='',bar=null;
+  const VER='769546fb31',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

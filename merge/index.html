@@ -107,6 +107,8 @@ button{font-family:inherit}
 .case .pill{background:#ffffff1a;color:#f1fbe6}
 .case .pill.lv{background:#b5e35a33}
 .case .icon{background:#ffffff1a;color:#f1fbe6}
+.fev{position:absolute;z-index:2;left:4px;top:40px;width:104px;height:15px;overflow:hidden;border-radius:9px;background:#2a1608;box-shadow:0 0 0 2px #2a1608;color:#fff;font:400 11px/15px Jua,sans-serif;text-align:center;pointer-events:none;text-shadow:0 0 3px #2a1608,0 0 3px #2a1608}.fev i{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,#ff9a2e,#ffe14d);transform:scaleX(0);transform-origin:0 50%}.fev b{position:relative}
+.fever::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:4;pointer-events:none;box-shadow:inset 0 0 0 4px #ffd23f,inset 0 0 14px #ffc83c;animation:fevp .5s ease-in-out infinite alternate}@keyframes fevp{from{opacity:.55}to{opacity:1}}@media(prefers-reduced-motion:reduce){.fever::after{animation:none}}
 .case .pill.goal{position:absolute;left:2px;top:4px;z-index:2;height:30px;pointer-events:none;gap:4px;padding:0 10px 0 5px;font-size:14px;white-space:nowrap;background:#ffd36e2e}.bd .goal canvas{position:static;width:24px;height:24px;flex:none}.bd .goal canvas[hidden]{display:none}.goal b{font-weight:400}.goal.sc{padding-left:10px}
 .efoot .btn small{display:block;font:400 13px/1.1 Jua,sans-serif}.efoot .btn:has(small){align-content:center;line-height:1.1}
 @media(max-height:460px){.efoot .btn small{display:none}}
@@ -297,7 +299,7 @@ button{font-family:inherit}
 </div>
 </div>
 <div class="pstrip" id="pstrip" hidden></div>
-<div class="wrap" id="wrap"><div class="bd" id="bd"><span class="pill goal" id="goal" role="status"><canvas width="48" height="48" aria-hidden="true"></canvas><b></b></span><canvas id="bx" aria-hidden="true"></canvas><canvas id="cv" aria-label="고양이 키우기 게임판"></canvas><div class="meet" id="meet" role="status" hidden><canvas id="mtc" width="104" height="104" aria-hidden="true"></canvas><div><small>처음 만났어요!</small><b id="mtn"></b><span id="mts"></span></div></div><div class="say" id="say" hidden></div><div id="fl"></div></div><div class="pz" id="pz" hidden><span>⏸ 쉬는 중</span></div><div class="toast" id="toast" role="status" aria-live="polite"></div></div>
+<div class="wrap" id="wrap"><div class="bd" id="bd"><span class="pill goal" id="goal" role="status"><canvas width="48" height="48" aria-hidden="true"></canvas><b></b></span><div class="fev" id="fev" aria-hidden="true"><i></i><b>피버</b></div><canvas id="bx" aria-hidden="true"></canvas><canvas id="cv" aria-label="고양이 키우기 게임판"></canvas><div class="meet" id="meet" role="status" hidden><canvas id="mtc" width="104" height="104" aria-hidden="true"></canvas><div><small>처음 만났어요!</small><b id="mtn"></b><span id="mts"></span></div></div><div class="say" id="say" hidden></div><div id="fl"></div></div><div class="pz" id="pz" hidden><span>⏸ 쉬는 중</span></div><div class="toast" id="toast" role="status" aria-live="polite"></div></div>
 <div class="evo" id="evo"></div>
 <div class="tools" id="tools">
 <button class="btn" id="t-hammer" type="button" data-it="hammer"><span class="tic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M23 25L7 41" stroke="#2a1608" stroke-width="9" stroke-linecap="round"/><path d="M23 25L7 41" stroke="#e2a86e" stroke-width="4.5" stroke-linecap="round"/><rect x="15" y="11" width="26" height="15" rx="4.5" transform="rotate(45 28 18.5)" fill="#ffb3c7" stroke="#2a1608" stroke-width="2.6"/><path d="M24 9.5l6 6" stroke="#fff7ef" stroke-width="2.2" stroke-linecap="round" opacity=".8"/></svg></span><span class="tl">망치</span><span class="badge" id="b-hammer">0</span></button>
@@ -318,6 +320,7 @@ button{font-family:inherit}
 <ul class="how">
 <li>화면을 좌우로 움직여 자리를 정하고, 손을 떼면 떨어져요. PC는 ← → 와 스페이스로도 돼요.</li>
 <li>아기 고양이부터 <b>뚱냥왕</b>까지 11단계로 커져요.</li>
+<li>연달아 합치면 <b>연쇄</b> 보너스! 30번 합치면 8초 동안 점수가 2배인 <b>피버 타임</b>이에요.</li>
 <li>고양이가 <b>빨간 선</b> 위로 넘친 채 3초가 지나면 끝나요.</li>
 <li>판 아래 아이템: 🔨 망치(작은 고양이 치우기), 🔄 바꾸기(다음 고양이), 🫨 흔들기(엉킨 고양이 풀기), 🧹 맨 위 정리(가장 위 고양이 1마리 치우기). 놀기 전에 상점에서 미리 사 두면 쓸 수 있어요.</li>
 </ul>
@@ -762,14 +765,20 @@ function step(dt){
     balls=balls.filter(b=>!b.merged);
   }
 }
+/* 피버: 30번 합치면 8초 동안 점수 2배. 연쇄는 3연쇄부터 보너스 점수가 붙어요 */
+const FEV={need:30,sec:8};let fevG=0,fevT=0,fevN=0,gained=0;
+function fevUI(){const e=$('fev');e.firstChild.style.transform=`scaleX(${(fevT>0?fevT/FEV.sec:fevG/FEV.need).toFixed(3)})`;e.lastChild.textContent=fevT>0?'점수 2배!':'피버';$('bd').classList.toggle('fever',fevT>0)}
+function fevAdd(){if(fevT>0)return;if(++fevG>=FEV.need){fevG=0;fevT=FEV.sec;fevN++;snd('record');buzz(18);pop('피버 타임!',BW/2,BH*.3,38,'rain',{l:1300,sw:6,pad:110});confetti(BW/2,BH*.4,26);glow('#ffc928',900);mateDo('pop',1200,1)}fevUI()}
+function fevTick(dt){if(fevT>0){fevT=Math.max(0,fevT-dt);fevUI()}}
+const earn=p=>{gained=(p+(combo>2?Math.min(24,3*(combo-2)):0))*(fevT>0?2:1);score+=gained};
 function merge(a,b){
   a.merged=b.merged=true;
   const x=(a.x*a.m+b.x*b.m)/(a.m+b.m),y=(a.y*a.m+b.y*b.m)/(a.m+b.m);
   const vx=((a.x-a.px)+(b.x-b.px))/2,vy=((a.y-a.py)+(b.y-b.py))/2;
-  const t=performance.now();combo=t-lastMg<900?combo+1:1;lastMg=t;maxC=Math.max(maxC,combo);   // 연쇄 글자용 (점수는 그대로)
-  if(a.k===T.length-1){score+=PTS(a.k)*10;twoKings(a,b,x,y)}
-  else{const k=a.k+1;const nb=addBall(k,x,y,vx,vy,Math.max(a.r,b.r));nb.born=performance.now()-2000;score+=PTS(k);maxT=Math.max(maxT,k);if(k===T.length-1)kings++;born(nb,a,b,k)}
-  setScore();
+  const t=performance.now();combo=t-lastMg<900?combo+1:1;lastMg=t;maxC=Math.max(maxC,combo);
+  if(a.k===T.length-1){earn(PTS(a.k)*10);twoKings(a,b,x,y)}
+  else{const k=a.k+1;const nb=addBall(k,x,y,vx,vy,Math.max(a.r,b.r));nb.born=performance.now()-2000;earn(PTS(k));maxT=Math.max(maxT,k);if(k===T.length-1)kings++;born(nb,a,b,k)}
+  setScore();fevAdd();
 }
 function checkDanger(dt){
   const now=performance.now();
@@ -805,7 +814,7 @@ function born(nb,a,b,k){
   feelBorn(nb,[a,b],vt);const x=nb.x,y=nb.y,r=T[k].r,n=combo;
   fx({f:'r',x,y,r,l:260});burst([tuft(C11[a.k].c),tuft(C11[a.k].d)],x,y,6+k,90,150+r*1.5,{r:r*.5,up:70});
   if(k>=6)burst(paw(),x,y,2,70,130,{up:150,s:.8,l0:560,r:r*.6});
-  if(k<10)pop('+'+PTS(k),x,Math.max(y-r*.72,78-BAND),18+k,PLUS,{up:34,l:700,pk:1.2,pt:160,pad:24});
+  if(k<10)pop('+'+gained,x,Math.max(y-r*.72,78-BAND),18+k,PLUS,{up:34,l:700,pk:1.2,pt:160,pad:24});
   const R=r*(k>=7?2.2:1.6)+20;for(const o of balls){if(o===nb||o.merged)continue;const d=Math.hypot(o.x-x,o.y-y);if(d<R+o.r*.5){mood(o,'wow',240+(k>=7?120:0));o.sv=(o.sv||0)+(k>=7?3.2:2.2);o.sa=Math.atan2(y-o.y,x-o.x)}}
   if(n>=2){pop(n+'연쇄!',x,Math.max(y-r-58,20-BAND),Math.min(44,26+3*n),n>=5?'rain':n>=3?'#f0457a':'#ff8a1f',{l:800,one:'combo',pad:62,sw:5,rot:n%2?-.05:.05,up:10});snd('chord',30,n);if(n>=3)glow(n>=5?'#ffc928':'#ff8fb5',500);if(n>=5)confetti(x,y,14)}
   snd('grow',0,k,n);if(k>=5)buzz(8);mate.look=[x,y,vt+420];
@@ -938,7 +947,7 @@ function loop(t){
   if(!paused){vt+=dt*1000;pump()}
   if(playing&&!paused){pace(raw*1000);
     if(frz>0){frz-=dt*1000;frzAcc+=raw*1000;feelRest(balls,dt,false);if(frz<=0)thaw()}
-    else{const n=Math.max(1,Math.ceil(dt/(1/60)-.01));for(let i=0;i<n&&playing;i++)step(dt/n);checkDanger(dt);if(playing){feelStep(balls,dt);landFx();dangerUI()}}
+    else{const n=Math.max(1,Math.ceil(dt/(1/60)-.01));for(let i=0;i<n&&playing;i++)step(dt/n);checkDanger(dt);if(playing){fevTick(dt);feelStep(balls,dt);landFx();dangerUI()}}
     if(want.length&&canDrop()){const a=aimX;aimX=want.shift();drop();if(held)aimX=a}   // 일찍 놓은 것은 기억했다가 떨어뜨려요
     if(playing){const r=T[cur].r;handStep(Math.max(r+4,Math.min(BW-r-4,aimX)),dt)}}
   else if(E)feelRest(balls,dt,E.up);
@@ -962,7 +971,7 @@ function leave(){ // 하던 판과 연출을 완전히 놓아요
   if(meetA){meetA.cancel();meetA=null}$('meet').hidden=true;hush();$('scene').hidden=true;endJobs();resA.forEach(a=>a.cancel());resA=[];ecStop();document.querySelectorAll('.fcoin').forEach(e=>e.remove());$('endm')._skip=null}
 function start(){
   leave();$('title').hidden=true;$('howm').classList.remove('on');$('endm').classList.remove('on');$('pickm').classList.remove('on');fit();
-  $('pausem').classList.remove('on');paused=false;$('pz').hidden=true;combo=0;maxC=0;recDone=false;
+  $('pausem').classList.remove('on');paused=false;$('pz').hidden=true;fevG=fevT=fevN=0;fevUI();combo=0;maxC=0;recDone=false;
   const P=NY.load();best0=P.mergeBest|0;metTop=P.mergeTop|0;met.clear();tut=!P.mergePlays;tmr=vt;catS=normCat(P);matePx=px*MR/C11_R[MATE[catS.pick]];
   balls=[];score=0;danger=0;maxT=0;kings=0;hasGuide=NY.inv('merge','guide')>0;over=false;dropAt=0;aimX=BW/2;hand.x=aimX;hand.a=hand.w=hand.v=0;$('score').textContent=0;
   $('pstrip').hidden=!hasGuide;$('pstrip').innerHTML=hasGuide?'<span>🎯 안내선 켜짐</span>':'';
@@ -971,7 +980,7 @@ function start(){
 const COINS=s=>Math.min(100,Math.floor(s/40)),XPS=s=>Math.min(45,Math.floor(s/70));   // 빨리 끝내기 반복으로 경험치를 쌓지 못하게 기본값 없이
 let endRes=null,endSeen=false;
 function finish(){ // 저장과 보상은 맨 먼저, 판마다 딱 한 번
-  if(over)return;over=true;playing=false;paused=false;
+  if(over)return;over=true;playing=false;paused=false;fevG=fevT=0;fevUI();
   const coins=COINS(score),xp=XPS(score);
   let res,b0,k,l0,l1;
   const P=NY.update(p=>{b0=p.mergeBest|0;p.mergeBest=Math.max(b0,score);p.mergePlays=(p.mergePlays|0)+1;p.mergeTop=Math.max(p.mergeTop|0,maxT);p.mergeKings=(p.mergeKings|0)+kings;p.mergeSum=(p.mergeSum|0)+score;
@@ -1212,15 +1221,15 @@ function drawTitleCat(bl){const c=$('tcat'),t=c.getContext('2d'),k=MATE[catS.pic
 setInterval(()=>{if($('title').hidden||document.hidden)return;drawTitleCat(1+(vr()*2|0));setTimeout(()=>drawTitleCat(0),170)},2600);
 fit();topUI();drawMate();raf=requestAnimationFrame(loop);
 window.__M={goalCat,draw,get balls(){return balls},get score(){return score},set score(v){score=v},get maxT(){return maxT},set maxT(v){maxT=v},get playing(){return playing},drop:x=>{aimX=x;drop()},add:(k,x,y)=>addBall(k,x,y),get cur(){return cur},get nxt(){return nxt},get hasGuide(){return hasGuide},useHammer,useSwap,useOwned,tool,canUse,pause,resume,get paused(){return paused},get canDrop(){return canDrop()},finish,T,start,showTitle,
-  get over(){return over},get danger(){return danger},get combo(){return combo},get maxC(){return maxC},get kings(){return kings},get frz(){return frz},get vt(){return vt},get fx(){return fxs.length},get slow(){return slow},get K(){return !!K},get E(){return E},get shot(){return endRes&&endRes.shot},get band(){return bandPx},get mate(){return MATE[catS.pick]},confetti,record,meet,skipEnd:showResult,get ac(){return ac},bgm,snd};
+  get over(){return over},get danger(){return danger},get combo(){return combo},get fevN(){return fevN},get fevT(){return fevT},get maxC(){return maxC},get kings(){return kings},get frz(){return frz},get vt(){return vt},get fx(){return fxs.length},get slow(){return slow},get K(){return !!K},get E(){return E},get shot(){return endRes&&endRes.shot},get band(){return bandPx},get mate(){return MATE[catS.pick]},confetti,record,meet,skipEnd:showResult,get ac(){return ac},bgm,snd};
 }
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   2c35fb59c0 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   769546fb31 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='2c35fb59c0',BASE='../';let last=0,skip='',bar=null;
+  const VER='769546fb31',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

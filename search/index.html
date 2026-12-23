@@ -2466,11 +2466,18 @@ const center=el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.t
 
 /* ---------- actions ---------- */
 const push=()=>{undo.push({c:S.cells.slice(),ax:JSON.parse(JSON.stringify(S.ax||{}))});if(undo.length>200)undo.shift()};
+/* 판마다 한 마리는 황금 고양이: 몇 번째로 찾을지는 아무도 몰라요. 코인은 판 크기만큼 */
+function goldCat(i){
+  if(S.gd||S.tut||Math.random()*(S.n-S.cells.filter(v=>v===2).length+1)>=1)return;
+  S.gd=1;P.coins+=S.n;shownCoins=P.coins;saveP();save();$('coins').textContent=shownCoins;
+  const el=cellEl(i),r=el.getBoundingClientRect();toast(`황금 고양이 발견! 코인 +${S.n}`);[260,340,420].forEach(t=>setTimeout(()=>sfx('coin'),t));
+  if(RM.matches)return;burst(r.left+r.width/2,r.top+r.height/2,{n:34,kind:'confetti',power:9,colors:['#ffe14d','#ffc93d','#fff6c2','#ff9a2e']});
+  el.animate([{filter:'none'},{filter:'brightness(1.5) sepia(1) saturate(4) drop-shadow(0 0 8px #ffd23f)',transform:'scale(1.35)',offset:.2},{filter:'brightness(1.3) sepia(1) saturate(4) drop-shadow(0 0 8px #ffd23f)',transform:'scale(1)',offset:.7},{filter:'none'}],{duration:1500,easing:'ease-out'})}
 function placeCat(i){
   if(isSol(i)){
     S.cells[i]=2;
     if(P.autox&&P.unlock.autox){const add=[];blockedBy(i).forEach(j=>{if(!S.cells[j]){S.cells[j]=1;add.push(j)}});(S.ax=S.ax||{})[i]=add}
-    sfx('found',{k:S.cells.filter(v=>v===2).length,n:S.n});catPop(cellEl(i));litLines(board,i,S.n,S.reg);
+    sfx('found',{k:S.cells.filter(v=>v===2).length,n:S.n});catPop(cellEl(i));litLines(board,i,S.n,S.reg);goldCat(i);
   }else if(P.shields>0&&!S.shieldUsed&&pOn('shield')){
     P.shields--;S.shieldUsed=1;S.miss++;S.cells[i]=1;busy=true;stInc('shield');saveP();save();   // 연출 중에 새로고침해도 되돌아가지 않게 먼저 저장
     wrongFx(i,null,true);
@@ -4139,6 +4146,13 @@ $('adsend').onclick=async()=>{
 
 /* ---------- 업데이트 소식 (새 소식은 맨 위에 추가하고 v를 바꿔요) ---------- */
 const NOTES=[
+  {v:'2026-12-24s',t:'🔥 피버 타임이 생겼어요',items:[
+    '고양이 맞추기: 고양이를 터뜨려 막대를 채우면 <b>7초 동안 점수 2배</b>! 콤보와 특수 블록은 <b>시간도 늘려</b> 줘요.',
+    '고양이 키우기: 30번 합치면 <b>피버 타임</b>, 연쇄에는 <b>보너스 점수</b>가 붙어요.',
+    '골목 달리기: 생선 12개를 모으면 <b>생선 파티</b>! 달린 거리만큼 코인을 더 받아요.',
+    '고양이 대포: 스테이지마다 <b>하루 첫 배달은 최대 20코인</b>. 가운데에 세 번 연달아 앉으면 점수가 확 올라요.',
+    '냥서치에는 판마다 <b>황금 고양이</b>가 한 마리 숨어 있어요. 고양이 방 선물은 가끔 대박이 나요.',
+    '다섯 게임의 칭호에 <b>등급</b>이 생기고, 어려운 업적이 더해졌어요.']},
   {v:'2026-12-24r',t:'🖍️ 고양이 방과 골목 달리기를 다듬었어요',items:[
     '고양이 방의 빈 벽에 <b>귤이가 그린 그림</b>과 깃발 줄이 붙었어요. 액자나 모빌을 놓으면 자리를 내줘요.',
     '도장 셋을 다 찍고 나면 <b>귤이가 부탁</b>을 해요. 세 번까지 들어줄 수 있어요.',
@@ -4316,10 +4330,10 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   2c35fb59c0 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   769546fb31 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='2c35fb59c0',BASE='../';let last=0,skip='',bar=null;
+  const VER='769546fb31',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;
