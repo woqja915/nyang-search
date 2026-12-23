@@ -240,7 +240,7 @@
     const fill=P=>{if(P.bgmVol==null)P.bgmVol=P.bgm===false?0:60;if(P.sfxVol==null){let m=0;try{m=localStorage.getItem('nyang-mute')==='1'}catch(e){}P.sfxVol=m?0:80}return P};
     const get=()=>q||(q=(({bgmVol,bgmOn,sfxVol,sfxOn})=>({bgmVol:cl(bgmVol),bgmOn,sfxVol:cl(sfxVol),sfxOn}))(fill(load())));
     const eff=k=>get()[k+'On']===false?0:get()[k+'Vol'],bgm=()=>eff('bgm')/100,sfx=()=>eff('sfx')/100;
-    const tell=()=>{for(const f of fns)try{f(bgm(),sfx())}catch(e){}};
+    const tell=()=>{if(pac&&!bgm()&&!sfx())pac.suspend().catch(()=>{});for(const f of fns)try{f(bgm(),sfx())}catch(e){}};
     // 손을 뗄 때 한 번 저장하고, 소리는 움직이는 동안 바로 바뀌어요
     const save=()=>{clearTimeout(st);st=0;const v={...get()};update(P=>{fill(P);for(const k in v)if(v[k]!==undefined)P[k]=v[k]})};
     const again=()=>{if(st)return;const a=JSON.stringify(q);q=null;if(a!==JSON.stringify(get())){tell();draw()}};

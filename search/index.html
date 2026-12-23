@@ -1600,11 +1600,11 @@ const sfx=(()=>{let ac,master;const KEY='nyang-mute';
   };
   const api=(name,x)=>{if(api.muted||api.vol<=0||!SND[name])return;try{const c=ctx();SND[name](c.currentTime+.01,x)}catch{}};
   api.muted=localStorage.getItem(KEY)==='1';api.vol=1;
-  api.setVol=v=>{api.vol=v;if(master)master.gain.value=.5*v};
-  api.unlock=()=>{try{ctx()}catch(e){}};
+  api.setVol=v=>{api.vol=v;if(master){master.gain.value=.5*v;if(v<=0)ac.suspend().catch(()=>{})}};
+  api.unlock=()=>{if(api.vol<=0)return;try{ctx()}catch(e){}};
   api.toggle=()=>{api.muted=!api.muted;localStorage.setItem(KEY,api.muted?'1':'0');return api.muted};
   // unlock on first gesture (iOS); AudioContext is only created here or on first sfx() call inside a gesture
-  addEventListener('pointerdown',()=>{if(!api.muted)ctx()},{once:true});
+  addEventListener('pointerdown',()=>{if(!api.muted&&api.vol>0)ctx()},{once:true});
   return api})();
 // mute button: btn.onclick=()=>btn.setAttribute('aria-pressed',sfx.toggle()); set initial aria-pressed=sfx.muted
 // Throttle 'tap' during drag-paint: only on the first cell, or at most every 60ms.
@@ -3163,7 +3163,7 @@ const bgm=(()=>{
     // 멈출 때는 이미 예약된 음까지 통로째 끊는다: 바로 다시 켜도 앞 음이 남아 겹치지 않게
     stop(){if(!on)return;on=false;clearInterval(timer);const old=out,now=ac.currentTime;
       old.gain.cancelScheduledValues(now);old.gain.setTargetAtTime(0,now,.08);
-      setTimeout(()=>{try{old.disconnect();old._parts.forEach(n=>n.disconnect())}catch(e){}},400);out=chain(0)},
+      setTimeout(()=>{try{old.disconnect();old._parts.forEach(n=>n.disconnect())}catch(e){}if(!on)ac.suspend().catch(()=>{})},400);out=chain(0)},
     pause(){if(on&&ac)ac.suspend()},
     get running(){return on&&!!ac&&ac.state==='running'},
     resume(){if(on&&ac&&ac.state!=='running')ac.resume().catch(()=>{})}
@@ -4396,10 +4396,10 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   160d5e87e9 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   0ac66a0214 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='160d5e87e9',BASE='../';let last=0,skip='',bar=null;
+  const VER='0ac66a0214',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

@@ -269,7 +269,7 @@ const music=(()=>{
     [77,0,81,0,84,0,81,77],[79,0,0,74,71,0,74,0],[76,0,79,0,83,0,79,76],[81,0,0,0,76,0,72,0],
     [77,0,76,0,74,0,72,0],[74,0,76,0,79,0,74,0],[72,0,76,0,79,0,84,0],[79,0,76,0,72,0,0,0]];
   const BT=60/92/2,hz=m=>440*2**((m-69)/12);
-  const lvl=()=>.9*NY.sound.bgm();
+  const lvl=()=>.9*NY.sound.bgm(),quiet=()=>!lvl()&&!NY.sound.sfx();   // 둘 다 0이면 소리 장치를 켜지 않아요 (아이폰에서 듣던 노래가 끊기지 않게)
   function init(){ac=new (window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.gain.value=0;
     const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200;const dl=ac.createDelay(2);dl.delayTime.value=BT*3;
     const fb=ac.createGain();fb.gain.value=.15;const wet=ac.createGain();wet.gain.value=.17;
@@ -282,11 +282,11 @@ const music=(()=>{
       if(m){note(m,next,1.1,.16);note(m+12,next,.55,.029,'triangle')}note(c[[0,1,2,1][s&3]]+12,next,.5,.045,'triangle');if(!(s&3))note(c[0]-12,next,BT*3.6,.12);
       step++;next+=BT}}
   return{
-    start(){try{if(!ac)init();if(ac.state!=='running')ac.resume().catch(()=>{})}catch(e){return}
+    start(){if(quiet())return;try{if(!ac)init();if(ac.state!=='running')ac.resume().catch(()=>{})}catch(e){return}
       if(on||!lvl())return;on=true;next=ac.currentTime+.08;out.gain.setTargetAtTime(lvl(),ac.currentTime,.6);tick();tm=setInterval(tick,100)},
-    vol(){if(!ac)return;fxg.gain.setTargetAtTime(.35*NY.sound.sfx(),ac.currentTime,.03);out.gain.setTargetAtTime(lvl(),ac.currentTime,.08);
+    vol(){if(!ac)return;if(quiet())ac.suspend().catch(()=>{});fxg.gain.setTargetAtTime(.35*NY.sound.sfx(),ac.currentTime,.03);out.gain.setTargetAtTime(lvl(),ac.currentTime,.08);
       if(!lvl()){on=false;clearInterval(tm)}else if(!on)this.start()},
-    hide(){if(ac)ac.suspend().catch(()=>{})},show(){if(ac)ac.resume().catch(()=>{})},
+    hide(){if(ac)ac.suspend().catch(()=>{})},show(){if(ac&&!quiet())ac.resume().catch(()=>{})},
     tap(){if(ac)note(84,ac.currentTime+.01,.06,.35,'triangle',fxg)},
     // 야옹: 올라갔다 내려오는 한 음 (고양이마다 높이가 달라요)
     meow(k=1){if(!ac)return;const t=ac.currentTime+.01,o=ac.createOscillator(),g=ac.createGain(),f=ac.createBiquadFilter(),b=520*k;
@@ -392,10 +392,10 @@ show();dot();addEventListener('pageshow',()=>{show();dot()});
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   160d5e87e9 이 화면의 버전, ./ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   0ac66a0214 이 화면의 버전, ./ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='160d5e87e9',BASE='./';let last=0,skip='',bar=null;
+  const VER='0ac66a0214',BASE='./';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

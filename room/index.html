@@ -631,7 +631,8 @@ function tuneOut(ac,dest){const out=ac.createGain(),lp=ac.createBiquadFilter(),d
   return{out,mood(n){const x=ac.currentTime;lp.frequency.setTargetAtTime(n?2400:3400,x,.4);wet.gain.setTargetAtTime(n?.24:.16,x,.4);fb.gain.setTargetAtTime(n?.3:.16,x,.4)},note(m,t,d,v,type='sine',br=0){const f=440*2**((m-69)/12);one(f,t,d,v,type);if(br)one(f*2,t,d*.4,v*br,'triangle')}}}
 /* ---------- 소리: 첫 터치에서 켜지고, 화면이 가려지면 쉬어요. 크기는 공통 음량(NY.sound)을 따라요 ---------- */
 let ac=null,SND=null;const sv=()=>NY.sound.sfx(),SFX_G=.7;
-function audio(){if(document.hidden)return;try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();SND=makeSound(ac);SND.master.gain.value=SFX_G*sv()/.8}if(ac.state!=='running')ac.resume().catch(()=>{});bgm.wake()}catch(e){}}
+const allOff=()=>!sv()&&!NY.sound.bgm();   // 둘 다 0이면 소리 장치를 켜지 않아요 (아이폰에서 듣던 노래가 끊기지 않게)
+function audio(){if(document.hidden||allOff())return;try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();SND=makeSound(ac);SND.master.gain.value=SFX_G*sv()/.8}if(ac.state!=='running')ac.resume().catch(()=>{});bgm.wake()}catch(e){}}
 ['pointerdown','click','keydown'].forEach(k=>addEventListener(k,audio,true));
 // 자주 되풀이되는 짧은 소리는 높이를 ±4%씩 바꿔요
 const VARY={tap:1,land:1,press:1,count:1,swap:1,drop:1,whoosh:1,no:1,munch:1.4,scritch:1.4,pour:1,meow:.6,pop:.25};
@@ -654,8 +655,8 @@ const bgm=(()=>{
     vol(){const v=vol();if(!v)this.stop(.15,true);else if(want&&!on)this.start();else if(on)fade(v,.12)},
     get mode(){return mode},get on(){return on}}
 })();
-document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden)ac.suspend().catch(()=>{});else ac.resume().catch(()=>{})});
-NY.sound.on((b,s)=>{if(SND)SND.master.gain.setTargetAtTime(SFX_G*s/.8,ac.currentTime,.02);bgm.vol();volUI()});NY.sound.test=()=>snd('tap');
+document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden||allOff())ac.suspend().catch(()=>{});else ac.resume().catch(()=>{})});
+NY.sound.on((b,s)=>{if(b||s)audio();else if(ac)ac.suspend().catch(()=>{});if(SND)SND.master.gain.setTargetAtTime(SFX_G*s/.8,ac.currentTime,.02);bgm.vol();volUI()});NY.sound.test=()=>snd('tap');
 const volUI=()=>{const off=!NY.sound.bgm()&&!NY.sound.sfx();for(const id of ['vol','tvol']){$(id).innerHTML=NY.sound.icon(off?'sfx0':'vol')}};
 volUI();
 $('vol').onclick=$('tvol').onclick=()=>{snd('tap');NY.sound.open(()=>{last=now()})};
@@ -1522,10 +1523,10 @@ window.__R={play:()=>enterRoom(),title:showTitle,get onTitle(){return onTitle()}
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   160d5e87e9 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   0ac66a0214 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='160d5e87e9',BASE='../';let last=0,skip='',bar=null;
+  const VER='0ac66a0214',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;
