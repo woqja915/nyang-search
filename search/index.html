@@ -2780,10 +2780,11 @@ const EQ=(tab,sec,slot,key,name,desc,price,icon,extra={})=>({tab,sec,id:slot+'-'
 const NICK_PRICE=3000;
 // 닉네임: 처음 정하는 이름(또는 자동으로 붙은 이름)은 무료, 그 뒤로 바꿀 때는 변경권 1장
 const nickFree=()=>!P.nick||!!P.nickAuto;
-function nickPay(v){
+let nkPaid='';   // 이름을 바꾸며 쓴 것 (알림에 같이 보여 줘요)
+function nickPay(v){nkPaid='';
   if(P.nick===v||nickFree())return true;
-  if((P.nickTix|0)>0){P.nickTix--;return true}
-  if(P.coins>=NICK_PRICE){if(!confirm(`닉네임 변경권이 없어요.\n${NICK_PRICE.toLocaleString()}코인으로 변경권을 사서 바로 바꿀까요?`))return false;P.coins-=NICK_PRICE;shownCoins=P.coins;try{$('coins').textContent=P.coins}catch(e){}return true}
+  if((P.nickTix|0)>0){P.nickTix--;nkPaid=' 변경권 1장을 썼어요.';return true}
+  if(P.coins>=NICK_PRICE){if(!confirm(`닉네임 변경권이 없어요.\n${NICK_PRICE.toLocaleString()}코인으로 변경권을 사서 바로 바꿀까요?`))return false;P.coins-=NICK_PRICE;shownCoins=P.coins;$('coins').textContent=$('tcoins').textContent=P.coins;nkPaid=` ${NICK_PRICE.toLocaleString()}코인을 썼어요 (남은 코인 ${P.coins.toLocaleString()}).`;return true}
   toast(`이름을 바꾸려면 닉네임 변경권이 필요해요 (상점 ${NICK_PRICE.toLocaleString()}코인 · 코인 ${(NICK_PRICE-P.coins).toLocaleString()}개 모자라요)`);return false;
 }
 function nickNote(){const free=nickFree();return free?'':`이름을 바꾸면 닉네임 변경권 1장을 써요 · 보유 ${P.nickTix|0}장`}
@@ -3314,9 +3315,9 @@ function syncMine(){
 $('nickf').addEventListener('submit',e=>{e.preventDefault();const nv=$('nick').value.trim(),[nok,nm]=nkCheck(nv);if(!nok){toast(nm);return}if(!nickPay(nv))return;P.nick=nv;delete P.nickAuto;saveP();try{renderMe()}catch(e){}
   if(!DB){toast('랭킹에 연결되지 않았어요');return}
   if(!canWrite){toast('이 링크에서는 랭킹을 보기만 할 수 있어요');return}
-  if(FBM&&!isG()){toast('이름을 바꿨어요. 랭킹에 올리려면 구글 로그인을 해 주세요');return}
-  if(P.rkHide){toast('이름을 바꿨어요. 지금은 랭킹에서 숨겨져 있어요');return}
-  pushScore();toast('이름을 바꿨어요. 랭킹에도 바로 반영돼요');renderRank()});
+  if(FBM&&!isG()){toast('이름을 바꿨어요.'+nkPaid+' 랭킹에 올리려면 구글 로그인을 해 주세요');return}
+  if(P.rkHide){toast('이름을 바꿨어요.'+nkPaid+' 지금은 랭킹에서 숨겨져 있어요');return}
+  pushScore();toast('이름을 바꿨어요.'+nkPaid+' 랭킹에도 바로 반영돼요');renderRank()});
 async function initRank(){
   rtab='stage';renderTabs();
   const use=window.claude?.use;
@@ -3700,7 +3701,7 @@ $('nkf').addEventListener('submit',e=>{e.preventDefault();const v=$('nkin').valu
   if(!ok){$('nkmsg').textContent=m;$('nkmsg').className='nkmsg bad';sfx('wrong');replay($('nkin'),'nope');return}
   if(!nickPay(v)){sfx('wrong');return}
   const changed=P.nick!==v;P.nick=v;delete P.nickAuto;P.nickAsked=1;saveP();pushScore();renderMe();sfx('buy');
-  if(changed)toast(nkFirst?`반가워요, ${v}!`:'이름을 바꿨어요. 랭킹에도 바로 반영돼요');
+  if(changed)toast(nkFirst?`반가워요, ${v}!`:'이름을 바꿨어요.'+nkPaid+' 랭킹에도 바로 반영돼요');
   if($('nick'))$('nick').value=v;
   nkClose()});
 $('nkskip').onclick=nkSkip;
@@ -4113,6 +4114,12 @@ $('adsend').onclick=async()=>{
 
 /* ---------- 업데이트 소식 (새 소식은 맨 위에 추가하고 v를 바꿔요) ---------- */
 const NOTES=[
+  {v:'2026-12-24n',t:'🎒 아이템은 상점에서 미리 준비해요',items:[
+    '맞추기·키우기·대포·달리기 아이템은 이제 놀기 전에 <b>상점에서 미리 산 것만</b> 쓸 수 있어요.',
+    '키우기에 <b>다음 목표</b>가 보이고, 배경음악이 길어졌어요.',
+    '대포에서 <b>스테이지마다 최고 점수</b>를 보여줘요. 조준점도 커졌어요.',
+    '고양이 방의 <b>첫 선물은 25코인</b>이고, 첫 일기에서 첫 하트가 열려요.',
+    '닉네임을 바꿀 때 쓴 코인이 <b>바로 줄어 보이게</b> 고쳤어요.']},
   {v:'2026-12-24m',t:'🎯 맞추기에 작은 목표가 생겼어요',items:[
     '고양이 맞추기에 <b>판마다 바뀌는 목표</b>가 생겼어요. 끝나면 다음 목표도 미리 보여줘요.',
     '맞추기에서 빠르게 바꿀 때 <b>기다리는 시간</b>이 줄었어요.',
@@ -4268,10 +4275,10 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   0d78409d2b 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   2fc2d383dc 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='0d78409d2b',BASE='../';let last=0,skip='',bar=null;
+  const VER='2fc2d383dc',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

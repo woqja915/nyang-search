@@ -107,6 +107,10 @@ button{font-family:inherit}
 .case .pill{background:#ffffff1a;color:#f1fbe6}
 .case .pill.lv{background:#b5e35a33}
 .case .icon{background:#ffffff1a;color:#f1fbe6}
+.case .pill.goal{position:absolute;left:2px;top:4px;z-index:2;height:30px;pointer-events:none;gap:4px;padding:0 10px 0 5px;font-size:14px;white-space:nowrap;background:#ffd36e2e}.bd .goal canvas{position:static;width:24px;height:24px;flex:none}.bd .goal canvas[hidden]{display:none}.goal b{font-weight:400}.goal.sc{padding-left:10px}
+.efoot .btn small{display:block;font:400 13px/1.1 Jua,sans-serif}.efoot .btn:has(small){align-content:center;line-height:1.1}
+@media(max-height:460px){.efoot .btn small{display:none}}
+@media(max-height:700px){#endm .mrow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 8px;padding:5px 10px;margin-top:6px}#endm .mrow .hs{margin:0}#endm .mrow q{width:100%}#endm .gain,#endm .escr .two{margin-top:0;margin-bottom:5px}#endm #etip>*{margin-top:0;min-height:38px}}
 .case :is(.icon,.pill,.next,.btn):focus-visible{outline:3px solid #ffd36e;outline-offset:2px}
 .next{all:unset;position:relative;cursor:pointer;display:grid;justify-items:center}
 .next>span:first-child{font-size:13px;opacity:.8;line-height:1.2}
@@ -140,8 +144,7 @@ button{font-family:inherit}
 .tools .btn:not(:disabled):active .tic{transform:scale(.88)}
 @media(hover:hover) and (pointer:fine){.tools .btn:not(:disabled):hover .tic{transform:translateY(-2px) rotate(-6deg)}}
 .tools .badge{position:absolute;top:-7px;right:-4px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#ff5a6e;color:#fff;font:400 13px/22px Jua,sans-serif;box-shadow:0 0 0 2px var(--frame)}
-.tools .badge.buy{background:#ffd36b;color:#5a3a00;padding:0 5px;font-size:12px}
-.tools .badge.buy{position:static;min-width:0;height:17px;padding:0 6px;font-size:12px;line-height:17px;border-radius:9px;box-shadow:none}  /* 가격은 아이콘을 가리지 않게 이름 아래 줄에 */
+.tools .badge.none{background:#d9d0c6;color:#4a3d30}
 .tools .badge[hidden]{display:none}
 .tools .btn.pulse{animation:btnNo .35s}
 @keyframes btnNo{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
@@ -165,11 +168,6 @@ button{font-family:inherit}
 .btn{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:13px;border-radius:999px;background:#5aa63a;color:#fff;font:400 20px Jua,sans-serif;box-shadow:0 4px 0 #3d7d22;text-align:center;margin-top:10px}
 .btn.sub{background:#2a160814;color:var(--ink);box-shadow:none}
 .how{text-align:left;padding-left:1.1em;margin:8px 0}.how li{margin:4px 0}
-.bicon{width:64px;height:64px;margin:0 auto 4px}
-.bicon svg{width:100%;height:100%}
-.bprice{font:400 20px Jua,sans-serif}
-.bhave{font-size:14px;opacity:.75}
-.btn.coin{background:#f0a500;box-shadow:0 4px 0 #a86a00}
 /* ---------- 판: 종이 상자, 짝꿍 띠 ---------- */
 .bd{position:relative}.bd canvas{position:absolute;left:0;top:0;display:block}
 #bx{left:-10px!important;pointer-events:none}
@@ -299,7 +297,7 @@ button{font-family:inherit}
 </div>
 </div>
 <div class="pstrip" id="pstrip" hidden></div>
-<div class="wrap" id="wrap"><div class="bd" id="bd"><canvas id="bx" aria-hidden="true"></canvas><canvas id="cv" aria-label="고양이 키우기 게임판"></canvas><div class="meet" id="meet" role="status" hidden><canvas id="mtc" width="104" height="104" aria-hidden="true"></canvas><div><small>처음 만났어요!</small><b id="mtn"></b><span id="mts"></span></div></div><div class="say" id="say" hidden></div><div id="fl"></div></div><div class="pz" id="pz" hidden><span>⏸ 쉬는 중</span></div><div class="toast" id="toast" role="status" aria-live="polite"></div></div>
+<div class="wrap" id="wrap"><div class="bd" id="bd"><span class="pill goal" id="goal" role="status"><canvas width="48" height="48" aria-hidden="true"></canvas><b></b></span><canvas id="bx" aria-hidden="true"></canvas><canvas id="cv" aria-label="고양이 키우기 게임판"></canvas><div class="meet" id="meet" role="status" hidden><canvas id="mtc" width="104" height="104" aria-hidden="true"></canvas><div><small>처음 만났어요!</small><b id="mtn"></b><span id="mts"></span></div></div><div class="say" id="say" hidden></div><div id="fl"></div></div><div class="pz" id="pz" hidden><span>⏸ 쉬는 중</span></div><div class="toast" id="toast" role="status" aria-live="polite"></div></div>
 <div class="evo" id="evo"></div>
 <div class="tools" id="tools">
 <button class="btn" id="t-hammer" type="button" data-it="hammer"><span class="tic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M23 25L7 41" stroke="#2a1608" stroke-width="9" stroke-linecap="round"/><path d="M23 25L7 41" stroke="#e2a86e" stroke-width="4.5" stroke-linecap="round"/><rect x="15" y="11" width="26" height="15" rx="4.5" transform="rotate(45 28 18.5)" fill="#ffb3c7" stroke="#2a1608" stroke-width="2.6"/><path d="M24 9.5l6 6" stroke="#fff7ef" stroke-width="2.2" stroke-linecap="round" opacity=".8"/></svg></span><span class="tl">망치</span><span class="badge" id="b-hammer">0</span></button>
@@ -321,24 +319,13 @@ button{font-family:inherit}
 <li>화면을 좌우로 움직여 자리를 정하고, 손을 떼면 떨어져요. PC는 ← → 와 스페이스로도 돼요.</li>
 <li>아기 고양이부터 <b>뚱냥왕</b>까지 11단계로 커져요.</li>
 <li>고양이가 <b>빨간 선</b> 위로 넘친 채 3초가 지나면 끝나요.</li>
-<li>판 아래 아이템: 🔨 망치(작은 고양이 치우기), 🔄 바꾸기(다음 고양이), 🫨 흔들기(엉킨 고양이 풀기), 🧹 맨 위 정리(가장 위 고양이 1마리 치우기). 없으면 코인으로 사서 바로 써요.</li>
+<li>판 아래 아이템: 🔨 망치(작은 고양이 치우기), 🔄 바꾸기(다음 고양이), 🫨 흔들기(엉킨 고양이 풀기), 🧹 맨 위 정리(가장 위 고양이 1마리 치우기). 놀기 전에 상점에서 미리 사 두면 쓸 수 있어요.</li>
 </ul>
 <p style="font-size:14px;opacity:.8">점수만큼 코인과 경험치를 받아요. 캣타워의 다른 게임과 같은 코인이에요.</p>
 <button class="btn" id="howx" type="button">알겠어요</button>
 </div>
 </div>
 
-<div class="modal" id="buym" role="dialog" aria-modal="true" aria-labelledby="bt">
-<div class="card">
-<div class="bicon" id="bicon" aria-hidden="true"></div>
-<h2 id="bt">아이템</h2>
-<p id="bdesc" style="font-size:14px;opacity:.85"></p>
-<p class="bprice" id="bprice"></p>
-<p class="bhave" id="bhave"></p>
-<button class="btn coin" id="bok" type="button">사서 쓰기</button>
-<button class="btn sub" id="bno" type="button">그만두기</button>
-</div>
-</div>
 
 <div class="modal" id="pausem" role="dialog" aria-modal="true" aria-labelledby="pt">
 <div class="card">
@@ -615,8 +602,11 @@ function makeSound(ac){
 }
 /* 배경음악: 느긋한 3박자 (새로 지음, 도레미솔라만). 한 마디 = 8분음표 6칸 */
 const GROW_BGM={bpm:96,
-  bass:[48,45,50,43],ch:[[60,64],[57,64],[57,62],[55,62]],
-  mel:[[76,0,0,74,72,0],[69,0,72,0,74,0],[72,0,69,0,67,69],[74,0,0,0,0,0],[76,0,79,0,74,0],[81,0,0,79,76,0],[74,72,0,69,0,74],[72,0,0,0,0,0]]};
+  bass:[48,45,50,43,41,40],ch:[[60,64],[57,64],[57,62],[55,62],[60,65],[59,64]],
+  prog:[0,1,2,3,0,1,2,3, 4,3,5,1,4,3,0,0, 0,1,2,3,0,1,2,3],   // 처음 가락 → 다른 가락 → 처음 가락의 변주 (45초에 한 바퀴)
+  mel:[[76,0,0,74,72,0],[69,0,72,0,74,0],[72,0,69,0,67,69],[74,0,0,0,0,0],[76,0,79,0,74,0],[81,0,0,79,76,0],[74,72,0,69,0,74],[72,0,0,0,0,0],
+    [69,0,72,77,0,76],[74,0,71,0,67,0],[71,0,74,76,0,74],[72,0,69,0,0,0],[77,0,76,74,0,72],[74,0,76,77,0,74],[76,0,72,0,67,0],[72,0,0,0,0,0],
+    [79,0,76,0,72,74],[76,0,72,0,69,0],[74,72,74,0,77,0],[74,0,71,0,0,0],[76,0,79,81,0,79],[76,0,72,74,76,0],[74,0,72,69,0,71],[72,0,0,0,0,0]]};
 
 /* ---------- 소리: 첫 터치에서 켜지고, 화면이 가려지면 쉬어요. 크기는 공통 음량(NY.sound)을 따라요 ---------- */
 let ac=null,SND=null,meowT=-9e9;const sv=()=>NY.sound.sfx(),SFX_G=.7;
@@ -633,7 +623,7 @@ const bgm=(()=>{
   function init(){out=ac.createGain();out.gain.value=0;const lp=ac.createBiquadFilter(),dl=ac.createDelay(1),fb=ac.createGain(),wet=ac.createGain();lp.type='lowpass';lp.frequency.value=3400;dl.delayTime.value=.21;fb.gain.value=.16;wet.gain.value=.16;
     out.connect(lp);lp.connect(ac.destination);lp.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(ac.destination)}
   function note(m,t,d,v,type){const o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.value=hz(m);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.007);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g);g.connect(out);o.start(t);o.stop(t+d+.03)}
-  function play(i,t){const B=GROW_BGM,bar=Math.floor(i/6)%8,s=i%6,c=bar%4,m=B.mel[bar][s];
+  function play(i,t){const B=GROW_BGM,bar=Math.floor(i/6)%B.mel.length,s=i%6,c=B.prog[bar],m=B.mel[bar][s];
     if(m){note(m,t,.8,.14);note(m+12,t,.26,.03,'triangle')}
     if(s===0)note(B.bass[c],t,.55,.17);if(s===2||s===4)B.ch[c].forEach(n=>note(n,t,.26,.05,'triangle'))}
   function tick(){if(!ac||ac.state!=='running')return;const n=ac.currentTime;if(next<n){const L=len(),k=Math.ceil((n-next)/L);step+=k;next+=k*L}
@@ -972,11 +962,11 @@ function leave(){ // 하던 판과 연출을 완전히 놓아요
   if(meetA){meetA.cancel();meetA=null}$('meet').hidden=true;hush();$('scene').hidden=true;endJobs();resA.forEach(a=>a.cancel());resA=[];ecStop();document.querySelectorAll('.fcoin').forEach(e=>e.remove());$('endm')._skip=null}
 function start(){
   leave();$('title').hidden=true;$('howm').classList.remove('on');$('endm').classList.remove('on');$('pickm').classList.remove('on');fit();
-  $('pausem').classList.remove('on');$('buym').classList.remove('on');paused=false;$('pz').hidden=true;combo=0;maxC=0;recDone=false;
+  $('pausem').classList.remove('on');paused=false;$('pz').hidden=true;combo=0;maxC=0;recDone=false;
   const P=NY.load();best0=P.mergeBest|0;metTop=P.mergeTop|0;met.clear();tut=!P.mergePlays;tmr=vt;catS=normCat(P);matePx=px*MR/C11_R[MATE[catS.pick]];
   balls=[];score=0;danger=0;maxT=0;kings=0;hasGuide=NY.inv('merge','guide')>0;over=false;dropAt=0;aimX=BW/2;hand.x=aimX;hand.a=hand.w=hand.v=0;$('score').textContent=0;
   $('pstrip').hidden=!hasGuide;$('pstrip').innerHTML=hasGuide?'<span>🎯 안내선 켜짐</span>':'';
-  cur=pick();nxt=pick();drawNext();handNew();playing=true;evoUI();topUI();bgm.reset();bgm.start();
+  cur=pick();nxt=pick();drawNext();handNew();playing=true;evoUI();topUI();goalK='';drawGoal();bgm.reset();bgm.start();
 }
 const COINS=s=>Math.min(100,Math.floor(s/40)),XPS=s=>Math.min(45,Math.floor(s/70));   // 빨리 끝내기 반복으로 경험치를 쌓지 못하게 기본값 없이
 let endRes=null,endSeen=false;
@@ -988,7 +978,7 @@ function finish(){ // 저장과 보상은 맨 먼저, 판마다 딱 한 번
     const s=normCat(p),d=dayKey();k=s.pick;l0=s.love[k];if(score>0){s.love[k]+=2+(s.day[k]!==d?2:0)+(score>b0?2:0);s.day[k]=d}l1=s.love[k];p.pangCat=s;catS=s;
     res=NY.reward(p,coins,xp,'merge')});
   endRes={P,coins,xp,res,b0,k,l0,l1,rec:score>b0&&score>0,shot:null};
-  $('pausem').classList.remove('on');$('buym').classList.remove('on');$('pz').hidden=true;fillResult();topUI();endScene();
+  $('pausem').classList.remove('on');$('pz').hidden=true;fillResult();topUI();endScene();
 }
 /* ---------- 끝 장면: 오늘의 가족사진 ---------- */
 // 짝꿍 자리: 맨 위 고양이 곁, 다른 고양이와 안 겹치는 높이
@@ -1015,6 +1005,7 @@ const nextLine=()=>maxT===9?'통통냥 한 마리만 더 있었으면 왕이었�
 function fillResult(){const{P,coins,xp,res,b0,k,l0,l1,rec}=endRes,x=NY.xpInfo(P.xp),gx=NY.xpInfo(P.gxp.merge),near=b0>0&&score>=b0*.9;
   $('endm').classList.toggle('rec',rec);$('et').textContent=rec?'새 기록이다냥!':kings?'왕을 키웠다냥!':'잘 키웠다냥!';$('et').className='rib'+(rec||kings?'':' calm');
   $('emsg').textContent=rec?(b0?`이전 최고 ${b0.toLocaleString()}점보다 ${(score-b0).toLocaleString()}점 높아요`:'첫 기록이에요!'):near?(score===b0?'최고 점수와 똑같아요!':`아깝다냥! ${(b0-score).toLocaleString()}점 남았어요`):maxT>=7&&maxT<10?nextLine():'상자가 꽉 차서 따뜻했어냥';
+  {const n=goalCat(P.mergeTop|0);$('again').innerHTML=`한 판 더<small>다음 목표 · ${n?T[n].n+' 만들기':(P.mergeBest|0).toLocaleString()+'점 넘기'}</small>`}
   $('escore').textContent=score.toLocaleString();$('ecoin').textContent='+'+coins;$('exp').textContent='+'+xp;$('emc').textContent=maxC>1?maxC+'연쇄':'없음';$('ecn').textContent=T[maxT].n;
   {const c=$('ecv').getContext('2d');c.clearRect(0,0,64,64);c11Draw(c,maxT,32,36,maxT===10?24:26,{mood:'pop',px:1})}
   const a=loveLv(l0),b=loveLv(l1);$('mrow').innerHTML=`${hearts(l1)}<div>${l1===l0?`${CNAME[k]}가 옆에 있었어요`:b>a?`${CNAME[k]}의 하트가 하나 찼어요!`:l0>=LOVE[4]?`${CNAME[k]}는 언제나 내 편이에요`:`${CNAME[k]}와 조금 더 친해졌어요`}</div><q>${b>a?STORY[k][b-1]:''}</q>`;
@@ -1071,7 +1062,7 @@ addEventListener('resize',()=>{if($('endm').classList.contains('on'))photoFit()}
 $('tplay').onclick=()=>{audio();snd('tap');start()};
 $('again').onclick=()=>{audio();snd('tap');start()};
 // 타이틀로: 게임을 멈추고 타이틀을 다시 보여요
-function showTitle(){leave();bgm.stop(.3);paused=false;$('pz').hidden=true;['pausem','buym','endm','howm','pickm'].forEach(i=>$(i).classList.remove('on'));topUI();drawMate();$('title').hidden=false;$('title').scrollTop=0}
+function showTitle(){leave();bgm.stop(.3);paused=false;$('pz').hidden=true;['pausem','endm','howm','pickm'].forEach(i=>$(i).classList.remove('on'));topUI();drawMate();$('title').hidden=false;$('title').scrollTop=0}
 // ‹ 버튼과 멈춤 버튼: 판을 멈추고 메뉴(계속하기·처음부터·타이틀로)를 보여요
 $('back').onclick=()=>{if(playing&&!over&&balls.length){pause();return}snd('tap');showTitle()};
 $('t-pause').onclick=()=>{if(!playing)return;paused?resume():pause()};
@@ -1082,7 +1073,7 @@ $('ehome').onclick=()=>{snd('tap');showTitle()};
 $('topt').onclick=()=>{snd('tap');NY.svc('opt',{onclose:topUI})};
 // 뒤로가기·Esc: 창 닫기 → 멈춤이면 이어서 → 판 중이면 멈춤 → 끝 장면이면 결과 → 결과면 타이틀 → 캣타워. 끝난 판은 이미 저장돼 있어요
 NY.back(()=>{const on=id=>$(id).classList.contains('on');
-  if(on('buym')){closeBuy();return true}for(const id of['pickm','howm'])if(on(id)){$(id).classList.remove('on');return true}
+  for(const id of['pickm','howm'])if(on(id)){$(id).classList.remove('on');return true}
   if(on('pausem')){resume();return true}if(on('endm')){showTitle();return true}
   if(!$('title').hidden)return false;
   if(!$('scene').hidden){showResult();return true}$('back').click();return true});
@@ -1111,15 +1102,21 @@ function canUse(id){
   if(id==='sweep')return settled().length>0;
   return false;
 }
-function itemUI(P){P=P||NY.load();const coins=P.coins|0;
+function itemUI(P){P=P||NY.load();
   for(const it of ITEMS){const n=NY.inv('merge',it.id,P),bt=$('t-'+it.id),bd=$('b-'+it.id);
-    bt.disabled=!canUse(it.id);bd.classList.toggle('buy',!n);bd.textContent=n?n:'🪙'+it.price;
-    bt.setAttribute('aria-label',`${it.name} (${n?n+'개 있어요':'🪙'+it.price+' 코인'})`)}
+    bt.disabled=!canUse(it.id);bd.classList.toggle('none',!n);bd.textContent=n;
+    bt.setAttribute('aria-label',`${it.name} (${n?n+'개 있어요':'없어요. 상점에서 미리 사요'})`)}
   $('t-pause').disabled=!playing||over;
   const w=NY.inv('merge','swap',P);$('swn').hidden=!w;$('swn').textContent='🔄'+w;$('nxb').title=w?`눌러서 다음 고양이 바꾸기 (${w}개)`:'다음 고양이'}
 let toastT=0;
 function toast(t){const e=$('toast');e.textContent=t;e.classList.remove('on');void e.offsetWidth;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),1400)}
-function setScore(){if(recDone)$('best').textContent=score.toLocaleString();const e=$('score');e.textContent=score.toLocaleString();e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}
+/* 다음 목표 한 줄: 아직 못 만든 큰 고양이, 최고 점수에 가까워지면 남은 점수 (따로 저장하지 않아요) */
+const GOALS=[5,7,8,9,10],goalCat=m=>GOALS.find(k=>k>m);let goalK='';
+function drawGoal(){const e=$('goal'),near=best0>0&&!recDone&&score>=best0*.7,k=goalCat(maxT),s=near?`최고까지 ${Math.max(1,best0-score+1).toLocaleString()}점`:recDone&&!k?'신기록 중!':k?T[k].n+' 만들기':'한 마리 더!',id=near?'sc':k?'c'+k:'end';
+  e.querySelector('b').textContent=s;if(id===goalK)return;const up=goalK&&id!=='sc'&&goalK!=='sc';goalK=id;const c=e.querySelector('canvas'),x=c.getContext('2d');e.classList.toggle('sc',id==='sc');c.hidden=id==='sc';
+  if(id!=='sc'){x.clearRect(0,0,48,48);c11Draw(x,k||10,24,28,18,{px:1})}
+  if(up){snd('plus',260);if(!RM.matches)e.animate([{transform:'none'},{transform:'scale(1.2)'},{transform:'none'}],{duration:360,easing:'ease-out'})}}
+function setScore(){drawGoal();if(recDone||!best0)$('best').textContent=score.toLocaleString();const e=$('score');e.textContent=score.toLocaleString();e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}
 // 망치에 맞은 고양이: 납작 → 펑
 function bonk(b){ghosts.push({kind:'flat',t:vt,k:b.k,x:b.x,y:b.y,r:b.r,a:b.va??b.a});at(150,()=>burst(tuft(C11[b.k].c),b.x,b.y,8,80,190,{up:60}))}
 // 효과만 (개수는 따로 줄여요)
@@ -1137,29 +1134,15 @@ const FX={
 };
 // 가진 것 쓰기 (시험 훅용으로도 써요). 없으면 false
 function useOwned(id){if(frz>0||!canUse(id)||NY.inv('merge',id)<=0)return false;if(!NY.use('merge',id))return false;FX[id]();topUI();return true}
-// 버튼: 있으면 바로 쓰고, 없으면 사서 쓸지 물어봐요
-let buyId=null;
+// 버튼: 상점에서 미리 산 것만 써요
 function tool(id){if(frz>0)return;
   const bt=$('t-'+id);
   if(!canUse(id)){bt.classList.remove('pulse');void bt.offsetWidth;bt.classList.add('pulse');return}
   if(NY.inv('merge',id)>0){useOwned(id);return}
-  const it=IT[id],coins=NY.load().coins|0;
-  if(coins<it.price){snd('no');toast(`코인이 모자라요 (🪙${it.price} 필요, 지금 ${coins.toLocaleString()})`);return}
-  buyId=id;paused=true;
-  $('bicon').innerHTML=bt.querySelector('.tic').innerHTML;$('bt').textContent=it.name;$('bdesc').textContent=it.desc;
-  $('bprice').textContent=`🪙${it.price} 코인으로 사서 바로 쓸까요?`;$('bhave').textContent=`가진 코인 ${coins.toLocaleString()}`;
-  $('buym').classList.add('on');snd('tap');
-}
-function closeBuy(){$('buym').classList.remove('on');buyId=null;if(!$('pausem').classList.contains('on'))paused=false;last=performance.now()}
-$('bno').onclick=closeBuy;
-$('buym').onclick=e=>{if(e.target===$('buym'))closeBuy()};
-$('bok').onclick=()=>{const id=buyId;closeBuy();if(!id||!canUse(id))return;const it=IT[id];let ok=false;
-  NY.update(p=>{if((p.coins|0)>=it.price){p.coins=(p.coins|0)-it.price;ok=true}});
-  if(!ok){toast('코인이 모자라요');topUI();return}
-  FX[id]();topUI()};
+  snd('no');toast('상점에서 미리 사요!')}
 // 멈춤
 function pause(){if(!playing||over)return;paused=true;held=false;want=null;$('pz').hidden=false;$('pmsg').textContent=`지금 점수 ${score.toLocaleString()}점`;$('pausem').classList.add('on');snd('tap');bgm.stop(.2,true);itemUI()}
-function resume(){$('pausem').classList.remove('on');$('pz').hidden=true;if($('buym').classList.contains('on'))return;paused=false;last=performance.now();audio();snd('tap');bgm.start();itemUI()}
+function resume(){$('pausem').classList.remove('on');$('pz').hidden=true;paused=false;last=performance.now();audio();snd('tap');bgm.start();itemUI()}
 const useHammer=()=>useOwned('hammer'),useSwap=()=>useOwned('swap');
 ITEMS.forEach(it=>$('t-'+it.id).onclick=()=>tool(it.id));
 $('nxb').onclick=()=>{if(NY.inv('merge','swap')>0)useOwned('swap')};
@@ -1225,16 +1208,16 @@ function drawTitleCat(bl){const c=$('tcat'),t=c.getContext('2d'),k=MATE[catS.pic
   drawCat(t,9,92,126,58,0,bl===1?'press':'idle');drawCat(t,k,132,50,32,.16,bl===2?'press':'idle');drawCat(t,0,50,64,18,-.22)}
 setInterval(()=>{if($('title').hidden||document.hidden)return;drawTitleCat(1+(vr()*2|0));setTimeout(()=>drawTitleCat(0),170)},2600);
 fit();topUI();drawMate();raf=requestAnimationFrame(loop);
-window.__M={draw,get balls(){return balls},get score(){return score},set score(v){score=v},get maxT(){return maxT},set maxT(v){maxT=v},get playing(){return playing},drop:x=>{aimX=x;drop()},add:(k,x,y)=>addBall(k,x,y),get cur(){return cur},get nxt(){return nxt},get hasGuide(){return hasGuide},useHammer,useSwap,useOwned,tool,canUse,pause,resume,get paused(){return paused},get canDrop(){return canDrop()},finish,T,start,showTitle,
+window.__M={goalCat,draw,get balls(){return balls},get score(){return score},set score(v){score=v},get maxT(){return maxT},set maxT(v){maxT=v},get playing(){return playing},drop:x=>{aimX=x;drop()},add:(k,x,y)=>addBall(k,x,y),get cur(){return cur},get nxt(){return nxt},get hasGuide(){return hasGuide},useHammer,useSwap,useOwned,tool,canUse,pause,resume,get paused(){return paused},get canDrop(){return canDrop()},finish,T,start,showTitle,
   get over(){return over},get danger(){return danger},get combo(){return combo},get maxC(){return maxC},get kings(){return kings},get frz(){return frz},get vt(){return vt},get fx(){return fxs.length},get slow(){return slow},get K(){return !!K},get E(){return E},get shot(){return endRes&&endRes.shot},get band(){return bandPx},get mate(){return MATE[catS.pick]},confetti,record,meet,skipEnd:showResult,get ac(){return ac},bgm,snd};
 }
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   0d78409d2b 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   2fc2d383dc 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='0d78409d2b',BASE='../';let last=0,skip='',bar=null;
+  const VER='2fc2d383dc',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

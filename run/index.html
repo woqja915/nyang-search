@@ -64,7 +64,7 @@ body{background-color:#7cc4ff;color:var(--ink);font:16px/1.5 "Gowun Dodum",syste
 .tbn:disabled .tic{filter:grayscale(.9)}
 .tbn .tl{display:block;white-space:nowrap}
 .tbn .bdg{position:absolute;top:-7px;right:-4px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#ff5a6e;color:#fff;font-size:13px;line-height:22px;box-shadow:0 0 0 2px var(--frame)}
-.tbn .bdg.pr{position:static;min-width:0;height:17px;padding:0 6px 0 4px;font-size:12.5px;line-height:17px;border-radius:9px;background:#ffd34d;color:#2a1608;box-shadow:none}
+.tbn .bdg.none{background:#d9d0c6;color:#4a3d30}
 .tbn .bdg:empty{display:none}
 .tools .tbn{min-height:74px}
 @media(max-height:680px){.tools .tbn{min-height:62px}.tools .tbn .tic{width:24px;height:24px}.tools{padding-top:9px}.bar{padding-bottom:5px}.stat b{height:24px}.stat .bigm{font-size:26px}}
@@ -1290,7 +1290,7 @@ function openPanel(k){snd('tap');if(k!=='rank'&&state==='run')return;NY.panel.op
 document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>openPanel(b.dataset.p)));
 
 /* ---------- 판 도중에 쓰는 아이템 (아래 단추 줄) ---------- */
-const PRICE=id=>SHOP.find(x=>x.id===id).price,ICO=id=>NY.panel.art('run',id),COIN='<i class="cdot s"></i>';
+const ICO=id=>NY.panel.art('run',id);
 const INAME={shield:'방패 목걸이',magnet:'자석 츄르',revive:'부활 방석'};
 for(const id of['shield','magnet','revive'])$('i'+id).querySelector('.tic').innerHTML=ICO(id);$('shi').innerHTML=ICO('shield');
 $('hitems').innerHTML=[['shield','방패 목걸이','달리는 중에 켜면 한 번 부딪쳐도 버텨요'],['magnet','자석 츄르','10초 동안 생선이 끌려와요. 켜고 출발하면 20초예요'],['revive','부활 방석','부딪치면 저절로 써서 한 판에 한 번 이어 달려요'],['boost','출발 로켓','처음 100m를 두 배 빠르게, 부딪쳐도 괜찮아요']].map(([i,a,b])=>`<li>${ICO(i)}<span><b>${a}</b> · ${b}</span></li>`).join('');
@@ -1311,11 +1311,7 @@ function tapItem(id){
   if(!canUse(id))return;const nv=NY.inv('run',id);
   if(id==='revive'&&nv>0){snd('tap');toast(`부활 방석 ${nv}개 · 부딪치면 저절로 써요`);return}
   if(id!=='revive'&&NY.use('run',id)){applyItem(id);return}
-  // 없으면 사서 바로 쓰기
-  const pr=PRICE(id),have=NY.load().coins|0;hold();
-  if(have<pr){snd('no');ask({ic:'coin',title:'코인이 모자라요',msg:`${INAME[id]}은 <span class="cost">${COIN}${pr}</span>이에요.<br>코인이 ${pr-have}개 더 필요해요. 생선을 더 주워 봐요!`.replace('츄르은','츄르는'),ok:'계속 달리기',single:true,onOk:resumeCD});return}
-  snd('tap');ask({ic:id,title:INAME[id],msg:`<span class="cost">${COIN}${pr}</span> 코인으로 사서 바로 쓸까요?<br><small>지금 가진 코인 ${have.toLocaleString()}</small>`,ok:'사서 쓰기',no:'안 살래요',
-    onOk:()=>{let ok=false;NY.update(p=>{if((p.coins|0)>=pr){p.coins-=pr;ok=true;if(id==='revive'){const g=(p.inv=p.inv||{}).run=p.inv.run||{};g.revive=(g.revive|0)+1}}});if(ok){snd('coin');applyItem(id)}else toast('코인이 모자라요');resumeCD()},onNo:resumeCD})}
+  snd('no');toast('상점에서 미리 사요!')}
 document.querySelectorAll('[data-use]').forEach(b=>b.addEventListener('click',()=>{b.blur();tapItem(b.dataset.use)}));
 let toolKey='',toolP=null,toolN=0;
 function updTools(force){
@@ -1324,7 +1320,7 @@ function updTools(force){
   if(run){if(boost)strip.push('로켓 출발');if(magT>0)strip.push('자석 '+Math.ceil(magT)+'초');if(shieldOn)strip.push('*방패');if(invT>0&&!boost)strip.push('*잠깐 무적');else if(!revived&&reviveOK&&n.revive>0)strip.push('부활 준비')}
   const key=[state,paused,cdT>0,shieldOn,magT>0,revived,n.shield,n.magnet,n.revive,P.coins|0,strip.join()].join('|');if(!force&&key===toolKey)return;toolKey=key;
   for(const id of['shield','magnet','revive']){const b=$('i'+id),bd=$('n'+id);b.disabled=!canUse(id);b.classList.toggle('on',id==='shield'&&shieldOn||id==='magnet'&&magT>0||id==='revive'&&run&&!revived&&n.revive>0);
-    const pr=!(n[id]>0);bd.classList.toggle('pr',pr);if(pr)bd.innerHTML=id==='revive'&&revived?'':COIN+PRICE(id);else bd.textContent=n[id];b.title=`${INAME[id]} · ${n[id]>0?n[id]+'개 있어요':PRICE(id)+' 코인으로 사서 바로 써요'}`}
+    const no=!(n[id]>0);bd.classList.toggle('none',no);bd.textContent=no&&id==='revive'&&revived?'':n[id];b.title=`${INAME[id]} · ${n[id]>0?n[id]+'개 있어요':'없어요. 상점에서 미리 사요'}`}
   $('pause').disabled=!live;$('back').disabled=state==='dead';$('shi').hidden=!shieldOn;
   $('pstrip').innerHTML=strip.map(q=>q[0]==='*'?`<span class="hot">${q.slice(1)}</span>`:`<span>${q}</span>`).join('')}
 function markAch(P){const g=(P.ach||{}).run||{},n=ACH.some(a=>!g[a.id]&&a.ok(P)),b=$('tach');let d=b.querySelector('.dot');if(n&&!d){d=document.createElement('i');d.className='dot';b.append(d)}else if(!n&&d)d.remove();b.title=n?'받을 업적이 있어요':''}
@@ -1361,10 +1357,10 @@ window.__RUN={
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   0d78409d2b 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   2fc2d383dc 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='0d78409d2b',BASE='../';let last=0,skip='',bar=null;
+  const VER='2fc2d383dc',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;
