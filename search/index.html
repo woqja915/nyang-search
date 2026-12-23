@@ -345,7 +345,7 @@ claude-share{vertical-align:middle;margin-left:6px}
 html.svc,html.svc body{background:transparent!important}
 html.svc body>:not(.modal):not(#toast):not(#fx){display:none!important}
 html.svc .modal{animation:none}
-html.svc .svc-x,html.hubm #tatt,html.hubm #tgift,html.hubm #ocpn,html.hubm #ogift,html.hubm #oadm,html.hubm #oexp,html.hubm #oimp,html.hubm #oglink,html.hubm #onick,html.hubm #orkh,html.hubm #onote{display:none!important}
+html.svc .svc-x,html.hubm #tatt,html.hubm #tgift,html.hubm #ocpn,html.hubm #ogift,html.hubm #oadm,html.hubm #oexp,html.hubm #oimp,html.hubm #oglink,html.hubm #orkh,html.hubm #onote{display:none!important}
 .gttl{display:inline-block;padding:1px 8px;border-radius:999px;background:linear-gradient(135deg,#ffd36b,#ff9f4a);color:#2a1608;font-size:12px}
 .orow[hidden],html.svc #ohub{display:none!important}
 .ohub{display:none}html.hubm .ohub{display:flex}
@@ -1147,7 +1147,7 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 <p class="note svc-x" id="uinote" style="margin:6px 0 10px"></p>
 <button class="orow svc-x" id="ofs" type="button"><span>전체화면</span><b id="ofsl">끔</b></button>
 <button class="orow svc-x" id="opat" type="button" style="margin-top:8px"><span>구역 무늬 (색 구분 도움)</span><b id="opatl">꺼짐</b></button>
-<button class="orow" id="onick" type="button" style="margin-top:8px"><span>내 이름</span><b id="onickl"></b></button>
+<button class="orow" id="onick" type="button" style="margin-top:8px"><span>닉네임 바꾸기</span><b id="onickl"></b></button>
 <button class="orow" id="orkh" type="button" role="switch" aria-checked="false" style="margin-top:8px" hidden><span>랭킹에서 나 숨기기 <small>무료</small></span><b id="orkhl">꺼짐</b></button>
 <button class="orow" id="onote" type="button" style="margin-top:8px"><span>업데이트 소식</span><b id="onotev"></b></button>
 <button class="orow" id="ocpn" type="button" style="margin-top:8px" hidden><span>쿠폰 입력</span><b>코드 넣기</b></button>
@@ -1190,7 +1190,7 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 <div class="rkg" id="rkg" hidden><span>🏆 랭킹에 이름을 올리려면 <b>구글 로그인</b>을 해 주세요. 로그인 전 기록은 이 기기에만 저장돼요.</span><button class="btn" id="rkgbtn" type="button">구글 로그인</button></div>
 <ol class="rank" id="rank"></ol>
 <p class="note" id="rnote">랭킹을 불러오는 중…</p>
-<form class="nick" id="nickf"><input id="nick" maxlength="12" autocomplete="off" placeholder="랭킹에 보일 이름 (2~12글자)" aria-label="랭킹에 보일 이름"><button class="buy" type="submit">저장</button></form>
+<p class="note">닉네임은 캣타워나 냥서치의 <b>옵션 → 닉네임 바꾸기</b>에서 바꿔요.</p>
 <div class="tools" style="grid-template-columns:1fr;padding-top:14px"><button class="btn main" id="rkclose">닫기</button></div>
 </div>
 </div>
@@ -3333,31 +3333,24 @@ function syncMine(){
     if(HUB){const g=gameBest();if(Object.keys(g).some(k=>(mine.g?.[k]|0)!==g[k]))changed=true}
     try{if((mine.title||'')!==myDoc().title)changed=true}catch(e){}   // 다른 게임에서 대표 칭호를 바꿨을 때
   }
-  $('nick').value=P.nick||'';
   synced=true;
   if(changed&&((P.solved|0)>0||(HUB&&gHas(gameBest()))))pushScore();
 }
-$('nickf').addEventListener('submit',e=>{e.preventDefault();const nv=$('nick').value.trim(),[nok,nm]=nkCheck(nv);if(!nok){toast(nm);return}if(!nickPay(nv))return;P.nick=nv;delete P.nickAuto;saveP();try{renderMe()}catch(e){}
-  if(!DB){toast('랭킹에 연결되지 않았어요');return}
-  if(!canWrite){toast('이 링크에서는 랭킹을 보기만 할 수 있어요');return}
-  if(FBM&&!isG()){toast('이름을 바꿨어요.'+nkPaid+' 랭킹에 올리려면 구글 로그인을 해 주세요');return}
-  if(P.rkHide){toast('이름을 바꿨어요.'+nkPaid+' 지금은 랭킹에서 숨겨져 있어요');return}
-  pushScore();toast('이름을 바꿨어요.'+nkPaid+' 랭킹에도 바로 반영돼요');renderRank()});
 async function initRank(){
   rtab='stage';renderTabs();
   const use=window.claude?.use;
   if(!use&&FB_ON){
     DB=fbDB();UA=null;FBM=true;
     try{UID=(await fbAuth()).uid}catch(e){UID=null}
-    if(!UID){canWrite=false;$('nickf').hidden=true}
+    if(!UID)canWrite=false
     gRender();gSyncStart().then(()=>{admSync();giftCheck(true)});admSync();
     const to=setTimeout(()=>rnote('랭킹을 아직 불러오지 못했어요. 인터넷 연결을 확인해 주세요.'),10000);
     DB.collection('scores').onSnapshot(snap=>{rows=snap.docs.map(x=>({id:x.id,...x.data()}));clearTimeout(to);live=true;if(!synced&&UID)syncMine();renderRank()},
       ()=>{clearTimeout(to);rnote('랭킹을 불러오지 못했어요.')});
     return}
-  if(!use){rnote('랭킹은 Claude 안에서 열었을 때 볼 수 있어요.');$('nickf').hidden=true;return}
+  if(!use){rnote('랭킹은 Claude 안에서 열었을 때 볼 수 있어요.');return}
   const [d,u]=await Promise.all([use('db').catch(()=>null),use('user').catch(()=>null)]);
-  if(!d){rnote('랭킹은 Claude에 로그인해야 볼 수 있어요.');$('nickf').hidden=true;return}
+  if(!d){rnote('랭킹은 Claude에 로그인해야 볼 수 있어요.');return}
   DB=d;UA=u;
   try{UID=u?await u.id():null}catch(e){}
   if(UID){
@@ -3375,7 +3368,6 @@ async function initRank(){
   }
   try{const c=u?await u.can('data.write'):null;if(c===false)canWrite=false}catch(e){}
   if(!UID)canWrite=false;
-  if(!canWrite)$('nickf').hidden=true;
   const to=setTimeout(()=>rnote('랭킹을 아직 불러오지 못했어요. 인터넷 연결을 확인해 주세요.'),10000);
   DB.collection('scores').onSnapshot(snap=>{
     rows=snap.docs.filter(x=>x.exists).map(x=>({id:x.id,...x.data()}));
@@ -3709,9 +3701,9 @@ function nkRender(){
 }
 function openNick(first){
   nkFirst=!!first;
-  $('nkt').textContent=first?'반가워요, 집사님!':P.nick?'내 이름 바꾸기':'내 이름 정하기';
+  $('nkt').textContent=first?'반가워요, 집사님!':P.nick?'닉네임 바꾸기':'닉네임 정하기';
   $('nkskip').textContent=first?'나중에 정할게요':'그대로 둘게요';
-  $('nkin').value=P.nick||'';$('nkro').hidden=!(live&&!canWrite)&&!!window.claude?.use;
+  $('nkin').value=P.nick||'';$('nkro').hidden=!!DB&&!(live&&!canWrite);
   {const t=nickNote();$('nktix').hidden=!t;$('nktix').textContent=t}
   nkRender();openModal('nickm');setTimeout(()=>$('nkin').focus({preventScroll:true}),60);
 }
@@ -3729,15 +3721,14 @@ $('nkf').addEventListener('submit',e=>{e.preventDefault();const v=$('nkin').valu
   if(!ok){$('nkmsg').textContent=m;$('nkmsg').className='nkmsg bad';sfx('wrong');replay($('nkin'),'nope');return}
   if(!nickPay(v)){sfx('wrong');return}
   const changed=P.nick!==v;P.nick=v;delete P.nickAuto;P.nickAsked=1;saveP();pushScore();renderMe();sfx('buy');
-  if(changed)toast(nkFirst?`반가워요, ${v}!`:'이름을 바꿨어요.'+nkPaid+' 랭킹에도 바로 반영돼요');
-  if($('nick'))$('nick').value=v;
+  if(changed)toast(nkFirst?`반가워요, ${v}!`:'이름을 바꿨어요.'+nkPaid+(!DB||!canWrite?'':FBM&&!isG()?' 랭킹에 올리려면 구글 로그인을 해 주세요':P.rkHide?' 지금은 랭킹에서 숨겨져 있어요':' 랭킹에도 바로 반영돼요'));
   nkClose()});
 $('nkskip').onclick=nkSkip;
 function renderMe(){
   const b=$('tme');if(!b)return;
   const top=STAGES.reduce((a,st)=>stgOpen(st.i)?st.i:a,0),st=stgOf(top);
   migrateXP();b.innerHTML=lvBadge(lvOf(P.xp))+tierBadge(st.t);b.append(document.createTextNode(`${st.master?'':st.no+'단계 · '}${P.nick||'이름 정하기'}`));
-  const l=$('onickl');if(l)l.textContent=(P.nick||'없음')+' · 바꾸기';
+  const l=$('onickl');if(l)l.textContent=P.nick||'정하기';
 }
 $('tme').onclick=()=>{if(!P.nick){openNick(false);return}renderRank?.();openModal('rankm')};
 $('onick').onclick=()=>openNick(false);
@@ -4146,6 +4137,9 @@ $('adsend').onclick=async()=>{
 
 /* ---------- 업데이트 소식 (새 소식은 맨 위에 추가하고 v를 바꿔요) ---------- */
 const NOTES=[
+  {v:'2026-12-24t',t:'🏷️ 닉네임은 옵션에서 바꿔요',items:[
+    '랭킹 창에 있던 닉네임 칸을 없앴어요. 이제 캣타워나 냥서치의 <b>옵션 → 닉네임 바꾸기</b>에서 바꿔요.',
+    '고양이 맞추기에서 한 판에 받는 코인이 <b>최대 100개</b>로 늘었어요.']},
   {v:'2026-12-24s',t:'🔥 피버 타임이 생겼어요',items:[
     '고양이 맞추기: 고양이를 터뜨려 막대를 채우면 <b>7초 동안 점수 2배</b>! 콤보와 특수 블록은 <b>시간도 늘려</b> 줘요.',
     '고양이 키우기: 30번 합치면 <b>피버 타임</b>, 연쇄에는 <b>보너스 점수</b>가 붙어요.',
@@ -4330,10 +4324,10 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   0190ad4d7a 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   d72300fe67 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='0190ad4d7a',BASE='../';let last=0,skip='',bar=null;
+  const VER='d72300fe67',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;
