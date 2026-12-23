@@ -1160,7 +1160,10 @@ const PANG_ACH=[
  {id:'p4',title:'맞추기 단골',desc:'고양이 맞추기를 20판 해요',ok:P=>(P.pangPlays|0)>=20,prog:P=>[P.pangPlays|0,20],u:'판',coins:60},
  {id:'p5',title:'폭발 전문가',desc:'특수 블록을 모두 50번 터뜨려요',ok:P=>(P.pangSp|0)>=50,prog:P=>[P.pangSp|0,50],u:'번',coins:80},
  {id:'p6',title:'콤보 마스터',desc:'한 판에서 7콤보를 만들어요',ok:P=>(P.pangCombo|0)>=7,prog:P=>[P.pangCombo|0,7],u:'콤보',coins:100},
- {id:'p7',title:'맞추기 명인',desc:'한 판에서 4,500점을 넘겨요',ok:P=>(P.pangBest|0)>=4500,prog:P=>[P.pangBest|0,4500],u:'점',coins:150}
+ {id:'p7',title:'맞추기 명인',desc:'한 판에서 4,500점을 넘겨요',ok:P=>(P.pangBest|0)>=4500,prog:P=>[P.pangBest|0,4500],u:'점',coins:150},
+  {id:'p8',title:'맞추기 장인',desc:'고양이 맞추기를 100판 해요',ok:P=>(P.pangPlays|0)>=100,prog:P=>[(P.pangPlays|0),100],u:'판',coins:100},
+  {id:'p9',title:'불꽃놀이 장인',desc:'특수 블록을 모두 500번 터뜨려요',ok:P=>(P.pangSp|0)>=500,prog:P=>[(P.pangSp|0),500],u:'번',coins:200},
+  {id:'p10',title:'폭죽의 지배자',desc:'특수 블록을 모두 2,000번 터뜨려요',ok:P=>(P.pangSp|0)>=2000,prog:P=>[(P.pangSp|0),2000],u:'번',coins:300}
 ];
 const num=v=>(v|0).toLocaleString();
 NY.panel.init('pang',{shop:PANG_SHOP,ach:PANG_ACH,rec:P=>{const n=P.pangPlays|0;return[
@@ -1240,10 +1243,10 @@ window.__T={goalFor,goalName,get goal(){return goal},pause,resume,useTool,get pa
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   77abb88c15 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   2c35fb59c0 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='77abb88c15',BASE='../';let last=0,skip='',bar=null;
+  const VER='2c35fb59c0',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

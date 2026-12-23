@@ -1440,7 +1440,10 @@ const ACH=[
  {id:'r_cozy300',title:'드림 하우스',desc:'방의 아늑함을 300까지 올려요',ok:P=>rOf(P).best>=300,coins:120},
  {id:'r_guest3',title:'손님맞이',desc:'손님 고양이 3마리를 방에 맞이해요',ok:P=>nGuest(rOf(P))>=3,prog:P=>[nGuest(rOf(P)),3],coins:50},
  {id:'r_guest6',title:'만석의 방',desc:'손님 고양이 6마리를 모두 맞이해요',ok:P=>nGuest(rOf(P))>=GUESTS.length,prog:P=>[nGuest(rOf(P)),6],coins:150},
- {id:'r_feed7',title:'성실한 밥당번',desc:'냥이에게 밥을 7일 줘요',ok:P=>rOf(P).fedN>=7,coins:60}
+ {id:'r_feed7',title:'성실한 밥당번',desc:'냥이에게 밥을 7일 줘요',ok:P=>rOf(P).fedN>=7,coins:60},
+  {id:'r_own20',title:'소품 박사',desc:'방 물건을 20개 모아요',ok:P=>rOf(P).own.length>=20,prog:P=>[rOf(P).own.length,20],u:'개',coins:100},
+  {id:'r_feed30',title:'한 달 밥당번',desc:'냥이에게 밥을 30일 줘요',ok:P=>rOf(P).fedN>=30,prog:P=>[rOf(P).fedN,30],u:'일',coins:200},
+  {id:'r_all',title:'인테리어의 신',desc:'방 물건을 하나도 빠짐없이 모아요',ok:P=>rOf(P).own.length>=ITEMS.length,prog:P=>[rOf(P).own.length,ITEMS.length],u:'개',coins:300}
 ];
 const REC=P=>{const r=rOf(P),placed=SK.filter(k=>r.slots[k]&&r.slots[k]!==DEF_SLOTS[k]).length;
   return [['지금 아늑함',cozyOf(r)],['최고 아늑함',r.best],['가진 물건',`${r.own.length} / ${ITEMS.length}개`],['방에 놓은 물건',placed+'개'],
@@ -1515,10 +1518,10 @@ window.__R={play:()=>enterRoom(),title:showTitle,get onTitle(){return onTitle()}
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   77abb88c15 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   2c35fb59c0 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='77abb88c15',BASE='../';let last=0,skip='',bar=null;
+  const VER='2c35fb59c0',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

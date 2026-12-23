@@ -3269,6 +3269,7 @@ async function renderRank(){
     const tt=Number.isInteger(r.tier)&&TIERS[r.tier]?r.tier:-1;
     if(tt>=0){const w=document.createElement('span');w.innerHTML=tierBadge(tt);sub.append(w.firstChild)}
     if(typeof r.title==='string'&&TITLE_SET.has(r.title)){const w=document.createElement('span');w.innerHTML=ttlHTML(TT_NAME[r.title].name,TT_NAME[r.title].tier);sub.append(w.firstChild)}
+    else if(typeof r.title==='string'&&GTT[r.title]){const w=document.createElement('span');w.innerHTML=ttlHTML(r.title,GTT[r.title]);sub.append(w.firstChild)}
     else if(typeof r.title==='string'&&r.title.trim()){const w=document.createElement('span');w.className='gttl';w.textContent='🏅 '+r.title.trim().slice(0,30);sub.append(w)}   // 다른 게임 칭호
     nm.append(top);if(sub.childNodes.length)nm.append(sub);
     const v=document.createElement('span');v.className='v';
@@ -3280,6 +3281,8 @@ async function renderRank(){
   });
   if(live)rnote(RGK&&list.length?RG_NOTE[RGK]+' · 랭킹을 열 때 내 기록이 올라가요':list.length?(canWrite?'':'이 링크로 들어온 사람은 랭킹을 보기만 할 수 있어요. 내 기록은 이 기기에만 저장돼요.'):`아직 ${typeof rtab==='number'?rtab+'×'+rtab+' ':''}기록이 없어요. 첫 번째가 되어보세요!`);
 }
+// 다른 게임 칭호의 등급 (common.js의 tier와 같은 기준: 업적 보상 코인)
+const GTT={};Object.entries({common:'맞추기 입문|키우기 입문|대포 입문|첫 100m|첫 인테리어',uncommon:'콤보 메이커|2천점 돌파|천점 돌파|턱시도 육성가|거실 정복자|대포 단골|골목 러너|아늑한 방 주인',rare:'맞추기 단골|폭발 전문가|꾸준한 집사|3천점 돌파|별 수집가|한 발의 명수|쥐잡이 명사수|바람의 러너|생선 수집가|동네 한 바퀴|꾸준한 러너|소품 수집가|인테리어 장인|손님맞이|성실한 밥당번',epic:'콤보 마스터|맞추기 명인|맞추기 장인|노련한 육성가|왕을 키운 집사|베테랑 집사|생선 탈환|별빛 수집가|포격 대장|1km 러너|장거리 러너|골목의 주인|드림 하우스|만석의 방|소품 박사',legendary:'불꽃놀이 장인|왕실 집사|백발백중|대륙 횡단 러너|한 달 밥당번',mythic:'폭죽의 지배자|왕국의 창시자|구름 위의 포수|바람을 앞선 자|인테리어의 신'}).forEach(([k,v])=>v.split('|').forEach(n=>GTT[n]=k));
 const OLDT={"퐁퐁 새내기": "맞추기 입문", "퐁퐁 콤보냥": "콤보 메이커", "퐁퐁 반짝냥": "2천점 돌파", "퐁퐁 단골손님": "맞추기 단골", "퐁퐁 폭탄냥": "폭발 전문가", "퐁퐁 콤보왕": "콤보 마스터", "퐁퐁 전설냥": "맞추기 명인", "새내기 뚱냥 집사": "키우기 입문", "말랑 뚱냥": "천점 돌파", "턱시도 뚱냥 집사": "턱시도 육성가", "성실한 뚱냥 집사": "꾸준한 집사", "포동포동 뚱냥": "3천점 돌파", "통통 뚱냥 박사": "노련한 육성가", "뚱냥왕의 친구": "왕을 키운 집사", "냥슝 새내기": "대포 입문", "거실 냥슝대장": "거실 정복자", "생선 되찾은 냥슝": "생선 탈환", "별 줍는 냥슝": "별 수집가", "와르르 별빛냥": "별빛 수집가", "한 방 냥슝": "한 발의 명수", "찍찍단 천적냥": "쥐잡이 명사수", "와르르 단골냥": "대포 단골", "첫 질주": "첫 100m", "골목 질주냥": "골목 러너", "바람 가르는 질주": "바람의 러너", "질주의 전설": "1km 러너", "생선 질주 수집가": "생선 수집가", "동네 한 바퀴 질주": "동네 한 바퀴", "쉬지 않는 질주냥": "장거리 러너", "매일매일 질주": "꾸준한 러너", "방 꾸미기 새내기": "첫 인테리어", "방 물건 수집가": "소품 수집가", "포근포근 방 장인": "인테리어 장인", "꿈의 방 건축냥": "드림 하우스", "방 손님 맞이꾼": "손님맞이", "손님 북적 방": "만석의 방", "방 밥당번": "성실한 밥당번"};
 function myDoc(){const best={};SIZES.forEach(s=>{if(okT(P.best[s]))best[s]=P.best[s]});
   let top=-1;STAGES.forEach(st=>{if(!st.master&&starsOf(st.i)>0)top=st.i});
@@ -3515,8 +3518,9 @@ function ttlPop(){
   try{sfx(t.tier==='mythic'||t.tier==='legendary'?'fanfare':'chime')}catch(e){}
   setTimeout(()=>{el.classList.remove('on');setTimeout(()=>{ttlBusy=false;ttlPop()},450)},2600);
 }
+const gtHTML=()=>GTT[P.gtitle]?ttlHTML(P.gtitle,GTT[P.gtitle],1):'';   // 다른 게임에서 단 대표 칭호
 function renderMyTtl(){
-  const t=TT_BY[P.eq.title];$('tmyttl').innerHTML=t&&ttOwned(t)?ttlHTML(t.name,t.tier,1):'';
+  const t=TT_BY[P.eq.title];$('tmyttl').innerHTML=t&&ttOwned(t)?ttlHTML(t.name,t.tier,1):gtHTML();
   const got=TT.filter(ttOwned).length,cl=TT.filter(ttClaimable).length;$('tttls').textContent=cl?`업적 보상 ${cl}개 받을 수 있어요`:`${got}/${TT.length}개 모음`;
   $('tttldot').hidden=!(cl||(P.ttlNew&&P.ttlNew.length));
 }
@@ -3524,7 +3528,7 @@ function openTtl(){ttlSeen=new Set(P.ttlNew||[]);P.ttlNew=[];saveP();renderTtl()
 function renderTtl(){
   const got=TT.filter(ttOwned).length;$('ttlcnt').textContent=`${got} / ${TT.length}`;
   const cur=TT_BY[P.eq.title];
-  $('ttlcur').innerHTML=`<small>지금 달고 있는 칭호</small>${cur&&ttOwned(cur)?ttlHTML(cur.name,cur.tier,1):'<b style="font:400 16px Jua,sans-serif">칭호 없음</b>'}<div class="ttlbar"><i style="width:${got/TT.length*100}%"></i></div><small>모은 칭호 ${got}개 · 랭킹에서 이름 앞에 보여요</small>`;
+  $('ttlcur').innerHTML=`<small>지금 달고 있는 칭호</small>${cur&&ttOwned(cur)?ttlHTML(cur.name,cur.tier,1):gtHTML()||'<b style="font:400 16px Jua,sans-serif">칭호 없음</b>'}<div class="ttlbar"><i style="width:${got/TT.length*100}%"></i></div><small>모은 칭호 ${got}개 · 랭킹에서 이름 앞에 보여요</small>`;
   $('ttlseg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===ttlF));
   const ach=TT.filter(t=>!t.price),shop=TT.filter(t=>t.price),cl=TT.filter(ttClaimable);
   const info=$('ttlinfo');info.className='ttlinfo '+ttlF;
@@ -4312,10 +4316,10 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   77abb88c15 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   2c35fb59c0 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='77abb88c15',BASE='../';let last=0,skip='',bar=null;
+  const VER='2c35fb59c0',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

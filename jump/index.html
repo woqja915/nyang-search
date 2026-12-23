@@ -1331,7 +1331,10 @@ NY.panel.init('jump',{
     {id:'st24',title:'별빛 수집가',desc:'생선 별 24개를 모두 모아요',coins:150,ok:P=>jget(P).stars>=24,prog:P=>[jget(P).stars,24],u:'개'},
     {id:'solo',title:'한 발의 명수',desc:'고양이 한 마리로 스테이지를 3번 깨요',coins:60,ok:P=>jget(P).solo>=3,prog:P=>[jget(P).solo,3],u:'판'},
     {id:'score',title:'쥐잡이 명사수',desc:'스테이지별 최고 점수 합계 50,000점을 넘겨요',coins:80,ok:P=>jget(P).best>=50000,prog:P=>[jget(P).best,50000],u:'점'},
-    {id:'plays',title:'대포 단골',desc:'고양이 대포를 30판 해요',coins:40,ok:P=>jget(P).plays>=30,prog:P=>[jget(P).plays,30],u:'판'}
+    {id:'plays',title:'대포 단골',desc:'고양이 대포를 30판 해요',coins:40,ok:P=>jget(P).plays>=30,prog:P=>[jget(P).plays,30],u:'판'},
+    {id:'p100',title:'포격 대장',desc:'고양이 대포를 100판 해요',ok:P=>jget(P).plays>=100,prog:P=>[jget(P).plays,100],u:'판',coins:100},
+    {id:'solo10',title:'백발백중',desc:'고양이 한 마리로 스테이지를 10번 깨요',ok:P=>jget(P).solo>=10,prog:P=>[jget(P).solo,10],u:'판',coins:200},
+    {id:'sky30',title:'구름 위의 포수',desc:'끝없는 탑을 30층까지 올라요',ok:P=>jget(P).sky>=30,prog:P=>[jget(P).sky,30],u:'층',coins:300}
   ],
   rec:P=>{const r=jget(P);return[['깬 스테이지',r.clear+' / 8'],['생선 별',r.stars+' / 24'],['최고 점수 합계',r.best.toLocaleString()+'점'],['끝없는 탑 최고 층',r.sky.toLocaleString()+'층'],['한 판 수',r.plays.toLocaleString()+'판'],['깬 판 수',r.wins.toLocaleString()+'판'],['한 마리로 깬 판',r.solo.toLocaleString()+'판'],['한 마리 더 쓴 횟수',r.extra.toLocaleString()+'번']]}
 });
@@ -1390,10 +1393,10 @@ window.__J={
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   77abb88c15 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   2c35fb59c0 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='77abb88c15',BASE='../';let last=0,skip='',bar=null;
+  const VER='2c35fb59c0',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

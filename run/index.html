@@ -1269,7 +1269,7 @@ function howArt(){ // 게임 방법의 세 동작 그림
     const o=i===2?birdImg(1,0):obsImg(i?'stack':'box',i?27:27,i?54:24,0);x.drawImage(o,(i===2?24:0)-o.w/2,(i===2?-36:6)-o.h,o.w,o.h);if(i<2){x.strokeStyle='#e0457a';x.lineWidth=3;x.setLineDash([1,7]);x.lineCap='round';x.beginPath();x.moveTo(-46,-6);x.quadraticCurveTo(0,-(i?170:100),46,-6);x.stroke();x.setLineDash([])}
     putCat(x,2,i===2?-6:i?0:0,h===0?0:i?56:30,p,m,{a,s:.8,sy:i===2?.82:1,z0:z*.4});g=g0})}
 const SHOP=[
-  {id:'revive',name:'부활 방석',desc:'부딪쳐도 한 판에 한 번, 그 자리에서 1.5초 무적으로 이어 달려요. 가지고 있으면 저절로 써요',price:60,icon:'💖',kind:'cons',max:9},
+  {id:'revive',name:'부활 방석',desc:'부딪쳐도 한 판에 한 번, 그 자리에서 1.5초 무적으로 이어 달려요. 가지고 있으면 저절로 써요',auto:1,price:60,icon:'💖',kind:'cons',max:9},
   {id:'shield',name:'방패 목걸이',desc:'달리는 중에 방패 단추로 켜면, 한 번 부딪쳐도 그대로 이어 달려요',price:50,icon:'🛡️',kind:'cons',max:9},
   {id:'magnet',name:'자석 츄르',desc:'달리는 중에 자석 단추로 쓰면 10초, 플레이 위 칩을 켜고 시작하면 처음 20초 동안 생선 코인이 더 자주 나오고 끌려와요',price:40,icon:'🧲',kind:'cons',max:9},
   {id:'boost',name:'출발 로켓',desc:'판마다 처음 100m를 두 배 빠르게, 부딪쳐도 괜찮게 달려요 (시작 창에서 켜고 끌 수 있어요)',price:300,icon:'🚀',kind:'perm'}
@@ -1282,7 +1282,10 @@ const ACH=[
   {id:'c50',title:'생선 수집가',desc:'한 판에 생선 코인 50개 줍기',ok:P=>(P.runCoinMax|0)>=50,coins:60,prog:P=>[P.runCoinMax|0,50],u:'개'},
   {id:'t5k',title:'동네 한 바퀴',desc:'모두 합쳐 5,000m 달리기',ok:P=>(P.runTotal|0)>=5000,coins:60,prog:P=>[P.runTotal|0,5000],u:'m'},
   {id:'t20k',title:'장거리 러너',desc:'모두 합쳐 20,000m 달리기',ok:P=>(P.runTotal|0)>=20000,coins:120,prog:P=>[P.runTotal|0,20000],u:'m'},
-  {id:'p30',title:'꾸준한 러너',desc:'골목 달리기 30판 달리기',ok:P=>(P.runPlays|0)>=30,coins:50,prog:P=>[P.runPlays|0,30],u:'판'}
+  {id:'p30',title:'꾸준한 러너',desc:'골목 달리기 30판 달리기',ok:P=>(P.runPlays|0)>=30,coins:50,prog:P=>[P.runPlays|0,30],u:'판'},
+   {id:'p100',title:'골목의 주인',desc:'골목 달리기 100판 달리기',ok:P=>(P.runPlays|0)>=100,prog:P=>[(P.runPlays|0),100],u:'판',coins:100},
+   {id:'t100k',title:'대륙 횡단 러너',desc:'모두 합쳐 100,000m 달리기',ok:P=>(P.runTotal|0)>=100000,prog:P=>[(P.runTotal|0),100000],u:'m',coins:200},
+   {id:'d2000',title:'바람을 앞선 자',desc:'한 판에 2,000m 달리기',ok:P=>(P.runBest|0)>=2000,prog:P=>[(P.runBest|0),2000],u:'m',coins:300}
 ];
 const REC=P=>[['최고 거리',(P.runBest|0).toLocaleString()+'m'],['달린 판 수',(P.runPlays|0).toLocaleString()+'판'],['모두 합친 거리',(P.runTotal|0).toLocaleString()+'m'],
   ['한 판 최다 생선 코인',(P.runCoinMax|0).toLocaleString()+'개'],['주운 생선 코인 합계',(P.runCoinSum|0).toLocaleString()+'개'],['부활 방석으로 일어난 횟수',(P.runRevives|0).toLocaleString()+'번']];
@@ -1358,10 +1361,10 @@ window.__RUN={
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   77abb88c15 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   2c35fb59c0 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='77abb88c15',BASE='../';let last=0,skip='',bar=null;
+  const VER='2c35fb59c0',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;
