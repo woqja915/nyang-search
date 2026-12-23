@@ -841,7 +841,7 @@ function kingBirth(b){
 const shake3=()=>{if(!RM.matches)$('bd').animate([{transform:'none'},{transform:'translate(0,3px)'},{transform:'translate(-2px,-2px)'},{transform:'translate(2px,1px)'},{transform:'none'}],{duration:180,easing:'ease-out'})};
 /* 왕 둘: 콩 부딪히고 구름을 타고 하늘로 */
 function twoKings(a,b,x,y){if(K){K.b.bare=false;K=null}
-  ghosts.push({t:vt,x,y,l:a.x<b.x?a:b,r:a.x<b.x?b:a});snd('land',0,2,102,1);snd('best',160);snd('record',420);buzz([20,40,30]);pop('+'+PTS(10)*10,x,y-30,36,'#e8245f',{l:1500,up:40,sw:6,wait:180,pad:60});
+  ghosts.push({t:vt,x,y,l:a.x<b.x?a:b,r:a.x<b.x?b:a});snd('land',0,2,102,1);snd('best',160);snd('record',420);buzz([20,40,30]);pop('+'+gained,x,y-30,36,'#e8245f',{l:1500,up:40,sw:6,wait:180,pad:60});
   burst(star(),x,y,20,120,300,{up:120,g:420,l0:700,l1:500});confetti(x,y,24);mateDo('pop',1500,1);mate.look=[x,y-200,vt+1400];balls.forEach(o=>{if(!o.merged)mood(o,'wow',900)});
   if(!recDone&&best0>0&&score>best0){recDone=true;at(900,record)}}
 function dust(x,y,vx,vy){if(!RM.matches)fx({f:'d',x,y,vx,vy,g:-40,s:3+vr()*2,l:260})}
@@ -1226,10 +1226,10 @@ window.__M={goalCat,draw,get balls(){return balls},get score(){return score},set
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   769546fb31 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   0190ad4d7a 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='769546fb31',BASE='../';let last=0,skip='',bar=null;
+  const VER='0190ad4d7a',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

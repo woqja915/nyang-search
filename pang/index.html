@@ -1060,7 +1060,7 @@ function timeUp(){if(closed)return;closed=true;clearInterval(timer);letGo();setS
 let endSeen=false,endRes=null;
 function finish(){ // 판이 조용해진 뒤 딱 한 번. 저장은 바로 해요
   if(over)return;over=true;playing=false;paused=false;clearInterval(timer);updTools();fevG=fevT=0;fevUI();
-  const coins=Math.min(80,Math.floor(score/60)),xp=score>0?Math.min(40,5+Math.floor(score/250)):0;
+  const coins=Math.min(100,Math.floor(score<4800?score/60:80+(score-4800)/150)),xp=score>0?Math.min(40,5+Math.floor(score/250)):0;
   let res,b0,l0,l1,k;
   const P=NY.update(p=>{b0=p.pangBest|0;p.pangBest=Math.max(b0,score);p.pangPlays=(p.pangPlays|0)+1;
     p.pangCombo=Math.max(p.pangCombo|0,maxC);p.pangSp=(p.pangSp|0)+spN;p.pangSum=(p.pangSum|0)+score;   // 칭호·기록용 통계
@@ -1257,10 +1257,10 @@ window.__T={get fevN(){return fevN},get fevT(){return fevT},get plusT(){return p
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   769546fb31 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   0190ad4d7a 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='769546fb31',BASE='../';let last=0,skip='',bar=null;
+  const VER='0190ad4d7a',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;
