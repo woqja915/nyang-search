@@ -309,3 +309,4 @@
     addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.repeat&&!e.defaultPrevented){e.preventDefault();backStep()}})}
   window.NY={sound,towerBtn,back,GAMES,BETA,KEY,lvAt,lvOf,load,update,reward,xpInfo,home:'../',svc,panel,inv,use};
 })();
+try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(e){}   // 아이폰: 듣던 노래를 끊지 않고 게임 소리를 섞어요

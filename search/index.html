@@ -3089,16 +3089,10 @@ for(const ev of ['fullscreenchange','webkitfullscreenchange'])document.addEventL
 $('bgmi').onclick=e=>{e.preventDefault();toggleSnd('bgm')};$('sfxi').onclick=e=>{e.preventDefault();toggleSnd('sfx')};
 $('vclose').onclick=()=>closeModal('vol');
 $('ofs').onclick=()=>$('fsbtn').click();
-/* iOS: audio may only start on a real activation (pointerup/touchend/click/keydown), and the
-   ring/silent switch mutes Web Audio unless the audio session is 'playback'. */
-let silentEl=null;
-function silentURL(){const n=800,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
-  w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
-  v.setUint32(24,8000,true);v.setUint32(28,16000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
-  return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
+/* iOS: audio may only start on a real activation (pointerup/touchend/click/keydown).
+   'ambient' 는 듣던 노래를 끊지 않고 섞어요 (대신 무음 스위치를 켜면 게임 소리도 꺼져요). */
+try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(e){}
 function unlockAudio(){
-  try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}
-  try{if(!silentEl){silentEl=new Audio(silentURL());silentEl.setAttribute('playsinline','');silentEl.play().catch(()=>{})}}catch(e){}
   sfx.unlock();
   if(effB()>0){bgm.start();bgm.resume()}
   setTimeout(tapHint,300);
@@ -4402,10 +4396,10 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   2516ad19dc 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   160d5e87e9 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='2516ad19dc',BASE='../';let last=0,skip='',bar=null;
+  const VER='160d5e87e9',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;
