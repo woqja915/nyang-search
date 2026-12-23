@@ -376,6 +376,7 @@ button{touch-action:manipulation}
 </div>
 
 <script src="../common.js"></script>
+<script src="../voice.js"></script>
 <script>
 /* 고양이 맞추기 · 타일 그림 (그대로 붙여 넣어 쓸 수 있어요)
    catTile(k,{sp,mood}) → SVG 문자열.  k:0~5, sp:null|'h'|'v'|'b'|'y', mood:'idle'|'press'|'pop'|'wow'
@@ -486,14 +487,9 @@ function makeSound(ac){
   let nb;function noise(t,d,{v=.2,type='bandpass',f=1800,to=f,q=1}={}){v*=gv;if(!nb){nb=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const x=nb.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1}
     const s=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain();s.buffer=nb;b.type=type;b.Q.value=q;b.frequency.setValueAtTime(f,t);if(to!==f)b.frequency.exponentialRampToValueAtTime(to,t+d);
     g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);s.connect(b);b.connect(g);g.connect(master);s.start(t,Math.random()*.5,d+.02)}
-  // '냥': 톱니파를 입 모양(대역 필터 2개)으로 열었다 닫아요
+  // '야옹': 진짜 녹음(voice.js)을 고양이마다 다른 높이로
   const VOICE=[1,.86,1.12,.78,1.3,1.04];
-  function meow(t,k=0,{v=.16,d=.26,up=1}={}){v*=gv;const p=VOICE[k]*520,o=ac.createOscillator(),g=ac.createGain(),a=ac.createBiquadFilter(),b=ac.createBiquadFilter();
-    o.type='sawtooth';o.frequency.setValueAtTime(p*.85,t);o.frequency.linearRampToValueAtTime(p*1.35*up,t+d*.35);o.frequency.exponentialRampToValueAtTime(p*.95*up,t+d);
-    a.type=b.type='bandpass';a.Q.value=4;b.Q.value=7;a.frequency.setValueAtTime(500,t);a.frequency.linearRampToValueAtTime(1150,t+d*.4);a.frequency.linearRampToValueAtTime(600,t+d);
-    b.frequency.setValueAtTime(2300,t);b.frequency.linearRampToValueAtTime(2900,t+d*.4);b.frequency.linearRampToValueAtTime(2000,t+d);
-    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*2.6,t+.03);g.gain.setValueAtTime(v*2.6,t+d*.45);g.gain.exponentialRampToValueAtTime(.0008,t+d);
-    o.connect(a);o.connect(b);a.connect(g);b.connect(g);g.connect(master);g.connect(send);o.start(t);o.stop(t+d+.02)}
+  function meow(t,k=0,{v=.16,up=1}={}){NYV.meow(ac,[master,send],t,VOICE[k]*up,v*gv*2.4)}
   return{master,trim:g=>{gv=g},
     press:t=>{tone(620,t,.05,{type:'triangle',to:760,v:.2})},
     swap:t=>{tone(330,t,.09,{to:560,v:.22});noise(t,.07,{v:.05,f:1200,to:3200})},
@@ -1260,10 +1256,10 @@ window.__T={get fevN(){return fevN},get fevT(){return fevT},get plusT(){return p
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   0ac66a0214 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   a32e20b20f 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='0ac66a0214',BASE='../';let last=0,skip='',bar=null;
+  const VER='a32e20b20f',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

@@ -225,6 +225,7 @@ h1{margin:4px 0 0;font:400 clamp(44px,13vw,64px)/1 Jua,sans-serif;color:#fff7ef;
 </div>
 <div class="beta" id="beta" hidden>🧪 시험판 · 기록은 진짜 게임과 따로 저장돼요</div>
 <script src="common.js"></script>
+<script src="voice.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -288,12 +289,8 @@ const music=(()=>{
       if(!lvl()){on=false;clearInterval(tm)}else if(!on)this.start()},
     hide(){if(ac)ac.suspend().catch(()=>{})},show(){if(ac&&!quiet())ac.resume().catch(()=>{})},
     tap(){if(ac)note(84,ac.currentTime+.01,.06,.35,'triangle',fxg)},
-    // 야옹: 올라갔다 내려오는 한 음 (고양이마다 높이가 달라요)
-    meow(k=1){if(!ac)return;const t=ac.currentTime+.01,o=ac.createOscillator(),g=ac.createGain(),f=ac.createBiquadFilter(),b=520*k;
-      o.type='sawtooth';o.frequency.setValueAtTime(b,t);o.frequency.linearRampToValueAtTime(b*1.45,t+.12);o.frequency.exponentialRampToValueAtTime(b*.9,t+.36);
-      f.type='bandpass';f.frequency.setValueAtTime(900*k,t);f.frequency.linearRampToValueAtTime(1900*k,t+.13);f.frequency.linearRampToValueAtTime(800*k,t+.36);f.Q.value=2;
-      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.45,t+.05);g.gain.exponentialRampToValueAtTime(.001,t+.38);
-      o.connect(f);f.connect(g);g.connect(fxg);o.start(t);o.stop(t+.42)},
+    // 야옹: 진짜 녹음 (고양이마다 높이가 달라요)
+    meow(k=1){if(ac)NYV.meow(ac,[fxg],ac.currentTime+.01,k,.7)},
     get on(){return on},get state(){return ac?ac.state:'none'}};
 })();
 {const ui=()=>{$('volb').innerHTML=NY.sound.icon(!NY.sound.bgm()&&!NY.sound.sfx()?'sfx0':'vol')};
@@ -392,10 +389,10 @@ show();dot();addEventListener('pageshow',()=>{show();dot()});
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   0ac66a0214 이 화면의 버전, ./ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   a32e20b20f 이 화면의 버전, ./ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='0ac66a0214',BASE='./';let last=0,skip='',bar=null;
+  const VER='a32e20b20f',BASE='./';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

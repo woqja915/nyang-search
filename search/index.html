@@ -1412,6 +1412,7 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 <div id="toast" role="status"></div>
 <div id="ttlpop" role="status" aria-live="polite"></div>
 
+<script src="../voice.js"></script>
 <script>
 {
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
@@ -1587,7 +1588,7 @@ const sfx=(()=>{let ac,master;const KEY='nyang-mute';
     cat:t=>{tone(420,t,.12,{to:880,vol:.45});tone(1320,t+.07,.09,{type:'triangle',vol:.2})},
     // 맞힌 고양이: 찾을수록 음계를 한 칸씩 올라가요 (x: 몇 번째, 모두 몇 마리)
     found:(t,x)=>{const f=foundHz(x.k,x.n);tone(420,t,.1,{to:760,vol:.32});tone(f,t+.06,.3,{type:'triangle',vol:.34});tone(f*2,t+.06,.16,{vol:.08});
-      if(x.k%4===0&&x.k<x.n){tone(640,t+.24,.1,{type:'triangle',to:900,vol:.2});tone(900,t+.33,.24,{type:'triangle',to:520,vol:.2})}},   // 네 마리마다 야옹
+      if(x.k%4===0&&x.k<x.n)window.NYV?.meow(ac,[master],t+.24,1.1,.4)},   // 네 마리마다 야옹
     wrong:t=>{tone(180,t,.22,{type:'square',to:120,vol:.18});tone(186,t,.22,{type:'sawtooth',to:124,vol:.1})},
     heart:t=>{noise(t,.08,.35,2500);tone(660,t+.04,.14,{type:'triangle',to:440,vol:.3});tone(440,t+.17,.22,{type:'triangle',to:300,vol:.3})},
     win:t=>{[523,659,784,1047].forEach((f,i)=>tone(f,t+i*.09,.3,{type:'triangle',vol:.35}));
@@ -1724,9 +1725,9 @@ const theme=()=>THEMES[P.eq?.theme]||THEMES.base;
 const STV=k=>(P.st&&P.st[k])|0;
 const stInc=(k,v=1)=>{P.st=P.st||{};P.st[k]=(P.st[k]|0)+v};
 const TT=[
-{id:"cat_itself",name:"고양이의 경지",tier:'mythic',desc:"이제 집사가 아니라 냥이다",cond:()=>(P.solved|0)>=3000&&(P.perfect|0)>=1000,text:"3000판 + 완벽 클리어 1000회"},
+{id:"cat_itself",name:"고양이의 경지",tier:'mythic',desc:"이제 집사가 아니라 냥이다",cond:()=>(P.solved|0)>=3000&&(P.perfect|0)>=1000,text:"3000판 + 완벽 클리어 1000회",parts:()=>[["",P.solved,3000,"판"],["완벽 ",P.perfect,1000,"회"]]},
 {id:"time_stopper",name:"시간의 지배자",tier:'mythic',desc:"시계도 멈춰서 구경했다",cond:()=>P.best&&P.best[11]!=null&&P.best[11]<=300,text:"11×11을 5분 안에 (도움 없이)"},
-{id:"cosmic_butler",name:"최강의 집사",tier:'mythic',desc:"은하계 냥이들도 인정함",cond:()=>(P.maxStreak|0)>=100&&(P.perfect|0)>=500,text:"100연속 + 완벽 클리어 500회"},
+{id:"cosmic_butler",name:"최강의 집사",tier:'mythic',desc:"은하계 냥이들도 인정함",cond:()=>(P.maxStreak|0)>=100&&(P.perfect|0)>=500,text:"100연속 + 완벽 클리어 500회",parts:()=>[["",P.maxStreak,100,"연속"],["완벽 ",P.perfect,500,"회"]]},
 {id:"legend_butler",name:"전설의 집사",tier:'legendary',desc:"고양이들이 전해 듣는 이름",cond:()=>(P.solved|0)>=1000,text:"퍼즐 1000판 풀기",prog:()=>P.solved|0,goal:()=>1000},
 {id:"endless_knead",name:"끝없는 연승",tier:'legendary',desc:"꾹꾹이는 멈추지 않는다",cond:()=>(P.maxStreak|0)>=50,text:"도움 없이 50연속 클리어",prog:()=>P.maxStreak|0,goal:()=>50},
 {id:"giant_hunter",name:"거인 사냥꾼",tier:'legendary',desc:"최고 난도도 사냥감일 뿐",cond:()=>P.best&&P.best[11]!=null&&P.best[11]<=600,text:"11×11을 10분 안에 (도움 없이)"},
@@ -1736,7 +1737,7 @@ const TT=[
 {id:"crowned",name:"왕관의 주인",tier:'epic',desc:"이 집의 진짜 주인",price:650},
 {id:"night_guardian",name:"밤하늘 수호자",tier:'epic',desc:"별빛 아래 집을 지킨다",price:800},
 {id:"mono_eye",name:"색을 넘어선 자",tier:'epic',desc:"색이 없어도 구역이 보인다",rw:'theme-mono',cond:()=>STAGES.filter(s=>s.t<=2&&!s.master).every(s=>starsOf(s.i)>0),text:"고급 단계까지 모두 깨기 · 흑백판 테마 보상",prog:()=>STAGES.filter(s=>s.t<=2&&!s.master&&starsOf(s.i)>0).length,goal:()=>STAGES.filter(s=>s.t<=2&&!s.master).length},
-{id:"master",name:"냥서치 마스터",tier:'epic',desc:"냥서치의 진정한 고수",cond:()=>(P.solved|0)>=50&&(P.perfect|0)>=20,text:"50판 풀기 + 완벽 클리어 20회"},
+{id:"master",name:"냥서치 마스터",tier:'epic',desc:"냥서치의 진정한 고수",cond:()=>(P.solved|0)>=50&&(P.perfect|0)>=20,text:"50판 풀기 + 완벽 클리어 20회",parts:()=>[["",P.solved,50,"판"],["완벽 ",P.perfect,20,"회"]]},
 {id:"artisan",name:"퍼즐 장인",tier:'epic',desc:"손끝에서 퍼즐이 풀린다",cond:()=>(P.solved|0)>=300,text:"퍼즐 300판 풀기",prog:()=>P.solved|0,goal:()=>300},
 {id:"perfectionist",name:"완벽주의자",tier:'epic',desc:"완벽하지 않으면 안 돼",cond:()=>(P.perfect|0)>=100,text:"완벽 클리어 100회",prog:()=>P.perfect|0,goal:()=>100},
 {id:"all_round",name:"만능 집사",tier:'epic',desc:"뭐든지 척척 해내는 집사",cond:()=>['dots','dim','autox','daily','clover','bowl'].every(function(k){return !!(P.unlock&&P.unlock[k])}),text:"패시브 6종 모두 해금",prog:()=>['dots','dim','autox','daily','clover','bowl'].filter(function(k){return !!(P.unlock&&P.unlock[k])}).length,goal:()=>6},
@@ -3571,7 +3572,9 @@ function renderTtl(){
       else if(own)right=P.eq.title===t.id?`<button class="tbtn2 on" disabled>다는 중</button>`:`<button class="tbtn2" data-tuse="${t.id}">달기</button>`;
       else if(t.price)right=`<button class="tbtn2 shop" data-tshop="1">${COIN}${(ITEMS.find(i=>i.id==='title-'+t.id)||t).price}</button>`;
       else{right=`<span class="tst">잠김</span>`;sub=`🔒 ${t.text}`;
-        if(t.prog&&t.goal){const v=+t.prog()||0,gl=+t.goal()||1;bar=`<div class="ttlbar"><i style="width:${Math.min(100,v/gl*100)}%"></i></div>`;right=`<span class="tst">${Math.min(v,gl)}/${gl}</span>`}}
+        if(t.prog&&t.goal){const v=+t.prog()||0,gl=+t.goal()||1;bar=`<div class="ttlbar"><i style="width:${Math.min(100,v/gl*100)}%"></i></div>`;right=`<span class="tst">${Math.min(v,gl)}/${gl}</span>`}
+        else if(t.parts){const ps=t.parts().map(([a,v,g,u])=>[a,Math.min(v|0,g),g,u]);   // 조건이 둘: 숫자는 두 줄, 막대는 평균
+          bar=`<div class="ttlbar"><i style="width:${ps.reduce((s,p)=>s+p[1]/p[2],0)/ps.length*100}%"></i></div>`;right=`<span class="tst">${ps.map(([a,v,g,u])=>`${a}${v}/${g}${u}`).join('<br>')}</span>`}}
       if(own&&t.text)sub=`${t.desc} · ✔ ${t.text}`;
       const rw=isA?`<div class="trw${own&&!can?' done':''}"><span class="rl">${own&&!can?'보상 받음 ✔':'보상'}</span>${rwChips(t.tier)}${t.rw?'<span class="rc">🎨 흑백판 테마</span>':''}</div>`:'';
       h+=`<div class="trow${own?'':' lock'}${can?' claimable':''}${ttlSeen&&ttlSeen.has(t.id)?' new':''}"><div class="tw"><span>${ttlHTML(t.name,t.tier)}${ttlF==='got'?kt:''}</span><small>${sub}</small></div>${right}${bar}${rw}</div>`})});
@@ -4205,6 +4208,9 @@ $('adsend').onclick=async()=>{
 
 /* ---------- 업데이트 소식 (새 소식은 맨 위에 추가하고 v를 바꿔요) ---------- */
 const NOTES=[
+  {v:'2026-12-24v',t:'🐱 진짜 고양이 목소리예요',items:[
+    '모든 게임의 <b>야옹</b>과 고양이 방의 <b>골골송</b>을 진짜 고양이 녹음으로 바꿨어요.',
+    '조건이 두 개인 칭호도 <b>얼마나 모았는지</b> 숫자로 보여요.']},
   {v:'2026-12-24u',t:'☁️ 기록을 더 안전하게 이어요',items:[
     '두 기기의 기록이 엇갈리면 <b>어떤 기록으로 이어 할지 물어봐요</b>.',
     '냥서치를 켜 둔 채 다른 게임을 해도 받은 코인이 그대로 남아요.',
@@ -4396,10 +4402,10 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   0ac66a0214 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   a32e20b20f 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='0ac66a0214',BASE='../';let last=0,skip='',bar=null;
+  const VER='a32e20b20f',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

@@ -340,6 +340,7 @@ body{background-color:#f3d3a8;color:var(--ink);font:16px/1.5 "Gowun Dodum",syste
 
 <div id="live" class="sr" aria-live="polite"></div>
 <script src="../common.js"></script>
+<script src="../voice.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -559,7 +560,7 @@ function catArt(g,k,pose,mood){const s=C11[k],P=POSE[pose],L=(d,c,w)=>{g.strokeS
 /* =====================================================================
    3. 소리 (대포의 makeSound 에 골골·밥·먹기·긁기·노크를 더했어요)
    ===================================================================== */
-const PURR=.55;
+const PURR=.6;
 function makeSound(ac){
   const master=ac.createGain();master.gain.value=.7;
   const comp=ac.createDynamicsCompressor();comp.threshold.value=-16;comp.knee.value=12;comp.ratio.value=5;comp.attack.value=.003;comp.release.value=.12;
@@ -578,14 +579,9 @@ function makeSound(ac){
   let nb;function noise(t,d,{v=.2,type='bandpass',f=1800,to=f,q=1}={}){v*=gv;if(!nb){nb=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const x=nb.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=vr()*2-1}
     const s=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain();s.buffer=nb;b.type=type;b.Q.value=q;b.frequency.setValueAtTime(f,t);if(to!==f)b.frequency.exponentialRampToValueAtTime(to,t+d);
     g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);s.connect(b);b.connect(g);g.connect(master);s.start(t,vr()*.5,d+.02)}
-  // '냥': 톱니파를 입 모양(대역 필터 2개)으로 열었다 닫아요
+  // '야옹': 진짜 녹음(voice.js)을 고양이마다 다른 높이로
   const VOICE=[1.5,1.4,1.28,1.18,1.1,1.02,.94,.84,.78,.68,.6,1.24,1.08,.9,.72];
-  function meow(t,k=0,{v=.16,d=.26,up=1}={}){const p=VOICE[k]*520,o=ac.createOscillator(),g=ac.createGain(),a=ac.createBiquadFilter(),b=ac.createBiquadFilter();
-    o.type='sawtooth';o.frequency.setValueAtTime(p*.85,t);o.frequency.linearRampToValueAtTime(p*1.35*up,t+d*.35);o.frequency.exponentialRampToValueAtTime(p*.95*up,t+d);
-    a.type=b.type='bandpass';a.Q.value=4;b.Q.value=7;a.frequency.setValueAtTime(500,t);a.frequency.linearRampToValueAtTime(1150,t+d*.4);a.frequency.linearRampToValueAtTime(600,t+d);
-    b.frequency.setValueAtTime(2300,t);b.frequency.linearRampToValueAtTime(2900,t+d*.4);b.frequency.linearRampToValueAtTime(2000,t+d);
-    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*2.6,t+.03);g.gain.setValueAtTime(v*2.6,t+d*.45);g.gain.exponentialRampToValueAtTime(.0008,t+d);
-    o.connect(a);o.connect(b);a.connect(g);b.connect(g);g.connect(master);g.connect(send);o.start(t);o.stop(t+d+.02)}
+  function meow(t,k=0,{v=.16,up=1}={}){NYV.meow(ac,[master,send],t,VOICE[k]*up*pv*pv,v*gv*2.4)}
   const pop=(t,combo=1,i=0,q=1)=>{const n=Math.min(combo-1,9)+Math.min(i,4),f=hz(deg(n));
       tone(f*.5,t,.07,{to:f*1.05,glide:.035,v:.3*q});tone(f,t+.018,.2,{type:'triangle',v:.2*q,wet:1});tone(f*2,t+.02,.09,{v:.07*q});noise(t,.03,{v:.1*q,f:2600,q:.8})};
   return{master,pop,vary:(v,g)=>{pv=v;gv=g},
@@ -604,11 +600,7 @@ function makeSound(ac){
     munch:t=>{noise(t,.06,{v:.42,type:'lowpass',f:900,to:500});noise(t+.09,.04,{v:.2,type:'lowpass',f:700})},
     scritch:t=>noise(t,.09,{v:.2,f:1500,to:3200,q:1.6}),
     knock:t=>{for(const d of[0,.2]){tone(190,t+d,.07,{to:120,v:.6});noise(t+d,.02,{v:.3,type:'lowpass',f:1200})}},
-    // 골골: 잡음을 두 겹(320Hz 대역 + 140Hz 저역)으로 걸러 24Hz로 떨고, 들숨 0.55초·날숨 0.65초로 높낮이를 흔들어요
-    purr(){noise(ac.currentTime,.01,{v:.0001});const s=ac.createBufferSource(),a=ac.createBiquadFilter(),b=ac.createBiquadFilter(),ga=ac.createGain(),gb=ac.createGain(),am=ac.createGain(),out=ac.createGain(),l=ac.createOscillator(),lg=ac.createGain(),br=ac.createOscillator(),bg=ac.createGain(),bv=ac.createGain(),t=ac.currentTime;
-      s.buffer=nb;s.loop=true;a.type='bandpass';a.frequency.value=320;a.Q.value=.8;b.type='lowpass';b.frequency.value=140;ga.gain.value=1;gb.gain.value=1.3;am.gain.value=.5;l.type='sine';l.frequency.value=24;lg.gain.value=.5;br.frequency.value=1/1.2;bg.gain.value=.08;bv.gain.value=.12;out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(PURR,t+.12);
-      s.connect(a);s.connect(b);a.connect(ga);b.connect(gb);ga.connect(am);gb.connect(am);l.connect(lg);lg.connect(am.gain);br.connect(bg);bg.connect(s.playbackRate);br.connect(bv);bv.connect(am.gain);am.connect(out);out.connect(master);s.start(t);l.start(t);br.start(t);
-      return()=>{const n=ac.currentTime;out.gain.cancelScheduledValues(n);out.gain.setTargetAtTime(0,n,.12);for(const o of[s,l,br])o.stop(n+.6)}},
+    purr:()=>NYV.purr(ac,master,PURR),
     plus:t=>{[84,88,91].forEach((m,j)=>tone(hz(m),t+j*.06,.2,{type:'triangle',v:.15,wet:1}))},
     heart:t=>{tone(hz(84),t,.3,{v:.14,wet:1});tone(hz(91),t+.09,.5,{v:.12,wet:1})},
     tap:t=>tone(660,t,.07,{type:'triangle',to:820,v:.18}),
@@ -1523,10 +1515,10 @@ window.__R={play:()=>enterRoom(),title:showTitle,get onTitle(){return onTitle()}
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   0ac66a0214 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   a32e20b20f 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='0ac66a0214',BASE='../';let last=0,skip='',bar=null;
+  const VER='a32e20b20f',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;
