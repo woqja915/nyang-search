@@ -1412,6 +1412,11 @@ function releaseCell(el){if(!el)return;el.classList.remove('press');replay(el,'b
 function catPop(el){const r=el.getBoundingClientRect();
   burst(r.left+r.width/2,r.top+r.height/2,{n:8,kind:'spark',power:3.2,gravity:0,life:380,size:r.width/9})}
 
+/* 맞힌 고양이의 줄·칸·구역이 놓은 자리에서부터 금빛으로 번져요 */
+function litLines(boardEl,i,n,reg){if(RM.matches)return;const r=i/n|0,c=i%n;
+  for(let j=0;j<n*n;j++){const a=j/n|0,b=j%n;if(j===i||!(a===r||b===c||reg[j]===reg[i]))continue;const el=boardEl.children[j],d=Math.max(Math.abs(a-r),Math.abs(b-c));
+    el?.animate?.([{backgroundColor:getComputedStyle(el).backgroundColor},{backgroundColor:'#ffe88a',offset:.3},{backgroundColor:getComputedStyle(el).backgroundColor}],{duration:420,delay:d*Math.min(35,280/n),easing:'ease-out'})}}
+
 /* d. wrong cat: call after you've put the cat in the cell (cells[i]=2; render()) */
 async function wrongCat(cellEl,heartEl,boardEl,toX){
   cellEl.classList.add('wrong');sfx('wrong');replay(boardEl,'shake');navigator.vibrate?.(60);
@@ -1544,6 +1549,8 @@ function buyOk(itemEl,pillEl,pillNumEl,newCoins){replay(itemEl,'bought');sfx('bu
   burst(r.left+r.width/2,r.top+r.height/2,{n:14,kind:'spark',power:4,gravity:0,life:500,size:6,colors:['#ffd36e','#fff','#ffb15e']})}
 function buyNo(btn,pillEl){replay(btn,'nope');replay(pillEl,'nope');sfx('wrong');navigator.vibrate?.(30)}
 
+// 작은 판은 5음계, 12마리부터는 7음계로 도(523Hz)에서 올라가요
+const foundHz=(k,n)=>{const s=n>11?[0,2,4,5,7,9,11]:[0,2,4,7,9],i=Math.max(0,k-1);return 523.25*2**((s[i%s.length]+12*(i/s.length|0))/12)};
 const sfx=(()=>{let ac,master;const KEY='nyang-mute';
   function ctx(){if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.5*api.vol;master.connect(ac.destination)}
     if(ac.state!=='running')ac.resume().catch(()=>{});return ac}
@@ -1558,6 +1565,9 @@ const sfx=(()=>{let ac,master;const KEY='nyang-mute';
   const SND={
     tap:t=>tone(1100,t,.04,{type:'triangle',vol:.25}),
     cat:t=>{tone(420,t,.12,{to:880,vol:.45});tone(1320,t+.07,.09,{type:'triangle',vol:.2})},
+    // 맞힌 고양이: 찾을수록 음계를 한 칸씩 올라가요 (x: 몇 번째, 모두 몇 마리)
+    found:(t,x)=>{const f=foundHz(x.k,x.n);tone(420,t,.1,{to:760,vol:.32});tone(f,t+.06,.3,{type:'triangle',vol:.34});tone(f*2,t+.06,.16,{vol:.08});
+      if(x.k%4===0&&x.k<x.n){tone(640,t+.24,.1,{type:'triangle',to:900,vol:.2});tone(900,t+.33,.24,{type:'triangle',to:520,vol:.2})}},   // 네 마리마다 야옹
     wrong:t=>{tone(180,t,.22,{type:'square',to:120,vol:.18});tone(186,t,.22,{type:'sawtooth',to:124,vol:.1})},
     heart:t=>{noise(t,.08,.35,2500);tone(660,t+.04,.14,{type:'triangle',to:440,vol:.3});tone(440,t+.17,.22,{type:'triangle',to:300,vol:.3})},
     win:t=>{[523,659,784,1047].forEach((f,i)=>tone(f,t+i*.09,.3,{type:'triangle',vol:.35}));
@@ -1568,7 +1578,7 @@ const sfx=(()=>{let ac,master;const KEY='nyang-mute';
     fanfare:t=>{[523,659,784].forEach((f,i)=>tone(f,t+i*.1,.18,{type:'square',vol:.1}));[1047,1319,1568].forEach(f=>tone(f,t+.32,.9,{type:'triangle',vol:.18}))},
     buy:t=>{SND.coin(t);[784,988,1175].forEach(f=>tone(f,t+.12,.35,{type:'triangle',vol:.2}))},
   };
-  const api=name=>{if(api.muted||api.vol<=0||!SND[name])return;try{const c=ctx();SND[name](c.currentTime+.01)}catch{}};
+  const api=(name,x)=>{if(api.muted||api.vol<=0||!SND[name])return;try{const c=ctx();SND[name](c.currentTime+.01,x)}catch{}};
   api.muted=localStorage.getItem(KEY)==='1';api.vol=1;
   api.setVol=v=>{api.vol=v;if(master)master.gain.value=.5*v};
   api.unlock=()=>{try{ctx()}catch(e){}};
@@ -2386,6 +2396,7 @@ function wallsSVG(n,reg){
 function build(){
   const {n,reg}=S;
   try{zoomSync();if(ZW().classList.contains('zoom'))board.style.width=(n*40)+'px'}catch(e){}
+  setTimeout(autoZoom,0);
   board.style.gridTemplateColumns=board.style.gridTemplateRows=`repeat(${n},minmax(0,1fr))`;
   board.innerHTML=reg.map((g,i)=>{const r=i/n|0,c=i%n;
     return `<div class="c" data-i="${i}" data-g="${g}" role="gridcell" style="background-color:${theme().c[g]};--d:${((r+c)*0.06).toFixed(2)}s"></div>`}).join('')+wallsSVG(n,reg);
@@ -2456,7 +2467,7 @@ function placeCat(i){
   if(isSol(i)){
     S.cells[i]=2;
     if(P.autox&&P.unlock.autox){const add=[];blockedBy(i).forEach(j=>{if(!S.cells[j]){S.cells[j]=1;add.push(j)}});(S.ax=S.ax||{})[i]=add}
-    sfx('cat');catPop(cellEl(i));
+    sfx('found',{k:S.cells.filter(v=>v===2).length,n:S.n});catPop(cellEl(i));litLines(board,i,S.n,S.reg);
   }else if(P.shields>0&&!S.shieldUsed&&pOn('shield')){
     P.shields--;S.shieldUsed=1;S.miss++;S.cells[i]=1;busy=true;stInc('shield');saveP();save();   // 연출 중에 새로고침해도 되돌아가지 않게 먼저 저장
     wrongFx(i,null,true);
@@ -2544,6 +2555,7 @@ function giveItem(k,c,quiet){
   return 0;
 }
 function win(){
+  setZoom(false);   // 다 풀면 판 전체로 축하해요
   if(S.tut){tutWin();return}
   S.done=true;
   const n=S.n,t=S.time,b=baseCoin(),helped=S.hints>0||(S.aids|0)>0,st=stgOf(S.stage);
@@ -3543,7 +3555,7 @@ function hideTitle(){
   navGuard();
   onTitle=false;['shop','recm','rankm','helpm','vol','attm','diffm','ttlm'].forEach(closeModal);
   root.classList.remove('attitle');$('title').inert=true;document.querySelector('main').inert=false;
-  $('coins').textContent=shownCoins=P.coins;renderHearts();render();scrollTo(0,0);
+  $('coins').textContent=shownCoins=P.coins;renderHearts();render();scrollTo(0,0);autoZoom();
 }
 $('tplay').onclick=()=>{
   if(S&&S.over&&!S.quit&&S.paid&&S.pot0&&P.potions>0&&leftOf('rv')){S.pot0=0;hideTitle();gameOver();return}   // 물약으로 이어 할 수 있는 판은 한 번 더 물어봐요
@@ -3779,7 +3791,11 @@ function setZoom(on){
 function zoomSync(){const b=$('zoombtn');b.hidden=!(S&&S.n>=12);if(b.hidden||innerWidth>600)setZoom(false)}
 function zoomTo(i){const w=ZW();if(!w.classList.contains('zoom'))return;const el=board.children[i];if(!el)return;
   w.scrollTo({left:el.offsetLeft-w.clientWidth/2+el.offsetWidth/2,top:el.offsetTop-w.clientHeight/2+el.offsetHeight/2,behavior:'smooth'})}
-$('zoombtn').onclick=()=>{sfx('tap');const w=ZW(),on=!w.classList.contains('zoom');
+// 14×14부터는 칸이 작아서 확대로 시작해요. '전체'를 누르면 다시 열 때까지 자동으로 켜지 않아요
+let zoomPick=null;   // 직접 고른 확대(true)·전체(false)
+function autoZoom(){const w=ZW();if(zoomPick===false||onTitle||!S||S.n<(zoomPick?12:14)||S.done||S.over||innerWidth>600||w.classList.contains('zoom'))return;
+  setZoom(true);w.scrollTo((w.scrollWidth-w.clientWidth)/2,(w.scrollHeight-w.clientHeight)/2)}
+$('zoombtn').onclick=()=>{sfx('tap');const w=ZW(),on=!w.classList.contains('zoom');zoomPick=on;
   const fx=w.scrollLeft,fy=w.scrollTop;setZoom(on);
   if(on){const k=HL&&(HL.key[0]??HL.x[0]);if(k!=null)zoomTo(k);else w.scrollTo({left:(w.scrollWidth-w.clientWidth)/2,top:(w.scrollHeight-w.clientHeight)/2})}};
 addEventListener('resize',()=>{if(S)zoomSync()});
@@ -4114,6 +4130,9 @@ $('adsend').onclick=async()=>{
 
 /* ---------- 업데이트 소식 (새 소식은 맨 위에 추가하고 v를 바꿔요) ---------- */
 const NOTES=[
+  {v:'2026-12-24o',t:'🎵 냥서치가 찾을수록 신나져요',items:[
+    '고양이를 찾을수록 <b>소리가 한 음씩 올라가고</b>, 찾은 줄과 구역이 반짝여요. 가끔 야옹 하고 대답도 해요.',
+    '폰에서 14×14부터는 <b>확대한 채로 시작</b>해요. 한눈에 보고 싶으면 <b>전체</b>를 눌러요.']},
   {v:'2026-12-24n',t:'🎒 아이템은 상점에서 미리 준비해요',items:[
     '맞추기·키우기·대포·달리기 아이템은 이제 놀기 전에 <b>상점에서 미리 산 것만</b> 쓸 수 있어요.',
     '키우기에 <b>다음 목표</b>가 보이고, 배경음악이 길어졌어요.',
@@ -4275,10 +4294,10 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   2fc2d383dc 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   4d03dc2985 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='2fc2d383dc',BASE='../';let last=0,skip='',bar=null;
+  const VER='4d03dc2985',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;
