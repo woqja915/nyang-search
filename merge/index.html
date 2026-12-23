@@ -107,7 +107,7 @@ button{font-family:inherit}
 .case .pill{background:#ffffff1a;color:#f1fbe6}
 .case .pill.lv{background:#b5e35a33}
 .case .icon{background:#ffffff1a;color:#f1fbe6}
-.fev{position:absolute;z-index:2;left:4px;top:40px;width:104px;height:15px;overflow:hidden;border-radius:9px;background:#2a1608;box-shadow:0 0 0 2px #2a1608;color:#fff;font:400 11px/15px Jua,sans-serif;text-align:center;pointer-events:none;text-shadow:0 0 3px #2a1608,0 0 3px #2a1608}.fev i{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,#ff9a2e,#ffe14d);transform:scaleX(0);transform-origin:0 50%}.fev b{position:relative}
+.fev{position:absolute;z-index:2;left:4px;top:40px;width:112px;height:20px;overflow:hidden;border-radius:9px;background:#2a1608;box-shadow:0 0 0 2px #2a1608;color:#fff;font:400 13px/20px Jua,sans-serif;text-align:center;pointer-events:none;text-shadow:0 0 3px #2a1608,0 0 3px #2a1608}.fev i{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,#ff9a2e,#ffe14d);transform:scaleX(0);transform-origin:0 50%}.fev b{position:relative}
 .fever::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:4;pointer-events:none;box-shadow:inset 0 0 0 4px #ffd23f,inset 0 0 14px #ffc83c;animation:fevp .5s ease-in-out infinite alternate}@keyframes fevp{from{opacity:.55}to{opacity:1}}@media(prefers-reduced-motion:reduce){.fever::after{animation:none}}
 .case .pill.goal{position:absolute;left:2px;top:4px;z-index:2;height:30px;pointer-events:none;gap:4px;padding:0 10px 0 5px;font-size:14px;white-space:nowrap;background:#ffd36e2e}.bd .goal canvas{position:static;width:24px;height:24px;flex:none}.bd .goal canvas[hidden]{display:none}.goal b{font-weight:400}.goal.sc{padding-left:10px}
 .efoot .btn small{display:block;font:400 13px/1.1 Jua,sans-serif}.efoot .btn:has(small){align-content:center;line-height:1.1}
@@ -767,7 +767,7 @@ function step(dt){
 }
 /* 피버: 30번 합치면 8초 동안 점수 2배. 연쇄는 3연쇄부터 보너스 점수가 붙어요 */
 const FEV={need:30,sec:8};let fevG=0,fevT=0,fevN=0,gained=0;
-function fevUI(){const e=$('fev');e.firstChild.style.transform=`scaleX(${(fevT>0?fevT/FEV.sec:fevG/FEV.need).toFixed(3)})`;e.lastChild.textContent=fevT>0?'점수 2배!':'피버';$('bd').classList.toggle('fever',fevT>0)}
+let fevK='';function fevUI(){const on=fevT>0,v=(on?fevT/FEV.sec:fevG/FEV.need).toFixed(2),k=on+v;if(k===fevK)return;fevK=k;const e=$('fev');e.firstChild.style.transform=`scaleX(${v})`;e.lastChild.textContent=on?'점수 2배!':`피버까지 ${FEV.need-fevG}`;$('bd').classList.toggle('fever',on)}
 function fevAdd(){if(fevT>0)return;if(++fevG>=FEV.need){fevG=0;fevT=FEV.sec;fevN++;snd('record');buzz(18);pop('피버 타임!',BW/2,BH*.3,38,'rain',{l:1300,sw:6,pad:110});confetti(BW/2,BH*.4,26);glow('#ffc928',900);mateDo('pop',1200,1)}fevUI()}
 function fevTick(dt){if(fevT>0){fevT=Math.max(0,fevT-dt);fevUI()}}
 const earn=p=>{gained=(p+(combo>2?Math.min(24,3*(combo-2)):0))*(fevT>0?2:1);score+=gained};
@@ -1226,10 +1226,10 @@ window.__M={goalCat,draw,get balls(){return balls},get score(){return score},set
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   d72300fe67 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   92005f9a4f 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='d72300fe67',BASE='../';let last=0,skip='',bar=null;
+  const VER='92005f9a4f',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

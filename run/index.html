@@ -212,7 +212,7 @@ kbd{white-space:nowrap;font:inherit;padding:0 5px;border-radius:5px;background:#
 .scene{position:fixed;inset:0;z-index:9;touch-action:none}.scene[hidden],.goal[hidden],#goal[hidden]{display:none}
 .fr5{display:flex;justify-content:center;gap:1px}.fr5 canvas{width:30px;height:30px;margin:-1px}.er.fr{display:grid;justify-items:center;gap:1px;padding:5px 4px}.er.fsh{display:grid;justify-items:center;gap:1px;padding:5px 4px}.er.fsh b{display:inline-flex;align-items:center;gap:5px;font-size:21px}.er.fsh canvas{width:34px;height:22px;margin:0}.etwo{grid-template-columns:1fr 1.7fr;margin:0 0 8px}
 @media(prefers-reduced-motion:reduce){.card,.stat b.pop,.tbtn .dot,.rec .rays{animation:none!important}}
-.fev{position:absolute;z-index:2;left:50%;margin-left:-60px;top:48px;width:120px;height:15px;overflow:hidden;border-radius:9px;background:#2a1608;box-shadow:0 0 0 2px #2a1608;color:#fff;font:400 11px/15px Jua,sans-serif;text-align:center;pointer-events:none;text-shadow:0 0 3px #2a1608,0 0 3px #2a1608}.fev i{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,#ff9a2e,#ffe14d);transform:scaleX(0);transform-origin:0 50%}.fev b{position:relative}
+.fev{position:absolute;z-index:2;left:50%;margin-left:-65px;top:54px;width:130px;height:20px;overflow:hidden;border-radius:9px;background:#2a1608;box-shadow:0 0 0 2px #2a1608;color:#fff;font:400 13px/20px Jua,sans-serif;text-align:center;pointer-events:none;text-shadow:0 0 3px #2a1608,0 0 3px #2a1608}.fev i{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,#ff9a2e,#ffe14d);transform:scaleX(0);transform-origin:0 50%}.fev b{position:relative}
 .fever::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:4;pointer-events:none;box-shadow:inset 0 0 0 4px #ffd23f,inset 0 0 14px #ffc83c;animation:fevp .5s ease-in-out infinite alternate}@keyframes fevp{from{opacity:.55}to{opacity:1}}@media(prefers-reduced-motion:reduce){.fever::after{animation:none}}
 </style>
 </head>
@@ -267,7 +267,7 @@ kbd{white-space:nowrap;font:inherit;padding:0 5px;border-radius:5px;background:#
 <button class="tbn" id="imagnet" type="button" data-use="magnet"><span class="tic" aria-hidden="true"></span><span class="tl">자석</span><span class="bdg" id="nmagnet"></span></button>
 <button class="tbn" id="irevive" type="button" data-use="revive"><span class="tic" aria-hidden="true"></span><span class="tl">부활</span><span class="bdg" id="nrevive"></span></button>
 <button class="tbn" id="pause" type="button" aria-label="잠깐 멈추기"><span class="tic" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="#baffc9" stroke="#2a1608" stroke-width="2.8"/><rect x="16" y="15" width="5.5" height="18" rx="2" fill="#2a1608"/><rect x="26.5" y="15" width="5.5" height="18" rx="2" fill="#2a1608"/></svg></span><span class="tl">멈춤</span></button>
-<button class="tbn main" id="back" type="button" aria-label="타이틀로"><span class="tic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 41V19l4-13 9 8h8l9-8 4 13v22z" fill="#ffd6a8" stroke="#2a1608" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 12l1.5-3 3 2.6M36 12l-1.5-3-3 2.6" fill="none" stroke="#ff9fb0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="24" r="2.6" fill="#2a1608"/><circle cx="31" cy="24" r="2.6" fill="#2a1608"/><path d="M19 41V34a5 5 0 0 1 10 0v7" fill="#ff8a2a" stroke="#2a1608" stroke-width="2.5" stroke-linejoin="round"/></svg></span><span class="tl">타이틀</span></button>
+<button class="tbn" id="back" type="button" aria-label="타이틀로"><span class="tic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 41V19l4-13 9 8h8l9-8 4 13v22z" fill="#ffd6a8" stroke="#2a1608" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 12l1.5-3 3 2.6M36 12l-1.5-3-3 2.6" fill="none" stroke="#ff9fb0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="24" r="2.6" fill="#2a1608"/><circle cx="31" cy="24" r="2.6" fill="#2a1608"/><path d="M19 41V34a5 5 0 0 1 10 0v7" fill="#ff8a2a" stroke="#2a1608" stroke-width="2.5" stroke-linejoin="round"/></svg></span><span class="tl">타이틀</span></button>
 </div>
 </section>
 </div></div>
@@ -943,17 +943,18 @@ function ev(k,a,b){const h=nowY,X=CAT_SX;
   else if(k==='land'){landT=vt;landK=b?1:clamp(-a/900,.5,1.1);dust(catX,-y,4);if(b){b.sv=(b.sv||0)+9;snd('land',0,1,24,.3);snd('pip',30,2);buzz(6);if(!b.seen){b.seen=1;pop('윗길!',X+40,-y-92,22,'#1b6fb0',{l:700,up:12,one:'say'})}}else snd('land',0,1,24,clamp(-a/2600,.12,.3))}
   else if(k==='coin'){$('got').textContent=got;if(!b)popNum('got');fx({f:'s',x:a.x-catX+CAT_SX,y:-a.y,l:150});if(vt-noteT>50){noteT=vt;snd('coin')}if(b){popNum('got');snd('chord',60,3);buzz(8);ring(X+16,-y-30);pop('싹쓸이!',X+46,-y-88,24,'#e07a00',{l:800,up:16,one:'say'});popT=vt}
     else pop(fevT>0?'+2':'+1',X+44,-y-66,17,'#a86a00',{l:420,up:18,one:'p1',pk:1.1,pt:90})}
-  else if(k==='fever'){snd('best');buzz(18);confetti(X+40,-90,20,2.2,.8);pop('생선 파티!',VIEW_W/2,-gyTop()+96,32,'#e07a00',{l:1300,sw:6,one:'big'})}
+  else if(k==='fever'){snd('best');buzz(18);confetti(X+40,-90,20,2.2,.8);pop('생선 파티!',VIEW_W/2,underBar(),32,'#e07a00',{l:1300,sw:6,one:'big'})}
   else if(k==='near'){snd('whoosh');buzz(6);popT=vt;wind(X+10,-y-20,3);pop('아슬아슬!',X+50,-y-88,22,'#e0457a',{l:700,up:12,one:'say'})}
   else if(k==='smash'||k==='shield'){snd('rattle');buzz(20);const x=obsX(a)-catX+CAT_SX+a.w/2,c=a.k==='bird'?birdImg(1,0):a.k==='balloon'?balloonImg(0):obsImg(a.k,a.w,a.h,0);if(a.k==='puddle')drops(x,-6,12);else fx({f:'o',img:c,x,y:-a.y0-a.h/2,vx:180+vr()*90,vy:-420,l:650});ring(x,-a.y0-a.h/2,'#fff');if(k==='shield'){pop('막았다냥!',X+50,-y-88,24,'#1b6fb0',{l:900,up:12,one:'say'});ring(X+10,-y-28,'#7cc4ff',30)}}
   else if(k==='boostEnd'){pop('로켓 끝!',X+60,-y-88,22,'#1b6fb0',{l:900,one:'say'});bgm.sync(t)}
   else if(k==='zone'){skyFrom=zoneKind(a-1);skyT=vt;bgm.layer(a+1);meetFriend(a)}
-  else if(k==='best'){snd('best');buzz(18);confetti(X+40,-90,20,2.2,.8);pop('최고 기록을 넘었다냥!',VIEW_W/2,-gyTop()+96,25,'#e0457a',{l:1500,sw:5,one:'big'})}}
+  else if(k==='best'){snd('best');buzz(18);confetti(X+40,-90,20,2.2,.8);pop('최고 기록을 넘었다냥!',VIEW_W/2,underBar(),25,'#e0457a',{l:1500,sw:5,one:'big'})}}
 const gyTop=()=>VH-GH;
+const underBar=()=>-gyTop()+82/S+24;   // 파티 막대(화면 54~74px) 아래에 큰 글자를 띄워요
 /* ---------- 구역이 바뀌면: 친구가 창에서 뛰어내려 3초 같이 달리고, 담 위에서 손을 흔들어요 ---------- */
 let runner=0,FL=[1,2,3,4,5];
 const friendOf=n=>FL[zoneKind(n)-1];
-function meetFriend(n){const f=friendOf(n);if(!met.includes(f))met.push(f);pop(ZN[zoneKind(n)],VIEW_W/2,-gyTop()+92,31,'#fffdf4',{st:INK,sw:5,l:1200,one:'big'});snd('plus');snd('meow',260,MATE[f],{v:.1});buzz(10);FRD={k:MATE[f],t:vt};goalK=''}
+function meetFriend(n){const f=friendOf(n);if(!met.includes(f))met.push(f);pop(ZN[zoneKind(n)],VIEW_W/2,underBar(),31,'#fffdf4',{st:INK,sw:5,l:1200,one:'big'});snd('plus');snd('meow',260,MATE[f],{v:.1});buzz(10);FRD={k:MATE[f],t:vt};goalK=''}
 function drawFriend(wall){if(!FRD)return;const u=(vt-FRD.t)/1000,k=FRD.k,v=vAt(t),D=3.6;let x,h;
   if(u<.55){if(wall)return;const q=u/.55;x=236+(30-236)*q;h=(1-q)*250+Math.sin(q*3.14)*50;putCat(g,k,x,Math.max(h,FRD.h0||0),'fall','pop',{a:-.1,s:.92});return}
   if(u<D){if(wall)return;const dl=56/v*1000,q=hist.find(a=>a[0]>=vt-dl)||hist.at(-1)||[0,0,0,1,0];x=30;h=q[1];const air=!q[3];putCat(g,k,x,h,air?(q[4]>0?'run1':'fall'):q[2]?'slide':STRIDE[Math.floor((nowX-56)/22+2)&3],u<1.6?'pop':blink(k,vt),{s:.92,a:air?(q[4]>0?-.22:.1):0,sy:q[2]?.82:1});FRD.y=h;
@@ -1110,7 +1111,7 @@ const HP='M12 21C4 15 1.5 11 1.5 7.2A5.4 5.4 0 0 1 12 5.4 5.4 5.4 0 0 1 22.5 7.2
 function hearts(v){let h='<span class="hs" role="img" aria-label="하트 '+loveLv(v)+'칸">';for(let i=0;i<5;i++){const a=i?LOVE[i-1]:0,f=clamp((v-a)/(LOVE[i]-a),0,1);
   h+=`<svg viewBox="0 0 24 24"><path d="${HP}" fill="#fff"/>${f>0?`<path d="${HP}" fill="${f<1?'#ffb0c6':'#ff4f7d'}" style="clip-path:inset(${(100-f*100).toFixed(0)}% 0 0 0)"/>`:''}<path d="${HP}" fill="none" stroke="#c2185b" stroke-width="2.4" stroke-linejoin="round"/></svg>`}return h+'</span>'}
 const dayKey=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-let fevK='';function fevUI(){const on=fevT>0,v=(on?fevT/FEV.sec:fevG/FEV.need).toFixed(2),k=on+v;if(k===fevK)return;fevK=k;const e=$('fev');e.firstChild.style.transform=`scaleX(${v})`;e.lastChild.textContent=on?'생선 2배!':'생선 파티';$('stage').classList.toggle('fever',on)}
+let fevK='';function fevUI(){const on=fevT>0,v=(on?fevT/FEV.sec:fevG/FEV.need).toFixed(2),k=on+v;if(k===fevK)return;fevK=k;const e=$('fev');e.firstChild.style.transform=`scaleX(${v})`;e.lastChild.textContent=on?'생선 2배!':`파티까지 ${FEV.need-fevG}`;$('stage').classList.toggle('fever',on)}
 function finish(cause){ // 저장과 보상은 부딪힌 그 순간, 판마다 딱 한 번
   if(result||state!=='run')return;state='dead';deathCause=cause||'';paused=false;cdT=0;holding=false;duckHeld=false;ptr=null;
   fevG=fevT=0;fevUI();
@@ -1368,10 +1369,10 @@ window.__RUN={
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   d72300fe67 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   92005f9a4f 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='d72300fe67',BASE='../';let last=0,skip='',bar=null;
+  const VER='92005f9a4f',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

@@ -1053,7 +1053,7 @@ const CHAT=[[],['구름이 물고기 같다냥','창문 열어 줘도 된다냥'
 const WISH=[[],'창가에 해먹이 있으면 좋겠다냥','소파가 있으면 눕고 싶다냥','빈 상자 하나 없냥?','폭신한 러그에 눕고 싶다냥','높은 캣타워 없냥?'];
 const LIKE=[[],['hammock','grass'],['sofa'],['box','hide'],['fl_rug','nip','bed'],['tower']];
 const dayN=()=>Math.floor(Date.parse(today()+'T00:00:00Z')/864e5)||0,mateOf=n=>1+((n*3)%5+5)%5;
-let fr=null,gu=null;
+let fr=null,gu=null,more=[];   // more: 기념사진에만 잠깐 서는 나머지 새 손님
 // 친구 자리: 좋아하는 가구가 놓여 있으면 거기, 없으면 오른쪽 앞
 function seats(){if(!G.H)return;const i=mateOf(dayN()),k=MATE[i],id=LIKE[i].find(q=>SK.some(s=>R.slots[s]===q)&&cat.target!==q),s=id&&SLOTS[SK.find(q=>R.slots[q]===id)];
   fr={i,k,x:306,y:G.GY+8,pose:'sit',dir:-1,z:null,hid:null,on:id||null,hop:-9,s:.95};
@@ -1135,7 +1135,7 @@ let base=[1,0,0,1,0,0];
 function draw(x=g){
   const z=V.S*DPR;base=[z,0,0,z,V.ox*DPR,V.oy*DPR];G.top=-V.oy/V.S;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);x.setTransform(...base);
   const L=IK.map((k,i)=>[FK.includes(k)?SLOTS[k].y:-90+i*10,()=>drawItem(x,k)]);
-  L.push([play?G.GY+19:cat.z??cat.y,()=>drawCat(x)],[R.gift===today()&&cat.hid!=='gift'?Math.min(giftAt().y,(cat.z??cat.y)-1):giftAt().y,()=>drawGift(x)]);if(fr)L.push([fr.z??fr.y,()=>drawMate(x,fr)]);if(gu)L.push([gu.y,()=>drawMate(x,gu)]);
+  L.push([play?G.GY+19:cat.z??cat.y,()=>drawCat(x)],[R.gift===today()&&cat.hid!=='gift'?Math.min(giftAt().y,(cat.z??cat.y)-1):giftAt().y,()=>drawGift(x)]);if(fr)L.push([fr.z??fr.y,()=>drawMate(x,fr)]);for(const m of gu?[gu,...more]:[])L.push([m.y,()=>drawMate(x,m)]);
   if(bowl)L.push([G.GY+2,()=>drawBowl(x)]);if(play)L.push([G.GY+20,()=>drawBall(x)]);
   if(offs.hammock&&R.slots.win==='hammock')L.push([-49,()=>{const s=SLOTS.win;x.save();x.translate(s.x,s.y);x.scale(s.s,s.s);DRAW.hamF(x,offs.hammock);x.restore()}]);
   L.sort((a,b)=>a[0]-b[0]);for(const q of L)q[1]();
@@ -1379,11 +1379,13 @@ function econf(x,y,n,up=2.4){if(RM.matches)return;const c=$('ec'),M=$('endm');if
     if(ecP.length)ecR=requestAnimationFrame(f);else ecStop()};ecR=requestAnimationFrame(f)}
   for(let i=0;i<n;i++){const a=-Math.PI/2+(vr()-.5)*up,v=300+vr()*620;ecP.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,s:6+vr()*6,c:CONF[i%5],l:1.3+vr()*.9,a:vr()*6,w:(vr()-.5)*12})}}
 // 지금 방을 그대로 찍어요 (밤이면 밤빛도)
-function shoot(kind){const c=$('ph'),h=218,w=274,sv={bubble,fxs,crown:cat.crown,selId,slotF,g:pet.g};bubble=null;fxs=[];selId=null;slotF=null;pet.g=0;cat.crown=kind==='level';const d0=decoOn;decoOn=false;
-  if(va===vto)paint();draw();const cy=kind==='guest'?G.GY-176:cat.y-(cat.crown?172:166),y0=clamp(cy,0,G.H-h),x0=clamp((kind==='guest'?110:cat.x)-w/2,0,360-w),z=V.S*DPR;c.width=480;c.height=Math.round(480*h/w);const x=c.getContext('2d'),a=[V.ox*DPR+x0*z,V.oy*DPR+y0*z,w*z,h*z,0,0,c.width,c.height];x.drawImage(bgc,...a);x.drawImage(cv,...a);
+function shoot(kind,list=[]){const c=$('ph'),gp=kind==='guest',h=gp?250:218,w=gp?360:274,sv={gu,bubble,fxs,crown:cat.crown,selId,slotF,g:pet.g};bubble=null;fxs=[];selId=null;slotF=null;pet.g=0;cat.crown=kind==='level';const d0=decoOn;decoOn=false;
+  // 손님 사진은 방 전체 폭에 새 손님(셋까지)과 친구를 모두 담아요
+  if(gp){[gu,...more]=list.slice(0,3).map((gs,i)=>({gs,k:gs.k,x:[46,112,250][i],y:G.GY+[6,24,22][i],pose:'sit',dir:-1,hop:-9,s:.92}))}
+  if(va===vto)paint();draw();const cy=gp?Math.min(G.GY-208,fr?fr.y-110:G.GY):cat.y-(cat.crown?172:166),y0=clamp(cy,0,G.H-h),x0=gp?0:clamp(cat.x-w/2,0,360-w),z=V.S*DPR;c.width=480;c.height=Math.round(480*h/w);const x=c.getContext('2d'),a=[V.ox*DPR+x0*z,V.oy*DPR+y0*z,w*z,h*z,0,0,c.width,c.height];x.drawImage(bgc,...a);x.drawImage(cv,...a);
   if(R.slots.top==='lamp'){const s=SLOTS.top,k=c.width/w,l=x.createRadialGradient((s.x-x0)*k,(58*s.s-y0)*k,0,(s.x-x0)*k,(58*s.s-y0)*k,430*k);l.addColorStop(0,'#fff3b058');l.addColorStop(.45,'#ffe9a02b');l.addColorStop(1,'#fff3b000');x.fillStyle=l;x.fillRect(0,0,c.width,c.height)}
   if(phase()==='night'){x.fillStyle=R.slots.top==='lamp'?'#26305e10':'#26305e1a';x.fillRect(0,0,c.width,c.height)}
-  bubble=sv.bubble;fxs=sv.fxs;cat.crown=false;selId=sv.selId;slotF=sv.slotF;pet.g=sv.g;decoOn=d0}
+  bubble=sv.bubble;fxs=sv.fxs;cat.crown=false;gu=sv.gu;more=[];selId=sv.selId;slotF=sv.slotF;pet.g=sv.g;decoOn=d0}
 function photoFit(){const M=$('endm'),c=$('ph'),land=M.clientWidth>620&&M.clientHeight<480,ar=c.width/c.height,h=land?M.clientHeight*.6:clamp(M.clientHeight-44-$('ecard').scrollHeight-$('escr').scrollHeight+$('escr').clientHeight,M.clientHeight*.17,M.clientHeight*.34),w=Math.min(228,h*ar);c.style.width=w.toFixed(1)+'px';c.style.height=(w/ar).toFixed(1)+'px'}
 const IN=[{transform:'translateX(-26px)',opacity:0},{transform:'translateX(4px)',opacity:1,offset:.7},{transform:'none',opacity:1}];
 const COIN='<span class="cn"></span>';
@@ -1400,7 +1402,7 @@ const POP={
 };
 function showPop(q){const M=$('endm'),was=M.classList.contains('on'),o=POP[q.kind](q.data);endJobs();endK=q.kind;if(play)endPlay(true);
   if(q.kind==='level'||cat.st!=='act'||SOLO[cat.target]){stopAct();plain();cat.then=null;cat.st='rest';cat.t=0;cat.dur=1.5;cat.pose='sit';cat.mood='pop';cat.x=182;cat.y=G.GY-4}
-  if(q.kind==='guest'){seats()}shoot(q.kind);
+  if(q.kind==='guest'){seats()}shoot(q.kind,q.data.list);
   M.classList.add('on','rec');$('et').textContent=o.rib;$('ebig').textContent=o.big;$('ebig').style.fontSize=(innerHeight<700?o.size*.82:o.size)+'px';$('emsg').textContent=o.msg;$('ebody').innerHTML=o.body;$('phn').textContent=o.cap;$('escr').scrollTop=0;
   $('ebody').querySelectorAll('canvas[data-k]').forEach(c=>faceTo(c,+c.dataset.k));
   $('eft').className='ftb'+(o.btn.length<2?' one':'');$('eft').innerHTML=o.btn.map((b,i)=>`<button class="btn${i?' sub':''}" type="button">${b[0]}</button>`).join('');[...$('eft').children].forEach((b,i)=>b.onclick=()=>{snd('tap');closePop(o.btn[i][1])});
@@ -1519,10 +1521,10 @@ window.__R={play:()=>enterRoom(),title:showTitle,get onTitle(){return onTitle()}
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   d72300fe67 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   92005f9a4f 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='d72300fe67',BASE='../';let last=0,skip='',bar=null;
+  const VER='92005f9a4f',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

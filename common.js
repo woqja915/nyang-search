@@ -286,12 +286,13 @@
   /* 캣타워로 가는 단추: 냥서치 타이틀(#tpang)과 같은 자리·모양. 옛 단추(oldId)를 지우고 플레이 바로 아래 같은 id로 넣어요 */
   function towerBtn(oldId='thome'){
     if(!document.getElementById('nytcss')){const s=document.createElement('style');s.id='nytcss';s.textContent=`
+@media(min-width:900px){.tinner .tsub{font-size:18px;color:#2a1608}}
 .tmenu .tbtn.tower{grid-column:1/-1;min-height:58px;background:linear-gradient(135deg,#ff7eb0,#c58cff);color:#fff;box-shadow:0 5px 0 #a0407a}.tmenu .tbtn.tower:active{transform:translateY(4px);box-shadow:0 1px 0 #a0407a}
 .tmenu .tbtn.tower .ti{width:36px;height:36px;border-radius:14px;background:#ffffff40;color:#fff}.tmenu .tbtn.tower b{font:400 18px Jua,sans-serif;color:#fff}.tmenu .tbtn.tower small{font-size:13px;color:#fff;opacity:.9}
 @media(max-height:780px){.tmenu .tbtn.tower{min-height:52px;padding:7px 12px}}@media(max-height:640px){.tmenu .tbtn.tower{min-height:44px}.tmenu .tbtn.tower .ti{width:32px;height:32px}.tmenu .tbtn.tower small{display:none}}
 @media(orientation:landscape) and (min-width:600px) and (max-height:540px){.tmenu .tbtn.tower{min-height:38px;padding:4px 10px}.tmenu .tbtn.tower .ti{width:28px;height:28px}.tmenu .tbtn.tower b{font-size:15px}}`;document.head.append(s)}
     document.getElementById(oldId)?.remove();const b=document.createElement('button');b.type='button';b.id=oldId;b.className='tbtn tower';
-    b.innerHTML='<span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3.4" fill="currentColor"/><circle cx="16" cy="9" r="3.4" fill="currentColor" opacity=".7"/><circle cx="12" cy="16" r="3.4" fill="currentColor" opacity=".85"/></svg></span><span class="tl"><b>🐾 캣타워</b><small>다른 게임 고르기</small></span>';
+    b.innerHTML='<span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3.4" fill="currentColor"/><circle cx="16" cy="9" r="3.4" fill="currentColor" opacity=".7"/><circle cx="12" cy="16" r="3.4" fill="currentColor" opacity=".85"/></svg></span><span class="tl"><b>캣타워</b><small>고양이 게임 5개 더</small></span>';
     b.onclick=()=>{location.href='../'};document.querySelector('.tmenu .tbtn.play')?.after(b);return b}
   /* 뒤로가기(안드로이드 뒤로·Esc): 떠 있는 공통 창 닫기 → 게임의 fn() → 캣타워. fn은 무언가 닫거나 물었으면 true, 타이틀이라 할 게 없으면 false */
   let backFn=null,backT=0;

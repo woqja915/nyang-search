@@ -130,7 +130,8 @@ button{touch-action:manipulation}
 .ring{position:absolute;inset:0;border-radius:20px;box-shadow:0 0 0 6px #ff3f7d,0 0 26px 10px #ff3f7daa,inset 0 0 26px #ff3f7d66;opacity:0;pointer-events:none;z-index:4}
 .ring.gold{box-shadow:0 0 0 6px #fff0a0,0 0 36px 14px #ffd23f,inset 0 0 30px #ffe14d99}
 .sec{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;opacity:0;pointer-events:none;color:#fff;font:400 190px/1 Jua,sans-serif;-webkit-text-stroke:10px #7a1c5c;paint-order:stroke fill}
-.fev{position:absolute;z-index:5;left:22%;right:22%;top:-12px;height:15px;overflow:hidden;border-radius:9px;background:#2a1608;box-shadow:0 0 0 2px #2a1608;color:#fff;font:400 11px/15px Jua,sans-serif;padding-left:8px;pointer-events:none;text-shadow:0 0 3px #2a1608,0 0 3px #2a1608}.fev i{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,#ff9a2e,#ffe14d);transform:scaleX(0);transform-origin:0 50%}.fev b{position:relative}
+.fev{position:absolute;z-index:5;left:20%;right:20%;top:-14px;height:18px;overflow:hidden;border-radius:9px;background:#2a1608;box-shadow:0 0 0 2px #2a1608;color:#fff;font:400 13px/18px Jua,sans-serif;padding-left:10px;pointer-events:none;text-shadow:0 0 3px #2a1608,0 0 3px #2a1608}.fev i{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,#ff9a2e,#ffe14d);transform:scaleX(0);transform-origin:0 50%}.fev b{position:relative}
+.cheer[hidden]~.stage .fev{top:auto;bottom:-8px;height:16px;line-height:16px}   /* 위쪽이 좁은 화면(PC·가로 폰)은 판 아래로: 점수와 시계를 가리지 않게 */
 .fever::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:4;pointer-events:none;box-shadow:0 0 0 5px #ffe14d,0 0 0 8px #2a0c2e,0 0 30px 14px #ffc83c;animation:fevp .5s ease-in-out infinite alternate}@keyframes fevp{from{opacity:.55}to{opacity:1}}@media(prefers-reduced-motion:reduce){.fever::after{animation:none}}
 .newb{position:absolute;left:50%;top:42%;z-index:9;pointer-events:none;white-space:nowrap;color:#ffe14d;font:400 64px/1 Jua,sans-serif;-webkit-text-stroke:11px #7a1c5c;paint-order:stroke fill}
 .cells{position:absolute;inset:0;border-radius:20px;background:repeating-conic-gradient(#d9c8ff 0 25%,#eae0ff 0 50%) 0 0/calc(200%/7) calc(200%/7);box-shadow:inset 0 5px 0 #a78ddd66}
@@ -633,7 +634,7 @@ function goalTick(list){if(!goal||goal.ok)return;if(goal.k==='cat')list.forEach(
 /* ---------- 피버와 시간 보너스: 터뜨린 고양이로 게이지를 채우면 7초 동안 점수 2배. 2콤보부터와 특수 블록은 시간을 늘려요 ---------- */
 const FEV={need:50,sec:7,maxT:30};
 let fevG=0,fevT=0,fevN=0,plusT=0;
-function fevUI(){const e=$('fev');e.firstChild.style.transform=`scaleX(${(fevT>0?fevT/FEV.sec:fevG/FEV.need).toFixed(3)})`;e.lastChild.textContent=fevT>0?'점수 2배!':'피버';$('board').classList.toggle('fever',fevT>0)}
+function fevUI(){const e=$('fev');e.firstChild.style.transform=`scaleX(${(fevT>0?fevT/FEV.sec:fevG/FEV.need).toFixed(3)})`;e.lastChild.textContent=fevT>0?'점수 2배!':`피버까지 ${FEV.need-fevG}`;$('board').classList.toggle('fever',fevT>0)}
 function fevAdd(n){if(fevT>0||closed)return;fevG=Math.min(FEV.need,fevG+n);if(fevG>=FEV.need){fevG=0;fevT=FEV.sec;fevN++;bgm.hot(true);snd('best');buzz(18);toast('피버 타임! 점수 2배',1);cface('wow');say('신난다냥!!',1500);hop(26);confetti(cellPx*3.5,cellPx*3.2,load?12:26)}fevUI()}
 function fevOff(){fevT=0;fevUI();if(timeLeft>10)bgm.hot(false)}
 function addTime(s){s=Math.min(s,FEV.maxT-plusT);if(s<=0||closed||!playing)return;plusT+=s;timeLeft+=s;tTot=Math.max(tTot,timeLeft);lastSec=-1;clock();if(timeLeft>10&&!(fevT>0))bgm.hot(false);
@@ -1257,10 +1258,10 @@ window.__T={get fevN(){return fevN},get fevT(){return fevT},get plusT(){return p
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   d72300fe67 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   92005f9a4f 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='d72300fe67',BASE='../';let last=0,skip='',bar=null;
+  const VER='92005f9a4f',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;
