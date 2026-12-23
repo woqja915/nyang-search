@@ -828,14 +828,22 @@ function layout(){
   if(h0!==H){if(h0)calm();seats()}
   va=vto=decoOn?1:0;V={...(decoOn?VD:VF)};D0=null;bgK='';paint()}
 const toW=e=>{const r=app.getBoundingClientRect();return{x:(e.clientX-r.left-V.ox)/V.S,y:(e.clientY-r.top-V.oy)/V.S}};
+// 액자·모빌을 사기 전까지 빈 벽에 붙어 있는 귤이 그림과 깃발 줄 (사면 그 자리를 내줘요)
+const bare=k=>!R.slots[k]&&ghost()!==k;
+function doodles(x){
+  [['w1',-.05],['w2',.06]].forEach(([k,a])=>{if(!bare(k))return;const s=SLOTS[k];x.save();x.translate(s.x,s.y-26*s.s);x.scale(s.s,s.s);x.rotate(a);rr(x,-21,-19,42,38,2);fs(x,'#fffdf6',1.6);x.lineCap=x.lineJoin='round';
+    if(k==='w1'){x.fillStyle='#ffa94d';x.beginPath();x.moveTo(-11,-2);x.lineTo(-10,-13);x.lineTo(-3,-8);x.lineTo(3,-8);x.lineTo(10,-13);x.lineTo(11,-2);x.quadraticCurveTo(11,12,0,12);x.quadraticCurveTo(-11,12,-11,-2);x.fill();for(const q of[-4.5,4.5]){x.beginPath();x.arc(q,0,1.6,0,7);x.fillStyle=K;x.fill()}line(x,[-3,5,0,7,3,5],1.6)}
+    else{x.fillStyle='#6fb7e8';x.beginPath();x.ellipse(-2,0,10,6.500,0,0,7);x.moveTo(6,0);x.lineTo(14,-6);x.lineTo(14,6);x.fill();x.beginPath();x.arc(-7,-1,1.4,0,7);x.fillStyle=K;x.fill();line(x,[-13,12,-7,10,-1,12,5,10,12,12],1.8,'#8fd3c0')}
+    x.fillStyle='#ffd36bcc';x.fillRect(-8,-23,16,7);x.restore()});
+  if(bare('top')){const y=94,q=t=>[8+98*t,y+22*4*t*(1-t)];x.lineCap='round';line(x,Array.from({length:13},(_,i)=>q(i/12)).flat(),1.8);for(let i=0;i<5;i++){const[a,b]=q((i+.5)/5);x.beginPath();x.moveTo(a-8,b);x.lineTo(a+8,b);x.lineTo(a,b+15);x.closePath();fs(x,CONF[i],1.6)}}}
 function drawBg(x,v,wall,floor,ph){const z=v.S*DPR,x0=-v.ox/v.S-1,x1=(W-v.ox)/v.S+1,y0=-v.oy/v.S-1,y1=(HA-v.oy)/v.S+1,FY=G.FY;
   x.setTransform(z,0,0,z,v.ox*DPR,v.oy*DPR);drawWall(x,wall,x0,x1,y0,FY);
-  x.save();const f=1.2*G.F;x.translate(276,FY-70-G.up);x.scale(f,f);x.translate(-320,-137);drawWindow(x,ph);x.restore();
+  x.save();const f=1.2*G.F;x.translate(276,FY-70-G.up);x.scale(f,f);x.translate(-320,-137);drawWindow(x,ph);x.restore();doodles(x);
   x.fillStyle='#fff7ef';x.fillRect(x0,FY-9,x1-x0,9);line(x,[x0,FY-9,x1,FY-9],1.6,'#2a160833');drawFloor(x,floor,x0,x1,FY,y1,G.D,180,150);line(x,[x0,FY,x1,FY],2.4)}
 const ghost=()=>{if(!decoOn||!selId||R.slots[target(selId)]===selId)return null;return target(selId)};
 // 배경은 벽지·바닥·시간·크기가 바뀔 때만 다시 그려요. 서랍이 열리는 동안에는 구워 둔 그림을 늘리고 줄여요
 function paint(){
-  if(!VF)return;const gh=ghost(),hold=buyFx&&!buyFx.open&&(buyFx.slot==='wall'||buyFx.slot==='floor')?buyFx:null,wall=hold&&hold.slot==='wall'?hold.old:gh==='wall'?selId:R.slots.wall,floor=hold&&hold.slot==='floor'?hold.old:gh==='floor'?selId:R.slots.floor,ph=phase(),k=[wall,floor,ph,W,HA].join();
+  if(!VF)return;const gh=ghost(),hold=buyFx&&!buyFx.open&&(buyFx.slot==='wall'||buyFx.slot==='floor')?buyFx:null,wall=hold&&hold.slot==='wall'?hold.old:gh==='wall'?selId:R.slots.wall,floor=hold&&hold.slot==='floor'?hold.old:gh==='floor'?selId:R.slots.floor,ph=phase(),k=[wall,floor,ph,W,HA,bare('w1'),bare('w2'),bare('top')].join();
   if(va!==vto){ // 움직이는 중
     if(!D0||D0.k!==k){const c=document.createElement('canvas');c.width=bgc.width;c.height=bgc.height;drawBg(c.getContext('2d'),VD,wall,floor,ph);D0={c,k}}
     const q=V.S/VD.S;bx.setTransform(1,0,0,1,0,0);bx.drawImage(D0.c,(V.ox-VD.ox*q)*DPR,(V.oy-VD.oy*q)*DPR,bgc.width*q,bgc.height*q);bgK='';return}
@@ -1064,15 +1072,23 @@ function guestShown(){const met=GUESTS.filter(q=>R.guests[q.id]);if(!met.length)
 const whoHit=(c,x,y)=>c&&(c.hid?(s=>Math.abs(x-s.x)<38&&y<s.y&&y>s.y-90*s.s*.9)(SLOTS[SK.find(q=>R.slots[q]===c.hid)]||{x:-99,y:0,s:1}):Math.abs(x-c.x)<38&&y<c.y+8&&y>c.y-catH(c.pose)*c.s);
 function greet(c){c.hop=time;snd('meow',0,c.k,{v:.14,d:.26});buzz(8);const top=c.y-catH(c.pose)*c.s;hearts_(c.x,top+8,2);
   if(c===gu){say(gu.gs.hi,c,2.2);return}
+  asked('hi');
   let first=false;save((p,r)=>{if(r.day.hi)return;r.day.hi=1;first=true;love(p,c.i,2)});
   if(first){say(`${CNAME[c.i]}다냥! 놀러 왔다냥`,c,2.2);label('하트 +2',c.x,top-6,'#e8366c')}
   else{c.q=((c.q??dayN()%3)+1)%4;say(c.q===3?(c.on?CHAT[c.i][0]:WISH[c.i]):CHAT[c.i][c.q],c,2.2)}}
 function love(p,i,n){const o=p.pangCat,c=normCat(p),a=c.love[i];c.love[i]+=n;p.pangCat={...(o&&typeof o==='object'&&!Array.isArray(o)?o:{}),...c};return[a,c.love[i]]}
 
+/* ---------- 귤이의 부탁: 도장을 다 찍은 뒤에도 할 일이 있게, 한 번 들어올 때 세 번까지 (코인·하트 보상은 없어요) ---------- */
+let ask=null,askN=0,askT=0;
+const askSay=()=>ask==='hi'?`${CNAME[fr.i]}한테 인사해 달라냥`:ask==='play'?'공 한 번만 더 던져 달라냥':'한 번만 더 쓰다듬어 달라냥';
+function stepAsk(){if(!R.day.done||askN>2||onTitle()||decoOn||play||buyFx||endK||Q.length||pet.on||pet.pop>time||cat.st!=='rest'){askT=Math.max(askT,time+1.5);return}
+  if(time<askT)return;ask=ask||['play','hi','pet'][askN];if(ask==='hi'&&!fr)ask='pet';say(askSay(),cat,4);askT=time+11}
+function asked(kind){if(ask!==kind)return;ask=null;askN++;askT=time+6;const n=askN;setTimeout(()=>{confetti(cat.x,topY(),16);hearts_(cat.x,topY()+8,5);snd('chord',60,3);say(n>2?'오늘은 실컷 놀았다냥!':'고맙다냥!',cat,2);if(play)endPlay(true)},700)}
+
 /* ---------- 오늘 도장 ---------- */
 // 도장이 셋 다 찍히는 순간 저장과 보상을 끝내고, 일기 창은 나중에 띄워요
 function dayDone(p,r){const d=r.day;if(d.done||!d.pet||d.play<3||r.fed!==today())return null;d.done=1;const[a,b]=love(p,0,normCat(p).love[0]<4?4:2);return{l0:a,l1:b}}
-function mark(kind){let hit=false,dn=null;save((p,r)=>{const d=r.day;if(kind==='pet'){if(!d.pet){d.pet=1;hit=true}}else if(d.play<3){d.play++;hit=d.play===3}dn=dayDone(p,r)});if(hit)stampFx(kind);if(dn)qPop('diary',dn,1.9);return!!dn}
+function mark(kind){asked(kind);let hit=false,dn=null;save((p,r)=>{const d=r.day;if(kind==='pet'){if(!d.pet){d.pet=1;hit=true}}else if(d.play<3){d.play++;hit=d.play===3}dn=dayDone(p,r)});if(hit)stampFx(kind);if(dn)qPop('diary',dn,1.9);return!!dn}
 const SIC={pet:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="16" rx="5.4" ry="4.4"/><circle cx="5.4" cy="11" r="2.3"/><circle cx="9.6" cy="6.8" r="2.3"/><circle cx="14.4" cy="6.8" r="2.3"/><circle cx="18.6" cy="11" r="2.3"/></svg>',
  fed:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 12h18l-2.4 7q-.5 1.500-2 1.500H7.400q-1.500 0-2-1.500zM6 10q6-7 12 0z"/></svg>',
  play:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M5.500 9q7 2 12-2.500M4.500 14q8 3 15-2M9 19.500q6 0 10-4" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg>'},SNM={pet:'쓰다듬기',fed:'밥',play:'놀기'};
@@ -1473,7 +1489,7 @@ function frame(t){
   const dt=clamp((t-last)/1000,0,.05);last=t;if(popOpen()||!VF)return;
   // 느린 폰: 2초 동안 한 장에 26ms가 넘으면 그림 배율을 한 번 낮춰요
   if(capD>1){fs_+=dt;if(++fn>=90){if(fs_/fn>.026){capD=1;layout()}fn=fs_=0}}
-  time+=dt;stepView(dt);stepBuy();stepCat(dt);stepPet(dt);stepPlay(dt);if(bowl&&bowl.done&&time-bowl.done>1.6)bowl=null;
+  time+=dt;stepView(dt);stepBuy();stepCat(dt);stepPet(dt);stepPlay(dt);stepAsk();if(bowl&&bowl.done&&time-bowl.done>1.6)bowl=null;
   if(fxs.length)fxs=fxs.filter(f=>time-f.t<f.l);
   if(time-chk>2){chk=time;if(R.day.d!==today()){R=norm(NY.load().room);topUI();seats()}const m=mood();if(bgm.mode!==m)bgm.start(m)}
   paint();draw();pump()}
@@ -1494,15 +1510,15 @@ window.__R={play:()=>enterRoom(),title:showTitle,get onTitle(){return onTitle()}
   get cat(){return {x:cat.x,y:cat.y,state:cat.st,target:cat.target,pose:cat.pose,t:cat.t,dur:cat.dur,top:topY(),g:pet.g}},checkGuests,act:forceAct,pet:()=>{gain(12);hearts_(cat.x,topY()+8,1)},
   setToday(d){dayOverride=d;R=norm(NY.load().room);topUI();renderList();seats()},setHour(h){hourOverride=h},get today(){return today()},select(id){enterRoom();setDeco(true);selId=id;renderList()},deco(on,keep){enterRoom();setDeco(on,keep)},
   get xpDay(){return norm(NY.load().room).xpDay},guests:GUESTS,ach:ACH,rec:REC,get day(){return norm(NY.load().room).day},
-  stroke(n=1){for(let i=0;i<n;i++)gain(4)},startPlay,throwAt,get playing(){return play&&{kind:play.kind,ph:play.ph,n:play.n,f:play.f}},get pops(){return[endK,...Q.map(q=>q.kind)]},get buying(){return!!buyFx},get friend(){return fr},get guest(){return gu},get geo(){return{...G,slots:SLOTS,V:{...V}}},setCat(o){Object.assign(cat,o)}};
+  get ask(){return[ask,askN]},greet:()=>greet(fr),stroke(n=1){for(let i=0;i<n;i++)gain(4)},startPlay,throwAt,get playing(){return play&&{kind:play.kind,ph:play.ph,n:play.n,f:play.f}},get pops(){return[endK,...Q.map(q=>q.kind)]},get buying(){return!!buyFx},get friend(){return fr},get guest(){return gu},get geo(){return{...G,slots:SLOTS,V:{...V}}},setCat(o){Object.assign(cat,o)}};
 }
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   8bf92cf808 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   77abb88c15 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='8bf92cf808',BASE='../';let last=0,skip='',bar=null;
+  const VER='77abb88c15',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

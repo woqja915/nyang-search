@@ -608,6 +608,7 @@ function resetCore(s,first){
   t=0;ticks=0;catX=0;y=0;vy=0;onGround=true;plat=null;fromPlat=false;holding=false;holdT=0;jumpBuf=0;jumpQ=false;jumpAt=-9;jumpBase=0;coyT=0;cancelT=0;duckHeld=false;duckT=0;ducking=false;hiJump=false;
   obs=[];coins=[];plats=[];groups={};got=0;nextT=2;nextU=9;teach=first?0:9;nearT=0;zoneN=0;bestDone=false;met=[];
   result=null;paused=false;deathCause='';autoHoldT=0;autoOffAt=0;invT=0;revived=false;magT=0;boost=false;shieldOn=false;used={magnet:0,boost:0,revive:0,shield:0};
+  coinRow(.7,1.2);   // 출발하자마자 생선 4개: 일찍 끝나도 빈손은 아니에요
 }
 
 /* ---------- 길 만들기: 장애물마다 '귤이 앞에 닿는 시각 T'를 정하고, 묶음 → 쉼으로 놓아요 ---------- */
@@ -1357,10 +1358,10 @@ window.__RUN={
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   8bf92cf808 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   77abb88c15 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='8bf92cf808',BASE='../';let last=0,skip='',bar=null;
+  const VER='77abb88c15',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;
