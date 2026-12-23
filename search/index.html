@@ -4113,6 +4113,10 @@ $('adsend').onclick=async()=>{
 
 /* ---------- 업데이트 소식 (새 소식은 맨 위에 추가하고 v를 바꿔요) ---------- */
 const NOTES=[
+  {v:'2026-12-24m',t:'🎯 맞추기에 작은 목표가 생겼어요',items:[
+    '고양이 맞추기에 <b>판마다 바뀌는 목표</b>가 생겼어요. 끝나면 다음 목표도 미리 보여줘요.',
+    '맞추기에서 빠르게 바꿀 때 <b>기다리는 시간</b>이 줄었어요.',
+    '골목 달리기 첫 판에서 안내대로 쓸면 끝까지 미끄러지고, 처음 걸리면 <b>한 번은 이어서</b> 달려요.']},
   {v:'2026-12-24l',t:'🐱 냥서치에도 귤이와 친구들이 왔어요',items:[
     '냥서치 고양이가 캣타워 다른 게임과 <b>같은 그림</b>이 됐어요. 기본 고양이는 이제 <b>귤이</b>예요.',
     '삼색이는 <b>모찌</b>, 턱시도는 <b>단추</b>, 고등어냥은 파란 <b>바다</b>로 바뀌었어요.',
@@ -4264,10 +4268,10 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   bce8293659 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   0d78409d2b 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='bce8293659',BASE='../';let last=0,skip='',bar=null;
+  const VER='0d78409d2b',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;
