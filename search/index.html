@@ -136,144 +136,7 @@ claude-share{vertical-align:middle;margin-left:6px}
 .buy.small{min-width:0;padding:0 10px}
 .c.full{background-image:linear-gradient(#ffffff70,#ffffff70)}
 #board.dark .x{color:#f3eaffcc}#board.dark .dot{background:#ffffff80}
-.ttl{
-  --e-boing:cubic-bezier(.34,1.56,.64,1);
-  --e-out:cubic-bezier(.22,1,.36,1);
-  --ttl-ink:light-dark(#2a1608,#f6ead8);
-  position:relative; isolation:isolate; overflow:hidden;
-  display:inline-flex; align-items:center; gap:.3em;
-  box-sizing:border-box; height:1.8em; padding:0 .62em 0 .48em;
-  font:400 12.5px/1 'Jua',system-ui,sans-serif; letter-spacing:.01em;
-  white-space:nowrap; vertical-align:middle; flex:none;
-  border-radius:999px; border:1.5px solid transparent;
-  color:var(--ttl-ink);
-  -webkit-font-smoothing:antialiased;
-}
-.ttl.big{font-size:17.5px; border-width:2px; padding:0 .7em 0 .55em}
-.ttl>svg{width:1.08em; height:1.08em; flex:none; position:relative; z-index:2; overflow:visible}
-.ttl>span{position:relative; z-index:2; transform:translateY(.04em)}
-.ttl::before,.ttl::after{content:""; position:absolute; pointer-events:none}
-
-/* 1 · COMMON — flat, quiet */
-.ttl.t-common{
-  background:light-dark(#efe3d3,#3b3154);
-  border-color:light-dark(#dccab4,#4d4268);
-  color:light-dark(#6b5444,#cfc3e0);
-}
-.ttl.t-common>svg{color:light-dark(#a88b72,#9d90b8)}
-
-/* 2 · UNCOMMON — fresh mint chip + paw */
-.ttl.t-uncommon{
-  background:light-dark(#dcf3cd,#1f3d2c);
-  border-color:light-dark(#7cc463,#4f9a62);
-  color:light-dark(#2c5a1f,#b6efb0);
-}
-.ttl.t-uncommon>svg{color:light-dark(#4fa53a,#7fe08a)}
-
-/* 3 · RARE — sky gradient + crisp outline */
-.ttl.t-rare{
-  background:
-    linear-gradient(180deg,rgb(255 255 255/.55),rgb(255 255 255/0) 55%),
-    linear-gradient(135deg,light-dark(#cdeaff,#2a5596),light-dark(#86c1ff,#1c3a78));
-  border-color:light-dark(#2f78d0,#6fb2ff);
-  color:light-dark(#0f3a73,#e3f1ff);
-  box-shadow:inset 0 -1.5px 0 light-dark(rgb(31 92 170/.25),rgb(0 0 0/.25));
-}
-.ttl.t-rare>svg{color:light-dark(#1f6fd1,#9fd2ff)}
-
-/* 4 · EPIC — violet gradient + periodic shine sweep */
-.ttl.t-epic{
-  background:
-    linear-gradient(180deg,rgb(255 255 255/.35),rgb(255 255 255/0) 50%),
-    linear-gradient(120deg,light-dark(#efd6ff,#7a3fd0),light-dark(#c495ff,#5a24ad) 55%,light-dark(#a46dff,#3d1680));
-  border-color:light-dark(#7a3bd6,#c79bff);
-  color:light-dark(#3c0f78,#fbefff);
-  box-shadow:inset 0 -1.5px 0 rgb(60 15 120/.25), 0 1px 0 light-dark(rgb(122 59 214/.2),rgb(0 0 0/.3));
-}
-.ttl.t-epic>svg{color:light-dark(#8a3cf0,#f2d6ff)}
-.ttl.t-epic::after{
-  inset:-2px; z-index:1;
-  background:linear-gradient(105deg,transparent 35%,rgb(255 255 255/.75) 47%,rgb(255 255 255/.15) 53%,transparent 62%);
-  transform:translateX(-120%);
-  animation:ttlSweep 3.2s var(--e-out) infinite;
-}
-
-/* 5 · LEGENDARY — gold foil, sparkles, warm glow */
-.ttl.t-legendary{
-  background:
-    linear-gradient(180deg,rgb(255 255 255/.5),rgb(255 255 255/0) 45%),
-    linear-gradient(115deg,#ffe58a 0%,#ffc93d 22%,#f3a712 38%,#fff1b0 50%,#f0a915 62%,#ffd458 80%,#d88a0c 100%);
-  background-size:100% 100%,220% 100%;
-  border-color:light-dark(#8a4d00,#ffd76a);
-  color:#4a2600;
-  text-shadow:0 1px 0 rgb(255 245 200/.7);
-  box-shadow:0 0 0 1px light-dark(rgb(255 200 60/.35),rgb(255 200 60/.25)), 0 0 10px light-dark(rgb(255 170 30/.45),rgb(255 190 60/.55));
-  animation:ttlFoil 4s ease-in-out infinite alternate;
-}
-.ttl.t-legendary>svg{color:#b45f00; filter:drop-shadow(0 .5px 0 rgb(255 250 220/.8))}
-.ttl.t-legendary::after{ /* shine */
-  inset:-2px; z-index:1;
-  background:linear-gradient(105deg,transparent 38%,rgb(255 255 255/.9) 48%,transparent 58%);
-  transform:translateX(-120%);
-  animation:ttlSweep 2.6s var(--e-out) infinite .6s;
-}
-.ttl.t-legendary::before{ /* sparkles: 4-point stars drawn with gradients */
-  inset:0; z-index:3;
-  background:
-    radial-gradient(circle at 50% 50%,#fff 0 1px,transparent 1.6px) 12% 22%/6px 6px no-repeat,
-    radial-gradient(circle at 50% 50%,#fff 0 1.2px,transparent 2px) 88% 30%/7px 7px no-repeat,
-    radial-gradient(circle at 50% 50%,#fff 0 .9px,transparent 1.5px) 64% 78%/6px 6px no-repeat;
-  animation:ttlTwinkle 1.8s ease-in-out infinite;
-}
-
-/* 6 · MYTHIC — galaxy fill, rainbow frame, twinkling stars */
-.ttl.t-mythic{
-  border:2px solid transparent;
-  background:
-    radial-gradient(120% 140% at 20% 0%,rgb(255 120 220/.55),transparent 55%) padding-box,
-    radial-gradient(120% 140% at 90% 100%,rgb(60 210 255/.5),transparent 55%) padding-box,
-    linear-gradient(100deg,#1a0b3d,#3b1488 30%,#1a0b3d 55%,#4a1170 80%,#1a0b3d) padding-box,
-    linear-gradient(90deg,#ff5f9e,#ffb84d,#fff36b,#5cf0a0,#4cc8ff,#9b7bff,#ff5f9e,#ffb84d,#fff36b) border-box;
-  background-size:100% 100%,100% 100%,300% 100%,300% 100%;
-  color:#fff;
-  text-shadow:0 0 4px rgb(200 160 255/.75),0 1px 0 rgb(30 0 60/.6);
-  box-shadow:0 0 10px light-dark(rgb(155 90 255/.55),rgb(170 120 255/.7)), 0 0 2px rgb(255 255 255/.6) inset;
-  animation:ttlGalaxy 6s linear infinite;
-}
-.ttl.big.t-mythic{border-width:2.5px}
-.ttl.t-mythic>svg{color:#fff6c2; filter:drop-shadow(0 0 2px rgb(255 220 120/.95))}
-.ttl.t-mythic::before{ /* star field A */
-  inset:0; z-index:1;
-  background:
-    radial-gradient(circle,#fff 0 .7px,transparent 1.2px) 8% 28%/4px 4px no-repeat,
-    radial-gradient(circle,#fff 0 .9px,transparent 1.5px) 34% 76%/5px 5px no-repeat,
-    radial-gradient(circle,#ffe9a8 0 .8px,transparent 1.4px) 58% 18%/5px 5px no-repeat,
-    radial-gradient(circle,#fff 0 1px,transparent 1.7px) 92% 62%/6px 6px no-repeat;
-  animation:ttlTwinkle 2.2s ease-in-out infinite;
-}
-.ttl.t-mythic::after{ /* star field B (offset phase) + iridescent sheen */
-  inset:-2px; z-index:1;
-  background:
-    radial-gradient(circle,#bff4ff 0 .8px,transparent 1.4px) 22% 70%/5px 5px no-repeat,
-    radial-gradient(circle,#fff 0 .7px,transparent 1.2px) 74% 30%/4px 4px no-repeat,
-    radial-gradient(circle,#ffd0f0 0 .9px,transparent 1.5px) 48% 84%/5px 5px no-repeat,
-    radial-gradient(circle,#fff 0 .6px,transparent 1.1px) 84% 16%/4px 4px no-repeat;
-  animation:ttlTwinkle 2.2s ease-in-out infinite 1.1s;
-}
-
-@keyframes ttlSweep{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
-@keyframes ttlFoil{from{background-position:0 0,0% 0}to{background-position:0 0,100% 0}}
-@keyframes ttlTwinkle{0%,100%{opacity:.25}50%{opacity:1}}
-@keyframes ttlGalaxy{to{background-position:0 0,0 0,300% 0,300% 0}}
-
-@media (prefers-reduced-motion:reduce){
-  .ttl,.ttl::before,.ttl::after{animation:none!important}
-  .ttl.t-epic::after,.ttl.t-legendary::after{opacity:0}
-  .ttl.t-legendary::before,.ttl.t-mythic::before,.ttl.t-mythic::after{opacity:.85}
-}
-
-.nm .ttl{margin-right:6px}
-.item b .ttl{font-size:14px}
+.nm .nyt{margin-right:6px}
 #tmyttl{margin-top:8px;min-height:32px;display:flex;justify-content:center}
 #tmyttl:empty{display:none}
 #ttlpop{visibility:hidden;position:fixed;width:max-content;max-width:calc(100vw - 32px);left:50%;top:76px;z-index:40;opacity:0;transform:translate(-50%,-14px);display:grid;justify-items:center;gap:6px;padding:12px 18px 14px;border-radius:20px;background:light-dark(#fff7ef,#2d2247);color:var(--ink);box-shadow:0 6px 0 #2a160855,0 0 0 3px #2a1608;transition:transform 420ms var(--e-boing);pointer-events:none;text-align:center}
@@ -312,15 +175,9 @@ body:has(.modal.on) #ttlpop{top:auto;bottom:76px}   /* 창의 '뒤로'와 아래
 .trow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 12px;border-radius:14px;background:light-dark(#fff,#3a2d58);margin-bottom:6px}
 .trow .tw{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
 .trow .tw small{font-size:12.5px;color:var(--soft);line-height:1.3}
-.trow.lock .ttl{filter:grayscale(1) opacity(.55)}
-.trow.lock .ttl::before,.trow.lock .ttl::after{animation:none;opacity:0}
 .ttlsticky{position:sticky;top:-20px;z-index:3;margin:-20px -22px 8px;padding:14px 22px 10px;background:linear-gradient(#ffb457,#ff9736);border-bottom:3px solid #2a1608;border-radius:26px 26px 0 0}
 .ttlsticky h2{color:#2a1608}
 .ttlsticky :is(.tabs,.ttlseg,#rgames) button:not([aria-pressed=true]):not([aria-selected=true]):not(.on){color:#5a3214}
-@media(max-height:700px){#win .center>svg,#over .center>svg{width:76px;height:76px}#title .tcat{margin-top:22px}}
-#win .tools{position:sticky;bottom:-20px;z-index:2;background:var(--panel);padding:10px 0 20px;margin-bottom:-20px}
-#win #wnext{grid-column:1/-1;order:-1}
-.modal .oprog{margin:2px 0 6px;font:400 17px Jua,sans-serif;color:light-dark(#c25e00,#ffb15e)}
 @media(max-height:660px){.tierline{display:none}}
 .ttlsticky .shophead{margin-bottom:10px}
 .ttlsticky>.shophead:last-child{margin-bottom:0}
@@ -343,7 +200,7 @@ body:has(.modal.on) #ttlpop{top:auto;bottom:76px}   /* 창의 '뒤로'와 아래
 .hearts{display:inline-flex;vertical-align:middle}
 .case{position:relative}
 #toy{position:absolute;right:-6px;bottom:-14px;width:46px;height:46px;pointer-events:none;animation:roll 3.6s ease-in-out infinite alternate;z-index:2}
-#toy[hidden]{display:none}
+#toy[hidden]{display:none}#toy.mouse,#toy.duck{animation-name:toyRun;width:52px;height:52px}@keyframes toyRun{0%{transform:translateX(0)}45%{transform:translateX(-58px) rotate(-3deg)}50%{transform:translateX(-58px) scaleX(-1)}95%{transform:translateX(0) scaleX(-1)}100%{transform:none}}#toy.gold{filter:drop-shadow(0 0 6px #ffd23f)}
 #rgames[hidden],#rtabs[hidden]{display:none}
 html.svc,html.svc body{background:transparent!important}
 html.svc body>:not(.modal):not(#toast):not(#fx){display:none!important}
@@ -386,7 +243,7 @@ html.svc .svc-x,html.hubm #tatt,html.hubm #tgift,html.hubm #ocpn,html.hubm #ogif
 
 /* c. cat appear + idle */
 /* 작은 칸에서도 테두리가 2px쯤 보이게 */
-.cat .ol{stroke-width:7}.cat,.tcat,#wincat,#sadcat,.item .sw{overflow:visible}
+.cat .ol{stroke-width:7}.cat,.tcat,.item .sw{overflow:visible}
 .cat{width:78%;height:78%;transform-origin:50% 90%;
   animation:catIn 420ms var(--e-out) both, breathe 3.2s ease-in-out 420ms infinite}
 @keyframes catIn{0%{transform:scale(.2,.1) translateY(30%);opacity:0}
@@ -443,34 +300,6 @@ html.svc .svc-x,html.hubm #tatt,html.hubm #tgift,html.hubm #ocpn,html.hubm #ogif
 @keyframes shine{to{transform:translateX(100%)}}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
 
-/* reward dialog rows */
-.rw{display:grid;gap:6px;margin:10px 0 14px;text-align:left}
-.rw-row{display:flex;justify-content:space-between;gap:10px;padding:6px 12px;border-radius:12px;background:#ff9f4a1f;
-  opacity:0;transform:translateX(-12px)}
-.rw-row.in{animation:rowIn 320ms var(--e-boing) forwards}
-.rw-row b{font-family:Jua,sans-serif;font-weight:400;font-variant-numeric:tabular-nums}
-.rw-row{position:relative;overflow:hidden;align-items:center}
-.rw-row>span{display:flex;align-items:center;gap:6px}
-.rw-row em{font-style:normal;font:400 13px Jua,sans-serif;padding:1px 7px;border-radius:99px;background:#2a160814;color:#7a4a1c}
-.bic{width:22px;height:22px;flex:none}
-.rw-row.in .bic{animation:bicPop 520ms var(--e-boing) both}
-@keyframes bicPop{0%{transform:scale(0) rotate(-40deg)}60%{transform:scale(1.5) rotate(10deg)}100%{transform:scale(1)}}
-.rw-row.in::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#fff9 50%,transparent 70%);transform:translateX(-100%);animation:shine 700ms 120ms ease-out both}
-@keyframes shine{to{transform:translateX(100%)}}
-.rw-row[class*=fx-]:not(.fx-base){color:#2a1608}
-.rw-row.fx-speed,.rw-row.fx-flash{background:#ffe9a6}.rw-row.fx-flash em{background:#ffb300;color:#2a1608}
-.rw-row.fx-nohint{background:#d6efff}.rw-row.fx-nomiss{background:#d3f6ee}
-.rw-row.fx-streak{background:#ffd9c2}.rw-row.fx-bowl{background:#fff0b8}
-.rw-row.fx-first{background:#e2f8cf}
-.rw-row.fx-perfect{background:linear-gradient(90deg,#ffd23f,#ffb86b,#ffd23f);background-size:200% 100%;animation:rowIn 320ms var(--e-boing) forwards,goldFlow 2s linear 320ms infinite;box-shadow:0 0 0 2px #2a1608}
-.rw-row.fx-perfect em{background:#2a1608;color:#ffd23f}
-@keyframes goldFlow{to{background-position:200% 0}}
-@keyframes perfectGlow{0%,100%{box-shadow:0 0 0 0 #ffd23f00}40%{box-shadow:0 0 0 6px #ffd23f,0 0 40px 10px #ffd23f99}}
-.perfectGlow{animation:perfectGlow 1s ease-out}
-.rw-total{display:flex;justify-content:center;align-items:center;gap:8px;font:400 34px/1 Jua,sans-serif}
-.rw-total svg{width:30px;height:30px}
-@keyframes rowIn{to{opacity:1;transform:none}}
-.flycoin{position:fixed;left:0;top:0;width:22px;height:22px;margin:-11px 0 0 -11px;z-index:21;pointer-events:none}
 
 /* coin pill */
 .hud{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 6px 10px}
@@ -489,7 +318,7 @@ html.svc .svc-x,html.hubm #tatt,html.hubm #tgift,html.hubm #ocpn,html.hubm #ogif
 #board.over{filter:grayscale(.85) brightness(.7);transition:filter 700ms var(--e-out)}
 #board.over .cat{animation:none;opacity:.6}
 
-/* h. dialogs — add class="dlg" to #win, #over, #shop (keep their ids) */
+/* h. dialogs — add class="dlg" to #shop (keep their ids) */
 .modal.on{display:grid;animation:fadeIn2 220ms ease-out}
 .modal.on>.card{animation:dlgIn 420ms var(--e-boing)}
 .modal.out{animation:fadeOut 200ms var(--e-in) forwards}
@@ -497,8 +326,6 @@ html.svc .svc-x,html.hubm #tatt,html.hubm #tgift,html.hubm #ocpn,html.hubm #ogif
 @keyframes fadeIn2{from{opacity:0}}@keyframes fadeOut{to{opacity:0}}
 @keyframes dlgIn{0%{transform:translateY(24px) scale(.86);opacity:0}100%{transform:none;opacity:1}}
 @keyframes dlgOut{to{transform:translateY(12px) scale(.94);opacity:0}}
-#over .card{text-align:center}
-#over .lives{justify-content:center;margin:4px 0 8px}#over .heart{width:34px;height:34px}
 
 /* shop */
 .shop h3{font:400 18px/1 Jua,sans-serif;margin:16px 0 8px;color:var(--soft)}
@@ -617,11 +444,11 @@ html.svc .svc-x,html.hubm #tatt,html.hubm #tgift,html.hubm #ocpn,html.hubm #ogif
 :is(.item,.prow).poff b,:is(.item,.prow).poff small{opacity:.55}
 :is(.item,.prow)>svg{transition:filter .2s,opacity .2s}.prow b{display:block;font:400 16px/1.2 Jua,sans-serif}.prow small{display:block;color:var(--soft);font-size:12.5px;line-height:1.3}
 .tlogo{display:grid;justify-items:center;text-align:center;margin-top:clamp(0px,2vh,30px)}
-.tcat{width:clamp(120px,34vw,190px);height:auto;filter:drop-shadow(0 10px 0 #0002);animation:tBob 2.8s ease-in-out infinite;transform-origin:50% 90%}
+.tcat{animation:tBob 2.8s ease-in-out infinite;transform-origin:50% 90%}
 @keyframes tBob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
-.tname{margin:6px 0 0;display:grid;line-height:.95}
-.tname .en{font-size:clamp(46px,14vw,84px);color:#fff7ef;letter-spacing:.5px;text-shadow:0 4px 0 #3a1f0b,3px 0 0 #3a1f0b,-3px 0 0 #3a1f0b,0 -3px 0 #3a1f0b,3px 4px 0 #3a1f0b,-3px 4px 0 #3a1f0b,0 10px 0 #0002;transform:rotate(-2deg);animation:tPop 700ms var(--e-boing) both}
-.tname .ko{font-size:clamp(22px,6vw,30px);color:light-dark(#3a1f0b,#ffc27a);margin-top:12px}
+
+
+
 .tsub{margin:4px 0 0;color:var(--soft)}
 @keyframes tPop{0%{transform:scale(.6) rotate(-8deg);opacity:0}100%{transform:scale(1) rotate(-2deg);opacity:1}}
 .tmenu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
@@ -687,34 +514,34 @@ html.svc .svc-x,html.hubm #tatt,html.hubm #tgift,html.hubm #ocpn,html.hubm #ogif
 .iguide li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center}
 .iguide li>svg,.iguide .gi{width:40px;height:40px;display:grid;place-items:center;font-size:24px;border-radius:12px;background:#ffb15e22}
 .iguide b{display:block;font:400 17px/1.2 Jua,sans-serif}.iguide small{display:block;color:var(--soft);font-size:13.5px;line-height:1.35}
-@media (prefers-reduced-motion:reduce){.tcat,.tpaws,.tname .en,.tbtn{animation:none}}
+@media (prefers-reduced-motion:reduce){.tcat,.tpaws,.tbtn{animation:none}}
 /* title screen responsive (must stay after base .tbtn rules) */
-@media(max-width:520px){.tcat{width:clamp(90px,24vw,150px)}.tname .en{font-size:clamp(40px,12.5vw,70px)}.tname .ko{margin-top:8px}.tbtn{min-height:58px;padding:8px 12px;gap:8px}.tbtn .ti{width:36px;height:36px}.tbtn b{font-size:18px}.tbtn small{font-size:12px}.tbtn.play{min-height:74px}}
-@media(max-height:700px){.tcat{width:84px}.tsub{display:none}}
-.tname .en{white-space:nowrap}
+@media(max-width:520px){.tbtn{min-height:58px;padding:8px 12px;gap:8px}.tbtn .ti{width:36px;height:36px}.tbtn b{font-size:18px}.tbtn small{font-size:12px}.tbtn.play{min-height:74px}}
+@media(max-height:700px){.tsub{display:none}}
+
 @media(min-width:700px){.tinner{max-width:640px}}
 @media(orientation:landscape) and (min-width:600px){
   .tinner{max-width:1120px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:clamp(24px,5vw,64px);align-items:center}
   .ttop,.ttap{grid-column:1/-1}
   .tlogo{grid-column:1;grid-row:3;margin-top:0}
   .tmenu{grid-column:2;grid-row:3;margin-top:0;align-self:center}
-  .tcat{width:clamp(110px,22vh,200px)}
-  .tname .en{font-size:clamp(46px,7.5vw,92px)}
+  
+  
 }
 .ttap{position:absolute;left:0;right:0;width:max-content;max-width:90%;margin:0 auto;top:calc(max(16px,env(safe-area-inset-top)) + 44px);z-index:2}
-.tcat{max-width:20vh}
-@media(max-height:780px){.tinner{gap:10px}.tmenu{gap:8px}.tbtn{min-height:52px;padding:7px 12px}.tbtn.play{min-height:64px}.tname .en{font-size:clamp(36px,8.5vh,70px)}.tname .ko{margin-top:6px;font-size:clamp(18px,3.4vh,30px)}#tmyttl{margin-top:4px}}
-@media(max-height:640px){.tbtn small{display:none}.tbtn{min-height:44px}.tbtn.play{min-height:54px}.tbtn .ti{width:32px;height:32px}.tcat{max-width:13vh}.tsub{display:none}}
+
+@media(max-height:780px){.tinner{gap:10px}.tmenu{gap:8px}.tbtn{min-height:52px;padding:7px 12px}.tbtn.play{min-height:64px}#tmyttl{margin-top:4px}}
+@media(max-height:640px){.tbtn small{display:none}.tbtn{min-height:44px}.tbtn.play{min-height:54px}.tbtn .ti{width:32px;height:32px}.tsub{display:none}}
 @media(orientation:landscape) and (min-width:600px) and (max-height:540px){
   .tinner{row-gap:6px;padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(10px,env(safe-area-inset-bottom))}
-  .tcat{max-width:none;width:clamp(48px,18vh,110px)}.tname .en{font-size:clamp(30px,10vh,60px)}.tname .ko{font-size:18px;margin-top:4px}.tsub{display:none}
+  .tsub{display:none}
   .tmenu{gap:6px}.tbtn{min-height:38px;padding:4px 10px;gap:8px;border-radius:14px}.tbtn.play{min-height:48px}.tbtn .ti{width:28px;height:28px}.tbtn b{font-size:15px}.tbtn small{display:none}
   .ttap{top:max(10px,env(safe-area-inset-top))}
 }
-@media(max-height:580px) and (orientation:portrait){.tinner{gap:6px}.tcat{max-width:10vh}.tname .en{font-size:34px}.tname .ko{font-size:17px}.tmenu{gap:6px}.tbtn{min-height:40px;padding:4px 10px}.tbtn.play{min-height:50px}.tbtn .ti{width:28px;height:28px}.tbtn b{font-size:16px}}
+@media(max-height:580px) and (orientation:portrait){.tinner{gap:6px}.tmenu{gap:6px}.tbtn{min-height:40px;padding:4px 10px}.tbtn.play{min-height:50px}.tbtn .ti{width:28px;height:28px}.tbtn b{font-size:16px}}
 @media(max-height:640px){.tmenu .tbtn.att{min-height:44px}}@media(max-height:580px) and (orientation:portrait){.tmenu .tbtn.att{min-height:40px}}@media(orientation:landscape) and (min-width:600px) and (max-height:540px){.tmenu .tbtn.att{min-height:38px}}
 .tlogo{container-type:inline-size;width:100%}
-.tname .en{font-size:min(13cqi,84px,10vh)}
+
 /* ================================================================
    LEGIBILITY PASS (시인성 개선) — append at the very END of <style>.
    Pairs with JS snippets in design/notes.md (13-colour palettes,
@@ -793,8 +620,7 @@ html.svc .svc-x,html.hubm #tatt,html.hubm #tgift,html.hubm #ocpn,html.hubm #ogif
 
 /* ---------- 10. titles / achievements / shop / options ---------- */
 .trw .rc,.trw .rl,.ttlt .rwt,.ttlt small,#ttlpop small,.ttlhead small,.trow .tw small,.trow .tst,.prow small,.odd small,.ptag{font-size:13px}
-.ttl{font-size:13px}                  /* title chips 12.5 → 13 (.ttl.big / .item b .ttl keep their sizes) */
-.trow.lock .ttl{filter:grayscale(1) opacity(.72)}   /* locked names: .55 → .72 so they stay readable */
+.trow.lock .nyt{filter:grayscale(1) opacity(.72)}   /* locked names: .55 → .72 so they stay readable */
 .kt{font-size:12px}                    /* tier tag chip: 11 → 12 (bold label in a pill, not body text) */
 .attd small{font-size:12.5px}          /* attendance grid cells are tiny; 12 → 12.5 keeps 7 columns on 320px */
 .orow b{color:light-dark(#a34b00,#ffb15e)}   /* 켬/끔: dark 2.9 → 6.9 */
@@ -817,13 +643,6 @@ html.svc .svc-x,html.hubm #tatt,html.hubm #tgift,html.hubm #ocpn,html.hubm #ogif
 .drow.lock .dno{filter:grayscale(1)}
 .dlock{display:block;font-size:13px;color:var(--soft);margin-top:4px}
 .dst3{display:block;color:light-dark(#b86e00,#ffc53d);font-size:15px;letter-spacing:1px;margin-top:2px}
-.wstars{display:flex;justify-content:center;gap:6px;margin:0 0 8px;font-size:34px;line-height:1}
-.wstars i{font-style:normal;color:light-dark(#d9cbbd,#5a4a7a)}
-.wstars i.on{color:#ffb300;text-shadow:0 2px 0 #2a160855;animation:bump .5s both}
-.wstars i:nth-child(2){animation-delay:.15s}.wstars i:nth-child(3){animation-delay:.3s}
-.wpromo{margin-top:10px;padding:10px 12px;border-radius:14px;background:var(--tc);color:#2a1608;text-align:center}
-.wpromo b{display:block;font:400 19px Jua,sans-serif}.wpromo small{font-size:13px}
-.wnext{margin:8px 0 0;text-align:center;font-size:14px;color:var(--soft)}
 .rank .nm{display:grid;gap:3px;overflow:visible;white-space:normal;min-width:0}
 .rank .rtop{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
 .rank .rtop .nt{font:400 16px/1.25 Jua,sans-serif;white-space:normal;overflow:visible;word-break:keep-all;overflow-wrap:anywhere}
@@ -984,6 +803,16 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 .adl{margin-top:10px}.adl .note{font:12px "Gowun Dodum",sans-serif;margin:0}
 .adrow{display:flex;gap:8px}.adrow .btn{width:auto;flex:none;padding:8px 14px}
 .adh{margin:12px 0 6px;font:400 15px Jua,sans-serif}
+#admtabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}#admtabs button{flex:1 0 auto;min-height:40px;padding:6px 12px;border:0;border-radius:12px;background:light-dark(#f1e2cf,#3d2f52);color:var(--ink);font:400 15px Jua,sans-serif;cursor:pointer}#admtabs .on{background:#ff8a2a;color:#2a1608}#admtabs [hidden]{display:none}
+.adbeta{margin:0 0 10px;padding:9px;border-radius:12px;background:#ffd23f;color:#2a1608;font:400 18px/1.3 Jua,sans-serif;text-align:center}
+.acsum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:13px}.acsum div{padding:9px 4px;border-radius:14px;background:light-dark(#ffe9cf,#3d2f52)}.acsum b{display:block;font:400 26px/1.1 Jua,sans-serif}
+.aclist{list-style:none;margin:10px 0;padding:0;display:grid;gap:5px}.aclist li{display:grid;grid-template-columns:1fr auto 52px;gap:10px;align-items:center;min-height:38px;padding:4px 12px;border-radius:12px;background:light-dark(#fbf0e2,#33284a);font-size:14.5px}.aclist b{font:400 16px Jua,sans-serif}.aclist em{font:400 14px Jua,sans-serif;text-align:right}.aclist .now span{color:light-dark(#1f7a3e,#8ff0a8)}.aclist .now span::before{content:"";display:inline-block;width:8px;height:8px;margin-right:5px;border-radius:50%;background:#34b45c}
+.attplus h3{margin:14px 0 8px;font:400 16px Jua,sans-serif;display:flex;justify-content:space-between}.attplus h3 b{font-weight:400;color:light-dark(#b0481a,#ffb15e)}
+.apb{position:relative;height:12px;margin:0 12px 14px 0;border-radius:6px;background:light-dark(#ecdcc6,#463a70)}.apb i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#ff9736,#ffc93c)}.apb u{position:absolute;top:50%;width:26px;height:26px;margin:-13px;border-radius:9px;background:light-dark(#fff,#2a1d44);box-shadow:0 0 0 2.5px light-dark(#c9ad88,#7a6aa8);font:400 14px/26px Jua,sans-serif;text-align:center;text-decoration:none}.apb .on{background:#ff8a2a;color:#2a1608;box-shadow:0 0 0 2.5px #2a1608}
+.attplus ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:14px}.attplus li{display:flex;gap:8px}.attplus li b{flex:none;width:36px;font:400 15px Jua,sans-serif}.attplus .on{opacity:.6}
+.tshot{position:relative;width:min(430px,100%,46vh);margin-bottom:20px}.tshot img{display:block;width:100%;height:auto;aspect-ratio:720/432;object-fit:cover;border-radius:24px;border:4px solid #2a1608;box-shadow:0 0 0 4px #ffd23f,0 0 0 8px #2a1608,0 16px 0 #0002;background:#ffb15e}
+.tshot h1{position:absolute;left:-4px;top:-12px;margin:0;padding:5px 17px 4px;border-radius:15px;background:#e8366c;color:#fff;font:400 clamp(22px,6.5vw,30px)/1.15 Jua,sans-serif;box-shadow:0 0 0 3px #2a1608,0 5px 0 3px #0003;transform:rotate(-4deg)}
+.tshot .tcat{cursor:pointer;position:absolute;right:-6px;bottom:-26px;width:38%;max-width:none;filter:drop-shadow(0 4px 0 #0003)}.tshot .tcat svg{width:100%;height:auto}
 #admcard{max-height:min(88vh,760px);overflow:auto}
 .adlist,.gfl{list-style:none;padding:0;margin:8px 0;display:grid;gap:8px;text-align:left}
 .adlist li,.gfl li{padding:10px 12px;border-radius:14px;background:light-dark(#2a16080d,#ffffff12);display:flex;gap:10px;align-items:center}
@@ -995,18 +824,14 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 .gfi{width:20px;height:13px;vertical-align:-2px}
 .rank .gf{display:inline-flex;align-items:center;gap:1px;font:400 12px Jua,sans-serif;color:light-dark(#8a5a00,#ffd36b)}
 .rank .v .gfi{width:24px;height:15px}
-.wxp{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;margin:10px 0 4px;padding:8px 12px;border-radius:14px;background:light-dark(#efe7ff,#2e2450);font:400 15px Jua,sans-serif}
-.wxp svg{width:16px;height:16px;color:#7c4dff;vertical-align:-3px;margin-right:3px}
-.wxp small{font-size:12px;opacity:.7}
-.wxpb{height:10px;border-radius:999px;background:light-dark(#d9ccff,#463a70);overflow:hidden}.wxpb i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#7c4dff,#2f9bff);transition:width .8s}
-.wxp.g{margin-top:4px;background:light-dark(#fff1d6,#3d2f1a)}.wxp.g .wxpb{background:light-dark(#ffe0a8,#5a4520)}.wxp.g .wxpb i{background:linear-gradient(90deg,#ff9f4a,#ffcf3a)}
-.wxp.up{box-shadow:0 0 0 2px #7c4dff inset;animation:pulse 500ms var(--e-boing)}
 #pncard{max-height:min(86vh,720px);overflow:auto}
 .pn{margin:0 0 14px;padding:12px 14px;border-radius:16px;background:light-dark(#fff3e0,#2e2450)}
 .pn h3{margin:0 0 6px;font:400 17px Jua,sans-serif;display:flex;align-items:center;gap:8px}
 .pn h3 .new{padding:1px 8px;border-radius:999px;background:#e0243a;color:#fff;font-size:12px}
 .pn ul{margin:0;padding-left:1.1em}.pn li{margin:3px 0;line-height:1.5}
 .pn.old{opacity:.75;background:light-dark(#2a16080a,#ffffff0d)}
+
+.ttlt .nyt{flex:none}
 </style>
 </head>
 <body>
@@ -1016,9 +841,8 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 <div class="ttop"><span class="tpills"><span class="pill" id="tcoinpill"><span class="coinico"></span><span id="tcoins">0</span></span><span class="pill fishpill" id="tfishpill" aria-label="플레이 생선"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3-5 9-6 13-3l4-3v12l-4-3c-4 3-10 2-13-3z" fill="#7ec8f2" stroke="#2a1608" stroke-width="1.6" stroke-linejoin="round"/><circle cx="8" cy="11" r="1.2" fill="#2a1608"/><path d="M12 9.5q1.2 2.5 0 5" fill="none" stroke="#2a1608" stroke-width="1.2" stroke-linecap="round"/></svg><span id="tfish">5/5</span><small id="tfisht"></small></span></span><span class="tsnd"><button class="icon" id="tmusic" aria-label="배경음악 켜기/끄기"></button><button class="icon" id="tsound" aria-label="효과음 켜기/끄기"></button><claude-share></claude-share></span></div>
 <p class="ttap" id="ttap" hidden>♪ 화면을 톡 누르면 음악이 나와요</p>
 <div class="tlogo">
-<svg viewBox="0 0 100 100" id="tcat" class="tcat" aria-hidden="true"></svg>
-<h1 class="tname"><span class="en">NYANG SEARCH!</span><span class="ko">냥서치</span></h1>
-<p class="tsub">광고 없이, 고양이만.</p>
+<div class="tshot"><img src="../shots/search.jpg" alt="냥서치 놀이 화면" width="720" height="432"><h1>냥서치</h1><div id="tcat" class="tcat" aria-hidden="true"></div></div>
+<p class="tsub">줄마다, 색 구역마다 한 마리! 숨은 고양이를 찾아요</p>
 <div id="tmyttl"></div>
 <button class="tme" id="tme" type="button" aria-label="내 등급과 이름 · 랭킹 보기"></button>
 <button class="tgo" id="tgo" type="button" hidden>🌐 새 주소에서 친구들과 랭킹 겨루기 ›</button>
@@ -1108,37 +932,10 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 </aside>
 </main>
 
-<div class="modal" id="win" role="dialog" aria-modal="true" aria-labelledby="wt">
-<div class="card center">
-<svg viewBox="0 0 100 100" id="wincat"></svg>
-<h2 id="wt">다 찾았다!</h2>
-<p id="wmsg"></p>
-<div class="rw" id="wrows"></div>
-<div class="tools" style="grid-template-columns:1fr 1fr">
-<button class="btn" id="wclose" style="background:#2a160814;color:inherit">판 보기</button>
-<button class="btn main" id="wnext">다음 퍼즐</button>
-</div>
-</div>
-</div>
-
-<div class="modal" id="over" role="dialog" aria-modal="true" aria-labelledby="ot">
-<div class="card center">
-<svg viewBox="0 0 100 100" id="sadcat"></svg>
-<h2 id="ot">하트를 다 잃었어요</h2>
-<p class="oprog" id="oprog"></p>
-<p>고양이가 조금 삐졌어요. 하트 물약을 쓰면 하트를 가득 채워 이어서 풀 수 있어요.</p>
-<div class="tools" style="grid-template-columns:1fr;gap:8px">
-<button class="btn main" id="revive"></button>
-<button class="btn" id="retry" style="background:#2a160814;color:inherit">같은 퍼즐 처음부터</button>
-<button class="btn" id="onew" style="background:#2a160814;color:inherit">새 퍼즐</button>
-</div>
-</div>
-</div>
-
 <div class="modal" id="vol" role="dialog" aria-modal="true" aria-labelledby="vt">
 <div class="card">
 <h2 id="vt">옵션</h2>
-<button class="orow ohub" id="ohub" type="button"><span>계정 · 선물함 · 쿠폰 · 출석</span><b>캣타워에서</b></button>
+<button class="orow ohub" id="ohub" type="button"><span>계정 · 선물함 · 쿠폰 · 출석</span><b>묘한오락실에서</b></button>
 <h3 class="oh svc-x">소리</h3>
 <div class="vrows svc-x">
 <label class="vrow" for="bgmv"><span class="vi" id="bgmi"></span><span>배경음악</span><input type="range" id="bgmv" min="0" max="100" step="5"><b id="bgmvn"></b></label>
@@ -1155,10 +952,11 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 <button class="orow" id="onote" type="button" style="margin-top:8px"><span>업데이트 소식</span><b id="onotev"></b></button>
 <button class="orow" id="ocpn" type="button" style="margin-top:8px" hidden><span>쿠폰 입력</span><b>코드 넣기</b></button>
 <button class="orow" id="ogift" type="button" style="margin-top:8px" hidden><span>선물함</span><b id="ogiftn">열기</b></button>
-<button class="orow" id="oadm" type="button" style="margin-top:8px" hidden><span>🛠️ 운영자 화면</span><b>쿠폰 · 선물</b></button>
+<button class="orow" id="oadm" type="button" style="margin-top:8px" hidden><span>🛠️ 운영자 화면</span><b>최근 활동 · 쿠폰 · 선물</b></button>
 <button class="orow" id="oexp" type="button" style="margin-top:8px"><span>기록 내보내기</span><b>코드 복사</b></button>
 <button class="orow" id="oimp" type="button" style="margin-top:8px"><span>기록 가져오기</span><b>코드 붙여넣기</b></button>
 <button class="orow" id="oglink" type="button" style="margin-top:8px" hidden><span>구글 계정 연결</span><b id="ogl">안 함</b></button>
+<button class="orow" id="oask" type="button" style="margin-top:8px"><span>문의하기</span><b>메일 보내기</b></button>
 <h3 class="oh svc-x">패시브 아이템 켜기/끄기</h3>
 <div id="opts" class="svc-x"></div>
 <p class="note" style="text-align:center;margin:14px 0 0"><a href="https://woqja915.github.io/nyang-search/privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></p>
@@ -1193,7 +991,7 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 <div class="rkg" id="rkg" hidden><span>🏆 랭킹에 이름을 올리려면 <b>구글 로그인</b>을 해 주세요. 로그인 전 기록은 이 기기에만 저장돼요.</span><button class="btn" id="rkgbtn" type="button">구글 로그인</button></div>
 <ol class="rank" id="rank"></ol>
 <p class="note" id="rnote">랭킹을 불러오는 중…</p>
-<p class="note">닉네임은 캣타워나 냥서치의 <b>옵션 → 닉네임 바꾸기</b>에서 바꿔요.</p>
+<p class="note">닉네임은 묘한오락실이나 냥서치의 <b>옵션 → 닉네임 바꾸기</b>에서 바꿔요.</p>
 <div class="tools" style="grid-template-columns:1fr;padding-top:14px"><button class="btn main" id="rkclose">닫기</button></div>
 </div>
 </div>
@@ -1245,10 +1043,24 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 </div>
 </div>
 
+<div class="modal" id="askm" role="dialog" aria-modal="true" aria-labelledby="askt">
+<div class="card center">
+<h2 id="askt">문의하기</h2>
+<p>버그, 의견, 궁금한 점을 메일로 보내 주세요. 비밀번호는 적지 마세요.</p>
+<p id="askad" style="font:400 19px Jua,sans-serif;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere;margin:12px 0 4px">myohan.help@gmail.com</p>
+<p class="note" id="askv">버전 1.0.0</p>
+<div class="tools" style="grid-template-columns:1fr 1fr;margin-top:12px">
+<button class="btn" id="askcp" type="button" style="background:#2f9bff;color:#fff">주소 복사</button>
+<a class="btn main" id="askgo" style="text-decoration:none">메일 쓰기</a>
+</div>
+<div class="tools" style="grid-template-columns:1fr;margin-top:8px"><button class="btn" id="askclose" type="button" style="background:#2a160814;color:inherit">닫기</button></div>
+</div>
+</div>
+
 <div class="modal" id="cpm" role="dialog" aria-modal="true" aria-labelledby="cpt">
 <div class="card center">
 <h2 id="cpt">쿠폰 입력</h2>
-<p>받은 쿠폰 코드를 넣으면 선물을 받아요. 쿠폰 하나는 한 사람이 한 번만 쓸 수 있어요.</p>
+<p>받은 쿠폰 코드를 넣으면 선물을 받아요. 구글 계정을 연결해야 쓸 수 있고, 쿠폰 하나는 구글 계정마다 한 번만 받아요.</p>
 <input id="cpcode" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="예: NYANG2027" style="width:100%;font:400 20px Jua,sans-serif;text-align:center;letter-spacing:.08em;padding:12px;border-radius:14px;border:2px solid #2a160833;background:light-dark(#fff,#1d1530);color:inherit;text-transform:uppercase">
 <div class="tools" style="grid-template-columns:1fr 1fr;margin-top:12px">
 <button class="btn" id="cpclose" type="button" style="background:#2a160814;color:inherit">닫기</button>
@@ -1271,8 +1083,11 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 <div class="modal" id="adm" role="dialog" aria-modal="true" aria-labelledby="admt">
 <div class="card" id="admcard">
 <h2 id="admt">🛠️ 운영자 화면</h2>
-<div class="htabs" id="admtabs"><button type="button" class="on" data-t="cp">쿠폰 만들기</button><button type="button" data-t="ls">쿠폰 목록</button><button type="button" data-t="gf">선물 보내기</button></div>
-<section class="admp" data-p="cp">
+<div class="htabs" id="admtabs"><button type="button" class="on" data-t="ac">최근 활동</button><button type="button" data-t="cp">쿠폰 만들기</button><button type="button" data-t="ls">쿠폰 목록</button><button type="button" data-t="gf">선물 보내기</button></div>
+<section class="admp" data-p="ac"><p class="adbeta" id="acbeta" hidden>예시 데이터예요. 진짜 사람이 아니에요</p>
+<div class="acsum" id="acsum"></div><ul class="aclist" id="aclist"></ul>
+<p class="note">랭킹에 기록을 올린 시각이에요. 구글 계정을 연결하고 랭킹에서 숨지 않은 사람만 보여요.</p><button class="btn" id="acre" type="button" style="width:100%">다시 불러오기</button></section>
+<section class="admp" data-p="cp" hidden>
 <label class="adl">쿠폰 코드 <span class="note">영문 대문자·숫자 4~20자</span><span class="adrow"><input id="adcode" maxlength="20" autocomplete="off" spellcheck="false" style="text-transform:uppercase"><button class="btn" id="adrand" type="button">자동</button></span></label>
 <p class="adh">선물 내용</p>
 <div class="rwin" id="adrw1">
@@ -1356,6 +1171,7 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 <h2 id="att" style="margin:0">출석 체크</h2>
 <p class="note" id="attnote" style="margin:4px 0 0"></p>
 <div class="attg" id="attg"></div>
+<div class="attplus" id="attplus"></div>
 <div class="tools" style="grid-template-columns:1fr;padding-top:10px"><button class="btn main" id="attbtn">오늘 보상 받기</button></div>
 </div>
 </div>
@@ -1412,6 +1228,8 @@ html[data-scene="2"] aside .card,html[data-scene="3"] aside .card{box-shadow:0 8
 <div id="toast" role="status"></div>
 <div id="ttlpop" role="status" aria-live="polite"></div>
 
+<script src="../common.js"></script>
+<script src="../plus.js"></script>
 <script src="../voice.js"></script>
 <script>
 {
@@ -1511,57 +1329,11 @@ async function celebrate(boardEl,cellEls,n){
   burst(r.right,r.bottom,{n:30,angle:-Math.PI*2/3,spread:.8,power:14,delay:200});
   await wait(1100);                                // let them see the board party, then:
 }
-// reward dialog: rows = [{label,amt}] ; markup in §3
-const BIC={
-  first:'<svg class="bic" viewBox="0 0 16 16"><rect x="2" y="6" width="12" height="8" rx="1.5" fill="#9be15d" stroke="#2a1608" stroke-width="1.3"/><rect x="1.5" y="4" width="13" height="3" rx="1" fill="#c6f59a" stroke="#2a1608" stroke-width="1.3"/><path d="M8 4v10" stroke="#2a1608" stroke-width="1.3"/></svg>',
-  base:'<svg class="bic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#ffc83d" stroke="#b9770e" stroke-width="1.8"/></svg>',
-  speed:'<svg class="bic" viewBox="0 0 24 24"><path d="M13.5 2 5 13.5h6L9.5 22 19 9.5h-6z" fill="#ffd23f" stroke="#2a1608" stroke-width="1.6" stroke-linejoin="round"/></svg>',
-  nohint:'<svg class="bic" viewBox="0 0 24 24"><path d="M12 2.5l2.7 6 6.5.6-4.9 4.3 1.5 6.4L12 16.5l-5.8 3.3 1.5-6.4-4.9-4.3 6.5-.6z" fill="#7ec8f2" stroke="#2a1608" stroke-width="1.6" stroke-linejoin="round"/></svg>',
-  nomiss:'<svg class="bic" viewBox="0 0 24 24"><path d="M7 3.5h10l4 5.5-9 12-9-12z" fill="#b8f0e6" stroke="#2a1608" stroke-width="1.6" stroke-linejoin="round"/><path d="M3 9h18M9 3.5 12 21l3-17.5" fill="none" stroke="#2a1608" stroke-width="1.2"/></svg>',
-  perfect:'<svg class="bic" viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 4l4.5 8L21 8l-2 11H5z" fill="#ffc83d" stroke="#2a1608" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="15" r="1.6" fill="#e0243a"/></svg>',
-  streak:'<svg class="bic" viewBox="0 0 24 24"><path d="M12 22c-4.4 0-7-3-7-6.6 0-4 3.5-5.9 4-10.4 2.6 1.6 3.7 4 3.6 6 1-.6 1.9-1.8 2.2-3.3 2 1.8 3.2 4.6 3.2 7.6 0 3.7-2.6 6.7-6 6.7z" fill="#ff7a2a" stroke="#2a1608" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 21c-1.8 0-3-1.2-3-2.9 0-1.8 1.6-2.6 2-4.6 1.6 1 2.4 2.6 2.4 3.8.5-.3.8-.8 1-1.3.6.7.8 1.4.8 2.2 0 1.6-1.4 2.8-3.2 2.8z" fill="#ffd23f"/></svg>',
-  bowl:'<svg class="bic" viewBox="0 0 24 24"><path d="M3 11h18a9 8 0 0 1-18 0z" fill="#ffc83d" stroke="#2a1608" stroke-width="1.6"/><path d="M8 4v3M12 3v4M16 4v3" stroke="#ffb300" stroke-width="1.8" stroke-linecap="round"/></svg>'
-};
-BIC.flash=BIC.speed;
-// 보너스마다 다른 파티클·소리
-const BFX={
-  speed:{snd:'zap',p:{n:26,kind:'confetti',power:9,colors:['#ffd23f','#fff3a6','#ffb300']}},
-  flash:{snd:'zap',p:{n:46,kind:'confetti',power:13,colors:['#ffd23f','#fff','#ffb300','#ffe680']}},
-  nohint:{snd:'chime',p:{n:28,kind:'confetti',power:8,colors:['#7ec8f2','#bae1ff','#fff','#5aa9e6']}},
-  nomiss:{snd:'chime',p:{n:28,kind:'bubble',power:6,size:14,colors:['#b8f0e6','#7fe0cf','#fff']}},
-  streak:{snd:'zap',p:{n:30,kind:'confetti',angle:-Math.PI/2,spread:1.2,power:9,gravity:-.05,colors:['#ff7a2a','#ffd23f','#e0243a']}},
-  bowl:{snd:'coin',p:{n:18,kind:'paw',power:7,colors:['#ffc83d','#ffb300']}},
-  perfect:{snd:'fanfare',p:{n:90,kind:'mix',power:14}},
-  first:{snd:'fanfare',p:{n:60,kind:'confetti',power:12,colors:['#9be15d','#8fd3ff','#c9a7ff','#ffd36e']}}
-};
-function bonusFx(row){
-  const f=BFX[row.dataset.fx];if(!f){sfx('tap');return}
-  sfx(f.snd);const r=row.getBoundingClientRect();
-  burst(r.left+28,r.top+r.height/2,f.p);
-  if(row.dataset.fx==='perfect'){const c=row.closest('.card');replay(c,'perfectGlow');burst(r.left+r.width/2,r.top,{n:40,kind:'heart',power:10,size:14,colors:['#ffc83d','#ff6b8b','#ffd23f']})}
-}
-async function playReward(dlg,rows,totalEl,pillEl,pillNumEl,coinsBefore){
-  let fast=false;dlg.addEventListener('pointerdown',()=>fast=true,{once:true});   // 누르면 남은 줄을 바로 보여줘요
-  const w=ms=>wait(fast?0:ms);openDlg(dlg);await w(200);let sum=0;
-  for(const row of dlg.querySelectorAll('.rw-row')){row.classList.add('in');bonusFx(row);
-    const v=+row.dataset.v;await countUp(row.querySelector('b'),v,fast?1:160);sum+=v;
-    countUp(totalEl,sum,250,sum-v);bump(totalEl);await w(60)}
-  await w(150);let shown=coinsBefore;const step=Math.max(1,Math.ceil(sum/14));
-  await flyCoins(totalEl,pillEl,Math.ceil(sum/step),()=>{shown=Math.min(shown+step,coinsBefore+sum);
-    pillNumEl.textContent=shown;replay(pillEl,'pulse');sfx('coin')});
-  pillNumEl.textContent=coinsBefore+sum}
-// NOTE: the pill is behind the overlay (z 9) — flycoins are z 21 so they still read; optionally raise
-// the pill during the flight: pillEl.style.cssText='position:relative;z-index:10'.
-
-/* g. game over */
-// on retry/potion: boardEl.classList.remove('over')
-
 /* h. dialogs */
 function openDlg(d){d.classList.remove('out');d.classList.add('on');try{navGuard()}catch(e){}
   (d.querySelector('[autofocus]')||d.querySelector('button'))?.focus({preventScroll:true})}
 function closeDlg(d){if(!d.classList.contains('on'))return;d.classList.add('out');
   setTimeout(()=>d.classList.remove('on','out'),RM.matches?0:200)}
-// replace $('win').classList.add/remove('on') with openDlg/closeDlg($('win')).
 
 /* h. shop feedback */
 function buyOk(itemEl,pillEl,pillNumEl,newCoins){replay(itemEl,'bought');sfx('buy');
@@ -1588,7 +1360,7 @@ const sfx=(()=>{let ac,master;const KEY='nyang-mute';
     cat:t=>{tone(420,t,.12,{to:880,vol:.45});tone(1320,t+.07,.09,{type:'triangle',vol:.2})},
     // 맞힌 고양이: 찾을수록 음계를 한 칸씩 올라가요 (x: 몇 번째, 모두 몇 마리)
     found:(t,x)=>{const f=foundHz(x.k,x.n);tone(420,t,.1,{to:760,vol:.32});tone(f,t+.06,.3,{type:'triangle',vol:.34});tone(f*2,t+.06,.16,{vol:.08});
-      if(x.k%4===0&&x.k<x.n)window.NYV?.meow(ac,[master],t+.24,1.1,.4)},   // 네 마리마다 야옹
+      if(x.k%4===0&&x.k<x.n)window.NYV?.meow(ac,[master],t+.24,1,.4,NYP.mateId())},   // 네 마리마다 야옹
     wrong:t=>{tone(180,t,.22,{type:'square',to:120,vol:.18});tone(186,t,.22,{type:'sawtooth',to:124,vol:.1})},
     heart:t=>{noise(t,.08,.35,2500);tone(660,t+.04,.14,{type:'triangle',to:440,vol:.3});tone(440,t+.17,.22,{type:'triangle',to:300,vol:.3})},
     win:t=>{[523,659,784,1047].forEach((f,i)=>tone(f,t+i*.09,.3,{type:'triangle',vol:.35}));
@@ -1633,7 +1405,8 @@ const KEY=BETA?'nyang-beta-v1':'nyang-puzzle-v1';   // 시험판은 기록을 �
 const RANK_JUMP=location.hash==='#rank';
 /* 캣타워 창 모드: 캣타워가 이 화면을 투명한 창(iframe)으로 띄워 출석·랭킹·선물함·옵션만 보여 줘요 (?svc=att|rank|gift|opt|notes, 랭킹은 &g=total|pang|…) */
 const QS=new URLSearchParams(location.search),SVC=window.parent!==window?(QS.get('svc')||''):'',SVC_G=QS.get('g')||'total';
-const SVC_M={att:'attm',rank:'rankm',gift:'gfm',opt:'vol',notes:'pnm'}[SVC]||'';
+const SH=(()=>{try{return!SVC&&window.parent!==window&&parent.NYSHELL||null}catch(e){return null}})();   // 캣타워 게임 창 안이면 그 창 (음악을 이어 줘요)
+const SVC_M={att:'attm',rank:'rankm',gift:'gfm',opt:'vol',notes:'pnm',nick:'nickm',ttl:'ttlm'}[SVC]||'';
 if(SVC)document.documentElement.classList.add('svc');   // 캣타워 랭킹 버튼으로 들어옴: 출석 창은 띄우지 않아요
 const HUB=BETA||(location.hostname==='woqja915.github.io'&&/\/search\/(index\.html)?$/.test(location.pathname));
 if(HUB&&!SVC)document.documentElement.classList.add('hubm');   // 캣타워 안의 냥서치: 출석·선물·계정은 캣타워에서
@@ -1710,6 +1483,9 @@ const XS={
   x:{name:'기본 ✕',price:0,g:'<path d="M1.5 1.5 8.5 8.5M8.5 1.5 1.5 8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/>'},
   paw:{name:'발바닥',price:60,g:'<g fill="currentColor"><ellipse cx="5" cy="6.4" rx="2.3" ry="1.9"/><circle cx="2.3" cy="3.9" r=".95"/><circle cx="4" cy="2.4" r=".95"/><circle cx="6" cy="2.4" r=".95"/><circle cx="7.7" cy="3.9" r=".95"/></g>'},
   fish:{name:'생선뼈',price:60,g:'<g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"><circle cx="2" cy="5" r="1.1"/><path d="M3 5H8.2M8.2 5l1.3-1.4M8.2 5l1.3 1.4M4.6 3.5v3M6 3.3v3.4M7.3 3.6v2.8"/></g>'},
+  heart:{name:'하트',price:90,g:'<path d="M5 8.7C.4 5.600 1.300 2 3.200 2Q4.500 2 5 3.500Q5.500 2 6.800 2C8.700 2 9.600 5.600 5 8.700Z" fill="currentColor"/>'},
+  moon:{name:'초승달',price:120,g:'<path d="M6.600 1.200A4 4 0 1 0 8.900 6.700A3.500 3.500 0 0 1 6.600 1.200Z" fill="currentColor"/>'},
+  bell:{name:'방울',price:160,g:'<path d="M5 1.300C2.800 1.300 2.500 3.500 2.400 5.300Q2.300 6.600 1.500 7.200H8.500Q7.700 6.600 7.600 5.300C7.500 3.500 7.200 1.300 5 1.300ZM4 8a1 1 0 0 0 2 0Z" fill="currentColor"/>'},
   yarn:{name:'털실공',price:80,g:'<g fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="5" cy="5" r="3.4" stroke-width="1"/><path d="M2.2 4Q5 6 7.8 4M2.3 6.3Q5 4.6 7.7 6.5M4 1.9Q6.2 5 4.3 8.3M8 7.6Q9 8.6 9.6 8" stroke-width=".8"/></g>'}
 };
 const xHTML=()=>`<svg class="x" viewBox="0 0 10 10" aria-hidden="true">${(XS[P.eq?.xs]||XS.x).g}</svg>`;
@@ -1724,6 +1500,9 @@ const THEMES={
 const theme=()=>THEMES[P.eq?.theme]||THEMES.base;
 const STV=k=>(P.st&&P.st[k])|0;
 const stInc=(k,v=1)=>{P.st=P.st||{};P.st[k]=(P.st[k]|0)+v};
+/* 캣타워 공통 칭호가 보는 값: 장신구·펫 수, 펫 수, 5단계 수, 테두리 수, 누적 횟수, 레벨이 L을 넘은 게임 수 (저장은 P.plus) */
+const PL=()=>NYP.state(P),PLW=()=>Object.values(PL().own).filter(v=>v>0).length,PLP=()=>NYP.pets.filter(i=>PL().own[i]>0).length,PLM=()=>Object.values(PL().own).filter(v=>v>=5).length,
+  PLF=()=>Object.keys(PL().fr).filter(k=>k!=='on').length,PLT=k=>PL().tot[k]|0,PLG=L=>['search','pang','merge','jump','run'].filter(k=>lvOf(((P.gxp||{})[k])|0)>L).length;
 const TT=[
 {id:"cat_itself",name:"고양이의 경지",tier:'mythic',desc:"이제 집사가 아니라 냥이다",cond:()=>(P.solved|0)>=3000&&(P.perfect|0)>=1000,text:"3000판 + 완벽 클리어 1000회",parts:()=>[["",P.solved,3000,"판"],["완벽 ",P.perfect,1000,"회"]]},
 {id:"time_stopper",name:"시간의 지배자",tier:'mythic',desc:"시계도 멈춰서 구경했다",cond:()=>P.best&&P.best[11]!=null&&P.best[11]<=300,text:"11×11을 5분 안에 (도움 없이)"},
@@ -1817,7 +1596,38 @@ const TT=[
 {id:"time1h",name:"한 시간 순삭",tier:'common',desc:"벌써 한 시간?",cond:()=>(Math.floor(STV('time')/60))>=60,text:"퍼즐 푼 시간 합계 60분",prog:()=>Math.floor(STV('time')/60),goal:()=>60},
 {id:"time10h",name:"시간 도둑",tier:'rare',desc:"시계가 빨라졌어",cond:()=>(Math.floor(STV('time')/60))>=600,text:"퍼즐 푼 시간 합계 600분",prog:()=>Math.floor(STV('time')/60),goal:()=>600},
 {id:"time50h",name:"시간 여행자",tier:'legendary',desc:"냥서치에서 살아요",cond:()=>(Math.floor(STV('time')/60))>=3000,text:"퍼즐 푼 시간 합계 3000분",prog:()=>Math.floor(STV('time')/60),goal:()=>3000},
-{id:"shop_vip",name:"상점 VIP",tier:'mythic',desc:"상점 물건, 전부 다 내 거!",cond:()=>ttShop()>=ttShopAll(),text:"상점의 스킨·꾸미기·음악·칭호 전부 사기 (게임 도구 제외)",prog:()=>ttShop(),goal:()=>ttShopAll()}];
+{id:"shop_vip",name:"상점 VIP",tier:'mythic',desc:"상점 물건, 전부 다 내 거!",cond:()=>ttShop()>=ttShopAll(),text:"상점의 스킨·꾸미기·음악·칭호 전부 사기 (게임 도구 제외)",prog:()=>ttShop(),goal:()=>ttShopAll()},
+// 캣타워 공통 칭호 (짝꿍·선물·임무·레벨)
+{id:"star_tailor",name:"별빛 재단사",tier:'rare',desc:"별을 꿰어 옷을 지어요",price:800},
+{id:"snack_tycoon",name:"간식 회장님",tier:'epic',desc:"골목 간식은 다 내 것",price:2000},
+{id:"gold_cushion",name:"황금 방석의 주인",tier:'legendary',desc:"앉는 자리가 곧 왕좌",price:4000},
+{id:"galaxy_cat",name:"은하수 여행자",tier:'mythic',desc:"오늘은 어느 별에서 잘까",price:10000},
+{id:"pl_first",name:"첫 장신구",tier:'common',desc:"머리가 조금 무거워졌다",cond:()=>(PLW())>=1,text:"장신구나 펫 1개 갖기",prog:()=>(PLW()),goal:()=>1},
+{id:"pl_gift",name:"선물 상자 개봉",tier:'common',desc:"두근두근, 뭐가 들었을까",cond:()=>(PLT("gift"))>=1,text:"선물 상자 1개 열기",prog:()=>(PLT("gift")),goal:()=>1},
+{id:"pl_lv5",name:"오락실 이웃",tier:'common',desc:"이제 길을 잃지 않아요",cond:()=>(lvOf(P.xp))>=5,text:"종합 레벨 5 되기",prog:()=>(lvOf(P.xp)),goal:()=>5},
+{id:"pl_kinds",name:"다섯 놀이 구경",tier:'common',desc:"한 바퀴 다 돌아봤어요",cond:()=>(PLG(1))>=5,text:"다섯 게임을 모두 해서 Lv.2 되기",prog:()=>(PLG(1)),goal:()=>5},
+{id:"pl_wear5",name:"멋쟁이 짝꿍",tier:'uncommon',desc:"거울 앞을 떠나지 않아요",cond:()=>(PLW())>=5,text:"장신구와 펫 5개 모으기",prog:()=>(PLW()),goal:()=>5},
+{id:"pl_gift10",name:"선물 단골",tier:'uncommon',desc:"상자 소리만 들어도 알아요",cond:()=>(PLT("gift"))>=10,text:"선물 상자 10개 열기",prog:()=>(PLT("gift")),goal:()=>10},
+{id:"pl_mis10",name:"심부름꾼",tier:'uncommon',desc:"맡겨만 주세요",cond:()=>(PLT("m"))>=10,text:"임무 10개 끝내기",prog:()=>(PLT("m")),goal:()=>10},
+{id:"pl_lv10",name:"오락실 주민",tier:'uncommon',desc:"우편함에 이름표를 달았어요",cond:()=>(lvOf(P.xp))>=10,text:"종합 레벨 10 되기",prog:()=>(lvOf(P.xp)),goal:()=>10},
+{id:"pl_n100",name:"백 판의 발자국",tier:'uncommon',desc:"발자국이 길이 되었어요",cond:()=>(PLT("n"))>=100,text:"모든 게임을 합쳐 100판 하기",prog:()=>(PLT("n")),goal:()=>100},
+{id:"pl_wear12",name:"옷방 주인",tier:'rare',desc:"옷걸이가 모자라요",cond:()=>(PLW())>=12,text:"장신구와 펫 12개 모으기",prog:()=>(PLW()),goal:()=>12},
+{id:"pl_pet5",name:"장난감 대장",tier:'rare',desc:"방 안이 놀이터",cond:()=>(PLP())>=5,text:"펫 5마리 모으기",prog:()=>(PLP()),goal:()=>5},
+{id:"pl_up10",name:"반짝 강화가",tier:'rare',desc:"조금 더, 조금만 더!",cond:()=>(PLT("up"))>=10,text:"장신구 사기와 강화 10번 하기",prog:()=>(PLT("up")),goal:()=>10},
+{id:"pl_mis50",name:"임무 해결사",tier:'rare',desc:"못 할 일이 없어요",cond:()=>(PLT("m"))>=50,text:"임무 50개 끝내기",prog:()=>(PLT("m")),goal:()=>50},
+{id:"pl_lv20",name:"오락실 터줏대감",tier:'rare',desc:"햇볕 드는 자리는 내가 알지",cond:()=>(lvOf(P.xp))>=20,text:"종합 레벨 20 되기",prog:()=>(lvOf(P.xp)),goal:()=>20},
+{id:"pl_all5",name:"다재다능",tier:'rare',desc:"뭘 해도 제법이에요",cond:()=>(PLG(4))>=5,text:"다섯 게임 모두 Lv.5 되기",prog:()=>(PLG(4)),goal:()=>5},
+{id:"pl_wear20",name:"의상 담당 집사",tier:'epic',desc:"오늘 입을 옷은 정해 뒀어요",cond:()=>(PLW())>=20,text:"장신구와 펫 20개 모으기",prog:()=>(PLW()),goal:()=>20},
+{id:"pl_up40",name:"금빛 재봉사",tier:'epic',desc:"바늘 끝에서 빛이 나요",cond:()=>(PLT("up"))>=40,text:"장신구 사기와 강화 40번 하기",prog:()=>(PLT("up")),goal:()=>40},
+{id:"pl_frames",name:"액자 수집가",tier:'epic',desc:"끝나는 순간도 예쁘게",cond:()=>(PLF())>=6,text:"결과 창 테두리 6개 모두 사기",prog:()=>(PLF()),goal:()=>6},
+{id:"pl_mis150",name:"임무 박사",tier:'epic',desc:"수첩이 도장으로 가득",cond:()=>(PLT("m"))>=150,text:"임무 150개 끝내기",prog:()=>(PLT("m")),goal:()=>150},
+{id:"pl_all10",name:"만능 놀이꾼",tier:'epic',desc:"다섯 게임 모두 내 놀이터",cond:()=>(PLG(9))>=5,text:"다섯 게임 모두 Lv.10 되기",prog:()=>(PLG(9)),goal:()=>5},
+{id:"pl_n500",name:"오백 판의 우정",tier:'epic',desc:"우리 꽤 오래 함께했네",cond:()=>(PLT("n"))>=500,text:"모든 게임을 합쳐 500판 하기",prog:()=>(PLT("n")),goal:()=>500},
+{id:"pl_max4",name:"최고의 단짝",tier:'legendary',desc:"머리부터 발끝까지 반짝",cond:()=>(PLM())>=4,text:"5단계 장신구와 펫 4개 만들기",prog:()=>(PLM()),goal:()=>4},
+{id:"pl_n2000",name:"이천 판의 전설",tier:'legendary',desc:"발바닥이 닳도록 놀았어요",cond:()=>(PLT("n"))>=2000,text:"모든 게임을 합쳐 2000판 하기",prog:()=>(PLT("n")),goal:()=>2000},
+{id:"pl_att100",name:"백 일의 약속",tier:'legendary',desc:"하루도 잊은 적 없어요",cond:()=>(P.attTotal|0)>=100,text:"누적 출석 100일",prog:()=>(P.attTotal|0),goal:()=>100},
+{id:"pl_wearall",name:"옷장의 신",tier:'mythic',desc:"세상 모든 옷이 여기 있어요",cond:()=>(PLW())>=35,text:"장신구와 펫 35개 모두 모으기",prog:()=>(PLW()),goal:()=>35},
+{id:"pl_lv60",name:"오락실의 별",tier:'mythic',desc:"꼭대기에서 반짝이는 이름",cond:()=>(lvOf(P.xp))>=60,text:"종합 레벨 60 되기",prog:()=>(lvOf(P.xp)),goal:()=>60}];
 const TT_BY={};TT.forEach(t=>TT_BY[t.id]=t);const TT_NAME={};TT.forEach(t=>TT_NAME[t.name]=t);
 // 예전 칭호 이름(2026-12)도 랭킹에서 새 이름으로 보여요
 const OLD_TT={"고양이 그 자체": "고양이의 경지", "시간 멈춘 냥": "시간의 지배자", "우주 최강 집사": "최강의 집사", "끝없는 꾹꾹": "끝없는 연승", "티끌 없는 발": "무결점의 손끝", "컬렉터 냥": "완벽한 컬렉터", "냥코인 재벌": "코인 재벌", "왕관 쓴 냥": "왕관의 주인", "밤하늘 수호냥": "밤하늘 수호자", "색을 넘어선 냥": "색을 넘어선 자", "냥냥 마스터": "냥서치 마스터", "완벽주의냥": "완벽주의자", "왕방울 눈": "예리한 눈", "달빛 산책냥": "달빛 산책자", "골골 오케스트라": "오케스트라 지휘자", "무결점 냥": "무결점", "멈추지 않아": "멈추지 않는 손", "번개 앞발": "번개 손", "꾹꾹이 장인": "손끝 장인", "츄르 부자": "간식 부자", "숨숨집 주인": "은신처 주인", "연속 냥냥": "연속 클리어", "개근 냥이": "일주일 개근", "날쌘 앞발": "날쌘 손", "사재기 집사": "준비성 만렙", "츄르 배달부": "간식 배달부", "털뭉치": "털 묻은 집사", "박스 수집가": "상자 수집가", "새벽 우다다": "새벽의 질주", "수염 미용사": "고양이 미용사", "아기 집사": "새내기 집사", "출석 새싹": "출석 새내기", "헛발질 냥": "첫 실수", "힌트 중독냥": "힌트 마니아", "엿보기 냥": "슬쩍 보기", "천리안 냥": "천리안", "물약 한 모금": "첫 회복", "불사조 냥": "불사조", "방석 애착냥": "방석 애용가", "방석 수집 집사": "방석 수집가", "행운 중독냥": "행운 마니아", "불굴의 냥": "불굴의 의지", "상처뿐인 발": "상처투성이", "밴드 붙인 냥": "반창고 투혼", "도망친 냥": "전략적 후퇴", "시간 도둑냥": "시간 도둑", "냥상점 VIP": "상점 VIP", "첫 발자국": "첫 발걸음"};Object.keys(OLD_TT).forEach(k=>{if(TT_NAME[OLD_TT[k]])TT_NAME[k]=TT_NAME[OLD_TT[k]]});
@@ -1835,11 +1645,7 @@ const TTL_GLYPH_PATH={
   legendary:'<path fill="currentColor" d="M1.2 4.6 4.8 7.6 8 2.2l3.2 5.4 3.6-3-1.5 8H2.7z"/><rect x="2.7" y="13" width="10.6" height="2" rx=".8" fill="currentColor"/><circle cx="8" cy="2" r="1.2" fill="currentColor"/><circle cx="1.3" cy="4.4" r="1" fill="currentColor"/><circle cx="14.7" cy="4.4" r="1" fill="currentColor"/>',
   mythic:'<path fill="currentColor" d="M11.2.8l1.1 2.5 2.7.3-2 1.9.6 2.7-2.4-1.4-2.4 1.4.6-2.7-2-1.9 2.7-.3z"/><path fill="currentColor" opacity=".9" d="M.8 15.2 7.6 7.6 9 9.1z"/><path fill="currentColor" opacity=".6" d="M1 11.4l4.8-5 .8 1z"/><path fill="currentColor" opacity=".6" d="M4.6 15l4.9-4.8.7 1.1z"/>'
 };
-const TTL_GLYPH=Object.fromEntries(Object.entries(TTL_GLYPH_PATH).map(([k,p])=>
-  [k,`<svg viewBox="0 0 16 16" aria-hidden="true">${p}</svg>`]));
-
-const ttlHTML=(name,tier,big)=>
-  `<span class="ttl t-${tier}${big?' big':''}">${TTL_GLYPH[tier]||TTL_GLYPH.common}<span>${name}</span></span>`;
+const ttlHTML=(name,tier,big)=>NYP.title(name,tier,big);   // 이름표 모양은 모든 게임이 같아요 (plus.js)
 
 /* ---- 48×48 shop preview tile ---- */
 const TTL_TILE={
@@ -1880,6 +1686,11 @@ const ttShopItems=()=>ITEMS.filter(it=>it.kind==='equip'&&it.price>0);   // 게�
 const ttShop=()=>ttShopItems().filter(isOwn).length;
 const ttShopAll=()=>ttShopItems().length;
 const ttCosAll=()=>ITEMS.filter(it=>it.kind==='equip'&&it.slot!=='title'&&it.slot!=='name'&&it.price>0).length;
+// 판 옆 장난감: id → [이름, 설명, 값, 그림]
+const TOYS=()=>({yarn:['털실 장난감','판 옆에서 데굴데굴 굴러다녀요',50,YARN],
+  mouse:['태엽 생쥐','판 옆을 쪼르르 왔다 갔다 해요',160,'<svg viewBox="0 0 48 48"><g stroke="#2a1608" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M38 32q8 2 7-8" fill="none"/><path d="M5 36Q5 19 23 18Q40 18 40 36Z" fill="#a9b3c2"/><circle cx="19" cy="17" r="6" fill="#ffb7cd"/><path d="M29 18v-7M25 9h8v5h-8z" fill="#ffc83d"/><circle cx="15" cy="37" r="4" fill="#ffd36e"/><circle cx="32" cy="37" r="4" fill="#ffd36e"/></g><circle cx="12" cy="28" r="2.2" fill="#2a1608"/><circle cx="5" cy="33" r="2.4" fill="#ff5d8f"/></svg>'],
+  duck:['고무 오리','뒤뚱뒤뚱 산책을 나와요',300,'<svg viewBox="0 0 48 48"><g stroke="#2a1608" stroke-width="2.6" stroke-linejoin="round"><path d="M9 27Q11 42 27 42Q44 42 44 25Q36 31 30 27Q35 9 20 8Q8 8 9 20Z" fill="#ffd83d"/><path d="M10 17L2 20L10 24Z" fill="#ff8a2a"/><path d="M24 32q9 5 13-2" fill="none"/></g><circle cx="17" cy="17" r="2.6" fill="#2a1608"/></svg>'],
+  gold:['황금 털실','반짝반짝 빛나는 귀한 털실이에요',1600,YARN.replace('#ff8fa3','#ffd23f').replace('#c2185b','#b56a00')]});
 const YARN='<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" fill="#ff8fa3" stroke="#2a1608" stroke-width="3"/><path d="M10 20Q24 30 38 20M10 30Q24 21 38 31M19 8Q31 24 20 40" fill="none" stroke="#c2185b" stroke-width="2.2" stroke-linecap="round"/><path d="M38 34Q44 40 46 37" fill="none" stroke="#2a1608" stroke-width="2.5" stroke-linecap="round"/></svg>';
 const CUSHION='<svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="13" rx="6" fill="#8fd3ff" stroke="#2a1608" stroke-width="1.5"/><path d="M7 9.5Q12 13 17 9.5" fill="none" stroke="#2a1608" stroke-width="1.2" stroke-linecap="round"/><circle cx="12" cy="12.5" r="1.3" fill="#2a1608"/></svg>';
 const COIN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#ffc83d" stroke="#b9770e" stroke-width="1.6"/><circle cx="12" cy="12" r="7.2" fill="none" stroke="#e8a21a" stroke-width="1.2"/><g fill="#b9770e"><ellipse cx="12" cy="14.2" rx="3" ry="2.4"/><circle cx="8.6" cy="10.6" r="1.3"/><circle cx="11" cy="8.9" r="1.3"/><circle cx="13.4" cy="8.9" r="1.3"/><circle cx="15.6" cy="10.6" r="1.3"/></g></svg>';
@@ -1896,7 +1707,6 @@ const ICON={
   sound:'<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
   mute:'<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
 };
-$('wincat').innerHTML=catBody('cheese');
 document.querySelectorAll('.coinico').forEach(e=>e.innerHTML=COIN);$('coinico').innerHTML=COIN;
 
 /* ---------- generator ----------
@@ -2358,6 +2168,7 @@ function pullP(){
   P={...P,...n,eq:{...P.eq,...(n.eq||{})}};if(!n.nickAuto)delete P.nickAuto;
   migrateStages();shownCoins=P.coins;applyUI();applyVol();if(S)render();renderRec();if(onTitle){renderTitle();renderAtt()}
 }
+addEventListener('nyp',()=>{pullP();touch()});   // 짝꿍·상점 창(plus.js)이 같은 저장을 바꿨을 때: 다시 읽고 서버에도 올려요
 addEventListener('storage',e=>{if(e.key===KEY+'-prefs'||e.key===KEY+'-at')pullP()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullP()});
 
@@ -2382,7 +2193,7 @@ function adopt(d){
     if(!same)build();else renderHearts();
   }
   SY.at=d.at;try{localStorage.setItem(KEY+'-at',SY.at)}catch(e){}
-  ['win','over'].forEach(id=>$(id).classList.remove('on','out'));
+  NYP.close();
   applyVol();bgm.setTrack(P.eq.bgm);
   if(S){render();renderRec();renderStageLine();if(S.over&&!onTitle)gameOver()}
 }
@@ -2460,7 +2271,7 @@ function render(){
   $('hintl').textContent=`${leftOf('hint')}/${capUse('hint')}회`;$('peekl').textContent=`${leftOf('peek')}/${capUse('peek')}회`;
   $('hint').classList.toggle('spent',!leftOf('hint'));$('peek').classList.toggle('spent',!leftOf('peek'));
   const sh=P.shields>0&&!S.shieldUsed&&pOn('shield');$('shieldi').hidden=!sh;if(sh&&!$('shieldi').innerHTML)$('shieldi').innerHTML=CUSHION;$('shieldi').title=`방석 쉴드 ${P.shields}개`;renderPassStrip();
-  $('toy').hidden=P.eq.toy!=='yarn';if(!$('toy').innerHTML)$('toy').innerHTML=YARN;
+  {const e=$('toy'),k=P.eq.toy,y=k&&TOYS()[k];e.hidden=!y;if(y&&e.className!==k){e.className=k;e.innerHTML=y[3]}}
   board.classList.toggle('dark',!!theme().dark);
   $('coins').textContent=shownCoins;
   $('tmusic').innerHTML=effB()>0?ICON.music:ICON.musicoff;$('tmusic').setAttribute('aria-pressed',String(effB()>0));
@@ -2551,17 +2362,18 @@ function wrongFx(i,heart,shield){
 }
 function gameOver(){
   if(!S.logged){S.logged=1;stInc('death');addHist({n:S.n,t:S.time,ok:0});saveP();save();renderRec()}
-  $('oprog').textContent=`찾은 고양이 ${S.cells.filter(v=>v===2).length}/${S.n}마리 · ${fmt(S.time)}`;
-  $('sadcat').innerHTML=catBody(P.skin,0,'sad');
-  const rl=leftOf('rv');$('revive').disabled=!rl;
-  $('revive').textContent=!rl?`물약은 한 판에 ${capUse()}번까지예요`:P.potions?`하트 물약 쓰고 이어하기 (보유 ${P.potions} · 남은 ${rl}회)`:'하트 물약이 없어요 (게임 전에 상점에서)';
-  if(!P.potions)$('revive').disabled=true;
-  openModal('over');
+  const rl=leftOf('rv'),pot=P.potions>0&&rl>0;
+  navGuard();NYP.end({game:'search',kind:'over',title:'하트를 다 잃었어요',sub:pot?'물약을 쓰면 하트를 가득 채워 이어서 풀 수 있어요':!rl?`하트 물약은 한 판에 ${capUse()}번까지예요`:'하트 물약은 판을 시작하기 전에 상점에서 준비해요',
+    rows:[{k:'찾은 고양이',v:`${S.cells.filter(v=>v===2).length}/${S.n}마리`,hot:true},['걸린 시간',fmt(S.time)],...(S.tut?[]:[['남은 물약',`${P.potions|0}개`]])],
+    buttons:[...(pot?[{text:`물약 쓰고 이어하기 (${P.potions}개)`,main:1,on:revive}]:[]),
+      {text:'새 퍼즐',main:!pot,keep:1,on(){if(S.tut){NYP.close();startTutorial();return}if(startPuzzle(S.stage!=null?S.stage:(P.stage|0)))NYP.close()}},
+      {text:'처음부터 다시',keep:1,on(){if(!spendFish())return;NYP.close();restart();S.paid=1;save()}},
+      {text:'메뉴로',on(){forfeit();showTitle()}}],onclose:showTitle});
 }
 function revive(){
   if(!P.potions)return;
   if(!leftOf('rv'))return;
-  P.potions--;S.rv=(S.rv|0)+1;stInc('potion');saveP();S.lives=maxL();S.over=false;closeModal('over');sfx('buy');renderHearts();render();save();
+  P.potions--;S.rv=(S.rv|0)+1;stInc('potion');saveP();S.lives=maxL();S.over=false;NYP.close();sfx('buy');renderHearts();render();save();
   [...$('hearts').children].forEach((h,k)=>setTimeout(()=>refillHeart(h),k*120));
   toast('하트가 다시 가득 찼어요');
 }
@@ -2633,30 +2445,25 @@ function win(){
   }
   migrateXP();
   const xpGain=5+Math.round(n*n/5)+(perfect?5:0)+(st&&!st.master?Math.max(0,stars-(S.prevStars|0))*10:0)+(firstClear?20:0);
-  const lv0=lvOf(P.xp);P.xp=(P.xp|0)+xpGain;const lv1=lvOf(P.xp);
-  const gl0=lvOf(P.gxp.search);P.gxp.search=(P.gxp.search|0)+xpGain;const gl1=lvOf(P.gxp.search);
-  let gUp=0;for(let L=gl0+1;L<=gl1;L++)gUp+=5+2*L;
-  if(lv1>lv0){let c=0;for(let L=lv0+1;L<=lv1;L++)c+=10+5*L;rows.push([HUB?`종합 레벨 업! Lv.${lv1}`:`레벨 업! Lv.${lv1}`,c,'first'])}
-  if(HUB&&gl1>gl0)rows.push([`냥서치 레벨 업! Lv.${gl1}`,gUp,'first']);   // 게임별 레벨
-  const total=rows.reduce((a,r)=>a+r[1],0);
+  // 짝꿍·장신구·오늘의 게임 보너스와 선물은 모든 게임이 같은 곳(plus.js)에서 정해요
+  const base=rows.reduce((a,r)=>a+r[1],0),plus=NYP.game(P,base,xpGain,'search'),xpAll=xpGain+plus.bx;
+  const lv0=lvOf(P.xp);P.xp=(P.xp|0)+xpAll;const lv1=lvOf(P.xp);
+  const gl0=lvOf(P.gxp.search);P.gxp.search=(P.gxp.search|0)+xpAll;const gl1=lvOf(P.gxp.search);
+  let gUp=0,up=0;if(HUB)for(let L=gl0+1;L<=gl1;L++)gUp+=5+2*L;   // 게임별 레벨
+  for(let L=lv0+1;L<=lv1;L++)up+=10+5*L;
+  const total=base+plus.bc+up+gUp;
   P.coins+=total;
   const swapped=items.map(([k,c])=>giveItem(k,c,true));
-  let msg=st?`${stgFull(st)} · ${n}×${n}을 ${fmt(t)}만에 풀었어요.`:`${n}×${n} 퍼즐을 ${fmt(t)}만에 풀었어요.`;
-  if(!helped&&(P.best[n]==null||t<P.best[n])){P.best[n]=t;msg+=' 최고 기록!'}
-  if(boxMsg)msg+=' '+boxMsg;
+  const old=P.best[n],rec=!helped&&(old==null||t<old);if(rec)P.best[n]=t;
   saveP();save();renderRec();pushScore();renderStageLine();$('tierline').textContent=rewardLine();
-  $('wincat').innerHTML=catBody(P.skin);
-  $('wmsg').textContent=msg;
-  $('wt').textContent=perfect&&fast?'완벽 클리어!':firstClear?'단계 클리어!':'다 찾았다!';
-  $('wrows').innerHTML=(st&&!st.master?`<div class="wstars" aria-label="별 ${stars}개">${[1,2,3].map(k=>`<i class="${k<=stars?'on':''}">★</i>`).join('')}</div>`:'')+
-    rows.map(([k,v,fx,pct])=>`<div class="rw-row fx-${fx}" data-v="${v}" data-fx="${fx}"><span>${BIC[fx]||''}${k}${pct?`<em>+${pct}%</em>`:''}</span><b>0</b></div>`).join('')+`<div class="rw-total">${COIN}<b id="wtot">0</b></div>`+
-(()=>{const x=xpInfo();const g=gxpInfo();return`<div class="wxp${lv1>lv0?' up':''}"><span>${LV_SVG}${HUB?'종합':'경험치'} <b>+${xpGain}</b></span><span class="wxpb"><i style="width:${x.pct}%"></i></span><span>Lv.${x.L} <small>${x.cur}/${x.need}</small></span></div>`+(BETA?`<div class="wxp g${gl1>gl0?' up':''}"><span>🔍 냥서치 <b>+${xpGain}</b></span><span class="wxpb"><i style="width:${g.pct}%"></i></span><span>Lv.${g.L} <small>${g.cur}/${g.need}</small></span></div>`:'')})()+
-    (items.length?`<div class="witems"><span>첫 클리어 선물</span>${items.map(([k,c],q)=>`<em>${RNAME[k]} +${c}${swapped[q]?` → 가방이 꽉 차 코인 ${swapped[q]}`:''}</em>`).join('')}</div>`:'')+
-    (promo!=null?`<div class="wpromo" style="--tc:${TIERS[promo].col}"><b>${TIERS[promo].k} 집사로 승급!</b><small>랭킹에서 이름 옆에 ${TIERS[promo].ic} ${TIERS[promo].k} 배지가 붙어요.</small></div>`:'')+
-    (st&&!st.master&&firstClear&&stgOf(st.i+1)?`<p class="wnext">다음 단계가 열렸어요: ${stgFull(stgOf(st.i+1))}</p>`:'');
-  {const ns=st?nextStage():null;$('wnext').textContent=st&&ns!==st.i?`다음 단계 ▶ ${stgLabel(stgOf(ns))}`:'한 판 더'}
-  const before=shownCoins,s=S;
-  celebrate(board,[...board.querySelectorAll('.c')],n).then(()=>onTitle||S!==s?null:playReward($('win'),rows,$('wtot'),$('coinpill'),$('coins'),before)).then(()=>{shownCoins=P.coins;$('coins').textContent=shownCoins});
+  const s=S,ns=st?nextStage():null,plain=st&&!st.master;
+  const q={game:'search',kind:'win',title:perfect&&fast?'완벽 클리어!':firstClear?'단계 클리어!':'다 찾았다!',sub:st?`${stgFull(st)} · ${n}×${n}`:`${n}×${n} 퍼즐`,
+    stars:plain?stars:null,score:fmt(t),scoreLabel:'걸린 시간',isNew:rec&&old!=null,note:rec?(old!=null?`지난 기록보다 ${fmt(old-t)} 빨라졌어요`:`${n}×${n} 첫 기록이에요`):old!=null?`${n}×${n} 최고 기록 ${fmt(old)}`:'',
+    rows:rows.map(([k,v,fx,pct])=>({k:pct?`${k} +${pct}%`:k,v:`+${v}`,hot:fx==='perfect'||fx==='first'})),coins:base,xp:xpGain,res:{lv0,lv1,up,g0:HUB?gl0:0,g1:HUB?gl1:0,gup:gUp,...plus},
+    extra:[items.length?`<b style="font:400 15px Jua,sans-serif">첫 클리어 선물</b> ${items.map(([k,c],q)=>`${RNAME[k]} ${c}개${swapped[q]?` (가방이 꽉 차 코인 ${swapped[q]}개로)`:''}`).join(', ')}`:'',boxMsg,promo!=null?`<b style="font:400 17px Jua,sans-serif">${TIERS[promo].ic} ${TIERS[promo].k} 집사로 승급했어요!</b>`:''].filter(Boolean).join('<br>'),
+    next:plain?{text:ns!==st.i?`다음 단계 · ${stgOf(ns).name}`:'모은 별',now:totalStars(),max:(STAGES.length-1)*3}:null,
+    buttons:[{text:st&&ns!==st.i?'다음 단계':'한 판 더',main:1,keep:1,on(){if(startPuzzle(nextStage()))NYP.close()}},{text:'판 보기'},{text:'메뉴',on:showTitle}],onclose:showTitle};
+  celebrate(board,[...board.querySelectorAll('.c')],n).then(()=>{shownCoins=P.coins;$('coins').textContent=shownCoins;if(!onTitle&&S===s){navGuard();NYP.end(q)}});
 }
 // 도움 아이템은 한 판에 몇 번까지만: 힌트는 8×8까지 2회·9×9부터 3회, 투시경은 1회·2회 / 하트 물약은 2회, 9×9부터 3회
 const capUse=(k='rv')=>k==='rv'?(S&&S.n>=9?3:2):k==='hint'?(S&&S.n>=9?3:2):(S&&S.n>=9?2:1);
@@ -2808,6 +2615,8 @@ const tile=(bg,inner)=>`<svg viewBox="0 0 48 48"><rect x="2" y="2" width="44" he
 const miniBoard=c=>`<svg viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="9" fill="#2a1608"/>${[0,0,1,2,3,1,2,4,4].map((g,i)=>`<rect x="${5.5+(i%3)*12.6}" y="${5.5+(i/3|0)*12.6}" width="11.6" height="11.6" rx="2" fill="${c[g]}"/>`).join('')}</svg>`;
 const heartP=(x,y,s,c)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 3.5C-9 -2 -4 -8 0 -3C4 -8 9 -2 0 3.5Z" fill="${c}"/>`;
 const FXS={
+  paws:{name:'발자국 파티',price:220,icon:tile('#ffe0ef','<g fill="#ff5d8f" stroke="#2a1608" stroke-width="2"><ellipse cx="24" cy="30" rx="9" ry="7.500"/><circle cx="13" cy="21" r="4"/><circle cx="20" cy="14" r="4"/><circle cx="29" cy="14" r="4"/><circle cx="36" cy="21" r="4"/></g>')},
+  goldrain:{name:'황금 비',price:1200,icon:tile('#fff0b0','<g fill="#ffc83d" stroke="#8a5a00" stroke-width="2"><circle cx="15" cy="14" r="5.500"/><circle cx="33" cy="18" r="6.500"/><circle cx="21" cy="32" r="7.500"/></g><path d="M36 32v8M10 26v7" stroke="#e8a21a" stroke-width="3" stroke-linecap="round"/>')},
   base:{name:'색종이 + 발바닥',price:0,icon:tile('#fff3a6','<rect x="10" y="12" width="8" height="5" rx="1" fill="#ff6b8b" transform="rotate(-20 14 14)"/><rect x="28" y="10" width="8" height="5" rx="1" fill="#8fd3ff" transform="rotate(25 32 12)"/><rect x="18" y="30" width="8" height="5" rx="1" fill="#b9f18c"/><g fill="#2a1608"><ellipse cx="34" cy="33" rx="4" ry="3.3"/><circle cx="29.5" cy="28.5" r="1.6"/><circle cx="32.5" cy="26.3" r="1.6"/><circle cx="35.5" cy="26.3" r="1.6"/><circle cx="38.5" cy="28.5" r="1.6"/></g>')},
   hearts:{name:'하트 팡팡',price:90,icon:tile('#ffe0e6',heartP(16,20,1.3,'#ff6b8b')+heartP(32,16,1,'#ff9eb5')+heartP(27,33,1.5,'#ff4d6d'))},
   fishrain:{name:'생선 비',price:120,icon:tile('#dff1ff','<g fill="#4a90c2"><ellipse cx="17" cy="16" rx="7" ry="3.5"/><path d="M23 16l5-4v8z"/><ellipse cx="29" cy="32" rx="7" ry="3.5"/><path d="M35 32l5-4v8z"/></g>')},
@@ -2839,9 +2648,11 @@ function nickPay(v){nkPaid='';
   if(P.nick===v||nickFree())return true;
   if((P.nickTix|0)>0){P.nickTix--;nkPaid=' 변경권 1장을 썼어요.';return true}
   if(P.coins>=NICK_PRICE){if(!confirm(`닉네임 변경권이 없어요.\n${NICK_PRICE.toLocaleString()}코인으로 변경권을 사서 바로 바꿀까요?`))return false;P.coins-=NICK_PRICE;shownCoins=P.coins;$('coins').textContent=$('tcoins').textContent=P.coins;nkPaid=` ${NICK_PRICE.toLocaleString()}코인을 썼어요 (남은 코인 ${P.coins.toLocaleString()}).`;return true}
-  toast(`이름을 바꾸려면 닉네임 변경권이 필요해요 (상점 ${NICK_PRICE.toLocaleString()}코인 · 코인 ${(NICK_PRICE-P.coins).toLocaleString()}개 모자라요)`);return false;
+  toast(`이름을 바꾸려면 닉네임 변경권이 필요해요 (묘한오락실 상점 ${NICK_PRICE.toLocaleString()}코인 · 코인 ${(NICK_PRICE-P.coins).toLocaleString()}개 모자라요)`);return false;
 }
-function nickNote(){const free=nickFree();return free?'':`이름을 바꾸면 닉네임 변경권 1장을 써요 · 보유 ${P.nickTix|0}장`}
+function nickNote(){const free=nickFree();if(free)return'';if((P.nickTix|0)>0)return`이름을 바꾸면 닉네임 변경권 1장을 써요 · 보유 ${P.nickTix|0}장`;
+  return`변경권이 없어서 ${NICK_PRICE.toLocaleString()}코인을 써요 (지금 ${(P.coins|0).toLocaleString()}개${nickCan()?'':`, ${(NICK_PRICE-P.coins).toLocaleString()}개 모자라요`})`}
+const nickCan=()=>nickFree()||(P.nickTix|0)>0||P.coins>=NICK_PRICE;
 const ITEMS=[
   {tab:'tool',sec:'액티브 · 직접 눌러서 써요',act:1,id:'hint',kind:'cons',name:'힌트',desc:'다음에 알 수 있는 칸을 빛내고, 왜 그런지 알려줘요',price:20,icon:ICON.hint,have:()=>`보유 ${P.hints|0}/${ITEM_CAP}`,cap:'hint',buy:()=>giveItem('hint',1)},
   {tab:'tool',sec:'액티브 · 직접 눌러서 써요',act:1,id:'peek',kind:'cons',name:'투시경',desc:'고양이가 없는 칸을 판 크기만큼 골라 빛내 줘요',price:15,icon:tile('#bae1ff','<circle cx="21" cy="21" r="9" fill="#fff" stroke="#2a1608" stroke-width="3"/><path d="M28 28l9 9" stroke="#2a1608" stroke-width="4" stroke-linecap="round"/><path d="M17 18l8 6M25 18l-8 6" stroke="#ff4d6d" stroke-width="2.4" stroke-linecap="round"/>'),have:()=>`보유 ${P.peeks|0}/${ITEM_CAP}`,cap:'peek',buy:()=>giveItem('peek',1)},
@@ -2854,7 +2665,6 @@ const ITEMS=[
   {tab:'tool',sec:'패시브 · 가지고 있으면 저절로 도와줘요',pas:1,id:'daily',kind:'perm',name:'매일 츄르 상자',desc:'하루 한 번 코인 15개 선물',price:200,icon:tile('#fff3a6','<rect x="10" y="20" width="28" height="18" rx="3" fill="#ff8fa3" stroke="#2a1608" stroke-width="2.4"/><rect x="8" y="14" width="32" height="8" rx="2" fill="#ff6b8b" stroke="#2a1608" stroke-width="2.4"/><path d="M24 14v24" stroke="#ffd36e" stroke-width="4"/>'),owned:()=>P.unlock.daily,buy:()=>{P.unlock.daily=1;setTimeout(dailyGift,400)}},
   {tab:'tool',sec:'패시브 · 가지고 있으면 저절로 도와줘요',pas:1,id:'clover',kind:'perm',name:'네잎클로버',desc:'최대 하트가 4개가 돼요',price:300,icon:tile('#d8f5d0','<g fill="#43a047" stroke="#2a1608" stroke-width="1.8"><circle cx="19" cy="19" r="6"/><circle cx="29" cy="19" r="6"/><circle cx="19" cy="29" r="6"/><circle cx="29" cy="29" r="6"/></g><path d="M26 30q4 6 8 9" fill="none" stroke="#2a1608" stroke-width="2.4" stroke-linecap="round"/>'),owned:()=>P.unlock.clover,buy:()=>{P.unlock.clover=1;if(!S.over&&!S.done){S.lives++;renderHearts()}}},
   {tab:'tool',sec:'패시브 · 가지고 있으면 저절로 도와줘요',pas:1,id:'bowl',kind:'perm',name:'황금 밥그릇',desc:'퍼즐 보상 코인 +10%',price:350,icon:tile('#fff3a6','<path d="M8 22h32a16 14 0 0 1-32 0z" fill="#ffc83d" stroke="#2a1608" stroke-width="2.4"/><ellipse cx="24" cy="22" rx="16" ry="4" fill="#ffe28a" stroke="#2a1608" stroke-width="2"/><path d="M15 12l2 4M24 9v5M33 12l-2 4" stroke="#e8a21a" stroke-width="2.4" stroke-linecap="round"/>'),owned:()=>P.unlock.bowl,buy:()=>{P.unlock.bowl=1}},
-  {tab:'tool',sec:'이름 · 랭킹 닉네임',id:'nicktix',kind:'cons',name:'닉네임 변경권',desc:'이미 정한 랭킹 닉네임을 한 번 바꿀 수 있어요. 처음 정하는 이름은 무료예요',price:NICK_PRICE,icon:tile('#ffe9c7','<rect x="8" y="15" width="32" height="18" rx="4" fill="#fff" stroke="#2a1608" stroke-width="2.6"/><circle cx="15" cy="24" r="3" fill="#ff9f4a"/><path d="M21 21h13M21 27h9" stroke="#2a1608" stroke-width="2.4" stroke-linecap="round"/><path d="M33 8l4 4-9 9-5 1 1-5z" fill="#ffcf3a" stroke="#2a1608" stroke-width="2" stroke-linejoin="round"/>'),have:()=>`보유 ${P.nickTix|0}장`,buy:()=>{P.nickTix=(P.nickTix|0)+1;toast('닉네임 변경권을 샀어요. 옵션 → 내 이름에서 쓸 수 있어요')}},
   {tab:'tool',sec:'교환 · 코인을 명예로',id:'gold',kind:'cons',name:'황금 생선',desc:'쓸 데는 없지만 아주 자랑스러운 생선이에요. 랭킹 이름 옆에 반짝여요',price:1000,icon:tile('#fff3a6','<path d="M6 24c6-10 18-12 26-6l8-6v24l-8-6c-8 6-20 4-26-6z" fill="#ffc83d" stroke="#2a1608" stroke-width="2.4" stroke-linejoin="round"/><circle cx="15" cy="22" r="2.2" fill="#2a1608"/><path d="M10 12l2 3M24 9v4M36 12l-2 3" stroke="#e8a21a" stroke-width="2.2" stroke-linecap="round"/>'),have:()=>`보유 ${P.gold|0}`,buy:()=>{P.gold=(P.gold|0)+1;setTimeout(()=>toast(`황금 생선을 낚았어요! (지금 ${P.gold}마리)`),300)}},
   ...['cheese','black','gray','tabby','calico','white','tuxedo','siamese','galaxy'].map(k=>EQ('cat','고양이 스킨','skin',k,SKINS[k].name,SKINS[k].desc,SKINS[k].price,`<svg class="sw" viewBox="0 0 100 100">${catBody(k)}</svg>`)),
   EQ('title','칭호','title','','칭호 없음','칭호를 떼요',0,tile('#eee','<circle cx="24" cy="24" r="10" fill="none" stroke="#2a160855" stroke-width="2.4" stroke-dasharray="4 4"/>')),
@@ -2864,7 +2674,7 @@ const ITEMS=[
   ...Object.entries(XS).map(([k,t])=>EQ('deco','✕ 모양','xs',k,t.name,k==='x'?'기본 ✕ 표시':'✕ 대신 이 모양이 그려져요',t.price,tile('#fff3a6',`<g transform="translate(9 9) scale(3)" color="#2a1608">${t.g}</g>`))),
   ...Object.entries(FXS).map(([k,t])=>EQ('deco','클리어 축하 효과','fx',k,t.name,k==='base'?'기본 축하 효과':'풀었을 때 이 효과가 터져요',t.price,t.icon)),
   EQ('deco','장난감','toy','','장난감 없음','판 옆을 비워둬요',0,tile('#eee','<circle cx="24" cy="24" r="10" fill="none" stroke="#2a160855" stroke-width="2.4" stroke-dasharray="4 4"/>')),
-  EQ('deco','장난감','toy','yarn','털실 장난감','판 옆에서 데굴데굴 굴러다녀요',50,YARN),
+  ...Object.entries(TOYS()).map(([k,t])=>EQ('deco','장난감','toy',k,...t)),
   ...Object.entries(TRK).map(([k,t])=>EQ('music','배경음악','bgm',k,t.name,t.desc,t.price,tile(t.bg,NOTE),{pre:k!=='box'}))
 ];
 // 꾸미기·음악·상점 칭호 값은 1.5배 (도구·패시브는 그대로)
@@ -2887,12 +2697,13 @@ function renderShop(){
     if(it.pre&&!isOwn(it))btn=`<span class="acts"><button class="buy own small" data-pre="${it.key}" aria-label="${it.name} 미리듣기">듣기</button>${btn}</span>`;
     const pc=it.pas&&pOwned(it.id)?(pOn(it.id)?' pon':' poff'):'';
     return h+`<div class="item${pc}" data-id="${it.id}">${it.icon}<div><b>${it.nameHTML||it.name}${pc?pTag(it.id):''}</b><small>${it.desc}${it.have?' · '+it.have():''}</small></div>${btn}</div>`;
-  }).join('')+(tab==='title'?`<button class="buy own" id="shop2ttl" style="width:100%;margin-top:8px;white-space:normal;line-height:1.3;padding:10px">🏆 업적 칭호 ${TT.filter(t=>!t.price).length}종은 상점에서 팔지 않아요 · 업적을 이루면 받아요</button>`:'');
+  }).join('')+(tab==='tool'?'<button class="buy own" id="shop2ny" style="width:100%;margin-top:8px;padding:10px">짝꿍 꾸미기 · 모든 게임이 쓰는 아이템 ›</button>':'')+(tab==='title'?`<button class="buy own" id="shop2ttl" style="width:100%;margin-top:8px;white-space:normal;line-height:1.3;padding:10px">🏆 업적 칭호 ${TT.filter(t=>!t.price).length}종은 상점에서 팔지 않아요 · 업적을 이루면 받아요</button>`:'');
 }
 $('shoptabs').addEventListener('click',e=>{const t=e.target.closest('button')?.dataset.tab;if(!t)return;P.shopTab=t;saveP();renderShop();$('shoplist').scrollTop=0});
 let preT=0;
 $('shoplist').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
+  if(b.id==='shop2ny'){closeModal('shop');NYP.shop();return}
   if(b.id==='shop2ttl'){closeModal('shop');ttlF='ach';openTtl();return}
   if(b.dataset.odds){showOdds();return}
   if(b.dataset.tog){setP(b.dataset.tog,!pOn(b.dataset.tog));sfx('tap');renderShop();return}
@@ -2956,6 +2767,8 @@ function celebFx(r,small){
   if(k==='hearts')burst(cx,cy,{n:60*m|0,kind:'heart',power:10*m,size:16,colors:['#ff6b8b','#ff9eb5','#ffc2d1','#ff4d6d']});
   else if(k==='fishrain'){if(small)burst(cx,cy,{n:10,kind:'fish',power:4,size:18,colors:['#4a90c2','#8fd3ff','#ffd36e']});else for(let i=0;i<40;i++)burst(Math.random()*innerWidth,-20,{n:1,kind:'fish',angle:Math.PI/2,spread:.4,power:2,gravity:.18,life:2600,size:20,delay:i*45,colors:['#4a90c2','#8fd3ff','#ffd36e']})}
   else if(k==='bubbles')burst(cx,small?cy:r.bottom,{n:40*m|0,kind:'bubble',angle:-Math.PI/2,spread:1.6,power:5,gravity:-.06,life:2200,size:24,colors:['#7aa7e0','#a58bd6','#5fbf8a']});
+  else if(k==='paws')burst(cx,cy,{n:46*m|0,kind:'paw',power:11*m,size:18,colors:['#ff5d8f','#ff9f4a','#7ec8f2','#9be15d','#a58bd6']});
+  else if(k==='goldrain'){if(small)burst(cx,cy,{n:10,kind:'spark',power:4,size:10,colors:['#ffd23f','#fff3a6']});else for(let i=0;i<46;i++)burst(Math.random()*innerWidth,-20,{n:2,kind:i%3?'confetti':'spark',angle:Math.PI/2,spread:.5,power:2,gravity:.16,life:2600,size:14,delay:i*40,colors:['#ffd23f','#ffb300','#fff3a6']})}
   else burst(cx,cy,{n:70*m|0,kind:'mix',power:11*m});
 }
 function openShop(){if(!onTitle)return;renderShop();openModal('shop')}
@@ -3103,7 +2916,7 @@ for(const ev of ['pointerup','touchend','click','keydown'])addEventListener(ev,u
 document.addEventListener('visibilitychange',()=>{document.hidden?bgm.pause():(effB()>0&&bgm.resume(),dailyGift())});
 
 /* ---------- BGM: gentle music-box loop, synthesized ---------- */
-const bgm=(()=>{
+const bgm0=(()=>{
   let ac=null,out=null,timer=0,step=0,next=0,on=false,vol=.6;
   const CH={C:[48,52,55],Am:[45,48,52],F:[41,45,48],G:[43,47,50],Dm:[38,41,45],Em:[40,43,47],Bb:[46,50,53],D:[50,54,57],Gm:[43,46,50]};
   const PROG=['C','Am','F','G','C','Am','Dm','G','F','G','Em','Am','F','G','C','C'];
@@ -3170,25 +2983,25 @@ const bgm=(()=>{
     resume(){if(on&&ac&&ac.state!=='running')ac.resume().catch(()=>{})}
   };
 })();
+/* 캣타워 게임 창 안: 기본 곡은 캣타워 것을 그대로 이어 듣고, 다른 곡을 고른 사람만 여기서 틀어요 */
+const bgm=!SH?bgm0:(()=>{let want=false,k='box';
+  const sync=()=>{const own=want&&k!=='box';if(own)bgm0.start();else bgm0.stop();const t=()=>SH.music(!(want&&k!=='box'&&bgm0.running));t();if(own)setTimeout(t,300)};
+  return{start(){want=true;SH.wake();sync()},stop(){want=false;sync()},setTrack(t){k=TRK[t]?t:'box';bgm0.setTrack(k);sync()},setVol(v){bgm0.setVol(v);SH.vol(v)},
+    pause(){bgm0.pause()},resume(){bgm0.resume()},get running(){return want&&(k==='box'?SH.on:bgm0.running)}}})();
 $('opts').addEventListener('click',e=>{const b=e.target.closest('[data-tog]');if(b){setP(b.dataset.tog,!pOn(b.dataset.tog));sfx('tap')}});
-$('wclose').onclick=()=>closeModal('win');
 const nextStage=()=>{const c=S&&S.stage!=null?S.stage:(P.stage|0);return c<MASTER&&stgOpen(c+1)?c+1:c};
-$('wnext').onclick=()=>{if(startPuzzle(nextStage()))closeModal('win')};
-$('revive').onclick=revive;
-$('retry').onclick=()=>{if(!spendFish())return;closeModal('over');restart();S.paid=1;save()};
-$('onew').onclick=()=>{if(S.tut){closeModal('over');startTutorial();return}if(startPuzzle(S.stage!=null?S.stage:(P.stage|0)))closeModal('over')};
 $('sclose').onclick=()=>closeModal('shop');
-addEventListener('keydown',e=>{if(e.key==='Escape')(document.querySelector('#oddsm.on')?['oddsm']:['win','shop','vol','recm','rankm','helpm','quitm','attm','diffm','ttlm','tutm','gm','mvm','gom','cpm','gfm','adm','pnm','sym']).forEach(closeModal);if(e.key==='Escape'&&document.querySelector('#nickm.on'))nkSkip()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&NYP.back())return;if(e.key==='Escape')(document.querySelector('#oddsm.on')?['oddsm']:['shop','vol','recm','rankm','helpm','quitm','attm','diffm','ttlm','tutm','gm','mvm','gom','cpm','askm','gfm','adm','pnm','sym']).forEach(closeModal);if(e.key==='Escape'&&document.querySelector('#nickm.on'))nkSkip()});
 /* 기기 뒤로가기(안드로이드 하단 버튼·뒤로 제스처)를 게임 안의 '뒤로'와 똑같이 처리 */
 function navGuard(){if(SVC)return;try{if(!(history.state&&history.state.nyang))history.pushState({nyang:1},'')}catch(e){}}
 function topModal(){const o=$('oddsm');if(o.classList.contains('on')&&!o.classList.contains('out'))return o;
   const ms=[...document.querySelectorAll('.modal.on:not(.out)')];return ms[ms.length-1]||null}
 function backAction(){
+  if(NYP.back())return true;
   const m=topModal();
   if(m){const b=m.querySelector('.ttlback');
     if(b)b.click();
     else if(m.id==='nickm')nkSkip();
-    else if(m.id==='win'||m.id==='over'){closeModal(m.id);showTitle()}
     else closeModal(m.id);
     return true}
   if(!onTitle){if(inGame())askQuit('menu');else showTitle();return true}
@@ -3196,10 +3009,10 @@ function backAction(){
 }
 addEventListener('popstate',()=>{
   const did=backAction();
-  if(did&&(!onTitle||topModal()||document.querySelector('#quitm.on')))navGuard();
-  else if(!did){try{history.back()}catch(e){}}   // 타이틀에서 더 할 게 없으면 원래 뒤로가기(나가기)
+  if(did&&(!onTitle||NYP.isOpen||topModal()||document.querySelector('#quitm.on')))navGuard();
+  else if(!did){if(SH){try{saveP(true)}catch(e){}NY.goHome();return}try{history.back()}catch(e){}}   // 타이틀에서 더 할 게 없으면 원래 뒤로가기(나가기)
 });
-document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m&&m.id!=='over'){if(m.id==='nickm')nkSkip();else closeModal(m.id)}}));
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m){if(m.id==='nickm')nkSkip();else closeModal(m.id)}}));
 
 
 /* ---------- ranking (shared db) ---------- */
@@ -3253,8 +3066,8 @@ function rnote(t){$('rnote').textContent=t;$('rnote').hidden=!t}
 // 다른 게임 최고 기록 (캣타워 안에서만 보여요). 기록은 같은 기기 저장소에서 읽어 랭킹에 올려요
 const RG=[['search','냥서치'],['pang','고양이 맞추기'],['merge','고양이 키우기'],['jump','고양이 대포'],['run','골목 달리기'],['room','고양이 방']];
 const RG_UNIT={pang:'점',merge:'점',jump:'점',run:'m',room:'아늑함'};
-const RG_NOTE={run:'골목 달리기 한 판 최고 거리',pang:'고양이 맞추기 한 판 최고 점수',merge:'고양이 키우기 한 판 최고 점수',jump:'고양이 대포 8레벨 최고 점수 합계',room:'고양이 방 최고 아늑함'};
-function gameBest(){const j=P.jump&&Array.isArray(P.jump.best)?P.jump.best:[];
+const RG_NOTE={run:'골목 달리기 한 판 최고 거리',pang:'고양이 맞추기 한 판 최고 점수',merge:'고양이 키우기 한 판 최고 점수',jump:'고양이 대포 스테이지 최고 점수 합계',room:'고양이 방 최고 아늑함'};
+function gameBest(){const A=k=>P.jump&&Array.isArray(P.jump[k])?P.jump[k]:[],b2=A('b2'),j=A('best').length>b2.length?A('best').map((v,i)=>Math.max(+v||0,+b2[i]||0)):b2.map((v,i)=>Math.max(+v||0,+A('best')[i]||0));   // b2: 옛 버전이 best를 8칸으로 잘라도 남는 사본
   const n=v=>Math.max(0,Math.min(9999999,Math.floor(+v||0)));
   return{pang:n(P.pangBest),merge:n(P.mergeBest),jump:n(j.reduce((a,b)=>a+(+b||0),0)),room:n(P.room&&(P.room.best||P.room.cozy)),run:n(P.runBest)}}
 const gHas=g=>Object.values(g).some(v=>v>0);
@@ -3264,7 +3077,7 @@ function renderTabs(){
   $('rgames').hidden=true;
   $('rgames').innerHTML=RG.map(([k,t])=>`<button role="tab" data-g="${k}" aria-selected="${k===rgame}">${t}</button>`).join('');
   $('rtabs').hidden=rgame!=='search'||SVC==='rank';
-  {const h=$('rankcard').querySelector('h2');if(h&&SVC==='rank')h.textContent=SVC_G==='total'?'캣타워 종합 랭킹':((RG.find(x=>x[0]===SVC_G)||[])[1]||'')+' 랭킹'}
+  {const h=$('rankcard').querySelector('h2');if(h&&SVC==='rank')h.textContent=SVC_G==='total'?'묘한오락실 종합 랭킹':((RG.find(x=>x[0]===SVC_G)||[])[1]||'')+' 랭킹'}
   $('rtabs').innerHTML=[['stage','단계'],...(HUB?[]:[['lv','레벨']]),['solved','많이 푼 집사'],['gold','황금 생선'],...SIZES.map(s=>[s,`${s}×${s}`])].map(([k,t])=>`<button role="tab" data-t="${k}" aria-selected="${String(k)===String(rtab)}">${t}</button>`).join('')}
 $('rgames').addEventListener('click',e=>{const g=e.target.closest('button')?.dataset.g;if(!g)return;rgame=g;renderTabs();renderRank()});
 $('rtabs').addEventListener('click',e=>{const t=e.target.closest('button')?.dataset.t;if(!t)return;rtab=isNaN(+t)?t:+t;renderTabs();renderRank()});
@@ -3315,7 +3128,7 @@ async function renderRank(){
   if(live)rnote(RGK&&list.length?RG_NOTE[RGK]+' · 랭킹을 열 때 내 기록이 올라가요':list.length?(canWrite?'':'이 링크로 들어온 사람은 랭킹을 보기만 할 수 있어요. 내 기록은 이 기기에만 저장돼요.'):`아직 ${typeof rtab==='number'?rtab+'×'+rtab+' ':''}기록이 없어요. 첫 번째가 되어보세요!`);
 }
 // 다른 게임 칭호의 등급 (common.js의 tier와 같은 기준: 업적 보상 코인)
-const GTT={};Object.entries({common:'맞추기 입문|키우기 입문|대포 입문|첫 100m|첫 인테리어',uncommon:'콤보 메이커|2천점 돌파|천점 돌파|턱시도 육성가|거실 정복자|대포 단골|골목 러너|아늑한 방 주인',rare:'맞추기 단골|폭발 전문가|꾸준한 집사|3천점 돌파|별 수집가|한 발의 명수|쥐잡이 명사수|바람의 러너|생선 수집가|동네 한 바퀴|꾸준한 러너|소품 수집가|인테리어 장인|손님맞이|성실한 밥당번',epic:'콤보 마스터|맞추기 명인|맞추기 장인|노련한 육성가|왕을 키운 집사|베테랑 집사|생선 탈환|별빛 수집가|포격 대장|1km 러너|장거리 러너|골목의 주인|드림 하우스|만석의 방|소품 박사',legendary:'불꽃놀이 장인|왕실 집사|백발백중|대륙 횡단 러너|한 달 밥당번',mythic:'폭죽의 지배자|왕국의 창시자|구름 위의 포수|바람을 앞선 자|인테리어의 신'}).forEach(([k,v])=>v.split('|').forEach(n=>GTT[n]=k));
+const GTT={};Object.entries({common:'거실 산책냥|상자 신입냥|새내기 우체부|새내기 선수|맞추기 입문|키우기 입문|대포 입문|첫 100m|첫 인테리어',uncommon:'창고 입주냥|별 줍는 냥|창가 단골냥|별사탕 수집냥|반짝 메달|다락방 창문|골목 길잡이|별 모으는 발|버릇 관찰가|고양이 저금통|콤보 메이커|2천점 돌파|천점 돌파|턱시도 육성가|거실 정복자|대포 단골|골목 러너|아늑한 방 주인',rare:'택배 언박싱냥|중층 거주묘|생선 배달부|피버 중독냥|다락방 탐험가|털실 해방냥|피버 단골냥|연쇄 요정|먼지 털이꾼|지붕 위 산책가|별 줍는 고양이|동네 대표 선수|묘기 고양이|생선 부자|이야기 친구|맞추기 단골|폭발 전문가|꾸준한 집사|3천점 돌파|별 수집가|한 발의 명수|쥐잡이 명사수|바람의 러너|생선 수집가|동네 한 바퀴|꾸준한 러너|소품 수집가|인테리어 장인|손님맞이|성실한 밥당번',epic:'먼지 사냥꾼|별자리 관찰냥|연쇄 폭죽냥|바람 타는 냥|상자 속 은하수|7천점 돌파|밤하늘 우체부|메달 진열장|지붕 너머 선수|별길 달리기|소품 창고지기|궁전의 집사|고양이 박사|단골 집사|콤보 마스터|맞추기 명인|맞추기 장인|노련한 육성가|왕을 키운 집사|베테랑 집사|생선 탈환|별빛 수집가|포격 대장|1km 러너|장거리 러너|골목의 주인|드림 하우스|만석의 방|소품 박사',legendary:'만점 클럽|캣타워 정복자|도미노 대마왕|달빛 옥상의 주인|별나라 배달왕|무지개 포물선|골목 챔피언|골목의 전설|생선 가게 큰손|인테리어 거장|귤이 전문가|불꽃놀이 장인|왕실 집사|백발백중|대륙 횡단 러너|한 달 밥당번',mythic:'백팔십 개의 별|백이십 개의 별|은하수 주인|달에 닿은 포수|완벽한 발자국|3km 러너|꿈의 방 건축가|별빛 저택|귤이의 전기 작가|백 일의 밥그릇|폭죽의 지배자|왕국의 창시자|구름 위의 포수|바람을 앞선 자|인테리어의 신'}).forEach(([k,v])=>v.split('|').forEach(n=>GTT[n]=k));
 const OLDT={"퐁퐁 새내기": "맞추기 입문", "퐁퐁 콤보냥": "콤보 메이커", "퐁퐁 반짝냥": "2천점 돌파", "퐁퐁 단골손님": "맞추기 단골", "퐁퐁 폭탄냥": "폭발 전문가", "퐁퐁 콤보왕": "콤보 마스터", "퐁퐁 전설냥": "맞추기 명인", "새내기 뚱냥 집사": "키우기 입문", "말랑 뚱냥": "천점 돌파", "턱시도 뚱냥 집사": "턱시도 육성가", "성실한 뚱냥 집사": "꾸준한 집사", "포동포동 뚱냥": "3천점 돌파", "통통 뚱냥 박사": "노련한 육성가", "뚱냥왕의 친구": "왕을 키운 집사", "냥슝 새내기": "대포 입문", "거실 냥슝대장": "거실 정복자", "생선 되찾은 냥슝": "생선 탈환", "별 줍는 냥슝": "별 수집가", "와르르 별빛냥": "별빛 수집가", "한 방 냥슝": "한 발의 명수", "찍찍단 천적냥": "쥐잡이 명사수", "와르르 단골냥": "대포 단골", "첫 질주": "첫 100m", "골목 질주냥": "골목 러너", "바람 가르는 질주": "바람의 러너", "질주의 전설": "1km 러너", "생선 질주 수집가": "생선 수집가", "동네 한 바퀴 질주": "동네 한 바퀴", "쉬지 않는 질주냥": "장거리 러너", "매일매일 질주": "꾸준한 러너", "방 꾸미기 새내기": "첫 인테리어", "방 물건 수집가": "소품 수집가", "포근포근 방 장인": "인테리어 장인", "꿈의 방 건축냥": "드림 하우스", "방 손님 맞이꾼": "손님맞이", "손님 북적 방": "만석의 방", "방 밥당번": "성실한 밥당번"};
 function myDoc(){const best={};SIZES.forEach(s=>{if(okT(P.best[s]))best[s]=P.best[s]});
   let top=-1;STAGES.forEach(st=>{if(!st.master&&starsOf(st.i)>0)top=st.i});
@@ -3476,6 +3289,7 @@ const attState=()=>{const a=P.att||{n:0,last:''};return {n:a.n%7,last:a.last,can
 function renderAtt(){
   const a=attState();
   $('attg').innerHTML=ATT.map((r,i)=>`<div class="attd${r.big?' big':''}${i<a.n?' got':''}${i===a.n&&a.can?' today':''}"><span class="dn">${i+1}일째</span>${r.ic()}<small>${r.t}</small><span class="stamp">${STAMP}</span></div>`).join('');
+  {const I=NYP.attInfo(P);$('attplus').innerHTML=`<h3>새 출석 선물 · 이번 업데이트부터 세요 <b>${I.d}/30일</b></h3><div class="apb"><i style="width:${I.d/30*100}%"></i>${I.list.map(x=>`<u class="${x.got?'on':''}" style="left:${x.n/30*100}%">${x.n}</u>`).join('')}</div><ul>${I.list.map(x=>`<li class="${x.got?'on':''}"><b>${x.n}일</b><span>${x.t}</span></li>`).join('')}</ul>`}
   $('attbtn').textContent=a.can?`${a.n+1}일째 보상 받기`:'오늘은 이미 받았어요 · 내일 또 와요';
   $('attbtn').disabled=!a.can;
   $('attnote').textContent=a.can?'오늘 보상을 받을 수 있어요! 하루를 건너뛰어도 이어서 받아요.':`이번 주기 ${a.n}/7일 출석했어요.`;
@@ -3485,12 +3299,12 @@ function renderAtt(){
 }
 function claimAtt(){
   const a=attState();if(!a.can)return;
-  const r=ATT[a.n];r.give();P.attTotal=(P.attTotal|0)+1;
+  const r=ATT[a.n];r.give();P.attTotal=(P.attTotal|0)+1;const plus=NYP.attBonus(P);
   P.att={n:a.n+1>=7?7:a.n+1,last:todayKey()};if(P.att.n>=7)P.att.n=7;
   shownCoins=P.coins;saveP();sfx('buy');
   renderAtt();
   const cell=$('attg').children[a.n];if(cell){const rc=cell.getBoundingClientRect();burst(rc.left+rc.width/2,rc.top+rc.height/2,{n:30,kind:'mix',power:7})}
-  toast(`출석 ${a.n+1}일째! ${r.t} 받았어요`);
+  toast(`출석 ${a.n+1}일째! ${r.t}${plus?`, 쌓인 출석 선물로 ${plus}도`:''} 받았어요`);if(plus)sfx('fanfare');
   if(P.att.n>=7)P.att={n:0,last:todayKey()};   // 7일을 다 채우면 다음 날부터 새 주기
   saveP();renderTitle();renderFish();
 }
@@ -3514,7 +3328,7 @@ sysDark.addEventListener?.('change',applyUI);
 let onTitle=false;
 const inProgress=()=>S&&!S.done&&!S.over&&(S.time>0||S.cells.some(v=>v));
 function renderTitle(){
-  $('tcat').innerHTML=catBody(P.skin,0);$('tcoins').textContent=P.coins;
+  {const k=NYP.mateId()+JSON.stringify(NYP.state(P).eq);if($('tcat').dataset.k!==k){$('tcat').dataset.k=k;$('tcat').innerHTML=NYP.mate({})}}$('tcoins').textContent=P.coins;
   const cont=inProgress();
   $('tplayl').textContent=cont?'이어하기':'플레이';
   const c2=inGame();
@@ -3554,7 +3368,7 @@ function openTtl(){ttlSeen=new Set(P.ttlNew||[]);P.ttlNew=[];saveP();renderTtl()
 function renderTtl(){
   const got=TT.filter(ttOwned).length;$('ttlcnt').textContent=`${got} / ${TT.length}`;
   const cur=TT_BY[P.eq.title];
-  $('ttlcur').innerHTML=`<small>지금 달고 있는 칭호</small>${cur&&ttOwned(cur)?ttlHTML(cur.name,cur.tier,1):gtHTML()||'<b style="font:400 16px Jua,sans-serif">칭호 없음</b>'}<div class="ttlbar"><i style="width:${got/TT.length*100}%"></i></div><small>모은 칭호 ${got}개 · 랭킹에서 이름 앞에 보여요</small>`;
+  $('ttlcur').innerHTML=`<small>지금 달고 있는 칭호</small>${cur&&ttOwned(cur)?ttlHTML(cur.name,cur.tier,1):gtHTML()||'<b style="font:400 16px Jua,sans-serif">칭호 없음</b>'}<div class="ttlbar"><i style="width:${got/TT.length*100}%"></i></div><small>모은 칭호 ${got}개 · 랭킹에서 이름 앞에 보여요</small><small>여기는 냥서치·묘한오락실 칭호예요. 다른 게임 칭호는 그 게임의 칭호 창에 있어요.<br>${[['pang','맞추기'],['merge','키우기'],['jump','대포'],['run','달리기'],['room','방']].map(([k,n])=>`${n}\u00a0${Object.keys(P.ach?.[k]||{}).length}개`).join(' · ')}</small>`;
   $('ttlseg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===ttlF));
   const ach=TT.filter(t=>!t.price),shop=TT.filter(t=>t.price),cl=TT.filter(ttClaimable);
   const info=$('ttlinfo');info.className='ttlinfo '+ttlF;
@@ -3581,7 +3395,7 @@ function renderTtl(){
   $('ttllist').innerHTML=h||'<p class="note">아직 없어요. 퍼즐을 풀어 칭호를 모아 보세요!</p>';
 }
 function showTitle(){
-  onTitle=true;['win','over','vol'].forEach(closeModal);if(SY.hold){SY.hold=false;gSync()}
+  onTitle=true;NYP.close();closeModal('vol');if(SY.hold){SY.hold=false;gSync()}
   root.classList.add('attitle');$('title').inert=false;document.querySelector('main').inert=true;
   renderTitle();renderFish();renderAtt();tapHint();$('title').scrollTop=0;
   if(!P.nick&&!P.nickAsked&&(P.solved||P.tutDone)){   // 이름은 첫 판을 풀고 나서 물어봐요
@@ -3645,7 +3459,12 @@ function fishCatch(){
 $('dclose').onclick=()=>closeModal('diffm');
 $('oclose').onclick=()=>closeModal('oddsm');
 $('tshop').onclick=()=>openShop();
+$('tcat').onclick=()=>NYP.wardrobe();
 $('trank').onclick=()=>{renderRank?.();openModal('rankm')};
+// 짝꿍·공용 상점 창(plus.js)에서 온 부탁: 이름 바꾸기, 냥서치 상점 열기. 캣타워 상점에서 고르면 search/#shop 으로 와요
+addEventListener('nyp-nick',e=>{e.preventDefault();openNick()});
+addEventListener('nyp-shop',()=>{if(onTitle)openShop();else toast('상점은 메뉴에서 열 수 있어요')});
+if(location.hash==='#shop'){history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>{if(onTitle)openShop()},500)}
 // 캣타워의 '랭킹' 버튼: search/#rank 로 들어오면 랭킹을 열어요 (출석 창은 다음에 다시 떠요)
 if(RANK_JUMP){history.replaceState(null,'',location.pathname+location.search);
   setTimeout(()=>{document.querySelectorAll('.modal.on').forEach(m=>{if(m.id==='rankm')return;try{closeModal(m.id)}catch(e){m.classList.remove('on')}});renderTabs();renderRank?.();openModal('rankm')},900)}
@@ -3655,7 +3474,7 @@ $('ttlseg').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if
 $('ttllist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.tuse!=null){P.eq.title=b.dataset.tuse;pushScore();saveP();sfx('buy');renderTtl();renderMyTtl();
     const row=b.closest('.trow');if(row){const rc=row.getBoundingClientRect();burst(rc.left+rc.width/2,rc.top+rc.height/2,{n:18,kind:'mix',power:5})}}
-  else if(b.dataset.tshop){closeModal('ttlm');P.shopTab='title';openShop()}
+  else if(b.dataset.tshop){P.shopTab='title';if(SVC){saveP();parent.NYSHELL?parent.NYSHELL.open('search/#shop'):parent.location.href='search/#shop';return}closeModal('ttlm');openShop()}
   else if(b.dataset.tclaim){const t=TT_BY[b.dataset.tclaim];const rc=b.getBoundingClientRect();if(claimAch(t)){shownCoins=P.coins;saveP();sfx(t.tier==='mythic'||t.tier==='legendary'?'fanfare':'buy');burst(rc.left+rc.width/2,rc.top+rc.height/2,{n:t.tier==='mythic'?70:t.tier==='legendary'?50:28,kind:'mix',power:8});toast(`${t.name} 보상: ${rwText(t.tier)}`);renderTtl();renderMyTtl();renderTitle();renderFish()}}});
 $('ttlinfo').addEventListener('click',e=>{if(e.target.id!=='ttlall')return;const cl=TT.filter(ttClaimable);cl.forEach(claimAch);const sum={};cl.forEach(t=>ACH_RW[t.tier].forEach(([k,c])=>sum[k]=(sum[k]|0)+c));
   shownCoins=P.coins;saveP();sfx('fanfare');const rc=e.target.getBoundingClientRect();burst(rc.left+rc.width/2,rc.top+rc.height/2,{n:60,kind:'mix',power:10});
@@ -3698,13 +3517,10 @@ function addBack(id,closeId,title,extra){
 [['vol','vclose'],['shop','sclose',0,'shoptabs'],['recm','rcclose'],['rankm','rkclose',0,'rtabs'],['helpm','hclose','게임 방법'],['attm',null],['diffm','dclose'],['oddsm','oclose']].forEach(a=>{try{addBack(...a)}catch(e){console.warn(e)}});
 try{$('rtabs').before($('rgames'))}catch(e){}   // 랭킹: 게임 고르기 줄을 종류 줄 위에 붙여요
 $('ttlclose').closest('.tools').hidden=true;
-$('wnext').insertAdjacentHTML('beforebegin','<button class="btn" id="wmenu" style="background:#2a160814;color:inherit">메뉴</button>');
-$('wmenu').onclick=()=>showTitle();
 $('qstay').onclick=()=>closeModal('quitm');
 $('qgo').onclick=()=>{closeModal('quitm');const q=quitTo;quitTo=null;
   if(q==='menu'){forfeit();showTitle()}else if(typeof q==='number')startPuzzle(q)};
-$('onew').insertAdjacentHTML('afterend','<button class="btn" id="omenu" style="background:#2a160814;color:inherit">메뉴로</button>');
-$('omenu').onclick=()=>{forfeit();showTitle()};
+
 
 
 /* ---------- 닉네임: 링크로 처음 들어온 사람에게 한 번 물어봐요 ---------- */
@@ -3726,14 +3542,14 @@ function nkRender(){
   const v=$('nkin').value,[ok,m]=v.trim()?nkCheck(v):[0,''];
   const pv=$('nkprev');pv.innerHTML=tierBadge(myTier());pv.append(document.createTextNode(v.trim()||'이름을 적어 주세요'));
   const el=$('nkmsg');el.textContent=m;el.className='nkmsg'+(m?(ok?' good':' bad'):'');
-  $('nkgo').disabled=!ok;
+  $('nkgo').disabled=!ok||v.trim()!==P.nick&&!nickCan();
 }
 function openNick(first){
   nkFirst=!!first;
   $('nkt').textContent=first?'반가워요, 집사님!':P.nick?'닉네임 바꾸기':'닉네임 정하기';
   $('nkskip').textContent=first?'나중에 정할게요':'그대로 둘게요';
   $('nkin').value=P.nick||'';$('nkro').hidden=!!DB&&!(live&&!canWrite);
-  {const t=nickNote();$('nktix').hidden=!t;$('nktix').textContent=t}
+  {const t=nickNote();$('nktix').hidden=!t;$('nktix').textContent=t;$('nkgo').textContent=nickFree()?'이 이름으로 시작':'이 이름으로 바꾸기'}
   nkRender();openModal('nickm');setTimeout(()=>$('nkin').focus({preventScroll:true}),60);
 }
 function nkClose(){
@@ -3804,15 +3620,12 @@ $('tutskip').onclick=()=>{P.tutAsked=1;saveP();closeModal('tutm');renderDiff();o
 function tutWin(){
   S.done=true;TS=null;tutRender();
   const first=!P.tutDone;P.tutDone=1;P.tutAsked=1;
-  const rows=[['튜토리얼 완료',first?50:0,'first']];if(first)P.coins+=50;
+  if(first)P.coins+=50;
   P.stage=P.stage|0;saveP();save();
-  $('wincat').innerHTML=catBody(P.skin);
-  $('wt').textContent='튜토리얼 완료!';
-  $('wmsg').textContent=first?'조작을 다 익혔어요. 이제 초보 1단계부터 진짜 퍼즐을 풀어 봐요!':'다시 해 봐도 잘하네요! 이제 단계에 도전해 봐요.';
-  $('wrows').innerHTML=rows.map(([k,v,fx])=>`<div class="rw-row fx-${fx}" data-v="${v}" data-fx="${fx}"><span>${BIC[fx]||''}${k}</span><b>0</b></div>`).join('')+`<div class="rw-total">${COIN}<b id="wtot">0</b></div>`;
-  $('wnext').textContent=`${stgLabel(stgOf(nextStage()))} 시작 ▶`;
-  const before=shownCoins,s=S;
-  celebrate(board,[...board.querySelectorAll('.c')],5).then(()=>onTitle||S!==s?null:playReward($('win'),rows,$('wtot'),$('coinpill'),$('coins'),before)).then(()=>{shownCoins=P.coins;$('coins').textContent=shownCoins});
+  const s=S;
+  celebrate(board,[...board.querySelectorAll('.c')],5).then(()=>{shownCoins=P.coins;$('coins').textContent=shownCoins;if(onTitle||S!==s)return;navGuard();
+    NYP.end({game:'search',kind:'win',title:'튜토리얼 완료!',sub:first?'조작을 다 익혔어요. 이제 진짜 퍼즐을 풀어 봐요!':'다시 해 봐도 잘하네요!',coins:first?50:0,xp:0,
+      buttons:[{text:'초보 1단계 시작',main:1,keep:1,on(){if(startPuzzle(nextStage()))NYP.close()}},{text:'메뉴',on:showTitle}],onclose:showTitle})});
 }
 
 
@@ -4093,21 +3906,32 @@ async function fsList(path){let all=[],pt='';do{const j=await fsReq('GET',path,n
 
 /* 쿠폰 쓰기 */
 const cpNorm=v=>(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,20);
+// 쿠폰은 구글 계정마다 한 번이에요. 탈퇴했다 다시 와도 같은 값: 구글 계정 번호의 SHA-256 (firestore.rules의 gKey와 같아야 해요)
+async function cpKey(){
+  const id=jwtOf((await fbAuth()).tok).firebase?.identities?.['google.com']?.[0];if(!id)throw new Error('google');
+  return[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(id)))].map(b=>b.toString(16).padStart(2,'0')).join('')}
 $('ocpn').onclick=()=>{$('cpcode').value='';openModal('cpm');setTimeout(()=>$('cpcode').focus(),50)};
 $('cpclose').onclick=()=>closeModal('cpm');
+// 문의하기: 메일 앱을 열고 게임 버전을 미리 적어 둬요. 메일 앱이 없으면 주소를 복사해요
+$('askgo').href='mailto:'+$('askad').textContent+'?subject='+encodeURIComponent('[묘한오락실] 문의')+'&body='+encodeURIComponent('어떤 게임인가요: \r\n내용: \r\n\r\n\r\n(아래는 지우지 말아 주세요)\r\n'+$('askv').textContent);
+$('oask').onclick=()=>openModal('askm');
+$('askclose').onclick=()=>closeModal('askm');
+$('askcp').onclick=async()=>{try{await navigator.clipboard.writeText($('askad').textContent);toast('메일 주소를 복사했어요!')}catch(e){toast('복사하지 못했어요. 주소를 길게 눌러 복사해 주세요')}};
 $('cpcode').addEventListener('keydown',e=>{if(e.key==='Enter')$('cpgo').click()});
 $('cpgo').onclick=async()=>{
   const code=cpNorm($('cpcode').value);
   if(code.length<4){toast('쿠폰 코드를 확인해 주세요');replay($('cpcode'),'shake');return}
+  if(!isG()){closeModal('cpm');openGoogle();toast('쿠폰은 구글 계정을 연결하면 받을 수 있어요');return}
   const b=$('cpgo');if(b.disabled)return;b.disabled=true;b.textContent='확인 중…';
   try{
     let c;try{c=fsDoc(await fsReq('GET','/coupons/'+code))}catch(e){if(e.status===404){toast('없는 쿠폰이에요');return}throw e}
-    try{await fsReq('GET','/coupons/'+code+'/used/'+UID);toast('이미 받은 쿠폰이에요');return}catch(e){if(e.status!==404)throw e}
+    const key=await cpKey();
+    for(const u of[key,UID])try{await fsReq('GET','/coupons/'+code+'/used/'+u);toast('이미 받은 쿠폰이에요');return}catch(e){if(e.status!==404)throw e}   // UID: 예전 기록
     if(c.until&&Date.now()>c.until){toast('기간이 끝난 쿠폰이에요');return}
     if(c.max&&(c.n|0)>=c.max){toast('선착순이 모두 끝난 쿠폰이에요');return}
     const root=c.name.slice(0,c.name.indexOf('/documents/')+11);
     try{await fsReq('POST',':commit',{writes:[
-      {update:{name:root+'coupons/'+code+'/used/'+UID,fields:fsFields({at:Date.now()})},currentDocument:{exists:false}},
+      {update:{name:root+'coupons/'+code+'/used/'+key,fields:fsFields({at:Date.now()})},currentDocument:{exists:false}},
       {transform:{document:c.name,fieldTransforms:[{fieldPath:'n',increment:{integerValue:'1'}}]},currentDocument:{exists:true}},
       {update:{name:root+'gifts/'+UID+'/box/c_'+code,fields:fsFields({r:c.r,msg:'쿠폰 '+code,at:Date.now(),got:false,cp:code})},currentDocument:{exists:false}}]})}
     catch(e){toast(e.status===409||/exist/i.test(e.message)?'이미 받은 쿠폰이에요':'쿠폰을 받지 못했어요. 이미 받았거나 마감됐을 수 있어요');return}
@@ -4128,7 +3952,7 @@ async function giftCheck(pop){
   gfFirst=false;
   $('ogiftn').textContent=gifts.length?`🎁 ${gifts.length}개 도착`:'비어 있어요';
   $('tgifts').textContent=gifts.length?`🎁 ${gifts.length}개 도착했어요!`:'비어 있어요';$('tgiftdot').hidden=!gifts.length;$('tgift').classList.toggle('has',!!gifts.length);
-  if(pop&&gifts.length){giftRender();const t=()=>{if(document.querySelector('.modal.on')||inGame())setTimeout(t,1500);else{openModal('gfm');sfx('chime')}};setTimeout(t,600)}
+  if(pop&&gifts.length){giftRender();const t=()=>{if(document.querySelector('.modal.on')||NYP.isOpen||inGame())setTimeout(t,1500);else{openModal('gfm');sfx('chime')}};setTimeout(t,600)}
 }
 function giftRender(){
   const ul=$('gflist');ul.textContent='';
@@ -4154,12 +3978,27 @@ $('gfall').onclick=async()=>{
 /* 운영자 화면 */
 function admSync(){
   const on=FBM&&FB_ON,g=on&&isG();
-  $('ocpn').hidden=!on;$('ogift').hidden=!(on&&UID);$('tgift').hidden=!(on&&UID);$('oadm').hidden=!isAdmin();
+  $('ocpn').hidden=!on;$('ogift').hidden=!(on&&UID);$('tgift').hidden=!(on&&UID);$('oadm').hidden=!isAdmin()&&!BETA;
   const a=fbAuthGet();$('gid').hidden=!(a&&a.google);if(a&&a.google)$('gid').textContent='내 계정 ID: '+a.uid;
 }
-const admTab=t=>{$('admtabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));document.querySelectorAll('.admp').forEach(p=>p.hidden=p.dataset.p!==t);if(t==='ls')admList();if(t==='gf')admTo()};
+const admTab=t=>{$('admtabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));document.querySelectorAll('.admp').forEach(p=>p.hidden=p.dataset.p!==t);if(t==='ac')admAct();if(t==='ls')admList();if(t==='gf')admTo()};
 $('admtabs').onclick=e=>{const b=e.target.closest('button');if(b)admTab(b.dataset.t)};
-$('oadm').onclick=()=>{if(!isAdmin())return;admTab('cp');openModal('adm')};
+$('oadm').onclick=()=>{if(!isAdmin()&&!BETA)return;admTab('ac');openModal('adm')};
+/* 최근 활동: 이미 있는 랭킹 기록의 시각(at)을 읽기만 해요. 시험판은 서버를 안 써서 예시를 보여 줘요 */
+if(BETA){$('oadm').hidden=false;$('oadm').querySelector('b').textContent='최근 활동 미리보기';$('admtabs').querySelectorAll('button:not([data-t=ac])').forEach(b=>b.hidden=true);$('acbeta').hidden=false}
+const ago=ms=>{const m=Math.max(0,ms/60000|0);return m<1?'방금':m<60?`${m}분 전`:m<1440?`${m/60|0}시간 전`:`${m/1440|0}일 전`};
+async function admAct(){
+  const ul=$('aclist'),now=Date.now();let L;
+  if(BETA)L=['치즈집사',2,'달밤산책',9,'',21,'모찌엄마',48,'야근하는냥',130,'생선도둑',400,'단추',900,'벚꽃길',2200,'콩이네',5000,'',9100,'골목대장',16000].reduce((a,x,i,A)=>(i%2||a.push({nick:x,at:now-A[i+1]*60000,lv:3+i*7%31}),a),[]);
+  else{ul.textContent='불러오는 중이에요';try{L=await fsList('/scores')}catch(e){ul.textContent='불러오지 못했어요: '+e.message;return}}
+  L=L.filter(r=>+r.at>0&&(r.nick||r.solved||r.lv)).sort((a,b)=>b.at-a.at);   // 탈퇴·계정 이동으로 비운 기록은 빼요
+  const d0=new Date().setHours(0,0,0,0),n=t=>L.filter(r=>r.at>=t).length;
+  $('acsum').innerHTML=`<div><b>${n(d0)}</b>오늘</div><div><b>${n(now-7*864e5)}</b>최근 7일</div><div><b>${L.length}</b>랭킹에 있는 사람</div>`;
+  ul.replaceChildren(...L.slice(0,50).map(r=>{const li=document.createElement('li'),a=document.createElement('b'),b=document.createElement('span'),c=document.createElement('em');
+    a.textContent=(typeof r.nick==='string'&&r.nick.trim().slice(0,12))||'이름 없음';b.textContent=ago(now-r.at);c.textContent='Lv.'+(r.lv|0||1);if(now-r.at<6e5)li.className='now';li.append(a,b,c);return li}));
+  if(!L.length)ul.textContent='아직 활동이 없어요';
+}
+$('acre').onclick=()=>admAct();
 $('adclose').onclick=()=>closeModal('adm');
 $('adrand').onclick=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='NYANG';for(let i=0;i<5;i++)c+=A[Math.floor(Math.random()*A.length)];$('adcode').value=c};
 $('admk').onclick=async()=>{
@@ -4208,6 +4047,16 @@ $('adsend').onclick=async()=>{
 
 /* ---------- 업데이트 소식 (새 소식은 맨 위에 추가하고 v를 바꿔요) ---------- */
 const NOTES=[
+  {v:'2026-12-25a',t:'🎀 짝꿍 고양이와 새 상점',items:[
+    '<b>스테이지가 크게 늘었어요</b>: 고양이 맞추기 60개, 고양이 키우기 40개, 고양이 대포 48개, 골목 달리기 도전 코스 30개.',
+    '<b>짝꿍 고양이</b>를 고르고 장신구 23가지와 펫 12가지로 꾸며요. 입힌 것에 따라 코인·경험치·점수를 더 받아요.',
+    '게임 모음 이름이 캣타워에서 <b>묘한오락실</b>로 바뀌었어요. 기록과 코인은 그대로예요.',
+    '첫 화면에 <b>상점</b>이 생겼어요. 모든 게임이 같이 쓰는 아이템, 닉네임 변경권, 결과 창 테두리가 있어요. 닉네임 변경권은 이제 냥서치 상점이 아니라 여기에서 팔아요.',
+    '<b>오늘의 임무</b> 3개와 이번 주 임무, 하루 5판까지 1.4배를 주는 <b>오늘의 게임</b>, 판이 끝나면 가끔 나오는 <b>선물 상자</b>가 생겼어요.',
+    '모든 게임의 <b>결과 화면</b>을 새로 만들고, 고양이마다 <b>울음소리</b>를 다르게 했어요.',
+    '옵션에 <b>문의하기</b>가 생겼어요. 버그나 의견을 메일로 보내 주세요.',
+    '휴대폰에서 게임 목록을 <b>카드나 아이콘</b>으로 골라 볼 수 있어요.',
+    '모든 게임에 새 칭호 90여 가지가 생기고, 칭호 이름표가 등급마다 다른 모양이 됐어요. 출석이 쌓이면 7·14·21·30일에 큰 선물도 받아요.']},
   {v:'2026-12-24v',t:'🐱 진짜 고양이 목소리예요',items:[
     '모든 게임의 <b>야옹</b>과 고양이 방의 <b>골골송</b>을 진짜 고양이 녹음으로 바꿨어요.',
     '조건이 두 개인 칭호도 <b>얼마나 모았는지</b> 숫자로 보여요.']},
@@ -4361,7 +4210,7 @@ setTimeout(()=>{
 
 /* ---------- 게임방: 다른 게임 (지금은 시험판에서만 보여요) ---------- */
 const GAMES_ON=HUB;   // 캣타워(게임 고르는 화면)로 가는 버튼
-if(GAMES_ON){const t=$('tpang');t.hidden=false;t.querySelector('b').textContent='캣타워';t.querySelector('small').textContent='고양이 게임 5개 더';t.onclick=()=>{try{saveP()}catch(e){}location.href='../'}}
+if(GAMES_ON){const t=$('tpang');t.hidden=false;t.querySelector('b').textContent='묘한오락실';t.querySelector('small').textContent='고양이 게임 5개 더';t.onclick=()=>{try{saveP()}catch(e){}NY.goHome()}}
 if(BETA){const b=document.createElement('div');b.className='betabar';b.textContent='🧪 시험판 · 기록은 진짜 게임과 따로 저장돼요';document.body.append(b)}
 /* ---------- 캣타워 창 모드 ---------- */
 let svcArmed=false;
@@ -4373,14 +4222,14 @@ function svcBoot(){
     if(SVC==='rank'){renderTabs();try{renderRank()}catch(e){}}
     if(SVC==='gift'){for(let i=0;i<40&&!(FBM&&UID);i++)await new Promise(r=>setTimeout(r,150));try{await giftCheck(false)}catch(e){}giftRender()}
     if(SVC==='notes'){if(QS.get('auto')&&((P.seenNote||'')>=NOTES[0].v||(!(P.solved|0)&&!P.tutDone))){pnDone();tell('close');return}pnRender(!QS.get('auto'))}
-    openModal(SVC_M);if(SVC==='notes')try{pnDone()}catch(e){}
+    if(SVC==='nick')openNick();else if(SVC==='ttl')openTtl();else openModal(SVC_M);if(SVC==='notes')try{pnDone()}catch(e){}
     tell('ready');
     setTimeout(()=>{svcArmed=true},400);
     let t=0;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(()=>{if(!document.querySelector('.modal.on')){saveP();tell('close')}},250)}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
   };
   setTimeout(go,SVC==='rank'?50:0);
 }
-$('ohub').onclick=()=>{location.href='../?svc=opt'};
+$('ohub').onclick=()=>{location.href='../?in=1&svc=opt'};
 /* ---------- boot ---------- */
 function start(d){
   applyVol();applyUI();bgm.setTrack(P.eq.bgm);setTimeout(dailyGift,1200);
@@ -4402,10 +4251,10 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   a32e20b20f 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   8ecccd0518 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='a32e20b20f',BASE='../';let last=0,skip='',bar=null;
+  const VER='8ecccd0518',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;
