@@ -30,7 +30,7 @@ html{background-color:#f0773a}
 body{background:#ff9f4a radial-gradient(circle at 50% -10%,#ffd08a,#ff9f4a 55%,#f0773a);color:var(--ink);font:16px/1.5 "Gowun Dodum",system-ui,sans-serif}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='%232a1608'%3E%3Cellipse cx='20' cy='26' rx='7' ry='6'/%3E%3Ccircle cx='11' cy='17' r='3'/%3E%3Ccircle cx='17' cy='12' r='3'/%3E%3Ccircle cx='24' cy='12' r='3'/%3E%3Ccircle cx='30' cy='17' r='3'/%3E%3C/g%3E%3C/svg%3E")}
 .app{position:relative;max-width:980px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom))}
-.top{display:flex;align-items:center;gap:8px}.top>.pill,.top>.lvb,.top>.volb{flex:none}
+.top{display:flex;align-items:center;gap:8px}.top>.pill,.top>.lvb,.top>.volb,.top>[data-dia]{flex:none}.top>[data-dia]{padding:4px 9px}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:#2a1608cc;color:#fff7ef;font:400 16px Jua,sans-serif}
 .pill .c{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe58a,#f0a500);box-shadow:inset 0 0 0 1.5px #a86a00}
 .menu{display:grid;width:100%;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px auto 0;max-width:520px}
@@ -111,6 +111,9 @@ h1{margin:2px 0 0;font:400 clamp(36px,10vw,44px)/1 Jua,sans-serif;color:#fff7ef;
 .card.c6{animation-delay:.28s}
 .c6 .art{background:linear-gradient(180deg,#7cc4ff 0,#cfeaff 62%,#b9b2a6 62%)}
 .c6 .play{background:#2c6db5}.c6 .glv{color:#2c6db5}.c6 .glv b{background:#2c6db5}
+.card.c7{animation-delay:.32s}
+.c7 .art{background:linear-gradient(180deg,#d6e1e8 0 58%,#e2472f 58% 66%,#ffe7bd 66%)}
+.c7 .play{background:#b52e1a}.c7 .glv{color:#c8361f}.c7 .glv b{background:#c8361f}
 .c5 .art{background:linear-gradient(180deg,#fff1dc 0 64%,#d9a066 64%)}
 .c5 .art svg{height:108px;margin-top:30px}
 .c5 .tag{background:#a3541a}
@@ -141,8 +144,8 @@ h1{margin:2px 0 0;font:400 clamp(36px,10vw,44px)/1 Jua,sans-serif;color:#fff7ef;
 .td{position:absolute;left:0;right:0;bottom:0;padding:12px 10px 6px;background:linear-gradient(#2a160800,#2a1608d9 45%);color:#fff;font-size:13px;line-height:1.3;text-align:left}.td b{display:block;width:max-content;margin-bottom:3px;padding:1px 8px;border-radius:8px;background:#ffd23f;color:#2a1608;font:400 15px Jua,sans-serif}
 @media(min-width:600px){.cards{grid-template-columns:repeat(3,1fr);max-width:860px;gap:16px}.sect{max-width:860px}#vw{display:none}}
 /* 휴대폰 아이콘 보기: 놀이 화면 사진 대신 그림만 작게 */
-@media(max-width:400px){.top .lvb{display:none}}   /* 레벨은 바로 아래에도 나와요 */
-@media(max-width:340px){.cards .glv{gap:4px}.cards .glv .bar{display:none}}
+@media(max-width:400px){.top{gap:5px}}@media(max-width:480px){.top .lvb{display:none}}   /* 레벨은 바로 아래에도 나와요 */
+@media(max-width:340px){.top>[data-dia]{display:none}.cards .glv{gap:4px}.cards .glv .bar{display:none}}
 @media(max-width:599.9px){html:not(.ico) .s3{display:none}.ico .cards{grid-template-columns:repeat(3,1fr);gap:12px 10px}.ico .cards .art{aspect-ratio:1}.ico .cards .art img,.ico .cards .tag,.ico .cards p,.ico .cards .glv,.ico .cards .stat{display:none}.ico .cards .art svg{width:84%;height:84%;margin:0}.ico .cards .dot{top:8px;bottom:auto;padding:0;background:none;box-shadow:none;font-size:0}.ico .cards .body{padding:7px 4px 9px;justify-content:center}.ico .cards h2{font-size:15px;line-height:1.2;text-align:center;word-break:keep-all}.ico .cards .td{padding:0 0 5px;background:none;font-size:0}.ico .cards .td b{margin:0 auto;padding:1px 7px;font-size:12.5px}}
 </style>
 </head>
@@ -192,7 +195,7 @@ h1{margin:2px 0 0;font:400 clamp(36px,10vw,44px)/1 Jua,sans-serif;color:#fff7ef;
 <svg viewBox="0 0 150 120"><g data-cat="4" data-mood="idle" transform="translate(2 66) scale(0.46)"></g><g data-cat="5" data-mood="idle" transform="translate(52 70) scale(0.46)"></g><g data-cat="2" data-mood="idle" transform="translate(102 66) scale(0.46)"></g><g data-cat="0" data-mood="pop" transform="translate(0 12) scale(0.48) rotate(-8 50 50)"></g><g data-cat="0" data-mood="pop" transform="translate(50 4) scale(0.5)"></g><g data-cat="0" data-mood="pop" transform="translate(101 12) scale(0.48) rotate(8 50 50)"></g>
 <path d="M75 1v-7M50 6l-5-6M100 6l5-6M1 60l-6 4M149 60l6 4" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>
 </div>
-<div class="body"><h2>고양이 맞추기</h2><p>같은 고양이를 이어서 퐁!</p>
+<div class="body"><h2>골골 삼총사</h2><p>같은 고양이를 이어서 퐁!</p>
 <div class="glv" id="l2"></div><div class="stat"><span id="s2"></span></div></div>
 </button>
 <button class="card c3" id="g3" type="button">
@@ -200,11 +203,11 @@ h1{margin:2px 0 0;font:400 clamp(36px,10vw,44px)/1 Jua,sans-serif;color:#fff7ef;
 <svg viewBox="0 0 130 120"><path d="M14 30v80h102V30" fill="#ffffff80" stroke="#2a1608" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
 <g data-cat="0" data-mood="idle" transform="translate(58 52) scale(0.57)"></g><g data-cat="4" data-mood="idle" transform="translate(18 76) scale(0.33)"></g><g data-cat="1" data-mood="idle" transform="translate(28 45) scale(0.36) rotate(-10 50 50)"></g><g data-cat="2" data-mood="wow" transform="translate(50 -1) scale(0.3)"></g><path d="M65 33v14" stroke="#2a1608" stroke-width="3" stroke-dasharray="3 5" stroke-linecap="round"/></svg>
 </div>
-<div class="body"><h2>고양이 키우기</h2><p>같은 고양이끼리 합쳐 키워요</p>
+<div class="body"><h2>말랑 뚱냥</h2><p>같은 고양이끼리 합쳐 키워요</p>
 <div class="glv" id="l3"></div><div class="stat"><span id="s3"></span></div></div>
 </button>
 <button class="card c4" id="g4" type="button">
-<div class="art" data-g="jump"><img src="shots/jump.jpg" alt="" width="720" height="450" onerror="this.remove()"><span class="tag">대포 발사</span>
+<div class="art" data-g="jump"><img src="shots/jump.jpg" alt="" width="720" height="450" onerror="this.remove()"><span class="tag">캣타워 등반</span>
 <svg viewBox="0 0 150 120"><rect x="67" y="0" width="16" height="120" fill="#d9a066" stroke="#2a1608" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M67 14l16 5M67 26l16 5M67 74l16 5M67 86l16 5M67 98l16 5" stroke="#b27a44" stroke-width="3"/>
 <g stroke="#2a1608" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="42" width="52" height="11" rx="5.5" fill="#8fe0c8"/><rect x="96" y="66" width="48" height="11" rx="5.5" fill="#ffb7cd"/><rect x="14" y="106" width="62" height="11" rx="5.5" fill="#8fe0c8"/></g>
 <g data-cat="1" transform="translate(14 7) scale(.37)"></g>
@@ -212,7 +215,7 @@ h1{margin:2px 0 0;font:400 clamp(36px,10vw,44px)/1 Jua,sans-serif;color:#fff7ef;
 <g fill="#fff" stroke="#2a1608" stroke-width="2"><circle cx="75" cy="66" r="3.4"/><circle cx="84" cy="54" r="3"/></g>
 <path d="M112 46q14 6 18-6" fill="none" stroke="#2a1608" stroke-width="10" stroke-linecap="round"/><path d="M112 46q14 6 18-6" fill="none" stroke="#ff9a2e" stroke-width="5" stroke-linecap="round"/><g data-cat="0" data-mood="pop" transform="translate(83 4) scale(.46) rotate(14 50 50)"></g></svg>
 </div>
-<div class="body"><h2>고양이 대포</h2><p>뿅! 날아가 생선을 배달해요</p>
+<div class="body"><h2>폴짝 캣타워</h2><p>웅크렸다 폴짝! 꼭대기까지 올라요</p>
 <div class="glv" id="l4"></div><div class="stat"><span id="s4"></span></div></div>
 </button>
 <button class="card c6" id="g6" type="button">
@@ -228,6 +231,17 @@ h1{margin:2px 0 0;font:400 clamp(36px,10vw,44px)/1 Jua,sans-serif;color:#fff7ef;
 <div class="body"><h2>거기 서, 쥐!</h2><p>생선 도둑을 쫓아 더 멀리!</p>
 <div class="glv" id="l6"></div><div class="stat"><span id="s6"></span></div></div>
 </button>
+<button class="card c7" id="g7" type="button">
+<div class="art" data-g="factory"><img src="shots/factory.jpg" alt="" width="720" height="450" onerror="this.remove()"><span class="tag">공장 키우기</span>
+<svg viewBox="0 0 150 120"><g stroke="#2a1608" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="-4" y="88" width="158" height="13" rx="6" fill="#4b3a3d"/><path d="M8 95h6M30 95h6M52 95h6M74 95h6M96 95h6M118 95h6M140 95h4" stroke="#8a7377"/>
+<path d="M22 86q-4-24 18-25q24 0 23 25zM88 86q-4-24 18-25q24 0 23 25z" fill="#ff9a2e"/><path d="M88 86q-4-24 18-25q24 0 23 25z" fill="#5fa8f5"/></g>
+<g data-cat="0" data-mood="press" transform="translate(10 22) scale(.54) rotate(-14 50 50)"></g><g data-cat="1" data-mood="press" transform="translate(76 22) scale(.54) rotate(-14 50 50)"></g>
+<g stroke="#2a1608" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="68" cy="26" r="12" fill="#ffd23f"/><circle cx="136" cy="26" r="12" fill="#ffd23f"/><path d="M61 24q2-6 7-6M129 24q2-6 7-6" stroke="#fff" fill="none"/>
+<path d="M64 84q7-9 15-3l6-5v16l-6-5q-8 6-15-3z" fill="#e09a45"/><path d="M142 92q-12-8-8-14q5-5 8 1q4-6 9-1q3 6-9 14z" fill="#ff8fb5"/></g></svg>
+</div>
+<div class="body"><h2>낮잠 공장</h2><p>푹 재우고 톡 깨우면 와르르!</p>
+<div class="glv" id="l7"></div><div class="stat"><span id="s7"></span></div></div>
+</button>
 <button class="card c5" id="g5" type="button">
 <div class="art" data-g="room"><img src="shots/room.jpg" alt="" width="720" height="450" onerror="this.remove()"><span class="tag">방 꾸미기</span><span class="dot" id="gift" hidden>선물이 와 있어요</span>
 <svg viewBox="0 0 160 120"><g stroke="#2a1608" stroke-width="2.5" stroke-linejoin="round">
@@ -241,16 +255,10 @@ h1{margin:2px 0 0;font:400 clamp(36px,10vw,44px)/1 Jua,sans-serif;color:#fff7ef;
 
 <path d="M134 82q-3-6 2-8q5 2 2 8z" fill="#ff5d8f"/></svg>
 </div>
-<div class="body"><h2>고양이 방</h2><p>꾸밀수록 손님 고양이가 놀러 와요</p>
+<div class="body"><h2>귤이네 방</h2><p>꾸밀수록 손님 고양이가 놀러 와요</p>
 <div class="glv" id="l5"></div><div class="stat"><span id="s5"></span></div></div>
 </button>
 <div class="card soon">
-<div class="art"><span class="tag">개발 중</span>
-<svg viewBox="0 0 150 120" aria-hidden="true"><g opacity=".5"><g data-cat="3" data-mood="idle" transform="translate(2 42) scale(.5)"></g><g data-cat="4" data-mood="idle" transform="translate(98 42) scale(.5)"></g><g data-cat="0" data-mood="idle" transform="translate(35 22) scale(.8)"></g></g><text x="75" y="88" text-anchor="middle" font-family="Jua,sans-serif" font-size="58" fill="#ffd23f" stroke="#2a1608" stroke-width="7" stroke-linejoin="round" paint-order="stroke">?</text></svg>
-</div>
-<div class="body"><h2>신규 게임</h2><p>새로운 고양이 게임을 만들고 있어요</p><div class="stat"><span lang="en">Coming Soon</span></div></div>
-</div>
-<div class="card soon" aria-hidden="true">
 <div class="art"><span class="tag">개발 중</span>
 <svg viewBox="0 0 150 120" aria-hidden="true"><g opacity=".5"><g data-cat="3" data-mood="idle" transform="translate(2 42) scale(.5)"></g><g data-cat="4" data-mood="idle" transform="translate(98 42) scale(.5)"></g><g data-cat="0" data-mood="idle" transform="translate(35 22) scale(.8)"></g></g><text x="75" y="88" text-anchor="middle" font-family="Jua,sans-serif" font-size="58" fill="#ffd23f" stroke="#2a1608" stroke-width="7" stroke-linejoin="round" paint-order="stroke">?</text></svg>
 </div>
@@ -267,7 +275,7 @@ h1{margin:2px 0 0;font:400 clamp(36px,10vw,44px)/1 Jua,sans-serif;color:#fff7ef;
 </div>
 </div>
 <div class="beta" id="beta" hidden>🧪 시험판 · 기록은 진짜 게임과 따로 저장돼요</div>
-<p id="ver">버전 1.1.0</p>
+<p id="ver">버전 1.2.0</p>
 <script src="common.js"></script>
 <script src="plus.js"></script>
 <script src="voice.js"></script>
@@ -275,12 +283,14 @@ h1{margin:2px 0 0;font:400 clamp(36px,10vw,44px)/1 Jua,sans-serif;color:#fff7ef;
 {
 const $=id=>document.getElementById(id);
 NYP.base='';
+document.querySelector('.top .pill').insertAdjacentHTML('afterend',NY.dia.chip());
 function show(){
   const P=NY.load(),x=NY.xpInfo(P.xp);
   $('coins').textContent=P.coins|0;$('lv').innerHTML='<span class="lvt">종합 </span>Lv.'+x.L;
   $('xp').innerHTML=`묘한오락실 종합 Lv.${x.L} · 다음 레벨까지 ${x.need-x.cur} 경험치<div class="bar"><i style="width:${x.pct}%"></i></div>`;
   const gl=(id,k)=>{const g=NY.xpInfo((P.gxp||{})[k]|0);$(id).innerHTML=`<b>Lv.${g.L}</b><span class="bar"><i style="width:${g.pct}%"></i></span><small>${g.cur}/${g.need}</small>`};
-  gl('l1','search');gl('l2','pang');gl('l3','merge');gl('l4','jump');gl('l6','run');gl('l5','room');
+  gl('l1','search');gl('l2','pang');gl('l3','merge');gl('l4','jump');gl('l6','run');gl('l7','factory');gl('l5','room');
+  const Fc=P.factory&&typeof P.factory==='object'?P.factory:null;$('s7').textContent=(Fc?.z?.hr|0)>0?`간식 ${NY.big(Fc.all)} 개`:'첫 직원을 기다려요';
   $('s6').textContent=(P.runBest|0)?`최고 ${(P.runBest|0).toLocaleString()}m`:'처음 해 봐요';
   const J=P.jump&&typeof P.jump==='object'?P.jump:null,s1=J&&Array.isArray(J.stars)?J.stars:[],s2=J&&Array.isArray(J.s2)?J.s2:[],st=Array.from({length:Math.max(s1.length,s2.length)},(_,i)=>Math.max(s1[i]|0,s2[i]|0));
   const jStars=st.reduce((a,b)=>a+(b|0),0),jClear=st.filter(v=>(v|0)>0).length;
@@ -308,6 +318,7 @@ $('g3').onclick=()=>NYSHELL.open('merge/');
 $('g4').onclick=()=>NYSHELL.open('jump/');
 $('g5').onclick=()=>NYSHELL.open('room/');
 $('g6').onclick=()=>NYSHELL.open('run/');
+$('g7').onclick=()=>NYSHELL.open('factory/');
 // 출석·랭킹·선물함·옵션: 냥서치의 화면을 캣타워 위 창으로 띄워요
 const att=()=>{const P=NY.load(),d=new Date(),k=`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;return !(P.att&&P.att.last===k)};
 const dot=()=>{$('attdot').hidden=!att()};
@@ -366,7 +377,7 @@ const music=(()=>{
       if(!lvl()){on=false;clearInterval(tm)}else if(!on)this.start()},
     // 게임이 자기 음악을 트는 동안 줄였다가(true), 끝나면 멈춘 마디부터 이어요(false)
     hold(v){if(v===held)return;held=v;clearTimeout(ht);if(!ac)return;if(!v){if(on)out.gain.setTargetAtTime(lvl(),ac.currentTime,.4);else this.start();return}
-      out.gain.setTargetAtTime(0,ac.currentTime,.25);ht=setTimeout(()=>{on=false;clearInterval(tm)},1200)},
+      out.gain.cancelScheduledValues(ac.currentTime);out.gain.setTargetAtTime(0,ac.currentTime,.06);ht=setTimeout(()=>{on=false;clearInterval(tm)},350)},
     gain(v){if(ac&&on&&!held)out.gain.setTargetAtTime(.9*v,ac.currentTime,.08)},
     hide(){if(ac)ac.suspend().catch(()=>{})},show(){if(ac&&!quiet())ac.resume().catch(()=>{})},
     tap(){if(ac)note(84,ac.currentTime+.01,.06,.35,'triangle',fxg)},
@@ -411,7 +422,7 @@ T.onclick=e=>{const f=e.target.closest&&e.target.closest('.fr');
  const k=NYP.mateId();music.meow(k);pet('press');hearts(3);tell(pick(['골골골…','거기 좋아!','조금만 더~',NYP.names[k]+' 기분 최고!','오늘은 뭐 할까?']))};
 const blink=()=>{if(!document.hidden&&!RD){const e=pick([...T.querySelectorAll('.fr .eye')]);if(e){e.classList.add('blink');setTimeout(()=>e.classList.remove('blink'),220)}}setTimeout(blink,900+Math.random()*1800)};
 show();dot();greet();blink();addEventListener('pageshow',()=>{show();dot()});document.addEventListener('visibilitychange',()=>{if(!document.hidden){show();dot()}});   // 켜 둔 채 날이 바뀌어도 새 임무·출석이 보이게
-{const q=new URLSearchParams(location.search).get('svc'),h=/^#(search|pang|merge|jump|room|run)$/.exec(location.hash);if(h)NYSHELL.open(h[1]+'/');else if(/^(att|rank|gift|opt|notes|nick|ttl)$/.test(q||'')){history.replaceState(null,'',location.pathname);sv(q,q==='rank'?'total':undefined)}
+{const q=new URLSearchParams(location.search).get('svc'),h=/^#(search|pang|merge|jump|room|run|factory)$/.exec(location.hash);if(h)NYSHELL.open(h[1]+'/');else if(/^(att|rank|gift|opt|notes|nick|ttl)$/.test(q||'')){history.replaceState(null,'',location.pathname);sv(q,q==='rank'?'total':undefined)}
  else if(!sessionStorage.getItem('ny-start')){sessionStorage.setItem('ny-start','1');   // 처음 열 때: 업데이트 소식(새것이 있을 때만) → 출석
    setTimeout(()=>NY.svc('notes',{base:'',g:undefined,auto:1,onclose:()=>{show();if(att())sv('att')}}),400)}}
 }
@@ -419,10 +430,10 @@ show();dot();greet();blink();addEventListener('pageshow',()=>{show();dot()});doc
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   6ac8e071f9 이 화면의 버전, ./ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   284ae3add4 이 화면의 버전, ./ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='6ac8e071f9',BASE='./';let last=0,skip='',bar=null;
+  const VER='284ae3add4',BASE='./';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;
