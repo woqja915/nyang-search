@@ -246,7 +246,7 @@ button{touch-action:manipulation}
 .snd.s3{background:linear-gradient(#fff3b0,#ffc83d)}
 .snd.lock{background:#cfc3b7;color:#6f6257;cursor:default;box-shadow:0 0 0 3px #6f6257}.snd.lock svg{width:22px;height:22px}
 .snd.cur{background:linear-gradient(#ff8fb0,#e8366c);color:#fff;animation:sPulse 1.2s ease-in-out infinite}
-.snd.dev::before{content:"새 장치";position:absolute;top:-12px;right:-20px;padding:2px 7px;border-radius:8px;background:#7c4dff;color:#fff;font:400 12px/1.3 Jua,sans-serif;white-space:nowrap}
+.snd.dev::before{content:"새로워요";position:absolute;top:-12px;right:-20px;padding:2px 7px;border-radius:8px;background:#7c4dff;color:#fff;font:400 12px/1.3 Jua,sans-serif;white-space:nowrap}
 .snd.cur.dev{z-index:4}.snd .gss{position:absolute;bottom:-9px;left:50%;transform:translateX(-50%)}
 .snd.sp{width:112px;margin-left:-56px;height:54px;border-radius:18px;padding:0;background:linear-gradient(135deg,#8d5bff,#3a1f7a);color:#fff;font-size:15px;line-height:1.2;text-align:center}
 .snd.sp small{display:block;font-size:12px;color:#ffe58a}.snd.sp.lock{background:#b3a9b8;color:#574c60}.snd.sp.lock small{color:#574c60}
@@ -315,19 +315,19 @@ button{touch-action:manipulation}
 <button class="icon mutebtn" id="tvol" type="button" aria-label="음량 조절"></button>
 </div>
 <div class="tlogo">
-<figure class="shot"><img src="../shots/pang.jpg" width="720" height="540" alt="고양이를 이어서 터뜨리는 놀이 화면"><h1>골골 삼총사</h1><p>셋을 나란히 이으면 퐁!</p><div class="tcats" id="tcats" title="짝꿍 바꾸기"></div><span class="tsay" id="tsay" hidden>왔다! 왔다냥!</span></figure>
+<figure class="shot"><img src="../shots/pang.jpg" width="720" height="540" alt="고양이를 이어서 터뜨리는 놀이 화면"><h1>골골 삼총사</h1><p>셋을 나란히 모으면 퐁!</p><div class="tcats" id="tcats" title="짝꿍 바꾸기"></div><span class="tsay" id="tsay" hidden>왔다! 왔다냥!</span></figure>
 <div class="trow"><button class="mpill" id="mpill" type="button"></button><div class="tttl" id="tttl"></div></div>
 </div>
 <nav class="tmenu" aria-label="메인 메뉴">
 <div class="items" id="sitems"></div>
 <button class="tbtn play stg" id="gostg" type="button"><span class="ti"><svg viewBox="0 0 24 24"><path d="M12 2.500l2.9 6.2 6.800.8-5 4.7 1.3 6.800L12 17.6 6 21l1.300-6.800-5-4.7 6.800-.8z" fill="currentColor"/></svg></span><span class="tl"><b>스테이지</b><small id="tstg">캣타워를 올라가요</small></span></button>
 <button class="tbtn play" id="go" type="button"><span class="ti"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="tl"><b>60초 놀이</b><small id="tplays">최고 점수 0점</small></span></button>
-<button class="tbtn" type="button" data-p="shop"><span class="ti"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span class="tl"><b>상점</b><small>아이템과 강화</small></span></button>
-<button class="tbtn" type="button" data-p="rank"><span class="ti"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 14v3M8 20h8M9.5 17h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span class="tl"><b>랭킹</b><small>집사들과 겨뤄요</small></span></button>
+<button class="tbtn" type="button" data-p="shop"><span class="ti"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span class="tl"><b>상점</b><small>필요한 걸 사요</small></span></button>
+<button class="tbtn" type="button" data-p="rank"><span class="ti"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 14v3M8 20h8M9.5 17h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span class="tl"><b>랭킹</b><small>누가 누가 잘하나</small></span></button>
 <button class="tbtn" type="button" data-p="ach" id="tach"><span class="ti"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 19l1-5.8L3.6 9.1l5.8-.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="tl"><b>칭호·업적</b><small id="tachs">모은 칭호</small></span><span class="dot" id="tachdot" hidden></span></button>
 <button class="tbtn" type="button" data-p="rec"><span class="ti"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><span class="tl"><b>기록</b><small>내 점수와 콤보</small></span></button>
-<button class="tbtn" type="button" id="thelp"><span class="ti"><svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="tl"><b>게임 방법</b><small>폭탄 블록과 콤보</small></span></button>
-<button class="tbtn" type="button" id="topt"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M5.5 18.5l2.1-2.1M16.4 7.6l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="tl"><b>옵션</b><small>소리·화면·도움 기능</small></span></button>
+<button class="tbtn" type="button" id="thelp"><span class="ti"><svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="tl"><b>게임 방법</b><small>어떻게 놀아요?</small></span></button>
+<button class="tbtn" type="button" id="topt"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M5.5 18.5l2.1-2.1M16.4 7.6l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="tl"><b>옵션</b><small>소리와 화면</small></span></button>
 </nav>
 </div>
 </section>
@@ -365,18 +365,18 @@ button{touch-action:manipulation}
 <div class="modal" id="helpm" role="dialog" aria-modal="true" aria-labelledby="ht">
 <div class="card">
 <h2 id="ht">게임 방법</h2>
-<p>60초 동안 같은 고양이를 3마리 이상 이어서 터뜨려요. 이웃한 고양이를 밀거나 차례로 눌러서 자리를 바꿔요.</p>
+<p>같은 고양이를 <b>3마리 나란히</b> 모으면 퐁 터져요! 고양이를 옆으로 쓱 밀면 옆 고양이와 자리를 바꿔요. 60초 동안 많이 터뜨려요.</p>
 <ul class="how">
-<li><b>4마리</b>를 이으면 <b>츄르 폭탄</b> → 한 줄이 통째로 퐁!</li>
-<li><b>ㄱ·T 모양</b>으로 이으면 <b>방석 폭탄</b> → 주변 9칸이 퐁!</li>
-<li><b>5마리</b>를 이으면 <b>털실 뭉치</b> → 바꾼 고양이가 전부 퐁!</li>
-<li>연달아 터지면 <b>콤보</b> 점수가 올라가고, 시간도 1~3초 늘어나요. 특수 블록을 터뜨려도 시간이 늘어요. (한 판에 30초까지)</li>
-<li><b>3·5·10콤보</b>에서는 보너스 점수가 크게 붙어요. 시간이 끝나면 판에 남은 특수 블록이 모두 터져요.</li>
-<li><b>스테이지</b>에서는 정해진 횟수 안에 목표를 채워요. 횟수를 아낄수록 별을 많이 받아요.</li>
-<li>고양이를 터뜨려 판 위의 <b>피버</b> 막대를 채우면 7초 동안 점수가 2배예요.</li>
-<li>가만히 있으면 움직일 수 있는 고양이가 살짝 흔들려요.</li>
+<li><b>4마리</b>를 모으면 <b>츄르 폭탄</b>이 생겨요. 터뜨리면 한 줄이 모두 퐁!</li>
+<li><b>ㄱ이나 T 모양</b>으로 모으면 <b>방석 폭탄</b>이 생겨요. 터뜨리면 둘레까지 9칸이 퐁!</li>
+<li><b>5마리</b>를 한 줄로 모으면 <b>털실 뭉치</b>가 생겨요. 옆 고양이와 자리를 바꾸면, 그 고양이와 같은 고양이가 모두 퐁!</li>
+<li>이어서 퐁퐁 터지면 <b>콤보</b>예요. 점수를 더 받고 시간도 늘어나요. 폭탄과 털실을 터뜨려도 시간이 늘어나요. (한 판에 30초까지)</li>
+<li><b>콤보 3번, 5번, 10번</b>이 되면 점수를 아주 많이 받아요. 시간이 끝나면 남은 폭탄과 털실도 모두 터져요.</li>
+<li><b>스테이지</b>는 한 칸씩 깨면서 올라가는 놀이예요. 정해진 횟수만 움직여서 목표를 채워요. 적게 움직이면 별을 많이 받아요.</li>
+<li>고양이를 많이 터뜨리면 <b>피버</b> 막대가 차요. 가득 차면 7초 동안 점수를 두 배로 받아요!</li>
+<li>모르겠으면 잠깐 기다려요. 움직일 수 있는 고양이가 살짝 흔들려요.</li>
 </ul>
-<p style="font-size:14px;color:var(--soft)">점수만큼 코인과 경험치를 받아요. 묘한오락실의 다른 게임과 같은 코인이에요.</p>
+<p style="font-size:14px;color:var(--soft)">점수가 높으면 코인과 경험치를 많이 받아요. 코인은 모든 게임에서 같이 써요.</p>
 <button class="btn" id="hclose" type="button">알겠어요</button>
 </div>
 </div>
@@ -456,7 +456,7 @@ function catBody(k,mood){const s=KITTY[k],id='kc'+k;
   return `${s.back||''}<path d="${s.p}" fill="${s.c}"/><g clip-path="url(#${id})">${s.m}<path d="M-5 62Q10 88 50 88T105 62V105H-5Z" fill="${s.d}" opacity="${k===2?.6:.38}"/><path d="M-4 30Q50 -4 104 30L104 -9H-4Z" fill="${s.hi}" opacity=".34"/></g>`+
   `${s.ear?`<path d="${s.ear}" fill="${s.ec||'#ffc2c8'}"/>`:''}<path d="${s.p}" fill="none" stroke="${INK}" stroke-width="5.5" stroke-linejoin="round"/>${s.top||''}`+
   `<path d="${k===4?'M36 41q4-4 8-5':k===0?'M27 38q-6 4-8 11':'M25 44q-6 5-7 12'}" stroke="#fff" stroke-width="4.5" stroke-linecap="round" fill="none" opacity="${k>1?0:.75}"/><g class="fc">${catFace(k,mood)}</g>`}
-/* 특수 블록: 고양이는 78%로 작아지고 뒤에 물건이 보여요 */
+/* 폭탄과 털실: 고양이는 78%로 작아지고 뒤에 물건이 보여요 */
 const PK='M3 23L9 28L3 33.5L9 39L3 44.5L9 50L3 55.5L9 61L3 66.5L9 72L3 77H97L91 72L97 66.5L91 61L97 55.5L91 50L97 44.5L91 39L97 33.5L91 28L97 23Z';
 const CHURU=`<path d="${PK}" fill="none" stroke="#fff" stroke-width="11" stroke-linejoin="round"/><path d="${PK}" fill="#ffd92e" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M12 28H88V35H12Z" fill="#fff" opacity=".8"/><path d="M12 66H88V72H12Z" fill="#f59a00" opacity=".55"/><path d="M19 39l-8 11 8 11M81 39l8 11-8 11" fill="none" stroke="#e0243a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`;
 const CUSHION=(()=>{let d='';const n=8;for(let i=0;i<n;i++){const a=i*Math.PI/4+Math.PI/8,x=50+33*Math.cos(a),y=50+33*Math.sin(a);d+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="14.5"/>`}
@@ -622,7 +622,7 @@ const setS=(o,s)=>{o.s=s;o.since=now()};
 
 
 /* ---------- 스테이지 60개: 6층, 10개마다 새 장치 ----------
-   목표: 이름:수 (c0~c5 고양이, sp 특수 블록, cb 콤보, s 점수). 먼지·상자·리본은 판에 놓인 만큼, 생선은 f:수
+   목표: 이름:수 (c0~c5 고양이, sp 폭탄과 털실, cb 콤보, s 점수). 먼지·상자·리본은 판에 놓인 만큼, 생선은 f:수
    K 고양이 종류, D/DD 먼지(한 겹/두 겹), B/BB 상자, T 리본, S 초. m=[별 1개, 2개, 3개를 받는 횟수] (자동 손으로 재서 정했어요) */
 const MK={mid:(r,c)=>Math.abs(r-3)<2&&Math.abs(c-3)<2,big:(r,c)=>Math.abs(r-3)<3&&Math.abs(c-3)<3,plus:(r,c)=>r===3||c===3,ring:(r,c)=>Math.max(Math.abs(r-3),Math.abs(c-3))===2,edge:(r,c)=>r%6===0||c%6===0,cor:(r,c)=>(r<2||r>4)&&(c<2||c>4),
   x:(r,c)=>r===c||r+c===6,row:(r,c)=>r===4,row2:(r,c)=>r>4,side:(r,c)=>c%6===0&&r>1,chk:(r,c)=>r>1&&r<6&&(r+c)%2===0,dot:(r,c)=>r%2===1&&c%2===1,tri:(r,c)=>r>=3&&Math.abs(c-3)<=r-3,top:(r,c)=>r===2,all:()=>true,half:(r,c)=>c>2&&c<5&&r>1,paw:(r,c)=>[[1,2],[1,4],[2,1],[2,5],[4,3],[3,3],[4,2],[4,4],[5,2],[5,3],[5,4]].some(p=>p[0]===r&&p[1]===c)};
@@ -643,8 +643,8 @@ const TIE=`<svg viewBox="-2 -2 104 104" aria-hidden="true"><path d="M2 66Q50 88 
 const DUST=`<svg viewBox="-2 -2 104 104" aria-hidden="true"><rect x="7" y="7" width="86" height="86" rx="20" fill="#9b8a7e"/><path d="M22 60q-6-16 10-20q4-16 20-10q16-6 20 10q14 6 6 20q-2 14-18 10q-10 10-20 2q-14 2-18-12z" fill="#c9bbb0" stroke="#6f6056" stroke-width="4"/><path d="M36 50q6-8 14 0t14-2" fill="none" stroke="#6f6056" stroke-width="3.5" stroke-linecap="round"/></svg>`;
 const SPT=catTile(0,{sp:'h'});
 const gIcon=g=>g.k==='cat'?catTile(g.c):g.k==='box'?BOX(1):g.k==='fish'?FISH:g.k==='tie'?TIE.replace('-2 -2 104 104','16 44 68 56'):g.k==='dust'?DUST:g.k==='sp'?SPT:g.k==='cb'?'<svg viewBox="0 0 48 48"><path d="M24 3l5 11 12-4-4 12 9 6-11 4 1 12-12-6-12 6 1-12-11-4 9-6-4-12 12 4z" fill="#ffd23f" stroke="#2a1608" stroke-width="3" stroke-linejoin="round"/><path d="M15 25l6 6 12-13" fill="none" stroke="#e8366c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>':STAR(1);
-const gName=g=>({cat:()=>`${CNAME[g.c]} ${g.m}마리`,box:()=>`상자 ${g.m}개 열기`,fish:()=>`생선 ${g.m}마리 내리기`,tie:()=>`리본 ${g.m}개 풀기`,dust:()=>`먼지 ${g.m}겹 닦기`,sp:()=>`특수 블록 ${g.m}개 터뜨리기`,cb:()=>`${g.m}콤보 만들기`,score:()=>`${g.m.toLocaleString()}점`})[g.k]();
-const DEV={5:['dust','새 장치 · 먼지','먼지가 쌓인 칸 위에서 고양이를 터뜨리면 닦여요.'],10:['box','새 장치 · 택배 상자','상자 바로 옆에서 고양이를 터뜨리면 열려요. 밀 수는 없어요.'],13:['time','새 조건 · 시간','이번에는 횟수 대신 시간이 있어요.'],20:['tie','새 장치 · 리본','리본에 묶인 고양이는 밀 수 없어요. 같은 고양이를 옆으로 데려와 터뜨려요.'],30:['fish','새 장치 · 생선','생선은 터지지 않아요. 아래를 비워서 맨 아랫줄까지 내려 줘요.'],40:['box2','새 장치 · 튼튼한 상자','띠를 두른 상자는 두 번 터뜨려야 열려요.'],41:['dust','새 장치 · 묵은 먼지','진한 먼지는 두 번 닦아야 해요.'],50:['cat5','새 손님 · 콩이','이제 고양이가 여섯 종류예요.']};
+const gName=g=>({cat:()=>`${CNAME[g.c]} ${g.m}마리`,box:()=>`상자 ${g.m}개 열기`,fish:()=>`생선 ${g.m}마리 내리기`,tie:()=>`리본 ${g.m}개 풀기`,dust:()=>`먼지 ${g.m}겹 닦기`,sp:()=>`폭탄·털실 ${g.m}개 터뜨리기`,cb:()=>`${g.m}콤보 만들기`,score:()=>`${g.m.toLocaleString()}점`})[g.k]();
+const DEV={5:['dust','새로 나온 것 · 먼지','먼지 위에 있는 고양이를 터뜨리면 먼지가 닦여요.'],10:['box','새로 나온 것 · 택배 상자','상자 바로 옆에 있는 고양이를 터뜨리면 열려요. 상자는 밀 수 없어요.'],13:['time','이번에는 · 시간','시간 안에 목표를 채워요. 몇 번을 움직여도 괜찮아요.'],20:['tie','새로 나온 것 · 리본','리본에 묶인 고양이는 못 움직여요. 옆에 같은 고양이를 모아서 터뜨려요.'],30:['fish','새로 나온 것 · 생선','생선은 안 터져요. 생선 아래에 있는 고양이를 터뜨려서 맨 아래까지 내려 줘요.'],40:['box2','새로 나온 것 · 튼튼한 상자','띠를 두른 상자는 옆에서 두 번 터뜨려야 열려요.'],41:['dust','새로 나온 것 · 진한 먼지','색이 진한 먼지는 두 번 닦아야 없어져요.'],50:['cat5','새 손님 · 콩이','이제 고양이가 여섯 종류예요.']};
 const devArt=k=>k==='box2'?BOX(2):k==='time'?'<svg viewBox="0 0 48 48"><circle cx="24" cy="26" r="18" fill="#8fd8ff" stroke="#2a1608" stroke-width="3"/><path d="M24 26V15M24 26l8 5" stroke="#2a1608" stroke-width="4" stroke-linecap="round"/></svg>':k==='cat5'?catTile(5):gIcon({k});
 const SPECIAL=f=>({K:5,S:60,g:[],spN:3+f,B:f?['row','side','cor','row','dot'][f-1]:null,bh:1,m:[60,40,20]});
 let ST=null,KN=TYPES,left=0,dust=null,fishQ=0,fishL=0,wonLeft=0,combB=0,baseS=-1,fires=0,punch=false;
@@ -672,7 +672,7 @@ function stgCount(L,dn){if(!ST)return;for(const g of ST.g){const o0=g.n;if(g.k==
   ST.cnt.box+=L.filter(o=>o.sp==='x').length;ST.cnt.fish+=L.filter(o=>o.sp==='f').length;ST.cnt.tie+=L.filter(o=>o.tie).length;ST.cnt.dust+=dn;
   drawSG();if(ST.g.length&&!closed&&ST.g.every(g=>g.n>=g.m))win()}
 function win(){ST.won=1;ST.stars=starOf();wonLeft=ST.S?Math.floor(timeLeft):left;closed=true;clearInterval(timer);letGo();setSel(null);clearHint();clearQ();pend.clear();updTools();at(420,()=>{$('toasts')?.replaceChildren();toast(wonLeft?'성공!':'마지막에 성공!',1);snd('best');cface('pop');hop(26);say(wonLeft?'해냈다냥!':'아슬아슬했다냥!',1600)});bgm.stop(.6)}
-/* 마무리 폭죽: 남은 횟수는 특수 블록이 되고, 판에 남은 특수 블록이 차례로 터져요. 하나라도 했으면 true */
+/* 마무리 폭죽: 남은 횟수는 폭탄과 털실이 되고, 판에 남은 폭탄과 털실이 차례로 터져요. 하나라도 했으면 true */
 function lastFire(){if(baseS<0)baseS=score-combB;
   if(ST&&ST.won&&!ST.party){ST.party=1;const n=Math.min(8,ST.S?Math.floor(wonLeft/4):left),L=[];each(o=>{if(o&&o.s==='idle'&&!o.sp&&!o.tie)L.push(o)});
     if(n&&L.length){ST.busy=1;for(let i=0;i<n&&L.length;i++){const o=L.splice(rnd(L.length),1)[0],k=['h','v','b'][i%3];at(200+i*80,()=>{if(o.dead)return;o.sp=k;redraw(o);vBorn(o);if(!ST.S){left--;drawLeft()}})}at(360+n*80,()=>{ST.busy=0;tail()});return true}}
@@ -752,17 +752,17 @@ function goalFor(P){const n=P.pangPlays|0,a=n?(P.pangSum|0)/n:0,lv=a<1500?0:a<30
   if(q===2)return{k:'sp',m:[3,6,10][lv]};
   if(q===4)return{k:'score',m:Math.max(800,Math.ceil(a*1.1/100)*100)};
   return{k:'cat',c:(Math.floor(n/5)*2+(q===3))%6,m:[20,30,40][lv]}}
-const goalName=g=>g.k==='cat'?`${CNAME[g.c]} ${g.m}마리`:g.k==='combo'?`${g.m}콤보`:g.k==='sp'?`특수 블록 ${g.m}개`:`${g.m.toLocaleString()}점`;
+const goalName=g=>g.k==='cat'?`${CNAME[g.c]} ${g.m}마리`:g.k==='combo'?`${g.m}콤보`:g.k==='sp'?`폭탄과 털실 ${g.m}개`:`${g.m.toLocaleString()}점`;
 let goal=null;
 const goalN=()=>goal.k==='cat'?goal.n:goal.k==='combo'?maxC:goal.k==='sp'?spN:score;
 /* 최고 점수 85%부터는 남은 점수를 보여 줘서 끝까지 두근두근 */
 function drawGoal(){const e=$('goal'),n=Math.min(goalN(),goal.m),near=best0>0&&!bestHit&&score>=best0*.85;e.classList.toggle('hot',near);if(near){e.innerHTML=`<b>최고까지 ${(best0-score+1).toLocaleString()}</b>`;return}e.classList.toggle('ok',goal.ok);
-  e.innerHTML=goal.ok?`<b>목표 달성!</b>`:`<i style="transform:scaleX(${(n/goal.m).toFixed(3)})"></i><b>${goal.k==='cat'?CNAME[goal.c]:{combo:'콤보',sp:'특수 블록',score:'목표'}[goal.k]} ${goal.k==='score'?goal.m.toLocaleString()+'점':n+'/'+goal.m}</b>`}
+  e.innerHTML=goal.ok?`<b>목표 달성!</b>`:`<i style="transform:scaleX(${(n/goal.m).toFixed(3)})"></i><b>${goal.k==='cat'?CNAME[goal.c]:{combo:'콤보',sp:'폭탄과 털실',score:'목표'}[goal.k]} ${goal.k==='score'?goal.m.toLocaleString()+'점':n+'/'+goal.m}</b>`}
 function goalTick(list,dn){if(ST){stgCount(list,dn);drawLeft();return}if(!goal||goal.ok){drawGoal();return}if(goal.k==='cat')list.forEach(o=>{if(o.t===goal.c&&o.sp!=='y')goal.n++});
   if(goalN()>=goal.m){goal.ok=true;at(300,()=>{toast('목표 달성!');snd('chord',0,3);say('해냈다냥!',1300);cface('pop');hop(24);if(!RM.matches)$('goal').animate([{transform:'none'},{transform:'scale(1.2)'},{transform:'none'}],{duration:360,easing:'ease-out'})})}
   drawGoal()}
 
-/* ---------- 피버와 시간 보너스: 터뜨린 고양이로 게이지를 채우면 7초 동안 점수 2배. 2콤보부터와 특수 블록은 시간을 늘려요 ---------- */
+/* ---------- 피버와 시간 보너스: 터뜨린 고양이로 게이지를 채우면 7초 동안 점수 2배. 2콤보부터와 폭탄과 털실은 시간을 늘려요 ---------- */
 const FEV={need:50,sec:7,maxT:30};
 let fevG=0,fevT=0,fevN=0,plusT=0;
 function fevUI(){const e=$('fev');e.firstChild.style.transform=`scaleX(${(fevT>0?fevT/FEV.sec:fevG/FEV.need).toFixed(3)})`;e.lastChild.textContent=fevT>0?'점수 2배!':`피버까지 ${FEV.need-fevG}`;$('board').classList.toggle('fever',fevT>0)}
@@ -851,7 +851,7 @@ function fresh(){
   tilesEl.textContent='';let g;
   do{g=[];for(let r=0;r<N;r++){g[r]=[];for(let c=0;c<N;c++){let t;do t=rnd(KN);while(c>1&&g[r][c-1]===t&&g[r][c-2]===t||r>1&&g[r-1][c]===t&&g[r-2][c]===t);g[r][c]=t}}G=g.map((row,r)=>row.map((t,c)=>({t,s:'idle',r,c})))}while(!findMove());
   G=g.map((row,r)=>row.map((t,c)=>mkTile(t,null,r,c)))}
-/* 시험용: 숫자 0~5, 뒤에 h v b y 를 붙이면 특수 블록 */
+/* 시험용: 숫자 0~5, 뒤에 h v b y 를 붙이면 폭탄과 털실 */
 function setGrid(a){wipe();tilesEl.textContent='';G=a.map((row,r)=>row.map((v,c)=>{const s=String(v);return mkTile(+s[0],s[1]||null,r,c)}));lastOk=-1e9}
 function checkBoard(){const e=[],S=new Set(),q=quiet(),t=now();
   each((o,r,c)=>{if(!o){if(q)e.push('빈칸 '+r+','+c);return}
@@ -914,7 +914,7 @@ function vBoom({list,fired,makes,n,pts,stop,org}){
   list.forEach(({o,r,c,dl},i)=>{clearTimeout(o.mt);face(o,'pop');o.el.style.zIndex=2;o.el.classList.add('bye');o.j.style.translate='';
     const D=T0+dl+150,f=ms=>Math.min(1,ms/D),m=into.get(r*N+c);
     if(rm){squash(o,[{opacity:1,offset:f(T0+dl)},{opacity:0,transform:'scale(1)'}],{duration:T0+dl+120,fill:'forwards'},from[i])}
-    else if(m&&(m.r!==r||m.c!==c)){ // 특수 블록 재료는 그 자리로 모여들어요
+    else if(m&&(m.r!==r||m.c!==c)){ // 폭탄과 털실 재료는 그 자리로 모여들어요
       const E=T0+120;squash(o,[{transform:'scale(1.2,.8)',offset:70/E,easing:'linear'},{transform:'scale(1.2,.8)',offset:T0/E,easing:'cubic-bezier(.5,-.3,.9,.6)'},{transform:`translate(${(m.c-c)*100}%, ${(m.r-r)*100}%) scale(.45)`}],{duration:E,easing:'ease-out',fill:'forwards'},from[i])}
     else squash(o,[{transform:'scale(1.2,.8)',offset:f(70),easing:'linear'},{transform:'scale(1.2,.8)',offset:f(T0+dl),easing:'ease-out'},{transform:`scale(.96,1.3) rotate(${i%2?7:-7}deg)`,offset:f(T0+dl+52)},{transform:`scale(1.24) rotate(${i%2?-9:9}deg)`,offset:f(T0+dl+92),easing:'ease-in'},{transform:'scale(0)'}],{duration:D,easing:'ease-out',fill:'forwards'},from[i]);
     o.ja.onfinish=()=>o.el.remove()});
@@ -1004,7 +1004,7 @@ const SPR={glow:{z:2,f(c,k){const g=c.createRadialGradient(0,0,0,0,0,64);g.addCo
  star:{z:2.1,f(c,k){const s=128/2.1;c.fillStyle=k;c.beginPath();for(let i=0;i<8;i++){const q=i*Math.PI/4,R=i%2?s*.32:s;c.lineTo(Math.cos(q)*R,Math.sin(q)*R)}c.fill()}}};
 const spC={};function spr(k,col){const id=k+col;let v=spC[id];if(!v){v=spC[id]=document.createElement('canvas');v.width=v.height=128;const c=v.getContext('2d');c.translate(64,64);SPR[k].f(c,col)}return v}
 {const W=()=>{for(const k of KITTY)for(const c of[k.c,k.hi])spr('fur',c),spr('paw',c);for(const c of['#ffe14d','#fff','#7fe6ff'])spr('star',c);for(const c of['#fff2b0','#ffb12e'])spr('glow',c)};window.requestIdleCallback?requestIdleCallback(W,{timeout:1500}):setTimeout(W,300)}
-/* 눈 깜빡임은 0.6초마다 두 마리만, 특수 블록은 함께 숨 쉬어요 */
+/* 눈 깜빡임은 0.6초마다 두 마리만, 폭탄과 털실은 함께 숨 쉬어요 */
 setInterval(()=>{if(!playing||paused||document.hidden||RM.matches||!G.length)return;
   for(let i=0;i<2;i++){const o=G[vr()*N|0][vr()*N|0];if(!o||o.s!=='idle'||o.mood!=='idle')continue;o.el.classList.add('blink');setTimeout(()=>o.el.classList.remove('blink'),180)}
   each(o=>{if(o&&o.sp&&o.s==='idle')o.j.animate({scale:['1','1.07','1']},{duration:600,easing:'ease-in-out'})})},600);
@@ -1256,7 +1256,7 @@ const achGet=P=>{const g=(P.ach||{}).pang||{};return PANG_ACH.filter(a=>!g[a.id]
 // 거의 다 된 칭호를 다음 목표로
 function achNext(P){const g=(P.ach||{}).pang||{},x=PANG_ACH.filter(a=>!g[a.id]&&!a.ok(P)).map(a=>{const[n,m]=a.prog(P);return{a,n,m,r:n/m}}).sort((a,b)=>b.r-a.r)[0];return x&&x.r>=.3?{text:`칭호 「${x.a.title}」`,now:x.n,max:x.m}:null}
 function showResult(){if(!endRes||endRes.shown)return;const R=endRes;R.shown=true;endJobs();$('scene').hidden=true;
-  const{P,coins,xp,res,b0,rec,sc}=R,can=achGet(P),rows=[['최고 콤보',maxC+'콤보',{hot:maxC>2}],['터뜨린 특수 블록',spN+'개'],...(R.extra||[]),...heartRow(),...(usedIt.length?[['쓴 아이템',usedSum()]]:[])];
+  const{P,coins,xp,res,b0,rec,sc}=R,can=achGet(P),rows=[['최고 콤보',maxC+'콤보',{hot:maxC>2}],['터뜨린 폭탄과 털실',spN+'개'],...(R.extra||[]),...heartRow(),...(usedIt.length?[['쓴 아이템',usedSum()]]:[])];
   const ach=can.length?[{id:'ach',text:`새 칭호 ${can.length}`,keep:true,on:()=>openPanel('ach')}]:[],o={game:'pang',score:R.base,score2:sc,unit:'점',coins,xp,res,rows};
   if(ST&&!ST.sp){const i=ST.i,w=ST.won,last=i+1>=STG.length,miss=ST.g.filter(g=>g.n<g.m);
     Object.assign(o,{kind:w?'win':'over',stars:w?ST.stars:0,scoreLabel:`스테이지 ${i+1}`,best:R.sb0,isNew:R.recS&&R.sb0>0,
@@ -1272,7 +1272,7 @@ function showResult(){if(!endRes||endRes.shown)return;const R=endRes;R.shown=tru
       goal:{text:'목표 · '+goalName(goal),done:goal.ok},next:achNext(P)||{text:'다음 목표 · '+goalName(R.next)},
       buttons:[{id:'again',text:'한 판 더',main:true,on:()=>goPlay()},...(ach.length?ach:[{id:'rank',text:'랭킹',keep:true,on:()=>openPanel('rank')}]),{id:'home',text:'타이틀',on:showTitle}]});
   const go=()=>NYP.end(o);if(R.floor!=null)SM.floor(R.floor,R.floor<FLOORS.length-1?`다음은 ${R.floor+2}층 ${FLOORS[R.floor+1].n}! 점수 도전도 열렸어요`:'꼭대기까지 올라왔어요! 점수 도전도 열렸어요',go);else go()}
-const gShort=g=>g.k==='cat'?CNAME[g.c]:{box:'상자',fish:'생선',tie:'리본',dust:'먼지',sp:'특수 블록',cb:'콤보',score:'점수'}[g.k],gUnit=g=>({cat:'마리',fish:'마리',dust:'겹',cb:'콤보',score:'점'})[g.k]||'개';
+const gShort=g=>g.k==='cat'?CNAME[g.c]:{box:'상자',fish:'생선',tie:'리본',dust:'먼지',sp:'폭탄과 털실',cb:'콤보',score:'점수'}[g.k],gUnit=g=>({cat:'마리',fish:'마리',dust:'겹',cb:'콤보',score:'점'})[g.k]||'개';
 const goPlay=i=>{audio();snd('tap');start(typeof i==='number'?i:null)};
 // 다음 스테이지: 새 장치가 나오거나 쓸 아이템이 있으면 소개부터, 아니면 바로 시작해요
 function goStage(i){if(DEV[i]||SM_START.some(x=>NY.inv('pang',x)>0)){showTitle();SM.open(i);SM.sheet(i)}else goPlay(i)}
@@ -1311,20 +1311,20 @@ const SA=(()=>{const p=(d,f='none',w=2.6,c='#2a1608')=>`<path d="${d}" fill="${f
     spup:p('M10 44L22 22','none',7)+p('M10 44L22 22','none',3,'#e0b06a')+p('M26 3l3.500 8.500 9-2-4.500 8 7 6-9.200 1.200L30 34l-6-7-8.500 3.500 2.500-9-7.500-5.500 9-1z','#ffd23f')+'<circle cx="41" cy="37" r="3.500" fill="#ff5d8f" stroke="#2a1608" stroke-width="2"/>',
     sk:(a,b,c)=>`<rect x="5" y="5" width="38" height="38" rx="9" fill="${c}" stroke="#2a1608" stroke-width="2.6"/><rect x="10" y="10" width="28" height="28" rx="4" fill="${a}"/><path d="M10 10h14v14h-14zM24 24h14v14h-14z" fill="${b}"/><circle cx="31" cy="17" r="4" fill="#fff" opacity=".8"/>`}})();
 // 단계별 강화: 살 때마다 값이 올라가요 (개수가 곧 단계)
-const lvItem=(id,name,desc,pr,icon,art)=>({id,name,desc:desc+'. 한 번 올리면 계속 남아요',icon,art,kind:'cons',auto:1,max:pr.length,get eff(){return desc},get price(){return pr[Math.min(pr.length-1,NY.inv('pang',id))]}});
+const lvItem=(id,name,desc,pr,icon,art)=>({id,name,desc:desc+'. 한 번 사면 계속 있어요',icon,art,kind:'cons',auto:1,max:pr.length,get eff(){return desc},get price(){return pr[Math.min(pr.length-1,NY.inv('pang',id))]}});
 const PANG_SHOP=[
- {id:'time10',name:'시간 +10초',desc:'판을 시작할 때 쓰면 70초 동안 놀아요',price:40,icon:'⏱️',kind:'cons',max:9},
- {id:'yarn',name:'털실 뭉치',desc:'시작할 때 고르거나, 판 중에 눌러서 털실 뭉치 하나를 놓아요',price:60,icon:'🧶',kind:'cons',max:9},
- {id:'shuffle',name:'판 섞기',desc:'판 중에 눌러서 고양이를 새로 섞어요',price:30,icon:'🔀',kind:'cons',max:15},
- {id:'time5',name:'시간 +5초',desc:'판 중에 눌러서 남은 시간을 5초 늘려요',price:30,icon:'⏱️',kind:'cons',max:15},
- {id:'bell',name:'콤보 방울',desc:'시작할 때 고르면 이번 판에서 3콤보부터 붙는 보너스 점수가 두 배예요',price:80,icon:'🔔',kind:'cons',max:9,eff:'콤보 보너스 점수가 두 배예요',art:SA.bell},
- {id:'fever',name:'피버로 시작',desc:'시작할 때 고르면 판이 열리자마자 피버 타임! 점수가 2배예요',price:70,icon:'🔥',kind:'cons',max:9,eff:'점수 2배 피버로 시작해요',art:SA.fever},
- {id:'pack',name:'폭죽 꾸러미',desc:'시작할 때 고르면 방석 폭탄과 츄르 폭탄을 하나씩 놓고 시작해요',price:60,icon:'🎆',kind:'cons',max:9,eff:'폭탄 2개를 놓고 시작해요',art:SA.pack},
- {id:'punch',name:'냥펀치',desc:'판 중에 누르고 고양이를 하나 고르면 바로 치워요. 상자도 한 번 때릴 수 있어요',price:45,icon:'🐾',kind:'cons',max:15,eff:'고른 고양이 하나를 치워요',art:SA.punch},
- {id:'more5',name:'발자국 +5번',desc:'스테이지를 시작할 때 고르면 움직일 수 있는 횟수가 5번 늘어나요',price:50,icon:'👣',kind:'cons',max:9,eff:'스테이지 횟수가 5번 늘어요',art:SA.more5},
- lvItem('fevup','피버 단련','피버 타임이 단계마다 0.5초 길어져요 (7초 → 9.5초)',[200,400,700,1100,1600],'⏳',SA.fevup),
- lvItem('spup','폭죽 장인의 손','특수 블록이 터질 때마다 점수가 단계마다 10점씩 더 붙어요',[200,400,700,1100,1600],'🎇',SA.spup),
- {id:'hint',name:'반짝 힌트',desc:'힌트가 3.5초 대신 1.5초 만에 반짝여요 (영구)',price:250,icon:'✨',kind:'perm'},
+ {id:'time10',name:'시간 +10초',desc:'시작할 때 골라요. 10초 더 놀 수 있어요 (60초 → 70초)',price:40,icon:'⏱️',kind:'cons',max:9},
+ {id:'yarn',name:'털실 뭉치',desc:'털실 뭉치 하나를 판에 놓아요. 시작할 때 골라도 되고, 하다가 눌러도 돼요',price:60,icon:'🧶',kind:'cons',max:9},
+ {id:'shuffle',name:'판 섞기',desc:'하다가 누르면 고양이 자리를 모두 새로 섞어요',price:30,icon:'🔀',kind:'cons',max:15},
+ {id:'time5',name:'시간 +5초',desc:'하다가 누르면 시간이 5초 늘어나요',price:30,icon:'⏱️',kind:'cons',max:15},
+ {id:'bell',name:'콤보 방울',desc:'시작할 때 골라요. 이번 판에서 콤보 보너스 점수를 두 배로 받아요 (콤보 3번부터)',price:80,icon:'🔔',kind:'cons',max:9,eff:'콤보 보너스 점수가 두 배예요',art:SA.bell},
+ {id:'fever',name:'피버로 시작',desc:'시작할 때 골라요. 시작하자마자 점수를 두 배로 받는 피버 타임이에요',price:70,icon:'🔥',kind:'cons',max:9,eff:'시작하자마자 점수가 두 배예요',art:SA.fever},
+ {id:'pack',name:'폭죽 꾸러미',desc:'시작할 때 골라요. 방석 폭탄과 츄르 폭탄을 하나씩 받고 시작해요',price:60,icon:'🎆',kind:'cons',max:9,eff:'폭탄 2개를 받고 시작해요',art:SA.pack},
+ {id:'punch',name:'냥펀치',desc:'하다가 누르고 고양이를 하나 고르면 없애 줘요. 상자도 한 번 때릴 수 있어요',price:45,icon:'🐾',kind:'cons',max:15,eff:'고른 고양이 하나를 치워요',art:SA.punch},
+ {id:'more5',name:'발자국 +5번',desc:'스테이지를 시작할 때 골라요. 5번 더 움직일 수 있어요',price:50,icon:'👣',kind:'cons',max:9,eff:'스테이지에서 5번 더 움직여요',art:SA.more5},
+ lvItem('fevup','피버 단련','피버 타임이 길어져요. 살 때마다 0.5초씩 늘어나요 (7초 → 9.5초)',[200,400,700,1100,1600],'⏳',SA.fevup),
+ lvItem('spup','폭죽 장인의 손','폭탄과 털실이 터질 때 점수를 더 받아요. 살 때마다 10점씩 늘어나요',[200,400,700,1100,1600],'🎇',SA.spup),
+ {id:'hint',name:'반짝 힌트',desc:'힌트가 더 빨리 반짝여요 (3.5초 → 1.5초). 한 번 사면 계속 써요',price:250,icon:'✨',kind:'perm'},
  {id:'skin2',name:'솜사탕 판',desc:'판이 분홍과 하늘색으로 바뀌어요. 시작 화면에서 고를 수 있어요',price:600,icon:'🍭',kind:'perm',eff:'판 꾸미기 · 솜사탕',art:SA.sk('#ffd3e6','#d3f0ff','#ff9cc6')},
  {id:'skin1',name:'별밤 판',desc:'판이 별이 뜬 밤하늘로 바뀌어요. 시작 화면에서 고를 수 있어요',price:1200,icon:'🌙',kind:'perm',eff:'판 꾸미기 · 별밤',art:SA.sk('#3b3380','#5a4fb0','#ffe58a')},
  {id:'skin3',name:'황금 판',desc:'번쩍이는 황금 액자예요. 시작 화면에서 고를 수 있어요',price:3000,icon:'👑',kind:'perm',eff:'판 꾸미기 · 황금',art:SA.sk('#ffe9a0','#fff6d2','#ffc31f')}
@@ -1335,12 +1335,12 @@ const PANG_ACH=[
  {id:'p2',title:'콤보 메이커',desc:'한 판에서 4콤보를 만들어요',ok:P=>(P.pangCombo|0)>=4,prog:P=>[P.pangCombo|0,4],u:'콤보',coins:30},
  {id:'p3',title:'2천점 돌파',desc:'한 판에서 2,000점을 넘겨요',ok:P=>(P.pangBest|0)>=2000,prog:P=>[P.pangBest|0,2000],u:'점',coins:40},
  {id:'p4',title:'맞추기 단골',desc:'골골 삼총사를 20판 해요',ok:P=>(P.pangPlays|0)>=20,prog:P=>[P.pangPlays|0,20],u:'판',coins:60},
- {id:'p5',title:'폭발 전문가',desc:'특수 블록을 모두 50번 터뜨려요',ok:P=>(P.pangSp|0)>=50,prog:P=>[P.pangSp|0,50],u:'번',coins:80},
+ {id:'p5',title:'폭발 전문가',desc:'폭탄과 털실을 모두 50번 터뜨려요',ok:P=>(P.pangSp|0)>=50,prog:P=>[P.pangSp|0,50],u:'번',coins:80},
  {id:'p6',title:'콤보 마스터',desc:'한 판에서 7콤보를 만들어요',ok:P=>(P.pangCombo|0)>=7,prog:P=>[P.pangCombo|0,7],u:'콤보',coins:100},
  {id:'p7',title:'맞추기 명인',desc:'한 판에서 4,500점을 넘겨요',ok:P=>(P.pangBest|0)>=4500,prog:P=>[P.pangBest|0,4500],u:'점',coins:150},
   {id:'p8',title:'맞추기 장인',desc:'골골 삼총사를 100판 해요',ok:P=>(P.pangPlays|0)>=100,prog:P=>[(P.pangPlays|0),100],u:'판',coins:100},
-  {id:'p9',title:'불꽃놀이 장인',desc:'특수 블록을 모두 500번 터뜨려요',ok:P=>(P.pangSp|0)>=500,prog:P=>[(P.pangSp|0),500],u:'번',coins:200},
-  {id:'p10',title:'폭죽의 지배자',desc:'특수 블록을 모두 2,000번 터뜨려요',ok:P=>(P.pangSp|0)>=2000,prog:P=>[(P.pangSp|0),2000],u:'번',coins:300},
+  {id:'p9',title:'불꽃놀이 장인',desc:'폭탄과 털실을 모두 500번 터뜨려요',ok:P=>(P.pangSp|0)>=500,prog:P=>[(P.pangSp|0),500],u:'번',coins:200},
+  {id:'p10',title:'폭죽의 지배자',desc:'폭탄과 털실을 모두 2,000번 터뜨려요',ok:P=>(P.pangSp|0)>=2000,prog:P=>[(P.pangSp|0),2000],u:'번',coins:300},
   sa('q1','거실 산책냥','스테이지를 3개 깨요',s=>SM.upto(s),3,'개',15),
   sa('q2','창고 입주냥','스테이지를 10개 깨요',s=>SM.upto(s),10,'개',30),
   sa('q3','별 줍는 냥','스테이지에서 별을 30개 모아요',s=>SM.sum(s),30,'개',40),
@@ -1358,11 +1358,11 @@ const PANG_ACH=[
 const SM=stageMap({key:'pangStg',N:STG.length,floors:FLOORS,title:'골골 삼총사 스테이지',snd:(...a)=>snd(...a),mate:mateSvg,cats:CNAME.map((_,k)=>()=>catTile(k,{mood:'pop'})),dev:i=>!!DEV[i],start:i=>goPlay(i),
   items:i=>chips(startItems(i)),
   info:i=>{const d=STG[i],t=DEV[i],u=unitT(d);return{lim:d.S?`${d.S}초 안에 해요`:`${d.m[0]}번 안에 해요`,goals:d.g.map(g=>`<span class="gc">${gIcon(g)}${gName(g)}</span>`).join(''),tip:t&&{t:t[1],d:t[2],art:devArt(t[0])},stars:d.m.map((m,k)=>k?`${(d.S||d.m[0])-m}${u} 남기기`:'깨기')}},
-  special:f=>({lim:'60초 동안 가장 높은 점수에 도전해요',goals:`<span class="gc">${catTile(0,{sp:'b'})}특수 블록 ${3+f}개로 시작</span>`,tip:null,stars:[]})});
+  special:f=>({lim:'60초 동안 가장 높은 점수에 도전해요',goals:`<span class="gc">${catTile(0,{sp:'b'})}폭탄과 털실 ${3+f}개로 시작</span>`,tip:null,stars:[]})});
 const num=v=>(v|0).toLocaleString();
 NY.panel.init('pang',{shop:PANG_SHOP,ach:PANG_ACH,rec:P=>{const n=P.pangPlays|0;return[
   ['최고 점수',num(P.pangBest)+'점'],['한 판 수',num(n)+'판'],['최대 콤보',num(P.pangCombo)+'콤보'],
-  ['터뜨린 특수 블록',num(P.pangSp)+'개'],['모은 점수',num(P.pangSum)+'점'],['평균 점수',n&&P.pangSum?num(Math.round(P.pangSum/n))+'점':'-'],...(s=>[['깬 스테이지',SM.upto(s)+'/'+STG.length],['모은 별',SM.sum(s)+'/'+STG.length*3],['스테이지 점수 합계',num(s.b.reduce((a,b)=>a+b,0))+'점']])(SM.norm(P))]}});
+  ['터뜨린 폭탄과 털실',num(P.pangSp)+'개'],['모은 점수',num(P.pangSum)+'점'],['평균 점수',n&&P.pangSum?num(Math.round(P.pangSum/n))+'점':'-'],...(s=>[['깬 스테이지',SM.upto(s)+'/'+STG.length],['모은 별',SM.sum(s)+'/'+STG.length*3],['스테이지 점수 합계',num(s.b.reduce((a,b)=>a+b,0))+'점']])(SM.norm(P))]}});
 // 시작할 때 쓸 아이템 고르기 (고른 건 다음 판에도 이어져요, 다 쓰면 꺼져요)
 const pick={time10:false,yarn:false,bell:false,fever:false,pack:false,more5:false},CHIP={time10:'⏱️ +10초',yarn:'🧶 털실',bell:'🔔 콤보 방울',fever:'🔥 피버',pack:'🎆 폭죽',more5:'👣 +5번'},SM_START=['more5','bell','fever','pack','yarn'];let bell=false;
 const startItems=i=>i==null?['time10','bell','fever','pack','yarn']:i<0||STG[i].S?['time10','bell','fever','pack','yarn']:SM_START;
@@ -1442,10 +1442,10 @@ window.__T={finish,STG,SM,get ST(){return ST},get left(){return left},set left(v
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   8830bbf7ee 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   4eee1f9dc0 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='8830bbf7ee',BASE='../';let last=0,skip='',bar=null;
+  const VER='4eee1f9dc0',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

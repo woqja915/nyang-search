@@ -202,17 +202,17 @@ body{background-color:#7fd6c2;color:var(--ink);font:16px/1.5 "Gowun Dodum",syste
 <div class="tbeta" id="tbeta" hidden>🧪 시험판 · 기록은 진짜 게임과 따로 저장돼요</div>
 <div class="tlogo">
 <div class="tshot"><h1 class="tname">폴짝 캣타워</h1><img src="../shots/jump.jpg" width="720" height="450" alt="고양이가 웅크렸다가 뛰어 캣타워를 오르는 놀이 화면"><button class="tmate" id="tmate" type="button" aria-label="내 짝꿍 꾸미기"></button></div>
-<p class="tsub">웅크렸다가 폴짝 캣타워 꼭대기까지 올라가요.</p>
+<p class="tsub">뒤로 당겼다 놓으면 폴짝! 꼭대기까지 올라가요.</p>
 <span class="tttl" id="tttl"></span>
 </div>
 <nav class="tmenu" aria-label="메인 메뉴">
-<button class="tbtn play" id="tplay" type="button"><span class="ti"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="tl"><b>플레이</b><small id="tplays">스테이지를 골라 시작해요</small></span></button>
-<button class="tbtn" id="tshop" type="button"><span class="ti"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span class="tl"><b>상점</b><small>아이템을 사요</small></span></button>
-<button class="tbtn" id="trank" type="button"><span class="ti"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 14v3M8 20h8M9.5 17h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span class="tl"><b>랭킹</b><small>점수를 겨뤄요</small></span></button>
-<button class="tbtn" id="tach" type="button"><span class="ti"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 19l1-5.8L3.6 9.1l5.8-.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="tl"><b>칭호·업적</b><small id="tachs">업적과 칭호</small></span><span class="dot" id="tachdot" hidden></span></button>
+<button class="tbtn play" id="tplay" type="button"><span class="ti"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="tl"><b>시작하기</b><small id="tplays">스테이지를 골라 시작해요</small></span></button>
+<button class="tbtn" id="tshop" type="button"><span class="ti"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span class="tl"><b>상점</b><small>필요한 걸 사요</small></span></button>
+<button class="tbtn" id="trank" type="button"><span class="ti"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 14v3M8 20h8M9.5 17h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span class="tl"><b>랭킹</b><small>누가 누가 잘하나</small></span></button>
+<button class="tbtn" id="tach" type="button"><span class="ti"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 19l1-5.8L3.6 9.1l5.8-.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="tl"><b>칭호·업적</b><small id="tachs">해낸 일과 별명</small></span><span class="dot" id="tachdot" hidden></span></button>
 <button class="tbtn" id="trec" type="button"><span class="ti"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><span class="tl"><b>기록</b><small>내 별과 점수</small></span></button>
-<button class="tbtn" id="thelp" type="button"><span class="ti"><svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="tl"><b>게임 방법</b><small>규칙과 조작</small></span></button>
-<button class="tbtn" id="topt" type="button"><span class="ti"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M5.5 18.5l2.1-2.1M16.4 7.6l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="tl"><b>옵션</b><small>소리·화면·도움 기능</small></span></button>
+<button class="tbtn" id="thelp" type="button"><span class="ti"><svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="tl"><b>게임 방법</b><small>어떻게 놀아요?</small></span></button>
+<button class="tbtn" id="topt" type="button"><span class="ti"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M5.5 18.5l2.1-2.1M16.4 7.6l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="tl"><b>옵션</b><small>소리와 화면</small></span></button>
 </nav>
 </div>
 </section>
@@ -263,15 +263,15 @@ body{background-color:#7fd6c2;color:var(--ink);font:16px/1.5 "Gowun Dodum",syste
 <div class="card">
 <h2 id="howt">게임 방법</h2>
 <ul class="how">
-<li>화면을 누른 채 <b>뒤로 끌면</b> 고양이가 웅크리고, 놓으면 반대쪽으로 폴짝! 뛰어요. 많이 끌수록 멀리 뛰어요.</li>
-<li>선반에 내려앉으면 거기서 다시 뛰어요. <b>한가운데</b>에 이어서 앉을수록 점수가 커져요.</li>
-<li>뛰는 중에 한 번 누르면 <b>활짝</b> 펴서 속도를 줄여요.</li>
-<li>선반을 놓치면 다음 고양이가 이어받아요. <b>세 마리</b>가 함께해요.</li>
-<li>별 3개 임무: <b>꼭대기 도착 · 친구에게 배달 · 한가운데 착지</b></li>
-<li>한가운데 <b>3·5·10연속</b>이면 큰 보너스! 점수가 높으면 <b>동·은·금·무지개 메달</b>을 받아요.</li>
-<li>깬 스테이지도 <b>하루 첫 배달</b>은 코인을 넉넉히 받아요.</li>
+<li>화면을 누른 채 <b>뒤로 당겼다가 놓아요.</b> 고양이가 반대쪽으로 폴짝 뛰어요! 많이 당기면 멀리 뛰어요.</li>
+<li>선반에 앉으면 거기서 또 뛰어요. 선반 <b>한가운데</b>에 앉으면 점수를 더 받아요.</li>
+<li>뛰는 중에 화면을 한 번 누르면 몸을 <b>활짝</b> 펴요. 그러면 천천히 날아요.</li>
+<li>선반에 못 앉고 떨어지면 다음 고양이가 뛰어요. 고양이는 <b>세 마리</b>예요.</li>
+<li>별 3개를 받으려면 <b>꼭대기까지 가기, 친구가 있는 선반에 앉아 간식 주기, 임무 하나 하기</b>를 해요. 임무는 스테이지마다 달라요.</li>
+<li>한가운데에 <b>3번, 5번, 10번</b> 이어서 앉으면 큰 보너스! 점수가 높으면 <b>동, 은, 금, 무지개 메달</b>을 받아요.</li>
+<li>깬 스테이지를 또 깨도 <b>하루에 한 번</b>은 코인을 많이 받아요.</li>
 </ul>
-<p style="font-size:14px;opacity:.8">스테이지 3을 깨면 끝없는 탑이 열려요. 코인은 묘한오락실 게임이 함께 써요.</p>
+<p style="font-size:14px;opacity:.8">스테이지 3을 깨면 끝없는 탑이 열려요. 코인은 모든 게임에서 같이 써요.</p>
 <button class="btn" id="howok" type="button">알겠어요</button>
 </div>
 </div>
@@ -642,8 +642,8 @@ function tick(){
 function lose(){state='lose';finish()}
 function askExtra(){
   state='ask';const n=NY.inv('jump','extra');
-  $('askn').textContent=`가지고 있는 한 마리 더: ${n}개`+(mode==='stage'?' · 남은 냥이 보너스는 없어요':'');
-  $('askp').innerHTML=(mode==='sky'?`지금 <b>${top}층</b>이에요.`:`꼭대기까지 <b>${last_-top}칸</b> 남았어요.`)+'<br><b>🐾 한 마리 더</b>를 쓰면 통통냥이 이어서 올라요.';
+  $('askn').textContent=`가지고 있는 한 마리 더: ${n}개`+(mode==='stage'?' · 쓰면 남은 고양이 보너스는 못 받아요':'');
+  $('askp').innerHTML=(mode==='sky'?`지금 <b>${top}층</b>이에요.`:`꼭대기까지 <b>${last_-top}칸</b> 남았어요.`)+'<br><b>🐾 한 마리 더</b>를 쓰면 통통냥이 와서 이어서 올라가요.';
   const c=$('askcv').getContext('2d');c.clearRect(0,0,168,168);c11Draw(c,EXTRA_K,84,92,58,{mood:'idle'});
   $('askm').classList.add('on');help()}
 function answerExtra(yes){
@@ -1095,7 +1095,7 @@ function hud(){
   $('cq').setAttribute('aria-label',`남은 고양이 ${line.length}마리`);$('cq').querySelectorAll('canvas').forEach((c,i)=>c11Draw(c.getContext('2d'),line[i],30,33,24,{px:1}));
   $('mis').innerHTML=mode==='sky'?`<span class="m on wide">${top}층</span><span class="m wide">최고 ${Math.max(sky0,top)}층</span>`:
     [['도착',top===last_],[`친구 ${fed}/${frN}`,fed>=frN],[mtext().join(' '),mdone()]].map(([t,v])=>`<span class="m${v?' on':''}">${fishSVG(v)}${t}</span>`).join('')}
-function help(){const e=$('help');let t='';if(state==='aim'&&mode==='stage'&&firstPlay){t=shots===0?'화면을 누르고 <b>뒤로 끌었다 놓아요</b>':shots===1?'뛰는 중에 누르면 <b>활짝</b> 펴요':''}
+function help(){const e=$('help');let t='';if(state==='aim'&&mode==='stage'&&firstPlay){t=shots===0?'화면을 누른 채 <b>뒤로 당겼다 놓아요</b>':shots===1?'뛰는 중에 누르면 <b>천천히</b> 날아요':''}
   if(e._t!==t){e._t=t;e.innerHTML=t}}
 
 /* =====================================================================
@@ -1110,7 +1110,7 @@ area.addEventListener('pointerdown',e=>{
 area.addEventListener('pointermove',e=>{if(!aim||e.pointerId!==aim.id)return;aim.dx=e.clientX-aim.sx;aim.dy=e.clientY-aim.sy;moveT=vt;
   const q=aimNow(),n=q?Math.floor(q.p*5+1e-6):0;if(n!==tickP){if(n>tickP&&state==='aim')snd('count',0,q.p);tickP=n}});
 area.addEventListener('pointerup',e=>{if(!aim||e.pointerId!==aim.id)return;const q=aimNow(),m=Math.hypot(aim.dx,aim.dy);aim=null;if(state!=='aim')return;
-  if(!q){if(m>6)toast2('조금 더 길게 끌어 주세요');return}tut=false;launch(q.deg,q.p)});
+  if(!q){if(m>6)toast2('조금 더 길게 당겨 봐요');return}tut=false;launch(q.deg,q.p)});
 area.addEventListener('pointercancel',()=>{aim=null});
 addEventListener('keydown',e=>{if((e.key==='r'||e.key==='R')&&!e.ctrlKey&&!e.metaKey&&playing()&&mode==='stage'&&!qOpen&&!document.querySelector('.modal.on'))startLevel(lv)});
 document.addEventListener('contextmenu',e=>{if(e.target.closest('#wrap'))e.preventDefault()});
@@ -1126,11 +1126,11 @@ addEventListener('pagehide',refundPending);
 const ITEMS={
   extra:{name:'한 마리 더',ico:'🐾',price:60,
     can:()=>['aim','fly','land','miss'].includes(state)&&!ended,
-    warn:()=>mode==='stage'&&!extraUsed&&line.length>1?'지금 쓰면 이번 판은 남은 냥이 보너스(1마리당 1,000점)가 없어져요.':'',
+    warn:()=>mode==='stage'&&!extraUsed&&line.length>1?'지금 쓰면 이번 판에서 남은 고양이 보너스(1마리에 1,000점)를 못 받아요.':'',
     apply(){extraUsed++;line.push(EXTRA_K);snd('swap');toast2('🐾 통통냥이 줄을 섰어요')}},
   guide:{name:'조준 도우미',ico:'🎯',price:25,
     can:()=>state==='aim'&&!guideOn&&!ended,
-    apply(){guideOn=true;snd('plus');toast2('🎯 이번 발은 착지할 곳까지 보여요')}},
+    apply(){guideOn=true;snd('plus');toast2('🎯 이번에는 어디에 앉을지 보여요')}},
   bomb:{name:'폭탄 냥',ico:'💣',price:50,
     can:()=>state==='aim'&&!bombNext&&!ended,
     apply(){bombNext=true;snd('rattle');toast2('💣 처음 닿는 곳에서 펑! 터져요')}}};
@@ -1255,12 +1255,12 @@ const jget=P=>{const j=keep(isJ(P.jump)?P.jump:{}),st=j.stars,be=j.best;
 for(const id of ['extra','guide','bomb'])$('i'+id).querySelector('.tic').innerHTML=NY.panel.art('jump',id);
 NY.panel.init('jump',{
   shop:[
-    {id:'extra',name:'한 마리 더',icon:'🐾',kind:'cons',price:60,max:9,desc:'고양이가 다 떨어지면 1마리 더 쓸지 물어봐요. 판 중 아이템 바에서 바로 쓸 수도 있어요 (남은 냥이 보너스 없음)'},
-    {id:'guide',name:'조준 도우미',icon:'🎯',kind:'cons',price:25,max:15,desc:'판 중 아이템 바에서 써요. 한 발 동안 벽에 튕기는 길과 착지할 곳까지 모두 보여요'},
-    {id:'bomb',name:'폭탄 냥',icon:'💣',kind:'cons',price:50,max:9,desc:'판 중 아이템 바에서 써요. 다음 발이 처음 닿는 곳에서 펑! 가까운 종이 상자를 치우고 생선을 모두 가져와요'},
-    {id:'aim',name:'긴 조준선',icon:'📏',kind:'perm',price:300,desc:'조준할 때 뛸 길 점선이 2.6배 길게 보여요'},
-    ...[['#ffd9a0',400],['#d5dde8',900],['#ffd84a',2000]].map(([c,p],i)=>({id:'bell'+(i+1),name:'콤보 방울 '+(i+1),icon:'🔔',kind:'perm',price:p,desc:'한가운데 착지 점수가 10% 올라요. 방울 세 개를 모으면 30%까지 올라요',eff:'한가운데 점수 +10%',art:`<path d="M9 35q5-4 5-14a10 10 0 0 1 20 0q0 10 5 14z" fill="${c}" stroke="#2a1608" stroke-width="2.6" stroke-linejoin="round"/><circle cx="24" cy="39" r="4" fill="#ff8fab" stroke="#2a1608" stroke-width="2.4"/><text x="24" y="31" font-family="Jua" font-size="14" text-anchor="middle" fill="#2a1608">${i+1}</text>`})),
-    {id:'grip',name:'말랑 발바닥',icon:'🐾',kind:'perm',price:800,desc:'선반 끝에 아슬아슬하게 닿아도 조금 더 잘 매달려요',eff:'선반 끝 판정 +4',art:'<ellipse cx="24" cy="31" rx="13" ry="10.5" fill="#ff9dbb" stroke="#2a1608" stroke-width="2.6"/><g fill="#ff9dbb" stroke="#2a1608" stroke-width="2.4"><ellipse cx="9" cy="20" rx="5" ry="6"/><ellipse cx="18.500" cy="11" rx="5" ry="6"/><ellipse cx="29.500" cy="11" rx="5" ry="6"/><ellipse cx="39" cy="20" rx="5" ry="6"/></g><path d="M16 30q2-5 7-5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>'},
+    {id:'extra',name:'한 마리 더',icon:'🐾',kind:'cons',price:60,max:9,desc:'고양이가 1마리 더 와요. 다 떨어지면 쓸지 물어봐요. 하다가 단추를 눌러도 돼요. 쓰면 남은 고양이 보너스는 못 받아요'},
+    {id:'guide',name:'조준 도우미',icon:'🎯',kind:'cons',price:25,max:15,desc:'하다가 단추를 눌러요. 이번에 뛰면 어디로 가서 어디에 앉는지 모두 보여 줘요'},
+    {id:'bomb',name:'폭탄 냥',icon:'💣',kind:'cons',price:50,max:9,desc:'하다가 단추를 눌러요. 다음에 뛰면 처음 닿는 곳에서 펑! 가까운 종이 상자를 치우고 생선을 가져와요'},
+    {id:'aim',name:'긴 조준선',icon:'📏',kind:'perm',price:300,desc:'뒤로 당길 때 보이는 점선이 훨씬 길어져요 (2.6배)'},
+    ...[['#ffd9a0',400],['#d5dde8',900],['#ffd84a',2000]].map(([c,p],i)=>({id:'bell'+(i+1),name:'콤보 방울 '+(i+1),icon:'🔔',kind:'perm',price:p,desc:'한가운데에 앉으면 점수를 조금 더 받아요 (+10%). 방울 세 개를 모으면 +30%예요',eff:'한가운데 점수 +10%',art:`<path d="M9 35q5-4 5-14a10 10 0 0 1 20 0q0 10 5 14z" fill="${c}" stroke="#2a1608" stroke-width="2.6" stroke-linejoin="round"/><circle cx="24" cy="39" r="4" fill="#ff8fab" stroke="#2a1608" stroke-width="2.4"/><text x="24" y="31" font-family="Jua" font-size="14" text-anchor="middle" fill="#2a1608">${i+1}</text>`})),
+    {id:'grip',name:'말랑 발바닥',icon:'🐾',kind:'perm',price:800,desc:'선반 끝에 아슬아슬하게 닿아도 조금 더 잘 매달려요',eff:'선반 끝에 더 잘 매달려요',art:'<ellipse cx="24" cy="31" rx="13" ry="10.5" fill="#ff9dbb" stroke="#2a1608" stroke-width="2.6"/><g fill="#ff9dbb" stroke="#2a1608" stroke-width="2.4"><ellipse cx="9" cy="20" rx="5" ry="6"/><ellipse cx="18.500" cy="11" rx="5" ry="6"/><ellipse cx="29.500" cy="11" rx="5" ry="6"/><ellipse cx="39" cy="20" rx="5" ry="6"/></g><path d="M16 30q2-5 7-5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>'},
     {id:'lunch',name:'탑 도시락',icon:'🍱',kind:'perm',price:1500,desc:'끝없는 탑을 고양이 네 마리로 시작해요',eff:'끝없는 탑 고양이 +1',art:'<rect x="6" y="14" width="36" height="25" rx="7" fill="#ff8f7a" stroke="#2a1608" stroke-width="2.6"/><rect x="10" y="18" width="16" height="17" rx="4" fill="#fffdf6"/><circle cx="18" cy="26.500" r="3.500" fill="#e8455f"/><path d="M29 27c3-6 9-5 10-1-1 5-7 5-10 1z" fill="#8fd0e8" stroke="#2a1608" stroke-width="1.800"/><path d="M14 14q10-10 20 0" fill="none" stroke="#2a1608" stroke-width="2.6"/>'},
     {id:'trail1',name:'무지개 꼬리',icon:'🌈',kind:'perm',price:600,desc:'뛰는 자리에 무지개가 따라와요',eff:'뛸 때 무지개',art:'<path d="M6 38A19 19 0 0 1 42 32" fill="none" stroke="#2a1608" stroke-width="17"/><path d="M6 38A19 19 0 0 1 42 32" fill="none" stroke="#ff5d8f" stroke-width="13"/><path d="M8 38A17 17 0 0 1 41 34" fill="none" stroke="#ffd84a" stroke-width="7"/><path d="M11 39A14 14 0 0 1 39 36" fill="none" stroke="#5fa8f5" stroke-width="4"/>'},
     {id:'trail2',name:'별가루 꼬리',icon:'✨',kind:'perm',price:1200,desc:'뛰는 자리에 별가루가 반짝여요. 무지개 꼬리와 같이 써도 돼요',eff:'뛸 때 별가루',art:'<path d="M28 6l4 10 11 1-8 7 2 11-9-6-10 6 3-11-8-7 11-1z" fill="#ffe27a" stroke="#2a1608" stroke-width="2.6" stroke-linejoin="round"/><path d="M8 34l2 4 4 1-4 2-2 4-2-4-4-2 4-1zM40 36l1 3 3 1-3 1-1 3-1-3-3-1 3-1z" fill="#fff" stroke="#2a1608" stroke-width="1.600" stroke-linejoin="round"/>'}
@@ -1343,10 +1343,10 @@ window.__J={
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   8830bbf7ee 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   4eee1f9dc0 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='8830bbf7ee',BASE='../';let last=0,skip='',bar=null;
+  const VER='4eee1f9dc0',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

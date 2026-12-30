@@ -83,7 +83,7 @@ body{background:#e2472f;color:var(--ink);font:16px/1.4 "Gowun Dodum",system-ui,s
 @media(max-width:950px) and (max-height:480px){.nm small{display:none}.nm{gap:4px;font-size:16px}.nm em{padding:0 5px;font-size:12.5px}}
 @media(max-width:360px){.nm small{display:none}}
 @media(max-width:340px){.pill{padding:0 9px 0 6px;font-size:14px;gap:4px}.num{font-size:24px}.num.long{font-size:19px}}
-/* ---------- 설비 · 목표 ---------- */
+/* ---------- 도구 · 목표 ---------- */
 .scroll{flex:1;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:9px 10px 14px}
 .case .allb{margin-left:auto;height:38px;padding:0 14px;border-radius:13px;font:400 15px/38px Jua,system-ui,sans-serif;background:var(--custard);box-shadow:inset 0 0 0 2.5px var(--ink);position:relative;white-space:nowrap}.case .allb::after{content:"";position:absolute;inset:-3px 0}.case .allb.no{background:#e9ddd0;color:#5f4c40;box-shadow:inset 0 0 0 2px #c9b8a6}
 .gears{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
@@ -123,7 +123,7 @@ body{background:#e2472f;color:var(--ink);font:16px/1.4 "Gowun Dodum",system-ui,s
 .case .ap.no{background:#e9ddd0;color:#5f4c40;box-shadow:inset 0 0 0 2px #c9b8a6}.case .ap.lock{background:none;box-shadow:none;color:#4f3f66;cursor:default;pointer-events:none}.ap.lock span{display:none}.ab.all{background:#fff3cf;box-shadow:inset 0 0 0 2px #d9a520;min-height:48px;grid-template-columns:auto minmax(0,1fr)}.ab.all p:not(.say){display:none}
 /* 이사하면 받는 것 */
 .gets{margin:10px 0 0;padding:9px 12px 10px;border-radius:17px;background:#fff0c9;box-shadow:inset 0 0 0 2.5px #e0a45c;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 16px}.gets h3{grid-column:1/-1;margin:0;font:400 16px/1.2 Jua,system-ui,sans-serif;color:#6b3a1a}.gets p{margin:0;font-size:15px;line-height:1.35;word-break:keep-all}.gets small{display:block;font-size:13px;color:#6b4a3a}.gets p>b{font:400 22px/1.15 Jua,system-ui,sans-serif;color:var(--tomatoD);white-space:nowrap}.gets .w{grid-column:1/-1}.gets .w small{display:inline;margin-right:7px}
-/* 최종 목표와 여덟 동네 길 */
+/* 마지막 목표와 여덟 동네 길 */
 .fin{margin:0 0 13px;padding:10px 12px 8px;border-radius:17px;background:#e7e2f7;box-shadow:inset 0 0 0 2.5px #5b3fa0}.fin h3{margin:0;font:400 14.5px/1.2 Jua,system-ui,sans-serif;color:#5b3fa0}.fin>p{margin:2px 0 0;font:400 17px/1.35 Jua,system-ui,sans-serif;word-break:keep-all}.fin .rsay{min-height:21px;font:14.5px/1.4 "Gowun Dodum",system-ui,sans-serif;color:#4f3f66;text-align:center}
 .road{position:relative;height:128px;margin:4px auto 0;width:100%;max-width:440px}.way{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.way path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .case .spot{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;display:grid;place-items:center;touch-action:pan-y}.spot i{width:33px;height:33px;border-radius:17px;background:#cfc6e6;box-shadow:0 0 0 2.5px #9d8fc4;color:#6a5a94;font:400 16px/33px Jua,system-ui,sans-serif;text-align:center}.spot.got i{background:var(--tomato);box-shadow:0 0 0 2.5px var(--ink);color:#fff}.spot.end i{background:#3b2f66;box-shadow:0 0 0 2.5px var(--ink)}.spot.end svg{display:block;width:33px;height:33px}.spot.gold i{box-shadow:0 0 0 4px #ffc93c,0 0 0 6px var(--ink)}.spot.star i{box-shadow:0 0 0 4px #8d6bd0,0 0 0 6px var(--ink)}.spot.on i{outline:3px solid #7c4dff;outline-offset:4px}
@@ -232,7 +232,7 @@ body{background:#e2472f;color:var(--ink);font:16px/1.4 "Gowun Dodum",system-ui,s
 <button class="tbtn" type="button" id="tach" data-p="ach"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 19l1-5.8L3.6 9.1l5.8-.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="tl"><b>칭호·업적</b><small>보상 코인도 받아요</small></span></button>
 <button class="tbtn" type="button" id="trec" data-p="rec"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><span class="tl"><b>기록</b><small>내가 만든 간식</small></span></button>
 <button class="tbtn" type="button" id="tdress"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 5 4l5 3.5h4L19 4l1 7a8 8 0 1 1-16 0Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="tl"><b>꾸미기</b><small>짝꿍 옷 입히기</small></span></button>
-<button class="tbtn" type="button" id="thow"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="tl"><b>게임 방법</b><small>여섯 줄이면 끝나요</small></span></button>
+<button class="tbtn" type="button" id="thow"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="tl"><b>게임 방법</b><small>어떻게 놀아요?</small></span></button>
 <button class="tbtn" type="button" id="topt"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M5.5 18.5l2.1-2.1M16.4 7.6l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="tl"><b>옵션</b><small>소리·화면 설정</small></span></button>
 </nav></div>
 </div>
@@ -242,12 +242,12 @@ body{background:#e2472f;color:var(--ink);font:16px/1.4 "Gowun Dodum",system-ui,s
 <div class="top"><div class="bar"><button class="ic" id="back" type="button" aria-label="첫 화면으로"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button><span class="pill"><i class="cdot"></i><b id="coins" style="font-weight:400">0</b></span><span class="pill lv" id="town"></span><span class="sp"></span><button class="ic" id="set" type="button" aria-label="설정"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.6"/><circle cx="8" cy="16" r="2.6"/></svg></i></button></div>
 <div class="sign"><div class="num" id="num" role="img"></div><div class="rate"><span id="rate"></span><em class="chip" id="cl" style="font-style:normal" hidden></em><em class="chip" id="cm" style="font-style:normal" hidden></em></div></div><div class="goal" id="goal" role="img"></div></div>
 <div class="stage" id="stage"><canvas id="bg" aria-hidden="true"></canvas><canvas id="cv" aria-hidden="true"></canvas><button class="tapb" id="tapb" type="button" aria-label="간식 만들기"></button><span class="betab" id="beta" hidden>🧪 시험판</span><div class="toast" id="toast" role="status"></div><div class="note" id="note" role="status" hidden></div></div>
-<div class="panel"><section class="pane" id="p-staff" aria-label="직원"><div class="ph"><h2 id="hc">직원</h2><button class="hall" id="hall" type="button" aria-label="골고루 올리기" hidden>골고루</button><div class="seg" id="seg" role="group" aria-label="한 번에 올릴 레벨"><button type="button" data-m="1" class="on">+1</button><button type="button" data-m="10">+10</button><button type="button" data-m="max">최대</button></div></div><ul class="list" id="list"><li class="tip" id="tip" hidden>귤이를 꾹 누르고 있어도 돼요.<br>손을 떼지 않으면 저절로 반죽해요.</li></ul></section>
-<section class="pane" id="p-gear" aria-label="설비" hidden><div class="ph"><h2>설비</h2><button class="allb" id="gall" type="button">모두 사기</button></div><div class="scroll"><div class="gears" id="gears"></div><p class="none" id="gnone" hidden></p><button class="fold" id="gfold" type="button" aria-expanded="false" hidden></button><ul class="own" id="gown" hidden></ul><h3 class="sec" id="eqh" hidden>꾸미기</h3><div class="eqs" id="eqs" hidden></div></div></section>
-<section class="pane" id="p-goal" aria-label="목표" hidden><div class="ph" style="min-height:52px"><h2>목표</h2></div><div class="scroll"><div class="fin"><h3 id="fih">최종 목표</h3><p id="fit"></p><div id="road1"></div><p class="rsay" id="rsay" role="status"></p></div><div class="goal in" id="goal2" role="img"></div><p class="left" id="gleft"></p><button class="flat" id="gach" type="button">칭호 보기</button>
+<div class="panel"><section class="pane" id="p-staff" aria-label="직원"><div class="ph"><h2 id="hc">직원</h2><button class="hall" id="hall" type="button" aria-label="골고루 올리기" hidden>골고루</button><div class="seg" id="seg" role="group" aria-label="한 번에 올릴 레벨"><button type="button" data-m="1" class="on">+1</button><button type="button" data-m="10">+10</button><button type="button" data-m="max">최대</button></div></div><ul class="list" id="list"><li class="tip" id="tip" hidden>귤이를 꾹 눌러 보세요.<br>누르고 있으면 간식이 계속 나와요.</li></ul></section>
+<section class="pane" id="p-gear" aria-label="도구" hidden><div class="ph"><h2>도구</h2><button class="allb" id="gall" type="button">모두 사기</button></div><div class="scroll"><div class="gears" id="gears"></div><p class="none" id="gnone" hidden></p><button class="fold" id="gfold" type="button" aria-expanded="false" hidden></button><ul class="own" id="gown" hidden></ul><h3 class="sec" id="eqh" hidden>꾸미기</h3><div class="eqs" id="eqs" hidden></div></div></section>
+<section class="pane" id="p-goal" aria-label="목표" hidden><div class="ph" style="min-height:52px"><h2>목표</h2></div><div class="scroll"><div class="fin"><h3 id="fih">마지막 목표</h3><p id="fit"></p><div id="road1"></div><p class="rsay" id="rsay" role="status"></p></div><div class="goal in" id="goal2" role="img"></div><p class="left" id="gleft"></p><button class="flat" id="gach" type="button">칭호 보기</button>
 <h3 class="sec">오늘의 주문 <small id="osub"></small></h3><ul class="ords" id="ords"></ul><h3 class="sec">편지함 <small id="mcnt"></small></h3><ul class="mails" id="mails"></ul><p class="none" id="mnone">아직 온 편지가 없어요. 간식을 만들면 편지가 와요.</p></div></section>
-<section class="pane" id="p-move" aria-label="이사" hidden><div class="ph" style="min-height:52px"><h2>이사</h2></div><div class="scroll"><div class="nextt"><canvas id="mpic" width="640" height="230" aria-hidden="true"></canvas><b id="mname"></b><button class="big1" id="mgo" type="button" hidden></button></div><div class="gets"><h3 id="gth"></h3><p><small>꿈가루</small><b id="gt1"></b></p><p><small>모두 생산</small><b id="gt2"></b></p><p class="w"><small id="gtr">새 규칙</small><span id="mrule"></span></p><p class="w" id="gt4"><small>찍을 수 있는 능력</small><span id="gt3"></span></p></div><p class="left" id="mst"></p>
-<h3 class="sec" id="dh">능력</h3><div class="dust"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="#8d6bd0" stroke="#2a1608" stroke-width="4"/><path d="M24 11l4 8.500 9 1.200-6.600 6.300 1.700 9.200L24 31.700l-8.100 4.500 1.700-9.200L11 20.700l9-1.200z" fill="#ffd84a" stroke="#2a1608" stroke-width="2.500" stroke-linejoin="round"/></svg><span id="ddu"></span><small id="ddh"></small></div><div id="drs"></div><button class="flat" id="mresp" type="button" hidden>다시 찍기</button><p class="left" id="mrt"></p><p class="left" id="mrest"></p><button class="flat" id="mlast" type="button" hidden>마지막 장면 다시 보기</button></div></section></div>
+<section class="pane" id="p-move" aria-label="이사" hidden><div class="ph" style="min-height:52px"><h2>이사</h2></div><div class="scroll"><div class="nextt"><canvas id="mpic" width="640" height="230" aria-hidden="true"></canvas><b id="mname"></b><button class="big1" id="mgo" type="button" hidden></button></div><div class="gets"><h3 id="gth"></h3><p><small>꿈가루</small><b id="gt1"></b></p><p><small>빠르기</small><b id="gt2"></b></p><p class="w"><small id="gtr">새 규칙</small><span id="mrule"></span></p><p class="w" id="gt4"><small>배울 수 있는 능력</small><span id="gt3"></span></p></div><p class="left" id="mst"></p>
+<h3 class="sec" id="dh">능력</h3><div class="dust"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="#8d6bd0" stroke="#2a1608" stroke-width="4"/><path d="M24 11l4 8.500 9 1.200-6.600 6.300 1.700 9.200L24 31.700l-8.100 4.500 1.700-9.200L11 20.700l9-1.200z" fill="#ffd84a" stroke="#2a1608" stroke-width="2.500" stroke-linejoin="round"/></svg><span id="ddu"></span><small id="ddh"></small></div><div id="drs"></div><button class="flat" id="mresp" type="button" hidden>다시 고르기</button><p class="left" id="mrt"></p><p class="left" id="mrest"></p><button class="flat" id="mlast" type="button" hidden>마지막 장면 다시 보기</button></div></section></div>
 <div class="tabs" id="tabs" role="tablist" hidden></div>
 <div class="story" id="story" role="dialog" aria-label="이야기" aria-live="polite" tabindex="-1" hidden><canvas id="spic" width="640" height="300" aria-hidden="true"></canvas><div id="road2" aria-hidden="true" hidden></div><h3 id="sh"></h3><p id="sp"></p><div class="order" id="sorder" hidden><b>받는 사람: 귤이</b>늘 늦어서 미안해.<br>오늘은 내가 지켜볼게.</div><button class="pet" id="spet" type="button" hidden><i></i><span>귤이 쓰다듬기</span></button><button class="sout" id="sout" type="button" hidden>조용히 나가기</button><small id="sk" hidden>화면을 누르면 건너뛰어요</small></div>
 </main></div>
@@ -256,7 +256,7 @@ body{background:#e2472f;color:var(--ink);font:16px/1.4 "Gowun Dodum",system-ui,s
 <ul class="how" id="hows"></ul><p class="fing" id="howg"></p><button class="btn" id="howok" type="button">알겠어요</button></div></div>
 <div class="modal" id="letm" role="dialog" aria-modal="true" aria-labelledby="lt"><div class="card"><h2 id="lt"></h2><div class="letter" id="ltx"></div><button class="btn" id="lok" type="button">접어 두기</button></div></div>
 <div class="modal" id="movm" role="dialog" aria-modal="true" aria-labelledby="mvt"><div class="card"><h2 id="mvt"></h2><div class="picks" id="picks" hidden></div><p class="pkn" id="pkn" role="status" hidden></p>
-<ul class="mv3"><li><canvas width="96" height="96" aria-hidden="true"></canvas><div><b id="mv1"></b><span id="mv1s"></span></div></li><li><canvas width="96" height="96" aria-hidden="true"></canvas><div><b id="mv2"></b><span>새 동네에서도 늘 붙어 있어요</span></div></li><li><canvas width="96" height="96" aria-hidden="true"></canvas><div><b id="mv3b"></b><span id="mv3s"></span></div></li></ul><p class="mvs">직원과 귤이 레벨, 설비는 처음부터 다시 해요. 능력과 칭호, 편지는 남아요.</p>
+<ul class="mv3"><li><canvas width="96" height="96" aria-hidden="true"></canvas><div><b id="mv1"></b><span id="mv1s"></span></div></li><li><canvas width="96" height="96" aria-hidden="true"></canvas><div><b id="mv2"></b><span>새 동네에서도 늘 붙어 있어요</span></div></li><li><canvas width="96" height="96" aria-hidden="true"></canvas><div><b id="mv3b"></b><span id="mv3s"></span></div></li></ul><p class="mvs">이사하면 직원, 귤이 레벨, 도구는 처음부터 다시 모아요. 능력, 칭호, 편지는 그대로 있어요.</p>
 <button class="btn" id="mvok" type="button"></button><button class="btn sub" id="mvno" type="button">조금 더 있을래요</button></div></div>
 <div class="modal" id="stm" role="dialog" aria-modal="true" aria-labelledby="stn"><div class="card"><div class="stop"><canvas id="stc" width="160" height="160" aria-hidden="true"></canvas><div><h2><span id="stn"></span><small id="stj"></small></h2><p id="stl"></p></div></div><p class="stk" id="stk"></p><h3 class="stt">속마음<small id="stw"></small></h3><ul class="sth" id="sth"></ul><button class="btn" id="stgv" type="button" hidden>반죽 건네기</button><button class="btn sub" id="stau" type="button" hidden></button><button class="btn" id="stok" type="button">닫기</button></div></div>
 <div class="modal" id="backm" role="dialog" aria-modal="true" aria-labelledby="bkt"><div class="card"><h2 id="bkt">푹 쉬고 왔네요!</h2><p class="bks" id="bks"></p><button class="btn bkgo" id="bkgo" type="button"><small>그냥 받기</small><b id="bkg"></b></button><div class="bk2" id="bk2"></div><p class="bkd" id="bkd"></p><p class="bkn" id="bkn"></p></div></div>
@@ -285,8 +285,8 @@ const ECON=(()=>{
 const MAX=1e300, NMAX=4000;
 const K={                                                   // 손잡이: 숫자는 모두 여기서만 바꿔요
   grow:1.15, lvA:.09, lvH:55, lvB:.5, skillAt:25, mark:[10,25,50,100],   // 값 오름, 레벨 곡선, 특기 레벨, 무언가 열리는 레벨
-  eqAt:[10,25,50], eqCost:[25,300,15000], eqMul:2,        // 직원 설비
-  shCost:[1e4,4e5,2e7,6e8,2e10,1e12,4e13,4e15], shMul:1.5, // 공용 설비
+  eqAt:[10,25,50], eqCost:[25,300,15000], eqMul:2,        // 직원 도구
+  shCost:[1e4,4e5,2e7,6e8,2e10,1e12,4e13,4e15], shMul:1.5, // 공용 도구
   tale:[.04,.1,.18,.3,.48,.74], taleMul:1.4,   // 동네 소문(둘째 동네부터): 이번 동네에서 목표의 이만큼 만들면 하나씩 낼 수 있어요. 값은 없어요(간식을 레벨에 써도 늦어지지 않게)
   townMul:2, dust:.05, roomMax:.15,
   goal:[3e14,1.4e20,1.2e21,5e21,2.8e22,2.2e23,1.2e24,4.2e24], clean:1.4, cleanMax:1e60,
@@ -312,8 +312,8 @@ const STAFF=[                                               // c 첫 값, a 첫 
   {id:'beoji',name:'벚이',c:7.5e6,a:157070,p:430},{id:'meonji',name:'먼지',c:2.5e8,a:5747000,p:3000},{id:'hobak',name:'호박',c:9e9,a:233980000,p:20000},{id:'bori',name:'보리',c:3.6e11,a:10799865000,p:135000}];
 const TOWN=['골목 끝 공장','벚꽃 언덕','비 오는 항구','밤 기차역','눈 내리는 산장','병원 앞 큰길','섬 끝 등대','우리 집 다락방'];
 const AB={                                                  // 능력. 갈래마다 위에서 아래로 한 단계씩. 값은 꿈가루. 무엇을 찍든 하나에 모두 생산 ×each (갈래 차이를 줄여요)
-  t:{name:'터치',cost:[4,6,10,16,24,36]},                     // 터치 2배 · 반죽 20번 · 깨우기 +50% · 이어 깨우기 덤 · 점심 4배 · 모두 생산 +50%
-  p:{name:'생산',cost:[4,6,10,16,24,36]},                     // 모두 생산 +5% · 직원 값 10% 할인 · +5% · 설비 값 절반 · +5% · +50%
+  t:{name:'톡톡',cost:[4,6,10,16,24,36]},                     // 터치 2배 · 반죽 20번 · 깨우기 +50% · 이어 깨우기 덤 · 점심 4배 · 모두 생산 +50%
+  p:{name:'간식',cost:[4,6,10,16,24,36]},                     // 모두 생산 +5% · 직원 값 10% 할인 · +5% · 도구 값 절반 · +5% · +50%
   q:{name:'자동',cost:[4,6,10,16,24,36]},                     // 저절로 깨우기 1 · 꺼 둔 동안 70% · 저절로 2 · 80% · 저절로 3 · 모두 생산 +50%
   s:{name:'시작',cost:[4,6,8,12]},                           // 간식 5,000 + 바다·모찌 Lv.5 · 콩이·단추 Lv.5 · 손님 자주 · 여섯 직원 Lv.10
   z:{name:'별빛',cost:[60]}};                                 // 넷을 다 찍은 뒤: 모두 생산 +20%씩, 여러 번
@@ -371,7 +371,7 @@ const base=(i,n)=>n?STAFF[i].a*(1+K.lvB*(n-1))+STAFF[i].p*n*lvMul(n):0;   // 레
 const nextMark=n=>K.mark.find(m=>m>n)??0;                    // 다음에 무언가 열리는 레벨. 없으면 0
 const upCost=(id,G)=>id[0]==='v'?Math.ceil(K.tale[id[1]-1]*goal(G)):Math.ceil((id[0]==='g'?K.shCost[id[1]-1]:STAFF[id[1]].c*K.eqCost[id[2]])*(G&&ab(G,'p',4)?.5:1));  // 'v1'~ 동네 소문(만들어야 할 간식), 'g1'~'g8' 공용, 'e03' = 직원0의 세 번째
 const UPS=[...K.shCost.map((_,i)=>'g'+(i+1)),...STAFF.flatMap((_,i)=>[0,1,2].map(j=>'e'+i+j)),...TALE];
-const upHave=(G,id)=>id[0]==='v'?G.run:G.s;                  // 설비는 가진 간식으로 사고, 소문은 이 동네에서 만든 간식이 차면 그냥 내요
+const upHave=(G,id)=>id[0]==='v'?G.run:G.s;                  // 도구는 가진 간식으로 사고, 소문은 이 동네에서 만든 간식이 차면 그냥 내요
 const upOpen=(G,id)=>id[0]==='v'?G.cl>=1&&(id==='v1'||G.up['v'+(id[1]-1)]===1):id[0]==='g'?id==='g1'?kinds(G)>=3:G.up['g'+(id[1]-1)]===1:G.n[id[1]]>=K.eqAt[id[2]];
 const staffOpen=(G,i)=>i===0||(G.n[i-1]>0&&(i<7||G.cl>=1));
 const perm=G=>Math.pow(K.townMul,G.cl)*(1+K.dust*G.dt);
@@ -571,7 +571,7 @@ const TH=[   // 속마음: 깨운 횟수 10 · 60 · 250번 (ECON.THINK)
  ['첫 출근 날 도장을 거꾸로 찍었어요.','거꾸로 찍힌 상자만 찾는 손님이 생겼어요.','이제 바로 찍을 줄 알아요. 그래도 하나는 꼭 거꾸로 찍어요.']];
 S.forEach((s,i)=>{s.line=LINE[i];s.th=TH[i]});
 const HEROSAY=['꾹꾹','한 판 더 구울까요?','하나도 안 졸려요.','문소리 안 났어요?','반죽이 말랑해요.','야근은 금지예요.'];
-/* 설비. 직원 것은 ECON 의 e(직원)(차례), 공용은 g1~g8 [이름, 설명] */
+/* 도구. 직원 것은 ECON 의 e(직원)(차례), 공용은 g1~g8 [이름, 설명] */
 const EQ=[['깊은 반죽 그릇','저절로 도는 주걱','빗소리 반죽기'],['말랑한 손잡이','두 칸 찍개','꾹꾹 찍기 틀'],['두꺼운 오븐 장갑','안 무서운 불꽃','공룡 화덕'],['새 검사표','돋보기 안경','비밀 맛보기 접시'],
  ['별 모양 깍지','딸기 크림 통','꽃잎 뿌리개'],['반듯한 상자','빨간 끈 묶음','먼지 없는 포장대'],['바퀴 달린 수레','지름길 지도','동네 한 바퀴 관'],['새 도장판','높은 의자','거꾸로 찍는 도장']];
 const SH=[['푹신한 방석','잘 자야 잘 구워요'],['조용한 문','쿵 소리가 안 나요'],['따뜻한 등','졸음이 솔솔 와요'],['매끈한 벨트','간식이 미끄러지듯 가요'],['두꺼운 커튼','한낮에도 밤처럼요'],['튼튼한 상자','높이 쌓아도 괜찮아요'],['새 앞치마','다 같이 맞췄어요'],['달 모양 큰 등','공장에도 달이 떠요']];
@@ -1078,7 +1078,7 @@ function bubDraw(x,lv,star,no){
   x.strokeStyle='#fff';x.lineWidth=r*.2;x.beginPath();x.arc(0,0,r*.62,3.5,4.7);x.stroke();if(!no)E(x,r*.4,r*.4,r*.13,r*.13,'#fffc',0)}
 const handDraw=x=>{x.rotate(-.35);x.lineWidth=3;for(const[f,lw]of[[INK,6],['#fff',0]]){x.fillStyle=f;x.strokeStyle=INK;x.lineWidth=lw;x.beginPath();x.roundRect(-8,0,16,24,7);for(const[a,b]of[[-8,-5],[0,-9],[8,-5]]){x.moveTo(a+5,b);x.arc(a,b,5,0,7)}x.moveTo(10,3);x.ellipse(0,3,10,8,0,0,7);if(lw)x.stroke();x.fill()}
   E(x,0,3,5,4,'#ff9db5',0);for(const[a,b]of[[-7,-5],[0,-8],[7,-5]])E(x,a,b,2.3,2.3,'#ff9db5',0)},handPic=()=>bake('hand',44,48,handDraw);
-/* 공용 설비와 1층 물건. 목록 그림과 장면이 같은 그림을 써요 */
+/* 공용 도구와 1층 물건. 목록 그림과 장면이 같은 그림을 써요 */
 const PIC={
  cushion(x){R(x,-25,-7,50,14,7,'#ff9db5',3);for(const q of[-12,0,12])Ln(x,[[q,-4],[q,4]],'#ffd9e8',3)},
  door(x,fur){R(x,-16,-23,32,46,[14,14,3,3],'#a8623a',3);R(x,-10,-16,20,17,[9,9,3,3],'#ffe7bd',2.4);E(x,9,7,2,2,'#ffc93c',1.6);if(fur){x.beginPath();for(let q=-15;q<14;q+=6)x.arc(q+3,20,4,0,7);x.fillStyle='#fff';x.lineWidth=5;x.strokeStyle=INK;x.stroke();x.fill()}},
@@ -1380,7 +1380,7 @@ function doGuest(){const d=guest();if(!d||titleOn()||anyOpen())return false;cons
 function guestStep(){const id=guest()?L.guest.id:'';if(id===gId)return;gId=id;if(id)snd('guest')}
 /* ---- 동네 규칙: 창밖과 장면에 보이는 것, 처음 켜질 때 띠 ---- */
 const WX={petal:{n:'꽃바람',msg:()=>`꽃바람이 불어요! 지금 깨우면 ${ECON.K.petal[2]}배`},rain:{n:'비',msg:()=>'비가 와요. 잠이 솔솔 와요'},train:{n:'기차',msg:()=>'기차가 왔어요! 네 마리를 이어 깨워 간식을 실어요'}};
-const RULE=i=>[()=>'문 닫은 골목 공장에 다시 불을 켰어요',()=>`꽃바람이 불 때 깨우면 ${ECON.K.petal[2]}배`,()=>`비가 오면 잠이 ${ECON.K.rain[2]}배 빨리 깊어져요`,()=>'기차가 왔을 때 네 마리를 이어 깨우면 간식을 실어요',()=>`나란히 꿀잠 자는 둘을 이어 깨우면 ${ECON.K.pair}배`,
+const RULE=i=>[()=>'문 닫은 골목 공장에 다시 불을 켰어요',()=>`꽃바람이 불 때 깨우면 ${ECON.K.petal[2]}배`,()=>`비가 오면 ${ECON.K.rain[2]}배 빨리 푹 잠들어요`,()=>'기차가 왔을 때 네 마리를 이어 깨우면 간식을 실어요',()=>`나란히 꿀잠 자는 둘을 이어 깨우면 ${ECON.K.pair}배`,
  ()=>`점심이 ${ECON.K.lateLunch}배 길어요. 그동안 귤이를 ${ECON.K.brewN}번 누르면 모두 별 콧방울`,()=>`등대 빛이 닿은 직원을 깨우면 ${ECON.K.light[1]}배`,()=>'지나온 동네의 꽃바람, 비, 기차가 차례로 놀러 와요'][i]();
 let wx='',wxT=-9,said={},litP=0,canMv=false,taleSaid;
 const wxLeft=()=>{const p=G.tn===7?180:ECON.K[wx][0];return p-L.clock%p};
@@ -1540,7 +1540,7 @@ function wbUI(){const tl=gyulOn()?'귤이 깨우기':'간식 만들기';if(tapb.
    12. 목록·탭. 탭을 더할 때는 TABS 에 한 줄과 <section class="pane" id="p-이름"> 하나 (하나뿐이면 탭 줄을 숨겨요)
    ===================================================================== */
 const TABS=[{id:'staff',name:'직원',ic:'<path d="M4 11 5 3l5 4h4l5-4 1 8a8 8 0 1 1-16 0Z"/>',ui:()=>staffUI()},
- {id:'gear',name:'설비',ic:'<path d="M21 7.200a5.500 5.500 0 0 1-7.300 5.200l-6.500 6.900a2.200 2.200 0 0 1-3.200-3.100l6.800-6.500A5.500 5.500 0 0 1 17.300 3l-3 3.200 1 2.700 2.700.8z"/>',ui:()=>gearUI(),dot:()=>ECON.UPS.some(canUp)},
+ {id:'gear',name:'도구',ic:'<path d="M21 7.200a5.500 5.500 0 0 1-7.300 5.200l-6.500 6.900a2.200 2.200 0 0 1-3.200-3.100l6.800-6.500A5.500 5.500 0 0 1 17.300 3l-3 3.200 1 2.700 2.700.8z"/>',ui:()=>gearUI(),dot:()=>ECON.UPS.some(canUp)},
  {id:'goal',name:'목표',ic:'<path d="M5 3h2v18H5zM8.500 4H19l-3 4 3 4H8.500z"/>',ui:()=>goalUI(),dot:()=>newMail()||G.nt>G.nr||achCan().length>0},
  {id:'move',name:'이사',ic:'<path d="M2 6h12v10H2zM15 9h4l3 4v3h-7z"/><circle cx="7" cy="18" r="2.6"/><circle cx="17.500" cy="18" r="2.6"/>',ui:()=>moveUI(),dot:()=>ECON.moveDust(G)>0||G.mv>0&&AW.some(o=>canAb(o.l))}];
 let tab='staff';
@@ -1569,14 +1569,14 @@ function gyFace(m){const k=m+(gyLook()>1);if(GR.mood===k)return;GR.mood=k;const 
 const gyK=()=>mul==='1'?1:Math.max(1,Math.min(mul==='10'?10:1e9,ECON.gyMaxBuy(G))),gyWait=()=>!G.z.hr&&!ECON.kinds(G);   // 첫 직원을 부르기 전에는 바다부터
 function gyulUI(){const o=GR,n=G.gy,k=gyK(),c=ECON.gyCost(n,k),wait=gyWait(),ok=!wait&&G.s>=c,top=n>=ECON.K.gyMax,v=ECON.tapV(G,room()),up='+'+tapT(ECON.tapV(G,room(),n+k)-v),key=[n,k,ok,wait,tapT(v),up].join('|');
   if(!wait)o.buy.style.setProperty('--p',clamp(G.s/c).toFixed(3));if(o.ok===false&&ok&&n===1&&!RM)hot(o.li);o.ok=ok;if(o.key===key)return;o.key=key;if(!o.mood.startsWith('pop'))gyFace('idle');
-  o.k=k;say1(o.cnt,lvT(n),()=>'레벨 '+n);say1(o.pr,'터치당 +'+tapT(v),s=>s);const j=gyLook(),b=GYL[j];o.ms.hidden=!b;if(b){const a=j?GYL[j-1][0]:1;o.bar.style.transform=`scaleX(${(n-a)/(b[0]-a)})`;put1(o.nx,`Lv.${b[0]}에 ${b[1]}`)}
+  o.k=k;say1(o.cnt,lvT(n),()=>'레벨 '+n);say1(o.pr,'한 번에 +'+tapT(v),s=>s);const j=gyLook(),b=GYL[j];o.ms.hidden=!b;if(b){const a=j?GYL[j-1][0]:1;o.bar.style.transform=`scaleX(${(n-a)/(b[0]-a)})`;put1(o.nx,`Lv.${b[0]}에 ${b[1]}`)}
   o.buy.hidden=top;o.buy.classList.toggle('no',!ok);o.buy.classList.toggle('wait',wait);put1(o.bs,k>1?`레벨 +${k}`:'레벨 업');put1(o.bi,up);{const z=big(c);put1(o.bb,z);o.bb.style.fontSize=z.length>7?'13px':''}
   o.buy.setAttribute('aria-label',`귤이 레벨 ${k} 올리기, 한 번 누를 때 ${up.slice(1)} 늘어요, 간식 ${cnt(c)}${wait?', 바다를 부른 뒤에 올릴 수 있어요':ok?'':', 아직 모자라요'}`)}
 function buyGyul(){const n0=G.gy,l0=gyLook(),k=GR.k;   // 단추에 적힌 만큼만 올려요
   if(gyWait()||G.s<ECON.gyCost(n0,k)){shake(GR.buy);snd('no');if(gyWait())toast.push('바다를 먼저 불러 봐요');return false}
   let got=0;const v0=ECON.tapV(G,room()),ok=commit(()=>(got=ECON.levelGyul(G,k))>0);staffUI();if(!ok||!got)return false;act();lastBuy=perf();if(disp>G.s)disp=G.s;gyUpT=T;snd('plus');buzz(12);
   anim(GR.fc,[{transform:'none'},{transform:'scale(1.16,.82)'},{transform:'scale(.94,1.1) translateY(-5px)'},{transform:'none'}],{duration:320,easing:'ease-out'});gyFace('pop');clearTimeout(GR.tm);GR.tm=setTimeout(()=>{GR.mood='';gyFace('idle')},650);
-  const s='터치당 +'+tapT(ECON.tapV(G,room())-v0);if(GR.pop&&pops.includes(GR.pop))Object.assign(GR.pop,{s,t:Math.max(GR.pop.t,T-.2)});else GR.pop=pop(s,92,YG-52,17,'#ffd84a',1,8);
+  const s='한 번에 +'+tapT(ECON.tapV(G,room())-v0);if(GR.pop&&pops.includes(GR.pop))Object.assign(GR.pop,{s,t:Math.max(GR.pop.t,T-.2)});else GR.pop=pop(s,92,YG-52,17,'#ffd84a',1,8);
   const l1=gyLook();if(l1>l0){burst(180,YG-60,16);snd('land',80);toast.push(`귤이가 ${eul(GYL[l1-1][1])} 갖췄어요!`)}return true}
 function face(i,m){const o=ROW[i];if(o.mood===m)return;o.mood=m;const c=o.face.getContext('2d'),k=S[i].k;c.clearRect(0,0,124,124);c11Draw(c,k,62,70,44,{mood:m==='lock'?'idle':m,px:2});if(m==='lock'){c.globalCompositeOperation='source-in';c.fillStyle='#7d919e';c.fillRect(0,0,124,124);c.globalCompositeOperation='source-over'}}
 const put1=(e,s)=>{if(e.textContent!==s)e.textContent=s};
@@ -1590,7 +1590,7 @@ function staffUI(){gyulUI();if($('hall').hidden===G.mv>1)$('hall').hidden=!(G.mv
     o.li.classList.toggle('lock',!n&&!ok);if(o.mood!=='pop')face(i,!n&&(!ok||wait)?'lock':'idle');
     put1(o.nm,wait?'???':s.n);put1(o.job,wait?'':s.job);o.cnt.hidden=!n;say1(o.cnt,lvT(n),()=>'레벨 '+n);o.pr.parentNode.classList.toggle('new',!n);
     if(n)say1(o.pr,perS(r[i]),rateSay);else{o.pr.removeAttribute('role');o.pr.removeAttribute('aria-label');put1(o.pr,wait?(i===7?'새 동네에서 만나요':'바다가 오면 만나요'):'새 직원')}
-    const b=ECON.nextMark(n);o.ms.hidden=!n||!b;if(n&&b){const a=marked(0,n)||0;o.bar.style.transform=`scaleX(${(n-a)/(b-a)})`;put1(o.nx,`Lv.${b}${b===100?' 황금 도구':'에 '+(b===ECON.K.skillAt&&!ECON.skill(G,i)?'특기':'새 설비')}`)}   // 막대는 다음에 열리는 것까지
+    const b=ECON.nextMark(n);o.ms.hidden=!n||!b;if(n&&b){const a=marked(0,n)||0;o.bar.style.transform=`scaleX(${(n-a)/(b-a)})`;put1(o.nx,`Lv.${b}${b===100?' 황금 도구':'에 '+(b===ECON.K.skillAt&&!ECON.skill(G,i)?'특기':'새 도구')}`)}   // 막대는 다음에 열리는 것까지
     o.buy.hidden=wait;o.buy.classList.toggle('no',!ok);put1(o.bs,k>1?`레벨 +${k.toLocaleString()}`:n?'레벨 업':'부르기');put1(o.bi,'+'+up);{const z=big(c);put1(o.bb,z);o.bb.style.fontSize=z.length>7?'13px':''}o.buy.setAttribute('aria-label',`${s.n} ${n||k>1?`레벨 ${k} 올리기`:'부르기'}, ${rateSay(up)} 늘어요, 간식 ${cnt(c)}${ok?'':', 아직 모자라요'}`)}}
 // 새 줄은 위에서 밀려 내려와요. 연달아 누르던 손이 새 단추를 누르지 않게 0.4초는 받지 않아요
 function comeIn(o){if(titleOn()||!lastBuy)return;o.li.inert=true;setTimeout(()=>{o.li.inert=false},400);const h=o.li.offsetHeight;RM||o.li.animate([{height:'0px',minHeight:'0px',paddingBlock:'0px',overflow:'hidden',opacity:0},{height:h+'px',minHeight:'0px',overflow:'hidden',opacity:1}],{duration:380,easing:'ease-in-out'})}
@@ -1619,7 +1619,7 @@ function hired(i,n0,mx0,k,r0){const s=S[i],v=V[i],n=n0+k,o=ROW[i];if(disp>G.s)di
   else{if(live)pops=pops.filter(p=>p!==v.up);v.glowT=T;v.mk=pop(`Lv.${b}!`,s.x,s.y-58,20,'#ffd84a',1.7,8);burst(s.x,s.y-46,16);snd('plus',80);snd('land',80);buzz(25);
     if(b>=100&&mx0<b)for(const q of S)if(G.n[q.i])V[q.i].hopT=T+q.i*.03;
     if(mx0<ECON.K.skillAt&&n>=ECON.K.skillAt)toast.push(`${s.n} 특기 ‘${s.skill}’: ${s.eff}`)}}
-/* ---- 설비 ---- */
+/* ---- 도구 ---- */
 const canUp=id=>G.up[id]!==1&&ECON.upOpen(G,id)&&ECON.upHave(G,id)>=ECON.upCost(id,G);
 const UPL=[...ECON.UPS.filter(id=>id[0]!=='v').sort((a,b)=>ECON.upCost(a)-ECON.upCost(b)),...ECON.TALE],CARD={};let foldOn=false,gearAct='';
 for(const id of UPL){const b=document.createElement('button');b.type='button';b.className=id[0]==='v'?'gear tale':'gear';b.hidden=true;b.innerHTML=`<canvas width="96" height="96" aria-hidden="true"></canvas><b>${upName(id)}</b><small></small><em style="font-style:normal"><span></span></em>`;b.onclick=e=>{if(e.detail)b.blur();buyUps([id])};$('gears').append(b);CARD[id]={b,key:'',drawn:false}}
@@ -1632,8 +1632,8 @@ function eqRow(){const k=own0.join();if(k!==eqKey){eqKey=k;$('eqh').hidden=$('eq
 function gearUI(){eqRow();let show=0;for(const id of UPL){const o=CARD[id],on=G.up[id]!==1&&ECON.upOpen(G,id),c=ECON.upCost(id,G),v=id[0]==='v',h=ECON.upHave(G,id),ok=on&&h>=c;if(o.b.hidden===on)o.b.hidden=!on;if(!on)continue;show++;if(!o.drawn){o.drawn=true;gearPic(id)}const eff=upEff(id),need=v?ok?'소문내기':`이 동네에서 간식 ${big(c-h)} 더`:big(c),key=ok+eff+need;
     if(!ok)o.b.style.setProperty('--p',clamp(h/c).toFixed(3));if(o.key!==key){o.key=key;put1(o.b.querySelector('small'),eff);put1(o.b.querySelector('em span'),need);o.b.classList.toggle('no',!ok);o.b.setAttribute('aria-label',`${upName(id)}, ${eff.replace(' +',' 1초에 ').replace('/초','')} 늘어요, ${v?ok?'지금 소문낼 수 있어요':`이 동네에서 간식 ${cnt(c-h)}를 더 만들면 낼 수 있어요`:`간식 ${cnt(c)}${ok?'':', 아직 모자라요'}`}`)}}
   $('gall').classList.toggle('no',!ECON.UPS.some(canUp));
-  if($('gnone').hidden!==show>0)$('gnone').hidden=show>0;if(!show)put1($('gnone'),UPL.every(id=>id[0]==='v'||G.up[id]===1)?'설비를 모두 놓았어요.':`지금 놓을 설비가 없어요. 직원이 Lv.${ECON.K.eqAt[0]}이 되면 새 설비가 와요.`);
-  const own=UPL.filter(id=>id[0]!=='v'&&G.up[id]===1),k=own.length+'|'+foldOn+'|'+own[own.length-1]+G.mv;if(k===gearAct)return;gearAct=k;$('gfold').hidden=!own.length;put1($('gfold'),`놓은 설비 ${own.length}개 ${foldOn?'접기':'보기'}`);$('gfold').setAttribute('aria-expanded',foldOn);$('gown').hidden=!foldOn||!own.length;if(foldOn)$('gown').innerHTML=own.map(id=>`<li>${upName(id)} · ${upWho(id)}</li>`).join('')}
+  if($('gnone').hidden!==show>0)$('gnone').hidden=show>0;if(!show)put1($('gnone'),UPL.every(id=>id[0]==='v'||G.up[id]===1)?'도구를 모두 놓았어요.':`지금 놓을 도구가 없어요. 직원이 Lv.${ECON.K.eqAt[0]}이 되면 새 도구가 와요.`);
+  const own=UPL.filter(id=>id[0]!=='v'&&G.up[id]===1),k=own.length+'|'+foldOn+'|'+own[own.length-1]+G.mv;if(k===gearAct)return;gearAct=k;$('gfold').hidden=!own.length;put1($('gfold'),`놓은 도구 ${own.length}개 ${foldOn?'접기':'보기'}`);$('gfold').setAttribute('aria-expanded',foldOn);$('gown').hidden=!foldOn||!own.length;if(foldOn)$('gown').innerHTML=own.map(id=>`<li>${upName(id)} · ${upWho(id)}</li>`).join('')}
 $('gfold').onclick=()=>{foldOn=!foldOn;snd('tap');gearUI()};
 $('gall').onclick=e=>{if(e.detail)$('gall').blur();buyUps(UPL)};
 function buyUps(ids){if(!ids.some(canUp)){shake(ids.length>1?$('gall'):CARD[ids[0]].b);snd('no');return false}
@@ -1653,7 +1653,7 @@ const mails=()=>G.lt.reduce((a,b)=>a+b,0);let mailN=0,kongT=0;
 const holdMail=()=>mailN===0&&mails()===1&&G.lt[0]===1&&kongT<30&&fed<2,newMail=()=>!holdMail()&&G.lt.some((x,i)=>x>G.lr[i]);
 function mailStep(){const n=mails();if(n<=mailN){mailN=n;return}if(fed===1.5&&!L.ch)fed=2;if(holdMail()){kongT++;return}mailN=n;toast.push('편지가 왔어요. 목표 탭에서 읽어 봐요');snd('paper');if(tab==='goal')goalUI()}
 const OR=Array.from({length:4},()=>{const li=document.createElement('li');li.innerHTML='<b></b><em style="font-style:normal"></em><div class="m"><u><i></i></u><span></span></div>';$('ords').append(li);const q=x=>li.querySelector(x);return{li,b:q('b'),em:q('em'),m:q('.m'),i:q('u i'),n:q('span')}});
-/* 최종 목표와 여덟 동네 길. road1 은 목표 탭, road2 는 이사 연출 */
+/* 마지막 목표와 여덟 동네 길. road1 은 목표 탭, road2 는 이사 연출 */
 const FINAL='여덟 동네에 간식을 보내고, 잠 못 드는 귤이를 재워 줘요.',NTH=['첫째','둘째','셋째','넷째','다섯째','여섯째','일곱째','여덟째'];
 const spotAt=i=>[12.5+25*(i<4?i:7-i),i<4?27:75];             // 길 위의 자리(%). 위 줄은 왼쪽에서, 아래 줄은 오른쪽에서
 const MOONIC='<svg viewBox="0 0 34 34" aria-hidden="true"><path d="M20 6a8 8 0 1 0 6 12 7 7 0 0 1-6-12z" fill="#ffe27a"/><path d="M5 27q0-6 6-6h12q6 0 6 6v3H5z" fill="#ff8fb5" stroke="#2a1608" stroke-width="2"/></svg>';
@@ -1665,7 +1665,7 @@ function roadUI(o){const key=[G.cl,G.tn,G.gd,G.g2,o===ROAD[0]?spotOn:-1].join();
   const[x,y]=spotAt(G.tn);o.me.style.left=x+'%';o.me.style.top=y+'%';if(!o.drawn){o.drawn=true;c11Draw(o.me.getContext('2d'),2,52,58,36,{mood:'pop',px:2})}
   o.e.setAttribute('role','group');o.e.setAttribute('aria-label',all?'여덟 동네를 모두 지나왔어요':`여덟 동네 가운데 ${NTH[G.tn]}, ${ECON.TOWN[G.tn]}에 있어요`)}
 const nextGoal=()=>gold()<8?['여덟 동네를 대청소해서 금테 액자를 모아요',gold(),8]:bits(G.g2)<8?['한 번 더 대청소해서 별테 액자를 모아요',bits(G.g2),8]:G.nt<ECON.K.notes?['공장 일지를 끝까지 모아요',G.nt,ECON.K.notes]:null;   // 귤이를 재운 뒤
-function finalUI(){const n=G.en?nextGoal():0;put1($('fih'),n===0?`최종 목표 ${G.cl}/8`:n?`그다음 목표 ${n[1]}/${n[2]}`:'모든 목표를 이뤘어요');put1($('fit'),n===0?FINAL:n?n[0]+'.':'모두 모았어요. 푹 쉬어요.');roadUI(ROAD[0]);
+function finalUI(){const n=G.en?nextGoal():0;put1($('fih'),n===0?`마지막 목표 ${G.cl}/8`:n?`그다음 목표 ${n[1]}/${n[2]}`:'모든 목표를 이뤘어요');put1($('fit'),n===0?FINAL:n?n[0]+'.':'모두 모았어요. 푹 쉬어요.');roadUI(ROAD[0]);
   put1($('rsay'),spotOn<0?(G.en?'귤이를 재웠어요. 동네를 누르면 규칙이 보여요':`지금은 ${NTH[G.tn]} 동네, ${ECON.TOWN[G.tn]}이에요`.replace(/(\S)이에요$/,(_,c)=>c+((c.charCodeAt(0)-44032)%28?'이에요':'예요'))):`${ECON.TOWN[spotOn]}: ${spotOn?RULE(spotOn):'이야기가 시작된 첫 동네예요'}`)}
 function goalUI(){finalUI();const gl=ECON.goal(G),left=Math.max(0,gl-G.run),t=left?`${goalName()}까지 남은 간식 `:G.cl>=8?'대청소를 마칠 수 있어요. 이사 탭에서 골라요.':lastSheet()?'마지막 주문서가 왔어요. 이사 탭에 있어요.':'이사할 수 있어요. 더 머물러도 돼요.';if($('gleft').firstChild?.data!==t)$('gleft').innerHTML=t+'<b></b>';put1($('gleft').lastChild,left?big(left):'');
   const d=G.day,all=!!d&&d.o.every(o=>o.x);put1($('osub'),!d?'콩이가 출근하면 주문이 와요':all?'오늘 주문을 모두 보냈어요':'다 하면 저절로 받아요');
@@ -1680,23 +1680,23 @@ function openMail(i){const n=G.lt[i];if(G.lr[i]<n&&!commit(()=>{G.lr[i]=G.lt[i]}
 const bits=x=>[0,1,2,3,4,5,6,7].filter(i=>x>>i&1).length,gold=()=>bits(G.gd),goldTxt=()=>gold()<8?`금테 액자 ${gold()}/8`:`별테 액자 ${bits(G.g2)}/8`,frameOf=i=>G.g2>>i&1?2:G.gd>>i&1,lastSheet=()=>G.cl===7;
 const pc=x=>Math.round(x*100)+'%';
 /* 능력 [설명, 짧은 이름]. 순서와 값은 ECON.AB */
-const AX=(k=>{const all=x=>[`모두 생산 +${pc(x-1)} 더`,'모두 생산 +'+pc(x*k.each-1)];return{
- t:[[`터치 ${k.tapAb}배`],[`반죽이 ${k.dough.n2}번이면 차요`],[`깨우기 보상 +${pc(k.wakeAb-1)}`],['이어 깨우기 덤이 더 커요'],[`점심시간 생산 ${k.lunchMul2}배`],all(k.last)],
- p:[all(k.all),[`부르기·레벨 업 값 ${pc(1-k.disc)} 할인`],all(k.all),['설비 값이 절반'],all(k.all),all(k.last)],
+const AX=(k=>{const all=x=>[`모든 간식 +${pc(x-1)} 더`,'모든 간식 +'+pc(x*k.each-1)];return{
+ t:[[`누를 때 나오는 간식 ${k.tapAb}배`],[`반죽이 ${k.dough.n2}번이면 차요`],[`깨우기 보상 +${pc(k.wakeAb-1)}`],['이어 깨우기 덤이 더 커요'],[`점심시간에 간식 ${k.lunchMul2}배`],all(k.last)],
+ p:[all(k.all),[`부르기·레벨 업 값 ${pc(1-k.disc)} 할인`],all(k.all),['도구 값이 절반'],all(k.all),all(k.last)],
  q:[[`${k.auto[0]}초 자면 저절로 깨워요. 보상 ${pc(k.autoMul[0])}`,'저절로 깨우기'],[`꺼 둔 동안 ${pc(k.offR[1])}, ${k.offH[1]}시간까지`],[`저절로 깨우기 ${k.auto[1]}초부터. 보상 ${pc(k.autoMul[1])}`,'더 빠른 저절로 깨우기'],[`꺼 둔 동안 ${pc(k.offR[2])}, ${k.offH[2]}시간까지`],[`저절로 깨우기 ${k.auto[2]}초부터. 보상 ${pc(k.autoMul[2])}`,'가장 빠른 저절로 깨우기'],all(k.last)],
  s:[[`간식 ${k.start[0].toLocaleString()}개와 바다·모찌 Lv.${k.start[1]}로 시작`,'바다·모찌와 함께 시작'],[`이사할 때 콩이·단추도 Lv.${k.start[2]}로 시작`,'콩이·단추와 함께 시작'],['손님이 더 자주 와요'],[`이사할 때 여섯 직원이 Lv.${k.start[3]}으로 시작`,'여섯 직원과 함께 시작']],
- z:[[`모두 생산 +${pc(k.sky)}. 몇 번이든 찍어요`,'모두 생산 +'+pc(k.sky)]]}})(ECON.K),axOf=(l,j)=>AX[l][l==='z'?0:j],axName=(l,j)=>axOf(l,j).at(-1);
+ z:[[`모든 간식 +${pc(k.sky)}. 몇 번이든 배울 수 있어요`,'모든 간식 +'+pc(k.sky)]]}})(ECON.K),axOf=(l,j)=>AX[l][l==='z'?0:j],axName=(l,j)=>axOf(l,j).at(-1);
 const canAb=l=>ECON.abOpen(G,l)&&ECON.abCost(l,G.ab[l])<=G.du;
-// 꿈가루가 x개일 때 바로 찍을 수 있는 능력. 저절로 깨우기를 먼저 말해요
+// 꿈가루가 x개일 때 바로 배울 수 있는 능력. 저절로 깨우기를 먼저 말해요
 const abList=x=>['q','t','p','s','z'].filter(l=>ECON.abOpen(G,l)&&ECON.abCost(l,G.ab[l])<=x).map(l=>axName(l,G.ab[l])),abTxt=x=>{const a=abList(x);return a.length>1?`${a[0]} 외 ${a.length-1}개`:a[0]||''};
 const AW=Object.keys(ECON.AB).map(l=>{const name=ECON.AB[l].name,e=document.createElement('div');e.className='ab';e.setAttribute('role','group');e.setAttribute('aria-label',name+' 능력');
-  e.innerHTML=`<b>${name}</b><div class="dds">${l==='z'?'':AX[l].map(()=>'<button class="dd" type="button"><i></i></button>').join('')}</div><p role="status"></p><button class="ap" type="button"><span>찍기</span><small></small></button>`;$('drs').append(e);
+  e.innerHTML=`<b>${name}</b><div class="dds">${l==='z'?'':AX[l].map(()=>'<button class="dd" type="button"><i></i></button>').join('')}</div><p role="status"></p><button class="ap" type="button"><span>배우기</span><small></small></button>`;$('drs').append(e);
   const o={l,name,e,dd:[...e.querySelectorAll('.dd')],p:e.querySelector('p'),b:e.querySelector('.ap'),key:'',pick:-1};o.b.onclick=ev=>{if(ev.detail)o.b.blur();pickAb(o)};o.dd.forEach((b,j)=>b.onclick=ev=>{if(ev.detail)b.blur();snd('tap');o.pick=o.pick===j?-1:j;abUI()});return o});
 function abUI(){const lock=!G.mv;for(const o of AW){const l=o.l,n=G.ab[l],mx=ECON.abMax(l),all=n>=mx,ok=canAb(l),key=[n,ok,lock,o.pick,ECON.abOpen(G,l)].join();if(o.key===key)continue;o.key=key;
     if(l==='z')o.e.hidden=!ECON.abOpen(G,l)&&!n;o.e.classList.toggle('all',all);o.p.classList.toggle('say',o.pick>=0);const j=o.pick<0?n:o.pick;
-    o.p.innerHTML=o.pick>=0?`<span><b>${j<n?'찍음':'꿈가루 '+ECON.abCost(l,j)}</b> ${axOf(l,j)[0]}</span>`:all?'모두 찍었어요':(l==='z'&&n?`<b>${n}번 찍음</b> `:'')+axOf(l,n)[0];
-    o.b.hidden=all;if(!all){o.b.className='ap'+(lock?' lock':ok?'':' no');o.b.disabled=lock;put1(o.b.lastChild,'꿈가루 '+ECON.abCost(l,n));o.b.setAttribute('aria-label',`${o.name} ${n+1}단계 찍기, ${axOf(l,n)[0]}, 꿈가루 ${ECON.abCost(l,n)}개${lock?', 이사하면 찍을 수 있어요':ok?'':', 아직 모자라요'}`)}
-    o.dd.forEach((b,q)=>{b.className='dd '+(q<n?'got':q===n?'nx':'')+(o.pick===q?' on':'');put1(b.firstChild,q<n?'✓':'');b.setAttribute('aria-label',`${o.name} ${q+1}단계, ${axOf(l,q)[0]}${q<n?', 찍었어요':''}`);b.setAttribute('aria-pressed',o.pick===q)})}}
+    o.p.innerHTML=o.pick>=0?`<span><b>${j<n?'배웠어요':'꿈가루 '+ECON.abCost(l,j)}</b> ${axOf(l,j)[0]}</span>`:all?'모두 배웠어요':(l==='z'&&n?`<b>${n}번 배웠어요</b> `:'')+axOf(l,n)[0];
+    o.b.hidden=all;if(!all){o.b.className='ap'+(lock?' lock':ok?'':' no');o.b.disabled=lock;put1(o.b.lastChild,'꿈가루 '+ECON.abCost(l,n));o.b.setAttribute('aria-label',`${o.name} ${n+1}단계 배우기, ${axOf(l,n)[0]}, 꿈가루 ${ECON.abCost(l,n)}개${lock?', 이사하면 배울 수 있어요':ok?'':', 아직 모자라요'}`)}
+    o.dd.forEach((b,q)=>{b.className='dd '+(q<n?'got':q===n?'nx':'')+(o.pick===q?' on':'');put1(b.firstChild,q<n?'✓':'');b.setAttribute('aria-label',`${o.name} ${q+1}단계, ${axOf(l,q)[0]}${q<n?', 배웠어요':''}`);b.setAttribute('aria-pressed',o.pick===q)})}}
 function pickAb(o){const l=o.l,n=G.ab[l];if(!canAb(l)){shake(o.b);snd('no');return false}const n0=[...G.n];
   if(!commit(()=>ECON.buyAb(G,l))){tabUI();return false}o.pick=-1;act();snd('best');snd('plus',120);buzz(25);anim(o.e,[{transform:'none'},{transform:'scale(1.03,.94)'},{transform:'scale(.99,1.04)'},{transform:'none'}],{duration:320});pop(axName(l,n),180,YA+21,22,'#ffd84a',2,2);arrive(n0);staffUI();signUI();tabUI();return true}
 const openAb=()=>{openTab('move');$('dh').scrollIntoView({block:'start'})};
@@ -1710,10 +1710,10 @@ function moveUI(){const cl=G.cl>=8,last=lastSheet(),go=ECON.moveDust(G)>0,d=go?d
   const est=d||ECON.moveDust({...G,run:Math.max(G.run,gl)});   // 아직 못 가면 목표를 막 채웠을 때 받을 만큼
   put1($('gth'),cl?'대청소를 마치면 받아요':last?'마지막 주문서를 열면 받아요':'이사하면 받아요');put1($('gt1'),'+'+big(est));put1($('gt2'),`${mulTxt(ECON.perm(G))} → ${mulTxt(permTo(est))}`);put1($('gtr'),cl?'액자':last?'마지막 장면':'새 규칙');
   put1($('mrule'),cl?`${goldTxt()} · 마치면 이 동네 사진이 ${G.gd>>G.tn&1?'별테':'금테'}가 돼요`:last?'잠 못 드는 귤이를 드디어 재워 줘요':RULE(to));{const a=abTxt(G.du+est);$('gt4').hidden=!a;put1($('gt3'),a)}
-  put1($('mst'),!go?(cl?`간식 ${cnt(gl)}를 만들면 대청소를 마칠 수 있어요`:last?`간식 ${cnt(gl)}를 만들면 마지막 주문서가 와요`:`간식 ${cnt(gl)}를 만들면 이사할 수 있어요`):last?'우리 집에서 온 주문서예요. 천천히 열어도 돼요':`지금 ${cl?'마치면':'이사하면'} 꿈가루 ${cnt(d)} · 더 머물면 꿈가루가 천천히 늘어요`);
+  put1($('mst'),!go?(cl?`간식 ${cnt(gl)}를 만들면 대청소를 마칠 수 있어요`:last?`간식 ${cnt(gl)}를 만들면 마지막 주문서가 와요`:`간식 ${cnt(gl)}를 만들면 이사할 수 있어요`):last?'우리 집에서 온 주문서예요. 천천히 열어도 돼요':`지금 ${cl?'마치면':'이사하면'} 꿈가루 ${cnt(d)} · 더 있으면 꿈가루를 조금씩 더 받아요`);
   if($('mgo').hidden===go)$('mgo').hidden=!go;put1($('mgo'),last?'마지막 주문서 열기':cl?'대청소 마치기 준비':'이사 준비');
-  put1($('ddu'),`꿈가루 ${cnt(G.du)}`);put1($('ddh'),G.mv?`하나마다 모두 생산 +${pc(ECON.K.each-1)}`:'이사하면 찍을 수 있어요');abUI();const used=ECON.abUsed(G.ab)>0;if($('mresp').hidden!==!(G.rs&&used))$('mresp').hidden=!(G.rs&&used);
-  put1($('mrt'),!G.mv?`무엇을 찍든 하나마다 모두 생산도 +${pc(ECON.K.each-1)}예요`:G.rs&&used?'무언가를 부르거나 올리기 전까지 몇 번이든 다시 찍을 수 있어요':['t','p','q','s'].every(l=>G.ab[l]>=ECON.abMax(l))?'':'네 갈래를 다 찍으면 별빛이 열려요');
+  put1($('ddu'),`꿈가루 ${cnt(G.du)}`);put1($('ddh'),G.mv?`능력을 하나 배울 때마다 모든 간식 +${pc(ECON.K.each-1)}`:'이사하면 배울 수 있어요');abUI();const used=ECON.abUsed(G.ab)>0;if($('mresp').hidden!==!(G.rs&&used))$('mresp').hidden=!(G.rs&&used);
+  put1($('mrt'),!G.mv?`어떤 능력이든 하나 배울 때마다 간식을 ${pc(ECON.K.each-1)} 더 만들어요`:G.rs&&used?'직원을 부르거나 레벨을 올리기 전에는 몇 번이든 다시 고를 수 있어요':['t','p','q','s'].every(l=>G.ab[l]>=ECON.abMax(l))?'':'네 가지를 모두 배우면 별빛이 열려요');
   const h=ECON.offCap(G),q=ECON.offline({...G,t:1},1+h*36e5,room()).got,rk=q>=1?`지금 쉬면 ${h}시간 동안 간식 약 ${cnt(q)}가 쌓여요 · ${offPc()}`:'';if(rk!==restKey){restKey=rk;put1($('mrest'),rk)}
   if($('mlast').hidden!==!G.en)$('mlast').hidden=!G.en}
 $('mgo').onclick=e=>{if(e.detail)$('mgo').blur();if(!ECON.moveDust(G)){snd('no');return}snd('tap');commit();if(!ECON.moveDust(G)){tabUI();return}if(lastSheet())goEnd();else openMove()};
@@ -1724,7 +1724,7 @@ function picksUI(){PK8.forEach((b,i)=>{const gd=!!(G.gd>>i&1)||i===G.tn,g2=!!(G.
 const dustNow=()=>ECON.moveDust({...G,run:G.run+bkSum()});   // 안 받은 덤은 이사할 때 들어가요
 function openMove(){const cl=G.cl>=8,d=dustNow(),to=cl?0:G.tn+1;if(cl){pickTo=[0,1,2,3,4,5,6,7].find(i=>!(G.gd>>i&1)&&i!==G.tn)??[0,1,2,3,4,5,6,7].find(i=>!(G.g2>>i&1)&&i!==G.tn)??(G.tn+1)%8;picksUI()}$('picks').hidden=$('pkn').hidden=!cl;
   put1($('mvt'),cl?'다음은 어디를 대청소할까요?':`${ro(ECON.TOWN[to])} 이사할까요?`);
-  const a=abTxt(G.du+d);put1($('mv1'),`꿈가루 +${big(d)}`);put1($('mv1s'),(a?`능력을 찍어요: ${a}`:'능력을 찍는 데 써요')+(G.day&&!G.day.mv?` · 코인 ${ECON.K.coinMove}개`:''));put1($('mv2'),`생산 ${mulTxt(ECON.perm(G))} → ${mulTxt(permTo(d))}`);
+  const a=abTxt(G.du+d);put1($('mv1'),`꿈가루 +${big(d)}`);put1($('mv1s'),(a?`배울 수 있는 능력: ${a}`:'능력을 배울 때 써요')+(G.day&&!G.day.mv?` · 코인 ${ECON.K.coinMove}개`:''));put1($('mv2'),`빠르기 ${mulTxt(ECON.perm(G))} → ${mulTxt(permTo(d))}`);
   put1($('mv3b'),cl?(G.gd>>G.tn&1?'별테 액자':'금테 액자'):'새 규칙');put1($('mv3s'),cl?`${ECON.TOWN[G.tn]} 사진이 바뀌어요`:RULE(to));put1($('mvok'),cl?'대청소 마치기':'이사하기');show('movm')}
 const permTo=d=>Math.pow(ECON.K.townMul,Math.min(8,G.cl+1))*(1+ECON.K.dust*(G.dt+d));   // 이사한 뒤의 영구 배수
 $('mvok').onclick=()=>{const cl=G.cl>=8;goMove(cl?pickTo:G.tn+1)};
@@ -1775,7 +1775,7 @@ function guide(t){const dip=RM?0:Math.abs(Math.sin(t*4))*7;
   if(!(G.tu&2)&&L.sl[0]>=ECON.K.lv[1]){const v=V[0];put(handPic(),v.bx+30,v.by+36-dip,1.05,1.05);tag('톡!',v.bx+58,v.by+10-dip,16,'#ffc93c');return}
   if(rdy&&!(G.tu&8)){put(handPic(),BX+24,bellY()+26-dip,1.05,1.05);return}
   if(!G.z.gs&&guest()){const[x,y]=guestAt();put(handPic(),clamp(x+22,20,340),y+24-dip-(L.guest.id==='mouse'?34:0),1,1);return}
-  if((G.tu&2)&&!(G.tu&4)&&V[0].lv>=2&&V[1].lv>=2&&!PT.size){const u=RM?.5:clamp((t*.55%1)*1.35-.1),a=S[0].x,b=S[1].x,X=a+(b-a)*sm(u),y=YA-24;g.setLineDash([1,9]);Ln(g,[[a,y],[b,y]],INK,8);Ln(g,[[a,y],[b,y]],'#ffd84a',4.5);g.setLineDash([]);put(handPic(),X,y+16,1.1,1.1);if(!sweepSeen)toast.push('쓱 훑어 이어 깨워 봐요');sweepSeen+=1/30;if(sweepSeen>14)G.tu|=4;return}
+  if((G.tu&2)&&!(G.tu&4)&&V[0].lv>=2&&V[1].lv>=2&&!PT.size){const u=RM?.5:clamp((t*.55%1)*1.35-.1),a=S[0].x,b=S[1].x,X=a+(b-a)*sm(u),y=YA-24;g.setLineDash([1,9]);Ln(g,[[a,y],[b,y]],INK,8);Ln(g,[[a,y],[b,y]],'#ffd84a',4.5);g.setLineDash([]);put(handPic(),X,y+16,1.1,1.1);if(!sweepSeen)toast.push('손가락으로 쓱 밀어서 깨워 봐요');sweepSeen+=1/30;if(sweepSeen>14)G.tu|=4;return}
   if(!(G.tu&64)&&doughOn()&&!dg&&T-dgT>.3){const j=ECON.canGive(G,L,0)?0:bestGive();if(j<0)return;const u=sm(RM?.5:clamp((t*.5%1)*1.4-.15)),y0=YG-22,x1=S[j].x,y1=S[j].y-30,cx=x1>180?275:85,cy=YG-30,q=(a,b,c)=>a*(1-u)*(1-u)+2*b*u*(1-u)+c*u*u,X=q(180,cx,x1),Y=q(y0,cy,y1);   // 귤이 얼굴을 비켜 가는 길
     g.setLineDash([1,9]);for(const[c,w]of[[INK,8],['#ffd84a',4.5]]){g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(180,y0);g.quadraticCurveTo(cx,cy,x1,y1);g.stroke()}g.setLineDash([]);put(handPic(),X+6,Y+18,1.1,1.1);tag('끌어서 건네요!',250,YB+27,16,'#ffc93c')}}
 
@@ -1789,10 +1789,10 @@ function titleUI(){coinUI();achDot($('tach'));$('tmate').innerHTML=NYP.mate({moo
 let facP,facG;const fac=P=>{if(!P.factory||facP!==P.factory){facP=P.factory;facG=ECON.norm(P.factory,now())}return facG};
 const zz=(k,n)=>[g=>g.z[k],n],TD={w1:['자는 직원을 처음 깨워요',...zz('wk',1)],h10:['직원을 부르거나 레벨을 올려요. 모두 10번',...zz('hr',10)],l1:['편지를 한 통 읽어요',ECON.letters,1],z1:['꿀잠 자는 직원을 깨워요',...zz('hz',1)],a8:['간식을 모두 합쳐 1억 개 만들어요'],lt10:['점심시간을 10번 열어요',...zz('lt',10)],t1k:['귤이를 1,000번 눌러요',...zz('tap',1000)],c4:['네 마리를 이어서 깨워요',...zz('ch',4)],
  m1:['처음으로 이사해요',g=>g.mv,1],k8:['직원 여덟을 모두 불러요',g=>g.mx.filter(x=>x>0).length,8],g50:['손님을 50번 맞아요',...zz('gs',50)],ms30:['간식 도둑을 30번 잡아요',...zz('ms',30)],bx30:['단추가 숨긴 상자를 30번 찾아요',...zz('bx',30)],bk7:['6시간 넘게 쉬고 7번 돌아와요',...zz('bk',7)],a12:['간식을 모두 합쳐 1조 개 만들어요'],z500:['꿀잠을 500번 깨워요',...zz('hz',500)],
- l16:['편지를 16통 읽어요',ECON.letters,16],n100:['한 직원을 Lv.100까지 올려요',g=>Math.max(...g.mx),100],c8:['꿀잠 자는 여덟 마리를 이어서 깨워요',...zz('c8',1)],m5:['이사를 5번 해요',g=>g.mv,5],d12:['능력을 12번 찍어요',...zz('dr',12)],t20k:['귤이를 20,000번 눌러요',...zz('tap',20000)],a16:['간식을 모두 합쳐 1경 개 만들어요'],o60:['오늘의 주문을 60번 끝내요',...zz('od',60)],
+ l16:['편지를 16통 읽어요',ECON.letters,16],n100:['한 직원을 Lv.100까지 올려요',g=>Math.max(...g.mx),100],c8:['꿀잠 자는 여덟 마리를 이어서 깨워요',...zz('c8',1)],m5:['이사를 5번 해요',g=>g.mv,5],d12:['능력을 12번 배워요',...zz('dr',12)],t20k:['귤이를 20,000번 눌러요',...zz('tap',20000)],a16:['간식을 모두 합쳐 1경 개 만들어요'],o60:['오늘의 주문을 60번 끝내요',...zz('od',60)],
  m8:['여덟 동네에 모두 살아 봐요',g=>g.cl?Math.min(8,g.cl+1):0,8],z3k:['꿀잠을 3,000번 깨워요',...zz('hz',3000)],a20:['간식을 모두 합쳐 1해 개 만들어요'],l32:['편지 32통을 모두 읽어요',ECON.letters,32],s24:['직원 속마음을 모두 들어요',ECON.thinks,24],end:['귤이가 처음으로 잠든 밤을 봐요',g=>g.en,1],j72:['공장 일지 72장을 모아요',g=>g.nt,72],st8:['별테 액자 여덟 개를 모아요',g=>bits(g.g2),8]};
 const ACH=ECON.TITLE.map(([id,title,coins,f])=>{const[desc,v,n]=TD[id];return{id,title,coins,desc,ok:P=>f(fac(P)),...v&&{prog:P=>[v(fac(P)),n]}}});   // 1억 이상을 세는 넷은 막대가 없어요 (공통 창이 |0 으로 잘라서)
-const REC=P=>{const g=fac(P),n=x=>x.toLocaleString();return[['모두 합친 간식',cnt(g.all)],['가장 빠른 생산',perS(g.pk)],['깨운 횟수',n(g.z.wk)+'번'],['꿀잠 깨운 횟수',n(g.z.hz)+'번'],['가장 길게 이어 깨우기',n(g.z.ch)+'마리'],['점심시간',n(g.z.lt)+'번'],['만난 손님',n(g.z.gs)+'번'],['이사 횟수',n(g.mv)+'번'],['읽은 편지',ECON.letters(g)+'/32통']]};
+const REC=P=>{const g=fac(P),n=x=>x.toLocaleString();return[['모두 합친 간식',cnt(g.all)],['가장 빨리 만든 때',perS(g.pk)],['깨운 횟수',n(g.z.wk)+'번'],['꿀잠 깨운 횟수',n(g.z.hz)+'번'],['가장 길게 이어 깨우기',n(g.z.ch)+'마리'],['점심시간',n(g.z.lt)+'번'],['만난 손님',n(g.z.gs)+'번'],['이사 횟수',n(g.mv)+'번'],['읽은 편지',ECON.letters(g)+'/32통']]};
 NY.panel.init('factory',{shop:SHOP,ach:ACH,rec:REC,dia:[{id:'touch',name:'터치 보상 2배',desc:'직접 누르고 깨울 때 받는 간식만 2배예요'},{id:'make',name:'생산량 2배',desc:'게임을 꺼 둔 동안에도 2배예요'},{id:'speed',name:'진행 속도 2배',desc:'일하고 자는 시간도 두 배 빨라요. 꺼 둔 동안에도 먹어요'}]});   // 정식 출시 뒤에 팔 것. 지금은 안내만 나와요. 배수는 ECON.PAY
 let gotT=NY.load().ach?.factory||{};
 const achCan=()=>ECON.TITLE.filter(([id,,,f])=>!gotT[id]&&f(G));
@@ -1804,20 +1804,20 @@ for(const b of document.querySelectorAll('.tbtn[data-p]'))b.onclick=()=>openPane
 $('gach').onclick=()=>openPanel('ach');
 const resetV=()=>{granSay=null;granWas=L.gran;S.forEach((s,i)=>Object.assign(V[i],{lv:G.n[i]?ECON.lv(G,L,i):0,sl:L.sl[i],ptT:-9,wkT:-9,inT:-9,hopT:-9}))};
 function enter(){if(!titleOn())return;own0=owned();audio();readRoom();if(stamp()!==G.k){G=ECON.norm(NY.load().factory,now());L=ECON.live(G,rnd,first())}
-  disp=G.s;const o=ECON.offline(G,now(),room()),raw=NY.load().factory;abNews=!!raw&&!raw.ab&&G.dt>0;if(abNews)put1($('abp'),`꿈가루 ${cnt(G.du)}를 ${G.du<G.dt?'돌려드렸어요. 꺼 둔 동안 80%는 미리 찍어 뒀어요.':'모두 돌려드렸어요.'} 마음에 드는 능력을 골라 찍어 보세요.`);achSeen=new Set(achCan().map(t=>t[0]).filter(x=>x!=='end'));commit(null,true);fresh2=o.long;   // 계산·저장을 먼저 끝내요. 연출은 그 뒤
+  disp=G.s;const o=ECON.offline(G,now(),room()),raw=NY.load().factory;abNews=!!raw&&!raw.ab&&G.dt>0;if(abNews)put1($('abp'),`꿈가루 ${cnt(G.du)}를 ${G.du<G.dt?'돌려드렸어요. 꺼 둔 동안 80%는 미리 배워 뒀어요.':'모두 돌려드렸어요.'} 마음에 드는 능력을 골라 배워 보세요.`);achSeen=new Set(achCan().map(t=>t[0]).filter(x=>x!=='end'));commit(null,true);fresh2=o.long;   // 계산·저장을 먼저 끝내요. 연출은 그 뒤
   document.body.classList.remove('attitle');resetV();townUI();quiet=false;said={};canMv=false;wx='';movedT=-1e9;size();coinUI();staffUI();mailN=mails();kongT=fed=0;bellOn=ECON.kinds(G)>=2;rdy=false;backNote(o);tabUI();barUI();resetClock();act();lastTapT=T;bgm.start('play');music();$('list').scrollTop=0;lockBack()}
 function toTitle(){noteOff();bank();document.body.classList.add('attitle');$('setm').classList.remove('on');PT.clear();titleUI();$('title').scrollTop=0;bgm.start('title')}
 let abNews=false;                                           // 꿈 서랍을 쓰던 기록을 처음 열었을 때 한 번. 돌아온 창이 있으면 그다음에
 const lockBack=()=>{const o=BOX.some(isOn);document.querySelector('.app').inert=$('title').inert=o;if(abNews&&!o&&!anyOpen()&&!titleOn()){abNews=false;show('abm')}};   // 창 뒤의 단추로 초점이 가지 않게
 for(const id of BOX)new MutationObserver(lockBack).observe($(id),{attributeFilter:['class']});
 const show=(id,on=true)=>{$(id).classList.toggle('on',on);lockBack();if(on){PT.clear();$(id).querySelector('.btn:not(.sub)').focus({preventScroll:true})}};
-function howUI(){const h=ECON.offCap(G);put1($('howg'),'최종 목표: '+FINAL);const A=[
-  ['귤이를 꾹 눌러요.','레벨을 올리면 더 나와요. 부푼 반죽은 직원에게 끌어다 줘요.',x=>{c11Draw(x,2,72,50,34,{mood:'pop',px:2});E(x,72,100,44,16,'#fff0d0',4);for(const q of[-1,1])E(x,72+q*20,88,10,9,C11[2].c,4)}],
-  ['직원은 자면서도 일해요.','그냥 둬도 손해가 없어요.',x=>sleepHead(x,3,72,66,38,-.2,'doze')],
-  ['금빛 콧방울이 보이면 톡!','손가락으로 쓱 훑으면 이어서 깨워요.',x=>{sleepHead(x,4,60,74,36,-.35,'honey',-7);E(x,98,42,22,22,'#ffd23f',4);x.strokeStyle='#fff';x.lineWidth=4;x.beginPath();x.arc(98,42,14,3.5,4.7);x.stroke()}],
-  ['종이 차면 눌러요.',`점심시간 동안 생산이 ${ECON.ab(G,'t',5)?ECON.K.lunchMul2:ECON.K.lunchMul}배예요.`,x=>{x.save();x.translate(72,60);x.scale(2.6,2.6);bellDraw(x);x.restore()}],
-  ['목표를 채우면 이사해요.','생산이 늘고, 꿈가루로 능력을 찍어요.',x=>{const c=truck();x.drawImage(c,6,22,132,132*c.height/c.width);for(const q of[34,112])E(x,q,84,10,10,'#3b2f3a',3)}],
-  [`게임을 꺼도 ${h}시간까지 쌓여요.`,`켜 둘 때의 ${offPc()}예요. 돌아와 깨우면 덤이 나와요.`,x=>{const c=(p,X,Y,z)=>{x.save();x.translate(X,Y);x.scale(z,z);p(x);x.restore()};c(x=>{x.fillStyle='#ffd84a';x.strokeStyle=INK;x.lineWidth=4;x.beginPath();x.arc(0,0,20,.5,5);x.arc(8,-4,15,4.7,.7,true);x.closePath();x.fill();x.stroke()},40,44,1);for(const[a,b]of[[70,96],[100,96],[85,72]]){R(x,a-14,b-11,28,23,3,'#e8b678',3);Ln(x,[[a,b-10],[a,b+11]],'#e2472f',5)}}]];
+function howUI(){const h=ECON.offCap(G);put1($('howg'),'마지막 목표: '+FINAL);const A=[
+  ['귤이를 꾹 눌러요.','간식이 나와요! 레벨을 올리면 더 많이 나와요. 반죽이 부풀면 직원에게 끌어다 줘요.',x=>{c11Draw(x,2,72,50,34,{mood:'pop',px:2});E(x,72,100,44,16,'#fff0d0',4);for(const q of[-1,1])E(x,72+q*20,88,10,9,C11[2].c,4)}],
+  ['고양이 직원은 자면서 일해요.','가만히 둬도 간식이 모여요.',x=>sleepHead(x,3,72,66,38,-.2,'doze')],
+  ['금빛 콧방울이 보이면 톡!','깨우면 간식이 많이 나와요. 손가락으로 쓱 밀면 여러 마리를 깨워요.',x=>{sleepHead(x,4,60,74,36,-.35,'honey',-7);E(x,98,42,22,22,'#ffd23f',4);x.strokeStyle='#fff';x.lineWidth=4;x.beginPath();x.arc(98,42,14,3.5,4.7);x.stroke()}],
+  ['종이 가득 차면 눌러요.',`점심시간이에요! 그동안 간식을 ${ECON.ab(G,'t',5)?ECON.K.lunchMul2:ECON.K.lunchMul}배로 만들어요.`,x=>{x.save();x.translate(72,60);x.scale(2.6,2.6);bellDraw(x);x.restore()}],
+  ['간식을 많이 모으면 이사해요.','꿈가루를 받아서 새 능력을 배워요. 간식도 더 빨리 만들어요.',x=>{const c=truck();x.drawImage(c,6,22,132,132*c.height/c.width);for(const q of[34,112])E(x,q,84,10,10,'#3b2f3a',3)}],
+  [`게임을 꺼도 ${h}시간까지 간식이 모여요.`,`켜 두면 더 많이 모여요. (꺼 두면 ${offPc()}) 돌아와서 직원을 깨우면 더 받아요.`,x=>{const c=(p,X,Y,z)=>{x.save();x.translate(X,Y);x.scale(z,z);p(x);x.restore()};c(x=>{x.fillStyle='#ffd84a';x.strokeStyle=INK;x.lineWidth=4;x.beginPath();x.arc(0,0,20,.5,5);x.arc(8,-4,15,4.7,.7,true);x.closePath();x.fill();x.stroke()},40,44,1);for(const[a,b]of[[70,96],[100,96],[85,72]]){R(x,a-14,b-11,28,23,3,'#e8b678',3);Ln(x,[[a,b-10],[a,b+11]],'#e2472f',5)}}]];
   $('hows').innerHTML=A.map(a=>`<li><canvas width="144" height="120" aria-hidden="true"></canvas><div><b>${a[0]}</b>${a[1]}</div></li>`).join('');A.forEach((a,i)=>{const x=$('hows').children[i].firstChild.getContext('2d');x.lineCap=x.lineJoin='round';a[2](x)})}
 const openHow=()=>{snd('tap');howUI();show('howm')};
 const vibUI=()=>{$('svib').textContent=G.vb?'진동 켜짐':'진동 꺼짐';$('svib').setAttribute('aria-pressed',!!G.vb)};
@@ -1874,13 +1874,13 @@ function goMove(to){ECON.flush(G,L);const old={G:structuredClone(G),L:calm(L)},p
   for(const v of V)v.hopT=T+.12;return true}
 function skipMove(){if(CUT?.k==='move'&&T-CUT.t>.5&&!CUT.done){here();endMove()}}
 function here(){if(!CUT.old)return;CUT.old=null;CUT.hang=true;resetV();size()}           // 새 동네에 닿았어요
-function endMove(){const c=CUT;if(c.done)return;c.done=true;c.hang=false;roadIn(false);drawBg();const n=ECON.TOWN[c.to],ab=abTxt(G.du),rows=[['모두 생산',`${mulTxt(c.p0)} → ${mulTxt(ECON.perm(G))}`,{hot:true}],['꿈가루','+'+big(c.dust),{hot:true}]];
+function endMove(){const c=CUT;if(c.done)return;c.done=true;c.hang=false;roadIn(false);drawBg();const n=ECON.TOWN[c.to],ab=abTxt(G.du),rows=[['빠르기',`${mulTxt(c.p0)} → ${mulTxt(ECON.perm(G))}`,{hot:true}],['꿈가루','+'+big(c.dust),{hot:true}]];
   if(c.first)rows.push(['새 얼굴','보리 · 자장가 악사']);else if(G.mv===2)rows.push(['새 손님','집주인 할머니 고양이']);if(c.clean)rows.push(c.gold===2?['별테 액자',`${bits(G.g2)}/8`]:['금테 액자',`${gold()}/8`]);
   const low=innerHeight<840,can=achCan(),pic=document.createElement('canvas');pic.width=240;pic.height=174;{const x=pic.getContext('2d'),o=g;x.lineCap=x.lineJoin='round';try{photo(x,c.from,120,87,236,c.gold)}finally{g=o}}
-  const go=()=>{closeCut();bgm.start('play');music();if(!(G.tu&32)){G.tu|=32;dirty=true;if(tab!=='move')toast.push('이사 탭에서 꿈가루로 능력을 찍어 봐요')}};
-  NYP.end({game:'factory',kind:'win',title:c.clean?'대청소를 마쳤어요':`${n}에 왔어요`,sub:G.tn?`새 규칙 · ${RULE(G.tn)}`:`이번에는 ${n}에서 만들어요`,score:big(c.run),scoreLabel:c.clean?'대청소하며 만든 간식':'지난 동네에서 만든 간식',note:ab?'지금 찍을 수 있는 능력: '+ab:undefined,rows,
-   coins:c.res?ECON.K.coinMove:0,xp:c.res?ECON.K.xpMove:0,res:c.res||undefined,extra:low?'':`<img src="${pic.toDataURL()}" width="120" height="87" alt="" style="display:block;margin:0 auto 2px;transform:rotate(-2deg)">${ECON.TOWN[c.from]} 단체 사진`,next:c.clean?{text:nextGoal()?.[0]||'모두 모았어요',...nextGoal()&&{now:nextGoal()[1],max:nextGoal()[2]}}:{text:'최종 목표 · 귤이 재우기까지',now:G.cl,max:8},line:'안녕!',
-   buttons:[...(ab?[{id:'goab',text:'능력 찍기',main:1,on:()=>{openTab('move');go();openAb()}}]:[]),{id:'go',text:'공장으로',main:!ab,on:go},...(can.length?[{id:'ach',text:`새 칭호 ${can.length}`,keep:true,on:()=>openPanel('ach')}]:[])],onclose:go})}
+  const go=()=>{closeCut();bgm.start('play');music();if(!(G.tu&32)){G.tu|=32;dirty=true;if(tab!=='move')toast.push('아래 이사를 누르고 꿈가루로 능력을 배워 봐요')}};
+  NYP.end({game:'factory',kind:'win',title:c.clean?'대청소를 마쳤어요':`${n}에 왔어요`,sub:G.tn?`새 규칙 · ${RULE(G.tn)}`:`이번에는 ${n}에서 만들어요`,score:big(c.run),scoreLabel:c.clean?'대청소하며 만든 간식':'지난 동네에서 만든 간식',note:ab?'지금 배울 수 있는 능력: '+ab:undefined,rows,
+   coins:c.res?ECON.K.coinMove:0,xp:c.res?ECON.K.xpMove:0,res:c.res||undefined,extra:low?'':`<img src="${pic.toDataURL()}" width="120" height="87" alt="" style="display:block;margin:0 auto 2px;transform:rotate(-2deg)">${ECON.TOWN[c.from]} 단체 사진`,next:c.clean?{text:nextGoal()?.[0]||'모두 모았어요',...nextGoal()&&{now:nextGoal()[1],max:nextGoal()[2]}}:{text:'마지막 목표 · 귤이 재우기까지',now:G.cl,max:8},line:'안녕!',
+   buttons:[...(ab?[{id:'goab',text:'능력 배우기',main:1,on:()=>{openTab('move');go();openAb()}}]:[]),{id:'go',text:'공장으로',main:!ab,on:go},...(can.length?[{id:'ach',text:`새 칭호 ${can.length}`,keep:true,on:()=>openPanel('ach')}]:[])],onclose:go})}
 /* 앉아 있는 귤이. face: idle·pop 같은 표정, back 뒷모습, right·left 쳐다보는 쪽, lid1~3 눈꺼풀이 내려온 정도 */
 const gHead=(r,m)=>{const kc=!EQN.ha&&m!=='back'&&gyLook()>1;return bake('G'+m+r+kc,r*4.4,r*4.4,x=>{x.save();gFace(x,r,m);x.restore();if(EQN.ha)at(x,0,0,r/50,x=>hatDraw(x,EQN.ha));else if(kc)at(x,0,0,r/50,kerchief)})};
 function gFace(x,r,m){if(['idle','pop','press','wow'].includes(m)){c11Draw(x,2,0,0,r,{mood:m,px:K*px});return}
@@ -1993,7 +1993,7 @@ function doGyul(){const got=ECON.wakeGyul(G,L,room());dirty=true;act();noteOff()
    ===================================================================== */
 let last=perf(),wall=now(),numT=0,uiT=0,secT=0,fps=60,fN=0,fT=0,slowN=0;
 const resetClock=()=>{last=perf();wall=now()};
-function sec(){comeStep();achStep();const tl=ECON.TALE.find(canUp);if(tl!==taleSaid&&!L.hold){taleSaid=tl;if(tl&&tab!=='gear')toast.push('새 동네 소문을 낼 수 있어요. 설비 탭에 있어요')}if(!canMv&&ECON.moveDust(G)>0&&!L.hold){canMv=true;toast.push(G.cl>=8?'대청소를 다 했어요. 이사 탭에서 마칠 수 있어요':lastSheet()?'마지막 주문서가 왔어요. 이사 탭에 있어요':'새 동네로 갈 준비가 됐어요. 천천히 골라도 돼요')}if(ECON.mail(G))dirty=true;const nt0=G.nt,e=ECON.extra(G,ECON.total(G,room()));if(G.nt>nt0){toast.push(`공장 일지 ${G.nt}째 장이 왔어요. 목표 탭에서 읽어 봐요`);snd('paper')}if(e>0)toast.push(`덤 주문 완료! 간식 ${cnt(e)}`);if(e)dirty=true;unitStep();mailStep();if(orderDone()&&!warned)commit()}   // 저장이 안 되는 동안은 10초마다 하는 저장에 맡겨요
+function sec(){comeStep();achStep();const tl=ECON.TALE.find(canUp);if(tl!==taleSaid&&!L.hold){taleSaid=tl;if(tl&&tab!=='gear')toast.push('새 동네 소문을 낼 수 있어요. 도구 탭에 있어요')}if(!canMv&&ECON.moveDust(G)>0&&!L.hold){canMv=true;toast.push(G.cl>=8?'대청소를 다 했어요. 이사 탭에서 마칠 수 있어요':lastSheet()?'마지막 주문서가 왔어요. 이사 탭에 있어요':'새 동네로 갈 준비가 됐어요. 천천히 골라도 돼요')}if(ECON.mail(G))dirty=true;const nt0=G.nt,e=ECON.extra(G,ECON.total(G,room()));if(G.nt>nt0){toast.push(`공장 일지 ${G.nt}째 장이 왔어요. 목표 탭에서 읽어 봐요`);snd('paper')}if(e>0)toast.push(`덤 주문 완료! 간식 ${cnt(e)}`);if(e)dirty=true;unitStep();mailStep();if(orderDone()&&!warned)commit()}   // 저장이 안 되는 동안은 10초마다 하는 저장에 맡겨요
 function poses(){for(const s of S){const i=s.i,v=V[i],sl=L.sl[i];if(!G.n[i]){v.sl=-1;v.lv=0;continue}
     if(v.sl>=0&&sl<0&&T-v.wkT>1){v.wkT=T;spill(i,3)}         // 스스로 깬 직원
     const lv=sl<0?0:ECON.lv(G,L,i);if(lv!==v.lv){if(lv>v.lv)v.ptT=T;v.lv=lv}v.sl=sl}}
@@ -2020,7 +2020,7 @@ addEventListener('pageshow',e=>{if(!e.persisted)return;if(away&&!document.hidden
 addEventListener('storage',sync);
 addEventListener('resize',()=>titleOn()||size());try{new ResizeObserver(()=>titleOn()||size()).observe(stage)}catch(e){}
 // 글꼴이 늦게 오면 배경 글자를 다시 구워요
-if(document.fonts){const again=()=>{wide.clear();if(!titleOn())size()};document.fonts.addEventListener?.('loadingdone',again);document.fonts.load('16px Jua','낮잠공장야근금지0123456789만억조경해마리부르기함께상다같이!+%레벨업Lv./초건네능력찍기').then(again).catch(()=>{})}
+if(document.fonts){const again=()=>{wide.clear();if(!titleOn())size()};document.fonts.addEventListener?.('loadingdone',again);document.fonts.load('16px Jua','낮잠공장야근금지0123456789만억조경해마리부르기함께상다같이!+%레벨업Lv./초건네능력배우기').then(again).catch(()=>{})}
 
 /* =====================================================================
    17. 시험 훅. 바꾸는 함수는 내 컴퓨터나 시험판(?t=1)에서만
@@ -2042,10 +2042,10 @@ openTab('staff');volUI();titleUI();bgm.start('title');requestAnimationFrame(loop
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   8830bbf7ee 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   4eee1f9dc0 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='8830bbf7ee',BASE='../';let last=0,skip='',bar=null;
+  const VER='4eee1f9dc0',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

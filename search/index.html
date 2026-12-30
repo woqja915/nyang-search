@@ -56,8 +56,9 @@ aside{display:grid;gap:16px}
 .card{background:var(--panel);border-radius:22px;padding:20px 22px}
 .card h2{font-size:26px;line-height:1.1;margin:0 0 12px}
 .rules{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.rules li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center}
-.rules svg{width:44px;height:44px}
+.rules b{display:block;font:400 17px/1.35 Jua,sans-serif}
+.rules li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center}
+.rules svg{width:76px;height:76px}
 .how{margin:0 0 8px;padding-left:1.2em;color:var(--soft)}
 label.opt{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
 label.opt input{width:22px;height:22px;accent-color:#ff8a2a}
@@ -852,22 +853,22 @@ html.soft .hintbox{background:var(--panel)}
 <p class="ttap" id="ttap" hidden>♪ 화면을 톡 누르면 음악이 나와요</p>
 <div class="tlogo">
 <div class="tshot"><img src="../shots/search.jpg" alt="냥서치 놀이 화면" width="720" height="432"><h1>냥서치</h1><div id="tcat" class="tcat" aria-hidden="true"></div></div>
-<p class="tsub">줄마다, 색 구역마다 한 마리! 숨은 고양이를 찾아요</p>
+<p class="tsub">색깔 방에 한 마리, 한 줄에 한 마리! 숨은 고양이를 찾아요</p>
 <div id="tmyttl"></div>
 <button class="tme" id="tme" type="button" aria-label="내 등급과 이름 · 랭킹 보기"></button>
 <button class="tgo" id="tgo" type="button" hidden>🌐 새 주소에서 친구들과 랭킹 겨루기 ›</button>
 </div>
 <nav class="tmenu" aria-label="메인 메뉴">
-<button class="tbtn play" id="tplay"><span class="ti"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="tl"><b id="tplayl">플레이</b><small id="tplays"></small></span></button>
+<button class="tbtn play" id="tplay"><span class="ti"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="tl"><b id="tplayl">시작하기</b><small id="tplays"></small></span></button>
 <button class="tbtn" id="tpang" type="button" hidden><span class="ti"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3.4" fill="currentColor"/><circle cx="16" cy="9" r="3.4" fill="currentColor" opacity=".7"/><circle cx="12" cy="16" r="3.4" fill="currentColor" opacity=".85"/></svg></span><span class="tl"><b>골골 삼총사</b><small>같은 고양이 3마리 이어 터뜨리기 · 새 게임</small></span></button>
 <button class="tbtn att" id="tatt"><span class="ti"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 14.5l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tl"><b>출석 체크</b><small id="tatts"></small></span><span class="dot" id="tattdot" hidden></span></button>
 <button class="tbtn att gift" id="tgift" hidden><span class="ti"><svg viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 9h19M12 9v11.5M12 9c-1.5-3.6-6.2-4.6-6.2-1.8C5.8 9 12 9 12 9zm0 0c1.5-3.6 6.2-4.6 6.2-1.8C18.2 9 12 9 12 9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="tl"><b>선물함</b><small id="tgifts">비어 있어요</small></span><span class="dot" id="tgiftdot" hidden></span></button>
-<button class="tbtn" id="tshop"><span class="ti"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span class="tl"><b>상점</b><small>게임 전에 준비해요</small></span></button>
-<button class="tbtn" id="trank"><span class="ti"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 14v3M8 20h8M9.5 17h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span class="tl"><b>랭킹</b><small>다른 집사들과 겨뤄요</small></span></button>
-<button class="tbtn" id="tttl"><span class="ti"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 19l1-5.8L3.6 9.1l5.8-.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="tl"><b>칭호·업적</b><small id="tttls">모은 칭호</small></span><span class="dot" id="tttldot" hidden></span></button>
+<button class="tbtn" id="tshop"><span class="ti"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span class="tl"><b>상점</b><small>필요한 걸 사요</small></span></button>
+<button class="tbtn" id="trank"><span class="ti"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 14v3M8 20h8M9.5 17h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span class="tl"><b>랭킹</b><small>누가 누가 잘하나</small></span></button>
+<button class="tbtn" id="tttl"><span class="ti"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 19l1-5.8L3.6 9.1l5.8-.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="tl"><b>칭호·업적</b><small id="tttls">해낸 일과 별명</small></span><span class="dot" id="tttldot" hidden></span></button>
 <button class="tbtn" id="trec"><span class="ti"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><span class="tl"><b>기록</b><small>내가 푼 퍼즐</small></span></button>
-<button class="tbtn" id="thelp"><span class="ti"><svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="tl"><b>게임 방법</b><small>규칙과 조작</small></span></button>
-<button class="tbtn" id="topt"><span class="ti"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M5.5 18.5l2.1-2.1M16.4 7.6l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="tl"><b>옵션</b><small>소리·화면·도움 기능</small></span></button>
+<button class="tbtn" id="thelp"><span class="ti"><svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="tl"><b>게임 방법</b><small>어떻게 놀아요?</small></span></button>
+<button class="tbtn" id="topt"><span class="ti"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M5.5 18.5l2.1-2.1M16.4 7.6l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="tl"><b>옵션</b><small>소리와 화면</small></span></button>
 </nav>
 </div>
 </section>
@@ -897,8 +898,8 @@ html.soft .hintbox{background:var(--panel)}
 <div class="tierline" id="tierline"></div>
 <div class="size stgline" id="size" aria-live="polite"></div>
 <div class="boardwrap"><div id="gen" hidden><span>퍼즐 만드는 중…</span></div><div id="board" tabindex="0" role="grid" aria-label="퍼즐 판. 화살표로 이동, 스페이스는 ✕, 엔터는 고양이"></div></div>
-<div class="hintbox" id="hintbox" hidden role="status" aria-live="polite"><div class="hhead"><span class="hbulb">💡</span><b id="hintt">힌트</b><span class="tstep hstep" id="hstep" hidden></span></div><p id="hinttx"></p><div class="hbtns"><button class="btn" id="hok" type="button">알겠어요</button><button class="btn" id="hprev" type="button" hidden>◀ 이전</button><button class="btn main" id="happly" type="button">대신 해 줘요</button></div></div>
-<div class="hintbox tutbox" id="tutbox" hidden role="status" aria-live="polite"><div class="hhead"><span class="tstep" id="tutn"></span><b id="tutbt"></b></div><p id="tutbx"></p><div class="hbtns"><button class="btn" id="tutq" type="button">튜토리얼 끝내기</button><button class="btn main" id="tutnext" type="button">다음</button></div></div>
+<div class="hintbox" id="hintbox" hidden role="status" aria-live="polite"><div class="hhead"><span class="hbulb">💡</span><b id="hintt">힌트</b><span class="tstep hstep" id="hstep" hidden></span></div><p id="hinttx"></p><div class="hbtns"><button class="btn" id="hok" type="button">닫기</button><button class="btn" id="hprev" type="button" hidden>◀ 이전</button><button class="btn main" id="happly" type="button">대신 해 줘요</button></div></div>
+<div class="hintbox tutbox" id="tutbox" hidden role="status" aria-live="polite"><div class="hhead"><span class="tstep" id="tutn"></span><b id="tutbt"></b></div><p id="tutbx"></p><div class="hbtns"><button class="btn" id="tutq" type="button">연습 그만하기</button><button class="btn main" id="tutnext" type="button">다음</button></div></div>
 <div class="tools">
 <button class="btn" id="undo"><span class="tic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M38 40V26a11 11 0 0 0-11-11H17" fill="none" stroke="#2a1608" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 40V26a11 11 0 0 0-11-11H17" fill="none" stroke="#ffb15e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 15L18 3v24z" fill="#ffb15e" stroke="#2a1608" stroke-width="2.6" stroke-linejoin="round"/><path d="M30 19.5a7 7 0 0 1 3.6 3.6" stroke="#fff7ef" stroke-width="2.2" stroke-linecap="round" opacity=".8"/></svg></span><span class="tl">되돌리기</span></button>
 <button class="btn" id="hint"><span class="tic" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="20" r="18" fill="#ffe56e" opacity=".28"/><circle cx="24" cy="20" r="13" fill="#fff3a6" stroke="#2a1608" stroke-width="2.5"/><path d="M18 34h12v5a3 3 0 0 1-3 3h-6a3 3 0 0 1-3-3z" fill="#bae1ff" stroke="#2a1608" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 12v4M18 18l3 2M30 18l-3 2" stroke="#ff8a2a" stroke-width="2.5" stroke-linecap="round"/></svg></span><span class="tl">힌트<small class="lim" id="hintl"></small></span><span class="badge" id="hintn">0</span></button>
@@ -913,28 +914,28 @@ html.soft .hintbox{background:var(--panel)}
 <div class="card howto">
 <h2>규칙</h2>
 <ul class="rules">
-<li><svg viewBox="0 0 44 44"><rect x="2" y="2" width="40" height="40" rx="8" fill="#ffdfba"/><rect x="2" y="17" width="40" height="10" fill="#ff9f4a" opacity=".5"/><rect x="17" y="2" width="10" height="40" fill="#ff9f4a" opacity=".5"/><circle cx="22" cy="22" r="5" fill="#2a1608"/></svg><span>가로줄마다, 세로줄마다 고양이는 딱 한 마리.</span></li>
-<li><svg viewBox="0 0 44 44"><rect x="2" y="2" width="20" height="40" rx="6" fill="#bae1ff"/><rect x="22" y="2" width="20" height="40" rx="6" fill="#ffb3ba"/><circle cx="12" cy="14" r="5" fill="#2a1608"/><circle cx="32" cy="30" r="5" fill="#2a1608"/></svg><span>색깔 구역마다 고양이도 딱 한 마리.</span></li>
-<li><svg viewBox="0 0 44 44"><rect x="2" y="2" width="40" height="40" rx="8" fill="#d7c4ff"/><rect x="8" y="8" width="28" height="28" rx="4" fill="none" stroke="#e0243a" stroke-width="2" stroke-dasharray="4 3"/><circle cx="22" cy="22" r="5" fill="#2a1608"/></svg><span>고양이끼리는 닿으면 안 돼요. 대각선도요.</span></li>
+<li><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="15" height="15" fill="#c9b3ff"/><rect x="17" y="2" width="15" height="15" fill="#c9b3ff"/><rect x="32" y="2" width="15" height="15" fill="#c9b3ff"/><rect x="47" y="2" width="15" height="15" fill="#ffc3cf"/><rect x="2" y="17" width="15" height="15" fill="#bfe6ff"/><rect x="17" y="17" width="15" height="15" fill="#c9b3ff"/><rect x="32" y="17" width="15" height="15" fill="#ffc3cf"/><rect x="47" y="17" width="15" height="15" fill="#ffc3cf"/><rect x="2" y="32" width="15" height="15" fill="#bfe6ff"/><rect x="17" y="32" width="15" height="15" fill="#bfe6ff"/><rect x="32" y="32" width="15" height="15" fill="#ffe89a"/><rect x="47" y="32" width="15" height="15" fill="#ffc3cf"/><rect x="2" y="47" width="15" height="15" fill="#bfe6ff"/><rect x="17" y="47" width="15" height="15" fill="#ffe89a"/><rect x="32" y="47" width="15" height="15" fill="#ffe89a"/><rect x="47" y="47" width="15" height="15" fill="#ffe89a"/><path d="M17 2V62M2 17H62M32 2V62M2 32H62M47 2V62M2 47H62" stroke="#2a1608" stroke-opacity=".28" stroke-width="1"/><path d="M47 2v15M17 17v15M32 17v15M32 32v15M47 32v15M17 47v15M2 17h15M32 17h15M17 32h15M32 32h15M17 47h15M47 47h15" stroke="#2a1608" stroke-width="3" stroke-linecap="round"/><rect x="2" y="2" width="60" height="60" rx="4" fill="none" stroke="#2a1608" stroke-width="3"/><path d="M19.75 10.25L20 4.25L23 6.25H26L29 4.25L29.25 10.25Q29 15 24.5 15Q20 15 19.75 10.25Z" fill="#ff9a2e" stroke="#2a1608" stroke-width="1.25" stroke-linejoin="round"/><circle cx="22.62" cy="10" r="1" fill="#2a1608"/><circle cx="26.38" cy="10" r="1" fill="#2a1608"/><path d="M49.75 25.25L50 19.25L53 21.25H56L59 19.25L59.25 25.25Q59 30 54.5 30Q50 30 49.75 25.25Z" fill="#ff9a2e" stroke="#2a1608" stroke-width="1.25" stroke-linejoin="round"/><circle cx="52.62" cy="25" r="1" fill="#2a1608"/><circle cx="56.38" cy="25" r="1" fill="#2a1608"/><path d="M4.75 40.25L5 34.25L8 36.25H11L14 34.25L14.25 40.25Q14 45 9.5 45Q5 45 4.75 40.25Z" fill="#ff9a2e" stroke="#2a1608" stroke-width="1.25" stroke-linejoin="round"/><circle cx="7.625" cy="40" r="1" fill="#2a1608"/><circle cx="11.38" cy="40" r="1" fill="#2a1608"/><path d="M34.75 55.25L35 49.25L38 51.25H41L44 49.25L44.25 55.25Q44 60 39.5 60Q35 60 34.75 55.25Z" fill="#ff9a2e" stroke="#2a1608" stroke-width="1.25" stroke-linejoin="round"/><circle cx="37.62" cy="55" r="1" fill="#2a1608"/><circle cx="41.38" cy="55" r="1" fill="#2a1608"/></svg><span><b>색깔 방에 한 마리</b>굵은 선 안의 같은 색 칸들이 색깔 방이에요. 방마다 고양이가 딱 한 마리 있어요.</span></li>
+<li><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="4" fill="#fffdf6"/><rect x="2" y="26" width="12" height="12" fill="#ffb3bb"/><rect x="14" y="26" width="12" height="12" fill="#ffb3bb"/><rect x="38" y="26" width="12" height="12" fill="#ffb3bb"/><rect x="50" y="26" width="12" height="12" fill="#ffb3bb"/><rect x="26" y="2" width="12" height="12" fill="#ffb3bb"/><rect x="26" y="14" width="12" height="12" fill="#ffb3bb"/><rect x="26" y="38" width="12" height="12" fill="#ffb3bb"/><rect x="26" y="50" width="12" height="12" fill="#ffb3bb"/><path d="M5.6 29.6l4.8 4.8m0 -4.8l-4.8 4.8M17.6 29.6l4.8 4.8m0 -4.8l-4.8 4.8M41.6 29.6l4.8 4.8m0 -4.8l-4.8 4.8M53.6 29.6l4.8 4.8m0 -4.8l-4.8 4.8M29.6 5.6l4.8 4.8m0 -4.8l-4.8 4.8M29.6 17.6l4.8 4.8m0 -4.8l-4.8 4.8M29.6 41.6l4.8 4.8m0 -4.8l-4.8 4.8M29.6 53.6l4.8 4.8m0 -4.8l-4.8 4.8" stroke="#d3152c" stroke-width="2" stroke-linecap="round"/><path d="M14 2V62M2 14H62M26 2V62M2 26H62M38 2V62M2 38H62M50 2V62M2 50H62" stroke="#2a1608" stroke-opacity=".28" stroke-width="1"/><rect x="2" y="2" width="60" height="60" rx="4" fill="none" stroke="#2a1608" stroke-width="3"/><path d="M28.2 32.6L28.4 27.8L30.8 29.4H33.2L35.6 27.8L35.8 32.6Q35.6 36.4 32 36.4Q28.4 36.4 28.2 32.6Z" fill="#ff9a2e" stroke="#2a1608" stroke-width="1" stroke-linejoin="round"/><circle cx="30.5" cy="32.4" r="0.8" fill="#2a1608"/><circle cx="33.5" cy="32.4" r="0.8" fill="#2a1608"/></svg><span><b>한 줄에 한 마리</b>옆으로 가는 줄(가로줄)에도, 위아래로 가는 줄(세로줄)에도 고양이는 딱 한 마리예요.</span></li>
+<li><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="4" fill="#fffdf6"/><rect x="2" y="26" width="12" height="12" fill="#e6ddd0"/><rect x="14" y="26" width="12" height="12" fill="#e6ddd0"/><rect x="38" y="26" width="12" height="12" fill="#e6ddd0"/><rect x="50" y="26" width="12" height="12" fill="#e6ddd0"/><rect x="26" y="2" width="12" height="12" fill="#e6ddd0"/><rect x="26" y="14" width="12" height="12" fill="#e6ddd0"/><rect x="26" y="38" width="12" height="12" fill="#e6ddd0"/><rect x="26" y="50" width="12" height="12" fill="#e6ddd0"/><rect x="14" y="14" width="12" height="12" fill="#ffb3bb"/><rect x="38" y="14" width="12" height="12" fill="#ffb3bb"/><rect x="14" y="38" width="12" height="12" fill="#ffb3bb"/><rect x="38" y="38" width="12" height="12" fill="#ffb3bb"/><path d="M17.6 17.6l4.8 4.8m0 -4.8l-4.8 4.8M41.6 17.6l4.8 4.8m0 -4.8l-4.8 4.8M17.6 41.6l4.8 4.8m0 -4.8l-4.8 4.8M41.6 41.6l4.8 4.8m0 -4.8l-4.8 4.8" stroke="#d3152c" stroke-width="2" stroke-linecap="round"/><path d="M14 2V62M2 14H62M26 2V62M2 26H62M38 2V62M2 38H62M50 2V62M2 50H62" stroke="#2a1608" stroke-opacity=".28" stroke-width="1"/><rect x="2" y="2" width="60" height="60" rx="4" fill="none" stroke="#2a1608" stroke-width="3"/><circle cx="8" cy="8" r="3.4" fill="none" stroke="#1f8a4c" stroke-width="2"/><circle cx="56" cy="8" r="3.4" fill="none" stroke="#1f8a4c" stroke-width="2"/><circle cx="8" cy="56" r="3.4" fill="none" stroke="#1f8a4c" stroke-width="2"/><circle cx="56" cy="56" r="3.4" fill="none" stroke="#1f8a4c" stroke-width="2"/><path d="M28.2 32.6L28.4 27.8L30.8 29.4H33.2L35.6 27.8L35.8 32.6Q35.6 36.4 32 36.4Q28.4 36.4 28.2 32.6Z" fill="#ff9a2e" stroke="#2a1608" stroke-width="1" stroke-linejoin="round"/><circle cx="30.5" cy="32.4" r="0.8" fill="#2a1608"/><circle cx="33.5" cy="32.4" r="0.8" fill="#2a1608"/></svg><span><b>대각선으로 붙으면 안 돼요</b>고양이와 비스듬히 붙은 네 칸(대각선)에는 다른 고양이가 못 앉아요. 멀리 떨어진 대각선(초록 동그라미)은 괜찮아요.</span></li>
 </ul>
 </div>
 <div class="card howto">
-<h2>조작</h2>
+<h2>누르는 법</h2>
 <ol class="how">
-<li><b>한 번 톡</b> → ✕ · 한 번 더 → 지우기</li>
-<li><b>두 번 톡톡</b> → 고양이 (PC는 오른쪽 클릭도)</li>
-<li><b>누른 채 끌기</b> → ✕ 한꺼번에 · Esc로 취소</li>
+<li><b>한 번 누르기</b> → ✕ 그리기. 또 누르면 지워져요</li>
+<li><b>빠르게 두 번 누르기</b> → 고양이 놓기. 컴퓨터는 마우스 오른쪽 단추도 돼요</li>
+<li><b>누른 채 쭉 밀기</b> → ✕ 여러 개 그리기. 컴퓨터는 Esc를 누르면 그만둬요</li>
 </ol>
 </div>
 <div class="card howto" id="moreguide" hidden>
 <h2>알아두면 좋아요</h2>
 <ul class="how tips">
-<li>❤️ 틀린 자리에 고양이를 놓으면 하트가 하나 깨져요. 3개를 다 잃으면 끝!</li>
-<li>🪜 단계는 🌱 초보 → 🐾 중급 → ⭐ 고급 → 🔥 초고수 → 👑 마스터 순서로 열려요. 처음 깰 때 보상이 가장 커요.</li>
-<li>⚡ 보너스: 번개 +50% · 빠르게 +25% · 도움 없이 +20% · 실수 없이 +15% · 완벽 +25% · 연속 판마다 +5%(최대 +25%)</li>
-<li>🎒 아이템은 종류마다 9개까지. 넘치면 코인으로 바꿔 드려요.</li>
-<li id="fishrule">🐟 새 판을 시작할 때마다 생선 1마리를 써요. 생선은 최대 5마리, 10분마다 1마리씩 다시 차요.</li>
-<li>🏳️ 게임 도중 나가거나 새 판을 시작하면 지금 판은 포기로 처리돼요.</li>
+<li>❤️ 틀린 칸에 고양이를 놓으면 하트가 하나 깨져요. 하트가 다 깨지면 끝나요.</li>
+<li>🪜 한 단계를 깨면 다음 단계가 열려요. 🌱 초보 → 🐾 중급 → ⭐ 고급 → 🔥 초고수 → 👑 마스터 순서예요. 처음 깰 때 코인을 가장 많이 받아요.</li>
+<li>⚡ 이러면 코인을 더 받아요: 빨리 풀기(+25%), 아주 빨리 풀기(+50%), 힌트와 투시경 안 쓰기(+20%), 안 틀리기(+15%), 이어서 깨기(한 판마다 +5%, 25%까지). 빨리 풀고, 힌트도 안 쓰고, 안 틀리면 +25%를 또 받아요.</li>
+<li>🎒 아이템은 한 가지를 9개까지 가질 수 있어요. 더 받으면 코인으로 바뀌어요.</li>
+<li id="fishrule">🐟 새 판을 시작할 때 생선을 1마리 써요. 생선은 10분마다 1마리씩 생기고, 5마리까지 모여요.</li>
+<li>🏳️ 하다가 그만두거나 새 판을 시작하면, 하던 판은 포기한 것이 돼요.</li>
 </ul>
 </div>
 <div class="card howto" id="itemguide" hidden></div>
@@ -955,7 +956,7 @@ html.soft .hintbox{background:var(--panel)}
 <div class="seg svc-x" id="uimode" role="radiogroup" aria-label="화면 밝기"><button role="radio" data-ui="system">시스템</button><button role="radio" data-ui="light">밝게</button><button role="radio" data-ui="dark">어둡게</button></div>
 <p class="note svc-x" id="uinote" style="margin:6px 0 10px"></p>
 <button class="orow svc-x" id="ofs" type="button"><span>전체화면</span><b id="ofsl">끔</b></button>
-<button class="orow svc-x" id="opat" type="button" style="margin-top:8px"><span>구역 무늬 (색 구분 도움)</span><b id="opatl">꺼짐</b></button>
+<button class="orow svc-x" id="opat" type="button" style="margin-top:8px"><span>색깔 방 무늬 (색이 헷갈릴 때)</span><b id="opatl">꺼짐</b></button>
 <button class="orow" id="onick" type="button" style="margin-top:8px"><span>닉네임 바꾸기</span><b id="onickl"></b></button>
 <button class="orow" id="orkh" type="button" role="switch" aria-checked="false" style="margin-top:8px" hidden><span>랭킹에서 나 숨기기 <small>무료</small></span><b id="orkhl">꺼짐</b></button>
 <button class="orow" id="onote" type="button" style="margin-top:8px"><span>업데이트 소식</span><b id="onotev"></b></button>
@@ -966,7 +967,7 @@ html.soft .hintbox{background:var(--panel)}
 <button class="orow" id="oimp" type="button" style="margin-top:8px"><span>기록 가져오기</span><b>코드 붙여넣기</b></button>
 <button class="orow" id="oglink" type="button" style="margin-top:8px" hidden><span>구글 계정 연결</span><b id="ogl">안 함</b></button>
 <button class="orow" id="oask" type="button" style="margin-top:8px"><span>문의하기</span><b>메일 보내기</b></button>
-<h3 class="oh svc-x">패시브 아이템 켜기/끄기</h3>
+<h3 class="oh svc-x">저절로 도와주는 물건 켜기/끄기</h3>
 <div id="opts" class="svc-x"></div>
 <p class="note" style="text-align:center;margin:14px 0 0"><a href="https://woqja915.github.io/nyang-search/privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></p>
 <div class="tools" style="grid-template-columns:1fr;padding-top:14px"><button class="btn main" id="vclose">닫기</button></div>
@@ -1057,7 +1058,7 @@ html.soft .hintbox{background:var(--panel)}
 <h2 id="askt">문의하기</h2>
 <p>버그, 의견, 궁금한 점을 메일로 보내 주세요. 비밀번호는 적지 마세요.</p>
 <p id="askad" style="font:400 19px Jua,sans-serif;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere;margin:12px 0 4px">myohan.help@gmail.com</p>
-<p class="note" id="askv">버전 1.3.0</p>
+<p class="note" id="askv">버전 1.3.1</p>
 <div class="tools" style="grid-template-columns:1fr 1fr;margin-top:12px">
 <button class="btn" id="askcp" type="button" style="background:#2f9bff;color:#fff">주소 복사</button>
 <a class="btn main" id="askgo" style="text-decoration:none">메일 쓰기</a>
@@ -1142,11 +1143,11 @@ html.soft .hintbox{background:var(--panel)}
 
 <div class="modal" id="tutm" role="dialog" aria-modal="true" aria-labelledby="tutt">
 <div class="card center">
-<h2 id="tutt">처음 오셨나요?</h2>
-<p>1분이면 끝나는 튜토리얼로 규칙과 조작을 직접 해 보며 익혀요. 끝내면 코인 50개를 드려요!</p>
+<h2 id="tutt">처음 해 보나요?</h2>
+<p>쉬운 판을 같이 풀면서 배워요. 1분이면 돼요. 다 하면 코인 50개를 줄게요!</p>
 <div class="tools" style="grid-template-columns:1fr 1fr">
 <button class="btn" id="tutskip" style="background:#2a160814;color:inherit">바로 시작</button>
-<button class="btn main" id="tutgo">튜토리얼 하기</button>
+<button class="btn main" id="tutgo">연습하기</button>
 </div>
 </div>
 </div>
@@ -1155,7 +1156,7 @@ html.soft .hintbox{background:var(--panel)}
 <div class="card center">
 <h2 id="qt">게임을 그만둘까요?</h2>
 <p id="qmsg"></p>
-<ul class="qlist"><li>이 판은 <b>포기</b>로 기록돼요</li><li>이 판에 쓴 생선은 돌려받지 못해요</li><li>연속 클리어 기록이 끊겨요</li></ul>
+<ul class="qlist"><li>이 판은 <b>포기</b>한 것이 돼요</li><li>이 판에 쓴 생선은 돌아오지 않아요</li><li>이어서 깬 횟수가 0이 돼요</li></ul>
 <div class="tools" style="grid-template-columns:1fr 1fr">
 <button class="btn main" id="qstay">계속 풀기</button>
 <button class="btn" id="qgo" style="background:#2a160814;color:inherit">그만두기</button>
@@ -1188,7 +1189,7 @@ html.soft .hintbox{background:var(--panel)}
 <div class="modal" id="diffm" role="dialog" aria-modal="true" aria-labelledby="dft">
 <div class="card">
 <div class="shophead"><h2 id="dft" style="margin:0">단계 고르기</h2><span class="pill fishpill" id="dfish"></span></div>
-<p class="note" style="margin:4px 0 10px">단계를 하나씩 깨면 다음 단계가 열려요. <b>처음 깰 때 보상</b>을 더 받아요. 별: ★ 클리어 · ★★ 도움 없이 · ★★★ 도움·실수 없이 빠르게.</p>
+<p class="note" style="margin:4px 0 10px">한 단계를 깨면 다음 단계가 열려요. <b>처음 깰 때</b> 코인을 더 많이 받아요.<br>★ 다 찾기 · ★★ 힌트와 투시경 안 쓰기 · ★★★ 안 쓰고, 안 틀리고, 빨리 찾기</p>
 <div class="dlist" id="dlist"></div>
 <div class="tools" style="grid-template-columns:1fr;padding-top:12px"><button class="btn main" id="dclose">닫기</button></div>
 </div>
@@ -2142,7 +2143,7 @@ const FIRST_ITEMS={2:[['hint',1]],4:[['hint',1],['potion',1]],7:[['peek',1]],9:[
 STAGE_LADDER.push(['마스터',14,'master'],['마스터',14,'grandmaster'],['마스터',15,'grandmaster'],['마스터',16,'normal'],['마스터',16,'extreme']);
 const STAGES=STAGE_LADDER.map(([tk,n,target],i)=>({i,t:TIERS.findIndex(x=>x.k===tk),no:i%5+1,n,target,name:STAGE_NAMES[i]}));
 // 끝없이 도전: 크기 5가지 × 난이도 3가지. 저장된 번호가 있으니 순서를 바꾸지 말고 뒤에만 더해요 (25번 = 예전부터 있던 16×16)
-const MASTER=STAGES.length,DIFF={calm:['쉬움',"'만약에' 없이 풀려요"],normal:['보통',"'만약에' 1~5번"],extreme:['어려움',"'만약에' 6번 이상"]};
+const MASTER=STAGES.length,DIFF={calm:['쉬움','차근차근 보면 풀려요'],normal:['보통','“만약에?” 1~5번'],extreme:['어려움','“만약에?” 6번 넘게']};
 [[16,'extreme'],[16,'calm'],[16,'normal'],[18,'calm'],[18,'normal'],[18,'extreme'],[20,'calm'],[20,'normal'],[20,'extreme'],
  [17,'calm'],[17,'normal'],[17,'extreme'],[19,'calm'],[19,'normal'],[19,'extreme']].forEach(([n,target])=>
   STAGES.push({i:STAGES.length,t:4,no:0,n,target,name:`${{16:'거대',17:'초거대',18:'하늘만 한',19:'달나라만 한',20:'우주만 한'}[n]} 퍼즐 · ${DIFF[target][0]}`,master:1}));
@@ -2312,7 +2313,7 @@ function renderHearts(){if(!S)return;$('hearts').innerHTML=Array.from({length:Ma
 function renderOpts(){
   const ps=ITEMS.filter(it=>it.pas);
   const own=ps.filter(it=>pOwned(it.id));
-  const html=(own.length?own.map(it=>`<div class="prow ${pOn(it.id)?'pon':'poff'}">${it.icon}<span><b>${it.name}${pTag(it.id)}</b><small>${it.desc}</small></span>${togHTML(it.id)}</div>`).join(''):'<p class="note">아직 가진 패시브 아이템이 없어요.</p>')+
+  const html=(own.length?own.map(it=>`<div class="prow ${pOn(it.id)?'pon':'poff'}">${it.icon}<span><b>${it.name}${pTag(it.id)}</b><small>${it.desc}</small></span>${togHTML(it.id)}</div>`).join(''):'<p class="note">저절로 도와주는 물건이 아직 없어요.</p>')+
     (own.length<ps.length?`<p class="note">상점에서 더 살 수 있어요: ${ps.filter(it=>!pOwned(it.id)).map(it=>it.name).join(', ')}</p>`:'');
   if($('opts').dataset.h!==html){$('opts').innerHTML=html;$('opts').dataset.h=html}
 }
@@ -2407,15 +2408,15 @@ const tierOfN=n=>n<=7?0:n<=10?1:n<=12?2:3;
 const curTier=()=>{const st=S&&stgOf(S.stage);return st?st.t:tierOfN(S?S.n:6)};
 const baseCoin=()=>Math.max(TIERS[curTier()].base,S&&S.n?Math.round(S.n*S.n/4):0);   // 큰 판은 판 크기만큼 더 줘요
 function rewardLine(){
-  if(S&&S.tut)return P.tutDone?'튜토리얼 · 연습 판':'튜토리얼을 끝내면 코인 50개';
-  const st=S&&stgOf(S.stage);if(!st)return `다시 풀기 보상 · 코인 ${baseCoin()}+`;
+  if(S&&S.tut)return P.tutDone?'연습 판':'연습을 다 하면 코인 50개';
+  const st=S&&stgOf(S.stage);if(!st)return `다시 깨면 코인 ${baseCoin()}+`;
   const first=!st.master&&!starsOf(st.i),it=FIRST_ITEMS[st.i]||[];
-  return first?`첫 클리어 보상 · 코인 ${baseCoin()}+${TIERS[st.t].first}`+(it.length?' · '+it.map(([k,c])=>`${RNAME[k]} ${c}`).join(' · '):''):`다시 풀기 보상 · 코인 ${baseCoin()}+`;
+  return first?`처음 깨면 코인 ${baseCoin()}+${TIERS[st.t].first}`+(it.length?' · '+it.map(([k,c])=>`${RNAME[k]} ${c}`).join(' · '):''):`다시 깨면 코인 ${baseCoin()}+`;
 }
 function renderStageLine(){
   const st=S&&stgOf(S.stage),el=$('size');if(!el)return;
   document.documentElement.dataset.scene=S&&S.tut?0:st?st.t:0;
-  if(S&&S.tut){el.innerHTML=`<span class="sl" style="--tc:#9be15d">🐾 튜토리얼</span><b>처음 배우기</b><span class="sn">5×5</span>`;return}
+  if(S&&S.tut){el.innerHTML=`<span class="sl" style="--tc:#9be15d">🐾 연습</span><b>처음 배우기</b><span class="sn">5×5</span>`;return}
   el.innerHTML=st?`<span class="sl" style="--tc:${TIERS[st.t].col}">${stgLabel(st)}</span><b>${st.name}</b><span class="sn">${st.n}×${st.n}${st.master?'':' · '+starTxt(starsOf(st.i))}</span>`:`<b>${S?S.n+'×'+S.n:''}</b>`;
 }
 const starTxt=k=>'★'.repeat(k)+'☆'.repeat(3-k);
@@ -2456,7 +2457,7 @@ function win(){
     firstClear=!st.master&&!prev;
     if(stars>prev&&!st.master)P.sc[st.i]=stars;
     if(firstClear){
-      rows.push(['첫 클리어 보너스',TIERS[st.t].first,'first']);
+      rows.push(['처음 깬 보너스',TIERS[st.t].first,'first']);
       items=FIRST_ITEMS[st.i]||[];
       const nx=stgOf(st.i+1);if(nx&&nx.t!==st.t)promo=nx.t;
       if(nx)P.stage=nx.i;   // 다음에 플레이를 누르면 바로 다음 단계
@@ -2480,10 +2481,10 @@ function win(){
   const old=P.best[n],rec=!helped&&(old==null||t<old);if(rec)P.best[n]=t;
   saveP();save();renderRec();pushScore();renderStageLine();$('tierline').textContent=rewardLine();
   const s=S,ns=st?nextStage():null,plain=st&&!st.master;
-  const q={game:'search',kind:'win',title:perfect&&fast?'완벽 클리어!':firstClear?'단계 클리어!':'다 찾았다!',sub:st?`${stgFull(st)} · ${n}×${n}`:`${n}×${n} 퍼즐`,
+  const q={game:'search',kind:'win',title:perfect&&fast?'완벽 클리어!':firstClear?'한 단계 깼어요!':'다 찾았다!',sub:st?`${stgFull(st)} · ${n}×${n}`:`${n}×${n} 퍼즐`,
     stars:plain?stars:null,score:fmt(t),scoreLabel:'걸린 시간',isNew:rec&&old!=null,note:rec?(old!=null?`지난 기록보다 ${fmt(old-t)} 빨라졌어요`:`${n}×${n} 첫 기록이에요`):old!=null?`${n}×${n} 최고 기록 ${fmt(old)}`:'',
     rows:rows.map(([k,v,fx,pct])=>({k:pct?`${k} +${pct}%`:k,v:`+${v}`,hot:fx==='perfect'||fx==='first'})),coins:base,xp:xpGain,res:{lv0,lv1,up,g0:HUB?gl0:0,g1:HUB?gl1:0,gup:gUp,...plus},
-    extra:[items.length?`<b style="font:400 15px Jua,sans-serif">첫 클리어 선물</b> ${items.map(([k,c],q)=>`${RNAME[k]} ${c}개${swapped[q]?` (가방이 꽉 차 코인 ${swapped[q]}개로)`:''}`).join(', ')}`:'',boxMsg,promo!=null?`<b style="font:400 17px Jua,sans-serif">${TIERS[promo].ic} ${TIERS[promo].k} 집사로 승급했어요!</b>`:''].filter(Boolean).join('<br>'),
+    extra:[items.length?`<b style="font:400 15px Jua,sans-serif">처음 깬 선물</b> ${items.map(([k,c],q)=>`${RNAME[k]} ${c}개${swapped[q]?` (가방이 꽉 차 코인 ${swapped[q]}개로)`:''}`).join(', ')}`:'',boxMsg,promo!=null?`<b style="font:400 17px Jua,sans-serif">${TIERS[promo].ic} ${TIERS[promo].k} 집사로 승급했어요!</b>`:''].filter(Boolean).join('<br>'),
     next:plain?{text:ns!==st.i?`다음 단계 · ${stgOf(ns).name}`:'모은 별',now:totalStars(),max:MASTER*3}:null,
     buttons:[{text:st&&ns!==st.i?'다음 단계':'한 판 더',main:1,keep:1,on(){if(startPuzzle(nextStage()))NYP.close()}},{text:'판 보기'},{text:'메뉴',on:showTitle}],onclose:showTitle};
   celebrate(board,[...board.querySelectorAll('.c')],n).then(()=>{shownCoins=P.coins;$('coins').textContent=shownCoins;if(!onTitle&&S===s){navGuard();NYP.end(q)}});
@@ -2495,7 +2496,7 @@ const leftOf=k=>Math.max(0,capUse(k)-usedOf(k));
 /* ---------- 점등식 힌트: 다음에 논리로 알 수 있는 한 수를 빛내고 이유를 알려줘요 ---------- */
 let HL=null;
 const ROWN=r=>`위에서 ${r+1}번째 가로줄`,COLN=c=>`왼쪽에서 ${c+1}번째 세로줄`;
-const unitName=(n,u)=>u<n?ROWN(u):u<2*n?COLN(u-n):'빛나는 색 구역';
+const unitName=(n,u)=>u<n?ROWN(u):u<2*n?COLN(u-n):'빛나는 색깔 방';
 function hintState(){
   const n=S.n,G=lsBuild(n,S.reg),st={cand:new Uint8Array(n*n).fill(1),cat:new Uint8Array(n*n),done:new Uint8Array(3*n),placed:0};
   S.cells.forEach((v,i)=>{if(v===2&&isSol(i))lsPlace(G,st,i)});
@@ -2503,61 +2504,61 @@ function hintState(){
   return{G,st};
 }
 /* 힌트는 몇 단계로 나눠 차례로 빛내며 설명해요 */
-const UN=(n,u)=>u<n?`위에서 ${u+1}번째 가로줄`:u<2*n?`왼쪽에서 ${u-n+1}번째 세로줄`:'밝게 보이는 색 구역';
-const UK=(n,u)=>u<n?'가로줄':u<2*n?'세로줄':'구역';
+const UN=(n,u)=>u<n?`위에서 ${u+1}번째 가로줄`:u<2*n?`왼쪽에서 ${u-n+1}번째 세로줄`:'밝게 보이는 색깔 방';
+const UK=(n,u)=>u<n?'가로줄':u<2*n?'세로줄':'색깔 방';
 const ST=(t,o={})=>({t,unit:[],src:[],key:[],x:[],...o});
 function hintCats(){const a=[];S.cells.forEach((v,i)=>{if(v===2&&isSol(i))a.push(i)});return a}
 function findHint(){
   const n=S.n,N=n*n;
   const bad=S.cells.findIndex((v,i)=>v===1&&isSol(i));
-  if(bad>=0)return{type:'fix',key:[bad],x:[],title:'잘못 친 ✕가 있어요',steps:[
-    ST('노랗게 깜빡이는 칸의 ✕는 잘못 표시됐어요. 사실 이 칸이 고양이 자리예요.',{key:[bad]}),
-    ST('✕를 지우고, 이 칸을 기준으로 둘레부터 다시 생각해 봐요.',{key:[bad]})]};
+  if(bad>=0)return{type:'fix',key:[bad],x:[],title:'잘못 그린 ✕가 있어요',steps:[
+    ST('노랗게 깜빡이는 칸을 보세요. ✕가 있지만, 사실은 고양이 자리예요.',{key:[bad]}),
+    ST('✕를 지우고 다시 생각해 봐요.',{key:[bad]})]};
   const {G,st}=hintState(),U=3*n,cats=hintCats();
   // 1) 남은 자리가 한 칸뿐
   for(const [a,b] of [[2*n,U],[0,n],[n,2*n]])for(let u=a;u<b;u++){if(st.done[u])continue;const cs=lsCands(G,st,u);if(cs.length!==1)continue;
     const k=cs[0],cells=G.units[u];
-    if(cells.length===1)return{type:'place',key:[k],x:[],title:'여기가 고양이 자리예요',steps:[
-      ST('노랗게 깜빡이는 칸은 혼자서 한 구역이에요.',{key:[k]}),
-      ST('구역마다 고양이가 꼭 한 마리 있어야 하니, 이 칸이 고양이 자리예요!',{key:[k]})]};
+    if(cells.length===1)return{type:'place',key:[k],x:[],title:'고양이 자리 찾기',steps:[
+      ST('노랗게 깜빡이는 칸을 보세요. 한 칸짜리 색깔 방이에요.',{key:[k]}),
+      ST('색깔 방마다 고양이가 꼭 한 마리 있어요. 그러니까 여기가 고양이 자리예요!',{key:[k]})]};
     const others=cells.filter(i=>i!==k),blk=cats.filter(c=>others.some(i=>G.att[c].indexOf(i)>=0)),xs=others.filter(i=>S.cells[i]===1);
-    const why=[blk.length?'파란 테두리 고양이와 같은 줄·같은 구역이거나 바로 옆(대각선 포함)이라서':'',xs.length?'이미 ✕로 지운 칸이라서':''].filter(Boolean).join(', 또는 ');
-    return{type:'place',key:[k],x:[],title:'여기가 고양이 자리예요',steps:[
-      ST(`${UN(n,u)}을 보세요. 이 ${UK(n,u)}에도 고양이가 꼭 한 마리 있어야 해요.`,{unit:cells}),
-      ST(`그런데 이 ${UK(n,u)}의 다른 칸은 모두 안 돼요. ${why||'다른 고양이 때문에 막혀 있어서'}예요.`,{unit:cells,src:blk}),
-      ST(`남은 자리는 노랗게 깜빡이는 칸 하나뿐! 그래서 여기가 고양이 자리예요.`,{unit:cells,key:[k]})]};
+    const why=blk.length?(xs.length?'벌써 ✕를 그렸거나, ':'')+'파란 테두리 고양이와 같은 줄이거나, 같은 색깔 방이거나, 대각선으로 붙어 있어요.':xs.length?'벌써 ✕를 그린 칸이에요.':'';
+    return{type:'place',key:[k],x:[],title:'고양이 자리 찾기',steps:[
+      ST(`${UN(n,u)}을 보세요. 여기에도 고양이가 꼭 한 마리 있어야 해요.`,{unit:cells}),
+      ST(`그런데 이 ${UK(n,u)}의 다른 칸에는 고양이가 못 앉아요. ${why||'다른 고양이가 막고 있어요.'}`,{unit:cells,src:blk}),
+      ST(`이제 노랗게 깜빡이는 칸 하나만 남았어요. 여기가 고양이 자리예요!`,{unit:cells,key:[k]})]};
   }
   // 2) 구역이 한 줄에 갇힘 / 줄이 한 구역에 갇힘
   for(let u=0;u<U;u++){if(st.done[u])continue;const cs=lsCands(G,st,u);if(cs.length<2)continue;
     if(u>=2*n){const r0=cs[0]/n|0,c0=cs[0]%n,g=u-2*n;
       for(const [ok,line] of [[cs.every(i=>(i/n|0)===r0),r0],[cs.every(i=>i%n===c0),n+c0]]){if(!ok)continue;
         const x=G.units[line].filter(j=>st.cand[j]&&G.reg[j]!==g);if(!x.length)continue;
-        return{type:'x',key:[],x,title:'이 칸들은 고양이 자리가 아니에요',steps:[
-          ST(`밝게 보이는 색 구역의 고양이가 앉을 수 있는 칸(파란 테두리)은 모두 ${UN(n,line)}에 있어요.`,{unit:G.units[u],src:cs}),
-          ST(`그러니 이 ${UK(n,line)}에 들어갈 고양이 한 마리는 바로 그 구역의 고양이예요. ${UK(n,line)}마다 고양이는 한 마리뿐이죠.`,{unit:G.units[line],src:cs}),
-          ST(`그래서 같은 ${UK(n,line)}의 나머지 칸(빨갛게 깜빡이는 칸)에는 고양이가 올 수 없어요.`,{unit:G.units[line],src:cs,x})]}}
+        return{type:'x',key:[],x,title:'고양이가 없는 칸 찾기',steps:[
+          ST(`밝게 보이는 색깔 방을 보세요. 고양이는 파란 테두리 칸에만 앉을 수 있어요. 이 칸들은 모두 ${UN(n,line)}에 있어요.`,{unit:G.units[u],src:cs}),
+          ST(`그러니까 이 ${UK(n,line)}의 고양이는 파란 테두리 칸 가운데 하나에 앉아요.`,{unit:G.units[line],src:cs}),
+          ST(`한 ${UK(n,line)}에 고양이는 한 마리뿐이에요. 그래서 빨갛게 깜빡이는 칸에는 고양이가 없어요.`,{unit:G.units[line],src:cs,x})]}}
     }else{const g0=G.reg[cs[0]];if(!cs.every(i=>G.reg[i]===g0))continue;
       const x=G.units[2*n+g0].filter(j=>st.cand[j]&&G.units[u].indexOf(j)<0);if(!x.length)continue;
-      return{type:'x',key:[],x,title:'이 칸들은 고양이 자리가 아니에요',steps:[
-        ST(`${UN(n,u)}에서 고양이가 앉을 수 있는 칸(파란 테두리)은 모두 같은 색 구역 안에 있어요.`,{unit:G.units[u],src:cs}),
-        ST(`그러니 그 구역의 고양이 한 마리는 바로 이 ${UK(n,u)}에 앉게 돼요. 구역마다 고양이는 한 마리뿐이죠.`,{unit:G.units[2*n+g0],src:cs}),
-        ST('그래서 그 구역의 나머지 칸(빨갛게 깜빡이는 칸)에는 고양이가 올 수 없어요.',{unit:G.units[2*n+g0],src:cs,x})]}}
+      return{type:'x',key:[],x,title:'고양이가 없는 칸 찾기',steps:[
+        ST(`${UN(n,u)}을 보세요. 고양이는 파란 테두리 칸에만 앉을 수 있어요. 이 칸들은 모두 같은 색깔 방 안에 있어요.`,{unit:G.units[u],src:cs}),
+        ST(`그러니까 이 색깔 방의 고양이는 파란 테두리 칸 가운데 하나에 앉아요.`,{unit:G.units[2*n+g0],src:cs}),
+        ST('한 색깔 방에 고양이는 한 마리뿐이에요. 그래서 빨갛게 깜빡이는 칸에는 고양이가 없어요.',{unit:G.units[2*n+g0],src:cs,x})]}}
   }
   // 3) 어디에 앉든 막히는 칸
   for(let u=0;u<U;u++){if(st.done[u])continue;const cs=lsCands(G,st,u);if(cs.length<2||cs.length>4)continue;
     const hit=new Uint16Array(N);for(const i of cs)for(const j of G.att[i])hit[j]++;
     const x=[];for(let j=0;j<N;j++)if(st.cand[j]&&hit[j]===cs.length)x.push(j);if(!x.length)continue;
-    const steps=[ST(`${UN(n,u)}의 고양이는 파란 테두리 칸 ${cs.length}곳 중 한 곳에 앉아야 해요.`,{unit:G.units[u],src:cs})];
-    cs.forEach((c,k)=>steps.push(ST(`${k+1}번째 경우: 고양이가 노란 칸에 앉으면 빨간 칸은 그 고양이와 같은 줄·같은 구역이거나 바로 옆이라 막혀요.`,{key:[c],x,unit:G.att[c].filter(j=>st.cand[j]).concat([c])})));
-    steps.push(ST(`어느 칸에 앉든 빨간 칸은 늘 막혀요. 그래서 빨간 칸에는 고양이가 올 수 없어요.`,{unit:G.units[u],src:cs,x}));
-    return{type:'x',key:[],x,title:'이 칸들은 고양이 자리가 아니에요',steps}}
+    const steps=[ST(`${UN(n,u)}의 고양이는 파란 테두리 칸 ${cs.length}개 가운데 하나에 앉아요.`,{unit:G.units[u],src:cs})];
+    cs.forEach((c,k)=>steps.push(ST(`${k+1}번째 칸에 앉아 볼까요? 노란 칸에 고양이가 앉으면 빨간 칸에는 못 앉아요. 같은 줄이거나, 같은 색깔 방이거나, 대각선으로 붙어 있어요.`,{key:[c],x,unit:G.att[c].filter(j=>st.cand[j]).concat([c])})));
+    steps.push(ST(`어느 칸에 앉아도 빨간 칸에는 못 앉아요. 그래서 빨간 칸에는 고양이가 없어요.`,{unit:G.units[u],src:cs,x}));
+    return{type:'x',key:[],x,title:'고양이가 없는 칸 찾기',steps}}
   // 4) 여러 구역이 같은 줄들을 나눠 씀
   {const t={cand:st.cand.slice(),cat:st.cat.slice(),done:st.done.slice(),placed:st.placed};
     if(lsStep(G,t,4)){const x=[];for(let j=0;j<N;j++)if(st.cand[j]&&!t.cand[j])x.push(j);
       if(x.length){const groups=pigeonInfo(G,st,x);
-        return{type:'x',key:[],x,title:'이 칸들은 고양이 자리가 아니에요',steps:groups||[
-          ST('구역 몇 개가 꼭 같은 수의 줄 안에만 들어가야 해요. 그러면 그 줄들의 고양이는 모두 그 구역들 몫이에요.',{x}),
-          ST('그래서 빨갛게 깜빡이는 칸에는 고양이가 올 수 없어요.',{x})]}}}}
+        return{type:'x',key:[],x,title:'고양이가 없는 칸 찾기',steps:groups||[
+          ST('색깔 방 몇 개의 고양이들이 줄 몇 개를 하나씩 모두 차지해요.',{x}),
+          ST('그래서 빨갛게 깜빡이는 칸에는 고양이가 없어요.',{x})]}}}}
   // 5) 놓아 보면 막히는 칸 (가장 짧은 '만약에'부터)
   for(const max of [0,1,2,3,4,5,undefined])for(let i=0;i<N;i++){if(!st.cand[i])continue;
     const t={cand:st.cand.slice(),cat:st.cat.slice(),done:st.done.slice(),placed:st.placed};lsPlace(G,t,i);
@@ -2565,14 +2566,14 @@ function findHint(){
     let bu=-1;for(let u=0;u<U;u++)if(!t.done[u]&&!lsCands(G,t,u).length){bu=u;break}
     const chain=t.placed-st.placed>1,lost=bu>=0?G.units[bu].filter(j=>st.cand[j]):[];
     return{type:'x',key:[],x:[i],title:'여기는 고양이 자리가 아니에요',steps:[
-      ST('빨갛게 깜빡이는 칸에 고양이가 있다고 한번 가정해 봐요.',{x:[i]}),
-      ST(chain?'그러면 그 고양이 때문에 다른 줄의 자리가 하나씩 정해지고, 막히는 칸이 계속 늘어나요.':'그러면 그 고양이와 같은 줄·같은 구역, 그리고 바로 옆 칸이 모두 막혀요.',{x:[i],src:G.att[i].filter(j=>st.cand[j])}),
-      ST(bu>=0?`결국 ${UN(n,bu)}의 남은 자리(파란 테두리)가 전부 막혀서 고양이가 앉을 곳이 없어져요.`:'결국 어느 줄에 고양이가 앉을 곳이 없어져요.',{x:[i],unit:bu>=0?G.units[bu]:[],src:lost}),
-      ST('말이 안 되죠? 그러니 빨간 칸은 고양이 자리가 아니에요.',{x:[i]})]}}
+      ST('빨갛게 깜빡이는 칸에 고양이가 있다고 해 봐요.',{x:[i]}),
+      ST(chain?'그러면 파란 테두리 칸에는 다른 고양이가 못 앉아요. 다른 고양이의 자리도 하나씩 정해져요.':'그러면 파란 테두리 칸에는 다른 고양이가 못 앉아요. 같은 줄이거나, 같은 색깔 방이거나, 대각선으로 붙어 있어요.',{x:[i],src:G.att[i].filter(j=>st.cand[j])}),
+      ST(bu>=0?`그런데 이제 ${UN(n,bu)}에는 고양이가 앉을 칸이 하나도 없어요. 파란 테두리 칸도 다 막혔어요.`:'그런데 이제 고양이가 앉을 칸이 하나도 없는 줄이 생겨요.',{x:[i],unit:bu>=0?G.units[bu]:[],src:lost}),
+      ST('줄마다, 색깔 방마다 고양이가 꼭 있어야 하니까 이러면 안 돼요. 그래서 빨간 칸에는 고양이가 없어요.',{x:[i]})]}}
   // 6) 설명하기 어려운 경우
   const rows=[...Array(n).keys()].filter(r=>S.cells[r*n+S.sol[r]]!==2);if(!rows.length)return null;
   const k=rows[0]*n+S.sol[rows[0]];
-  return{type:'place',key:[k],x:[],title:'여기가 고양이 자리예요',steps:[ST('지금은 한 단계로 설명하기 어려운 곳이라 정답 한 칸을 알려 줄게요.',{key:[k]})]};
+  return{type:'place',key:[k],x:[],title:'여기가 고양이 자리예요',steps:[ST('이번에는 설명하기 어려운 곳이에요. 그래서 고양이 자리를 바로 알려 줄게요. 노란 칸이에요.',{key:[k]})]};
 }
 // 줄 k개 안에 갇힌 구역 k개를 찾아 설명해요
 function pigeonInfo(G,st,x){
@@ -2585,9 +2586,9 @@ function pigeonInfo(G,st,x){
       const xx=x.filter(i=>lines.has(key(i))&&!gs.has(G.reg[i]));
       const ln=[...lines].map(l=>G.units[axis?n+l:l]).flat(),src=pick.flatMap(r=>r.cs),rg=pick.flatMap(r=>G.units[2*n+r.g]);
       const K=pick.length,LK=axis?'세로줄':'가로줄';
-      return[ST(`밝게 보이는 구역 ${K}개의 고양이가 앉을 수 있는 칸(파란 테두리)은 모두 ${LK} ${K}개 안에만 있어요.`,{unit:rg,src}),
-        ST(`구역 ${K}개에 고양이 ${K}마리, ${LK} ${K}개에도 고양이 ${K}마리. 그러니 이 ${LK}들의 고양이는 모두 이 구역들 몫이에요.`,{unit:ln,src}),
-        ST(`그래서 이 ${LK}들에서 다른 구역의 칸(빨갛게 깜빡이는 칸)에는 고양이가 올 수 없어요.`,{unit:ln,src,x:xx})]}}
+      return[ST(`밝게 보이는 색깔 방 ${K}개를 보세요. 고양이는 파란 테두리 칸에만 앉을 수 있어요. 이 칸들은 모두 ${LK} ${K}개 안에 있어요.`,{unit:rg,src}),
+        ST(`색깔 방이 ${K}개니까 고양이도 ${K}마리예요. 이 ${K}마리가 ${LK} ${K}개에 한 마리씩 앉아요.`,{unit:ln,src}),
+        ST(`그러면 이 ${LK}에는 자리가 더 없어요. 그래서 빨갛게 깜빡이는 칸에는 고양이가 없어요.`,{unit:ln,src,x:xx})]}}
   return null;
 }
 function hintStep(){const h=HL;return h&&(h.steps?h.steps[h.si|0]:ST(h.text||'',{x:h.x,key:h.key,unit:h.unit||[],src:h.src||[]}))}
@@ -2600,7 +2601,7 @@ function hintPaintBox(){
   $('hintt').textContent=h.title;$('hinttx').textContent=stp.t;$('hinttx').hidden=!stp.t;
   $('hstep').textContent=cnt>1?`${(h.si|0)+1}/${cnt}`:'';$('hstep').hidden=cnt<2;
   $('hprev').hidden=!(h.si|0);
-  $('happly').textContent=!last?'다음 ▶':h.type==='place'?'고양이 놓아 줘요':h.type==='fix'?'✕ 지워 줘요':'✕ 표시해 줘요';
+  $('happly').textContent=!last?'다음 ▶':h.type==='place'?'고양이 놓아 줘요':h.type==='fix'?'✕ 지워 줘요':'✕ 그려 줘요';
 }
 function clearHint(){if(!HL)return;HL=null;$('hintbox').hidden=true;render();try{tutRender()}catch(e){}}
 function hintDone(){if(!HL)return false;const c=S.cells;
@@ -2628,10 +2629,10 @@ $('happly').onclick=()=>{const h=HL;if(!h||S.done||S.over){clearHint();return}
   render();save()};
 function hint(){
   if(S.done||S.over||busy)return;
-  if(HL){toast('빛나는 칸을 먼저 확인해 봐요');replay($('hintbox'),'pulse');return}
+  if(HL){toast('지금 나온 힌트를 먼저 봐요');replay($('hintbox'),'pulse');return}
   if(S.tut){const h=findHint();if(!h){toast('더 알려 줄 칸이 없어요');return}tutHinted=true;sfx('chime');showHint(h);tutRender();return}
   if(!leftOf('hint')){toast(`힌트는 한 판에 ${capUse('hint')}번까지만 쓸 수 있어요`);return}
-  if(!P.hints){toast('힌트가 없어요. 다음 판 시작 전에 상점에서 준비해요');return}
+  if(!P.hints){toast('힌트가 없어요. 이 판이 끝나면 상점에서 살 수 있어요');return}
   const h=findHint();if(!h){toast('더 알려 줄 칸이 없어요');return}
   P.hints--;S.hints++;stInc('hint');saveP();save();sfx('chime');
   showHint(h);
@@ -2682,18 +2683,18 @@ function nickNote(){const free=nickFree();if(free)return'';if((P.nickTix|0)>0)re
   return`변경권이 없어서 ${NICK_PRICE.toLocaleString()}코인을 써요 (지금 ${(P.coins|0).toLocaleString()}개${nickCan()?'':`, ${(NICK_PRICE-P.coins).toLocaleString()}개 모자라요`})`}
 const nickCan=()=>nickFree()||(P.nickTix|0)>0||P.coins>=NICK_PRICE;
 const ITEMS=[
-  {tab:'tool',sec:'액티브 · 직접 눌러서 써요',act:1,id:'hint',kind:'cons',name:'힌트',desc:'다음에 알 수 있는 칸을 빛내고, 왜 그런지 알려줘요',price:20,icon:ICON.hint,have:()=>`보유 ${P.hints|0}/${ITEM_CAP}`,cap:'hint',buy:()=>giveItem('hint',1)},
-  {tab:'tool',sec:'액티브 · 직접 눌러서 써요',act:1,id:'peek',kind:'cons',name:'투시경',desc:'고양이가 없는 칸을 판 크기만큼 골라 빛내 줘요',price:15,icon:tile('#bae1ff','<circle cx="21" cy="21" r="9" fill="#fff" stroke="#2a1608" stroke-width="3"/><path d="M28 28l9 9" stroke="#2a1608" stroke-width="4" stroke-linecap="round"/><path d="M17 18l8 6M25 18l-8 6" stroke="#ff4d6d" stroke-width="2.4" stroke-linecap="round"/>'),have:()=>`보유 ${P.peeks|0}/${ITEM_CAP}`,cap:'peek',buy:()=>giveItem('peek',1)},
-  {tab:'tool',sec:'액티브 · 직접 눌러서 써요',act:1,id:'potion',kind:'cons',name:'하트 물약',desc:'하트를 다 잃어도 이어서 풀 수 있어요',price:30,icon:ICON.potion,have:()=>`보유 ${P.potions|0}/${ITEM_CAP}`,cap:'potion',buy:()=>giveItem('potion',1)},
-  {tab:'tool',sec:'뽑기 · 사는 순간 바로 열려요',gacha:1,id:'lucky',kind:'cons',name:'행운 캔',desc:'사면 바로 열려서 코인이나 아이템이 나와요',price:35,icon:tile('#ffe0b2','<rect x="13" y="12" width="22" height="26" rx="4" fill="#ff8a2a" stroke="#2a1608" stroke-width="2.5"/><path d="M13 18h22M13 32h22" stroke="#2a1608" stroke-width="2"/><text x="24" y="29" font-size="11" text-anchor="middle" font-family="Jua,sans-serif" fill="#fff">?</text>'),buy:()=>lucky()},
-  {tab:'tool',sec:'패시브 · 가지고 있으면 저절로 도와줘요',pas:1,id:'shield',kind:'cons',name:'방석 쉴드',desc:'실수 한 번은 하트가 안 깎여요 (한 판에 1개씩 써요)',price:25,icon:tile('#dff1ff',CUSHION.replace('<svg viewBox="0 0 24 24">','<g transform="translate(6 6) scale(1.5)">').replace('</svg>','</g>')),have:()=>`보유 ${P.shields|0}/${ITEM_CAP}`,cap:'shield',buy:()=>giveItem('shield',1)},
-  {tab:'tool',sec:'패시브 · 가지고 있으면 저절로 도와줘요',pas:1,id:'dots',kind:'perm',name:'막힌 칸 점 표시',desc:'고양이가 막은 칸에 점을 찍어줘요',price:60,icon:ICON.dots,owned:()=>P.unlock.dots,buy:()=>{P.unlock.dots=1;P.assist=true}},
-  {tab:'tool',sec:'패시브 · 가지고 있으면 저절로 도와줘요',pas:1,id:'dim',kind:'perm',name:'다 찬 줄 흐리게',desc:'고양이가 앉은 줄·칸·구역을 흐려요',price:90,icon:tile('#e8f5e9','<rect x="9" y="9" width="30" height="30" rx="4" fill="#fff" stroke="#2a1608" stroke-width="2"/><rect x="9" y="20" width="30" height="8" fill="#2a160822"/><rect x="20" y="9" width="8" height="30" fill="#2a160822"/><circle cx="24" cy="24" r="4" fill="#ff8a2a" stroke="#2a1608" stroke-width="1.6"/>'),owned:()=>P.unlock.dim,buy:()=>{P.unlock.dim=1;P.dim=true}},
-  {tab:'tool',sec:'패시브 · 가지고 있으면 저절로 도와줘요',pas:1,id:'autox',kind:'perm',name:'자동 ✕',desc:'고양이를 놓으면 막힌 칸을 ✕로 채워요',price:120,icon:ICON.autox,owned:()=>P.unlock.autox,buy:()=>{P.unlock.autox=1;P.autox=true}},
-  {tab:'tool',sec:'패시브 · 가지고 있으면 저절로 도와줘요',pas:1,id:'daily',kind:'perm',name:'매일 츄르 상자',desc:'하루 한 번 코인 15개 선물',price:200,icon:tile('#fff3a6','<rect x="10" y="20" width="28" height="18" rx="3" fill="#ff8fa3" stroke="#2a1608" stroke-width="2.4"/><rect x="8" y="14" width="32" height="8" rx="2" fill="#ff6b8b" stroke="#2a1608" stroke-width="2.4"/><path d="M24 14v24" stroke="#ffd36e" stroke-width="4"/>'),owned:()=>P.unlock.daily,buy:()=>{P.unlock.daily=1;setTimeout(dailyGift,400)}},
-  {tab:'tool',sec:'패시브 · 가지고 있으면 저절로 도와줘요',pas:1,id:'clover',kind:'perm',name:'네잎클로버',desc:'최대 하트가 4개가 돼요',price:300,icon:tile('#d8f5d0','<g fill="#43a047" stroke="#2a1608" stroke-width="1.8"><circle cx="19" cy="19" r="6"/><circle cx="29" cy="19" r="6"/><circle cx="19" cy="29" r="6"/><circle cx="29" cy="29" r="6"/></g><path d="M26 30q4 6 8 9" fill="none" stroke="#2a1608" stroke-width="2.4" stroke-linecap="round"/>'),owned:()=>P.unlock.clover,buy:()=>{P.unlock.clover=1;if(!S.over&&!S.done){S.lives++;renderHearts()}}},
-  {tab:'tool',sec:'패시브 · 가지고 있으면 저절로 도와줘요',pas:1,id:'bowl',kind:'perm',name:'황금 밥그릇',desc:'퍼즐 보상 코인 +10%',price:350,icon:tile('#fff3a6','<path d="M8 22h32a16 14 0 0 1-32 0z" fill="#ffc83d" stroke="#2a1608" stroke-width="2.4"/><ellipse cx="24" cy="22" rx="16" ry="4" fill="#ffe28a" stroke="#2a1608" stroke-width="2"/><path d="M15 12l2 4M24 9v5M33 12l-2 4" stroke="#e8a21a" stroke-width="2.4" stroke-linecap="round"/>'),owned:()=>P.unlock.bowl,buy:()=>{P.unlock.bowl=1}},
-  {tab:'tool',sec:'교환 · 코인을 명예로',id:'gold',kind:'cons',name:'황금 생선',desc:'쓸 데는 없지만 아주 자랑스러운 생선이에요. 랭킹 이름 옆에 반짝여요',price:1000,icon:tile('#fff3a6','<path d="M6 24c6-10 18-12 26-6l8-6v24l-8-6c-8 6-20 4-26-6z" fill="#ffc83d" stroke="#2a1608" stroke-width="2.4" stroke-linejoin="round"/><circle cx="15" cy="22" r="2.2" fill="#2a1608"/><path d="M10 12l2 3M24 9v4M36 12l-2 3" stroke="#e8a21a" stroke-width="2.2" stroke-linecap="round"/>'),have:()=>`보유 ${P.gold|0}`,buy:()=>{P.gold=(P.gold|0)+1;setTimeout(()=>toast(`황금 생선을 낚았어요! (지금 ${P.gold}마리)`),300)}},
+  {tab:'tool',sec:'눌러서 쓰는 물건',act:1,id:'hint',kind:'cons',name:'힌트',desc:'다음에 볼 칸을 반짝여 주고, 왜 그런지 알려 줘요',price:20,icon:ICON.hint,have:()=>`가진 것 ${P.hints|0}/${ITEM_CAP}`,cap:'hint',buy:()=>giveItem('hint',1)},
+  {tab:'tool',sec:'눌러서 쓰는 물건',act:1,id:'peek',kind:'cons',name:'투시경',desc:'고양이가 없는 칸을 반짝여서 알려 줘요. 5×5 판이면 5칸이에요',price:15,icon:tile('#bae1ff','<circle cx="21" cy="21" r="9" fill="#fff" stroke="#2a1608" stroke-width="3"/><path d="M28 28l9 9" stroke="#2a1608" stroke-width="4" stroke-linecap="round"/><path d="M17 18l8 6M25 18l-8 6" stroke="#ff4d6d" stroke-width="2.4" stroke-linecap="round"/>'),have:()=>`가진 것 ${P.peeks|0}/${ITEM_CAP}`,cap:'peek',buy:()=>giveItem('peek',1)},
+  {tab:'tool',sec:'눌러서 쓰는 물건',act:1,id:'potion',kind:'cons',name:'하트 물약',desc:'하트를 다 잃어도 이어서 풀 수 있어요',price:30,icon:ICON.potion,have:()=>`가진 것 ${P.potions|0}/${ITEM_CAP}`,cap:'potion',buy:()=>giveItem('potion',1)},
+  {tab:'tool',sec:'뽑기 · 사면 바로 열려요',gacha:1,id:'lucky',kind:'cons',name:'행운 캔',desc:'사면 바로 열려서 코인이나 아이템이 나와요',price:35,icon:tile('#ffe0b2','<rect x="13" y="12" width="22" height="26" rx="4" fill="#ff8a2a" stroke="#2a1608" stroke-width="2.5"/><path d="M13 18h22M13 32h22" stroke="#2a1608" stroke-width="2"/><text x="24" y="29" font-size="11" text-anchor="middle" font-family="Jua,sans-serif" fill="#fff">?</text>'),buy:()=>lucky()},
+  {tab:'tool',sec:'가지고만 있으면 저절로 도와주는 물건',pas:1,id:'shield',kind:'cons',name:'방석 쉴드',desc:'한 번 틀려도 하트가 안 깨져요 (한 판에 1개씩 써요)',price:25,icon:tile('#dff1ff',CUSHION.replace('<svg viewBox="0 0 24 24">','<g transform="translate(6 6) scale(1.5)">').replace('</svg>','</g>')),have:()=>`가진 것 ${P.shields|0}/${ITEM_CAP}`,cap:'shield',buy:()=>giveItem('shield',1)},
+  {tab:'tool',sec:'가지고만 있으면 저절로 도와주는 물건',pas:1,id:'dots',kind:'perm',name:'막힌 칸 점 표시',desc:'고양이를 놓으면, 다른 고양이가 못 앉는 칸에 점을 찍어 줘요',price:60,icon:ICON.dots,owned:()=>P.unlock.dots,buy:()=>{P.unlock.dots=1;P.assist=true}},
+  {tab:'tool',sec:'가지고만 있으면 저절로 도와주는 물건',pas:1,id:'dim',kind:'perm',name:'다 찬 줄 흐리게',desc:'고양이를 찾은 줄과 색깔 방을 흐리게 해 줘요',price:90,icon:tile('#e8f5e9','<rect x="9" y="9" width="30" height="30" rx="4" fill="#fff" stroke="#2a1608" stroke-width="2"/><rect x="9" y="20" width="30" height="8" fill="#2a160822"/><rect x="20" y="9" width="8" height="30" fill="#2a160822"/><circle cx="24" cy="24" r="4" fill="#ff8a2a" stroke="#2a1608" stroke-width="1.6"/>'),owned:()=>P.unlock.dim,buy:()=>{P.unlock.dim=1;P.dim=true}},
+  {tab:'tool',sec:'가지고만 있으면 저절로 도와주는 물건',pas:1,id:'autox',kind:'perm',name:'자동 ✕',desc:'고양이를 놓으면, 다른 고양이가 못 앉는 칸에 ✕를 그려 줘요',price:120,icon:ICON.autox,owned:()=>P.unlock.autox,buy:()=>{P.unlock.autox=1;P.autox=true}},
+  {tab:'tool',sec:'가지고만 있으면 저절로 도와주는 물건',pas:1,id:'daily',kind:'perm',name:'매일 츄르 상자',desc:'하루에 한 번 코인 15개를 줘요',price:200,icon:tile('#fff3a6','<rect x="10" y="20" width="28" height="18" rx="3" fill="#ff8fa3" stroke="#2a1608" stroke-width="2.4"/><rect x="8" y="14" width="32" height="8" rx="2" fill="#ff6b8b" stroke="#2a1608" stroke-width="2.4"/><path d="M24 14v24" stroke="#ffd36e" stroke-width="4"/>'),owned:()=>P.unlock.daily,buy:()=>{P.unlock.daily=1;setTimeout(dailyGift,400)}},
+  {tab:'tool',sec:'가지고만 있으면 저절로 도와주는 물건',pas:1,id:'clover',kind:'perm',name:'네잎클로버',desc:'하트가 4개로 늘어나요',price:300,icon:tile('#d8f5d0','<g fill="#43a047" stroke="#2a1608" stroke-width="1.8"><circle cx="19" cy="19" r="6"/><circle cx="29" cy="19" r="6"/><circle cx="19" cy="29" r="6"/><circle cx="29" cy="29" r="6"/></g><path d="M26 30q4 6 8 9" fill="none" stroke="#2a1608" stroke-width="2.4" stroke-linecap="round"/>'),owned:()=>P.unlock.clover,buy:()=>{P.unlock.clover=1;if(!S.over&&!S.done){S.lives++;renderHearts()}}},
+  {tab:'tool',sec:'가지고만 있으면 저절로 도와주는 물건',pas:1,id:'bowl',kind:'perm',name:'황금 밥그릇',desc:'퍼즐을 풀면 코인을 조금 더 받아요 (+10%)',price:350,icon:tile('#fff3a6','<path d="M8 22h32a16 14 0 0 1-32 0z" fill="#ffc83d" stroke="#2a1608" stroke-width="2.4"/><ellipse cx="24" cy="22" rx="16" ry="4" fill="#ffe28a" stroke="#2a1608" stroke-width="2"/><path d="M15 12l2 4M24 9v5M33 12l-2 4" stroke="#e8a21a" stroke-width="2.4" stroke-linecap="round"/>'),owned:()=>P.unlock.bowl,buy:()=>{P.unlock.bowl=1}},
+  {tab:'tool',sec:'자랑하는 물건',id:'gold',kind:'cons',name:'황금 생선',desc:'쓸 데는 없지만 아주 자랑스러운 생선이에요. 랭킹 이름 옆에 반짝여요',price:1000,icon:tile('#fff3a6','<path d="M6 24c6-10 18-12 26-6l8-6v24l-8-6c-8 6-20 4-26-6z" fill="#ffc83d" stroke="#2a1608" stroke-width="2.4" stroke-linejoin="round"/><circle cx="15" cy="22" r="2.2" fill="#2a1608"/><path d="M10 12l2 3M24 9v4M36 12l-2 3" stroke="#e8a21a" stroke-width="2.2" stroke-linecap="round"/>'),have:()=>`가진 것 ${P.gold|0}`,buy:()=>{P.gold=(P.gold|0)+1;setTimeout(()=>toast(`황금 생선을 낚았어요! (지금 ${P.gold}마리)`),300)}},
   ...['cheese','black','gray','tabby','calico','white','tuxedo','siamese','galaxy'].map(k=>EQ('cat','고양이 스킨','skin',k,SKINS[k].name,SKINS[k].desc,SKINS[k].price,`<svg class="sw" viewBox="0 0 100 100">${catBody(k)}</svg>`)),
   EQ('title','칭호','title','','칭호 없음','칭호를 떼요',0,tile('#eee','<circle cx="24" cy="24" r="10" fill="none" stroke="#2a160855" stroke-width="2.4" stroke-dasharray="4 4"/>')),
   ...TT.filter(t=>t.price).map(t=>EQ('title','🪙 상점 칭호 · 코인으로 사서 바로 달아요 (업적 보상 없음)','title',t.id,t.name,`${TIER_KO[t.tier]} · ${t.desc}`,t.price,ttlTile(t.tier),{nameHTML:ttlHTML(t.name,t.tier)})),
@@ -2779,13 +2780,13 @@ function dailyGift(){
 }
 function peek(){
   if(S.done||S.over||busy)return;
-  if(HL){toast('빛나는 칸을 먼저 확인해 봐요');replay($('hintbox'),'pulse');return}
+  if(HL){toast('지금 나온 힌트를 먼저 봐요');replay($('hintbox'),'pulse');return}
   if(!leftOf('peek')){toast(`투시경은 한 판에 ${capUse('peek')}번까지만 쓸 수 있어요`);return}
-  if(!(P.peeks>0)){toast('투시경이 없어요. 다음 판 시작 전에 상점에서 준비해요');return}
+  if(!(P.peeks>0)){toast('투시경이 없어요. 이 판이 끝나면 상점에서 살 수 있어요');return}
   // 판 전체에서 고양이가 없는 빈 칸을 무작위로 골라 ✕ (판 크기만큼)
   const {n,sol,cells}=S,ans=new Set(sol.map((c,r)=>r*n+c));
   const pool=shuffle(cells.map((v,j)=>v===0&&!ans.has(j)?j:-1).filter(j=>j>=0)).slice(0,n);
-  if(!pool.length){toast('더 밝혀줄 칸이 없어요');return}
+  if(!pool.length){toast('더 알려 줄 칸이 없어요');return}
   P.peeks--;S.aids=(S.aids|0)+1;S.pk=(S.pk|0)+1;stInc('peek');saveP();save();
   // 점등식: 바로 ✕를 치지 않고 칸을 깜빡여 보여 줘요
   sfx('cat');showHint({type:'x',peek:1,key:[],unit:[],src:[],x:pool,title:`투시경 · 고양이 없는 칸 ${pool.length}개`,text:''});
@@ -3249,7 +3250,7 @@ async function initRank(){
 const FISH_MAX=5,FISH_MS=10*60*1000,FISH_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3-5 9-6 13-3l4-3v12l-4-3c-4 3-10 2-13-3z" fill="#7ec8f2" stroke="#2a1608" stroke-width="1.6" stroke-linejoin="round"/><circle cx="8" cy="11" r="1.2" fill="#2a1608"/><path d="M12 9.5q1.2 2.5 0 5" fill="none" stroke="#2a1608" stroke-width="1.2" stroke-linecap="round"/></svg>';
 // 개발 단계: 생선(플레이 횟수) 무제한. 출시 때 false로 바꾸면 5마리·10분 충전으로 돌아가요.
 const FISH_UNLIMITED=true;
-if(FISH_UNLIMITED){const fr=document.getElementById('fishrule');if(fr)fr.textContent='🐟 개발 중이라 생선이 무제한이에요. 마음껏 풀어 보세요!'}
+if(FISH_UNLIMITED){const fr=document.getElementById('fishrule');if(fr)fr.textContent='🐟 지금은 게임을 만드는 중이라 생선이 안 줄어요. 마음껏 해 보세요!'}
 function regen(){
   if(FISH_UNLIMITED){P.fish=Math.max(P.fish|0,FISH_MAX);return}
   const now=Date.now();if(P.fish==null){P.fish=FISH_MAX;P.fishAt=now}
@@ -3285,7 +3286,7 @@ let quitTo=null;
 function askQuit(to){
   quitTo=to;
   $('qt').textContent=to==='menu'?'게임을 그만두고 메뉴로 갈까요?':'새 판을 시작할까요?';
-  $('qmsg').textContent=to==='menu'?'메뉴(상점)는 게임 시작 전에만 쓸 수 있어요.':`${stgFull(stgOf(to))} 새 판을 시작해요.`+(FISH_UNLIMITED?'':` 생선 1마리를 써요. (지금 ${P.fish}마리)`);
+  $('qmsg').textContent=to==='menu'?'메뉴로 가면 이 판은 끝나요. 상점은 메뉴에 있어요.':`${stgFull(stgOf(to))} 새 판을 시작해요.`+(FISH_UNLIMITED?'':` 생선 1마리를 써요. (지금 ${P.fish}마리)`);
   $('qgo').textContent=to==='menu'?'그만두고 메뉴로':'포기하고 새 판';
   openModal('quitm');$('qstay').focus({preventScroll:true});
 }
@@ -3295,7 +3296,7 @@ function renderPassStrip(){
   const used=id=>id==='shield'&&S&&(S.shieldUsed||!(P.shields>0));
   const html=own.map(it=>`<button class="pchip${pOn(it.id)?'':' off'}${used(it.id)?' used':''}" data-pinfo="${it.id}" aria-label="${it.name} ${used(it.id)?'이번 판 사용함':pOn(it.id)?'사용 중':'꺼짐'}">${it.icon}</button>`).join('');
   const el=$('pstrip');el.hidden=!own.length;
-  if(el.dataset.h!==html){el.innerHTML=(own.length?'<span class="plab">패시브</span>':'')+html;el.dataset.h=html}
+  if(el.dataset.h!==html){el.innerHTML=(own.length?'<span class="plab">도움</span>':'')+html;el.dataset.h=html}
 }
 $('pstrip').addEventListener('click',e=>{const b=e.target.closest('[data-pinfo]');if(!b)return;const it=ITEMS.find(x=>x.id===b.dataset.pinfo);
   if(it.id==='shield'&&S&&S.shieldUsed){toast(`방석 쉴드 · 이번 판에서 이미 썼어요 (판마다 1개 · 남은 ${P.shields|0}개)`);return}
@@ -3359,9 +3360,9 @@ const inProgress=()=>S&&!S.done&&!S.over&&(S.time>0||S.cells.some(v=>v));
 function renderTitle(){
   {const k=NYP.mateId()+JSON.stringify(NYP.state(P).eq);if($('tcat').dataset.k!==k){$('tcat').dataset.k=k;$('tcat').innerHTML=NYP.mate({})}}$('tcoins').textContent=P.coins;
   const cont=inProgress();
-  $('tplayl').textContent=cont?'이어하기':'플레이';
+  $('tplayl').textContent=cont?'이어하기':'시작하기';
   const c2=inGame();
-  $('tplayl').textContent=c2?'이어하기':'플레이';
+  $('tplayl').textContent=c2?'이어하기':'시작하기';
   renderMyTtl();renderMe();
   $('tplays').textContent=c2?`${stgOf(S.stage)?stgLabel(stgOf(S.stage)):S.n+'×'+S.n} · ${fmt(S.time)} 진행 중`:(FISH_UNLIMITED?'단계를 골라 시작해요':'단계를 골라 시작해요 · 생선 1마리');
 }
@@ -3452,11 +3453,11 @@ function renderDiff(){
   for(const st of STAGE_VIEW){
     if(st.t!==cur){cur=st.t;const T=TIERS[st.t],ts=STAGES.filter(x=>x.t===st.t&&!x.master);
       h+=`<h3 class="dtier" style="--tc:${T.col}">${tierBadge(st.t)}<small>${T.nick}${st.master?'':` · ★ ${ts.reduce((a,x)=>a+starsOf(x.i),0)}/${ts.length*3}`}</small></h3>`}
-    if(st.master&&st.n!==sz){sz=st.n;h+=`<h4 class="dsize">${sz}×${sz}${sz>16?'<small>📱 태블릿이나 PC에서 하는 걸 권장해요</small>':''}</h4>`}
+    if(st.master&&st.n!==sz){sz=st.n;h+=`<h4 class="dsize">${sz}×${sz}${sz>16?'<small>📱 칸이 작아서 태블릿이나 컴퓨터가 좋아요</small>':''}</h4>`}
     const open=stgOpen(st.i),k=starsOf(st.i),first=!st.master&&!k,it=FIRST_ITEMS[st.i]||[];
     const best=P.best&&P.best[st.n]!=null?fmt(P.best[st.n]):'-';
-    const rw=first?`<span class="rlab">${GIFT_SVG}첫 클리어</span><span class="rc coin">코인 +${TIERS[st.t].base+TIERS[st.t].first}</span>${it.map(([q,c])=>`<span class="rc">${RNAME[q]} +${c}</span>`).join('')}`
-      :`${st.master?'':`<span class="rlab">${GIFT_SVG}다시 풀기</span>`}<span class="rc coin">코인 +${Math.max(TIERS[st.t].base,Math.round(st.n*st.n/4))}~</span>`;
+    const rw=first?`<span class="rlab">${GIFT_SVG}처음 깨면</span><span class="rc coin">코인 +${TIERS[st.t].base+TIERS[st.t].first}</span>${it.map(([q,c])=>`<span class="rc">${RNAME[q]} +${c}</span>`).join('')}`
+      :`${st.master?'':`<span class="rlab">${GIFT_SVG}다시 깨면</span>`}<span class="rc coin">코인 +${Math.max(TIERS[st.t].base,Math.round(st.n*st.n/4))}~</span>`;
     h+=`<button class="drow${st.i===P.stage?' last':''}${open?'':' lock'}" data-d="${st.i}" style="--tc:${TIERS[st.t].col}" ${open?'':'aria-disabled="true"'}><span class="dno">${st.master?'∞':st.no}<small>${st.n}×${st.n}</small></span><span class="dmid"><b>${st.master?DIFF[st.target][0]:st.name}</b>${open?`<span class="dst3" aria-label="${st.master?DIFF[st.target][1]:`별 ${k}개`}">${st.master?DIFF[st.target][1]:starTxt(k)}</span><span class="drw">${rw}</span>`:'<small class="dlock">🔒 앞 단계를 깨면 열려요</small>'}</span><span class="dbest"><small>${st.n}×${st.n} 최고</small>${best}</span></button>`;
   }
   $('dlist').innerHTML=h;
@@ -3516,16 +3517,16 @@ $('rcclose').onclick=()=>closeModal('recm');$('rkgbtn').onclick=()=>{closeModal(
 $('rkclose').onclick=()=>closeModal('rankm');
 function itemGuide(){
   const li=it=>`<li>${it.icon}<span><b>${it.name}</b><small>${it.desc}</small></span></li>`;
-  return '<h2>아이템 설명</h2><p class="note" style="margin-top:0">아이템은 메뉴의 상점에서 게임 시작 전에 살 수 있어요. 한 판에 힌트는 2번(9×9부터 3번), 투시경은 1번(9×9부터 2번), 하트 물약은 2번(9×9부터 3번)까지 쓸 수 있어요.</p>'+'<h3 class="oh">액티브 — 게임 중에 직접 눌러 써요</h3><ul class="iguide">'+ITEMS.filter(it=>it.act).map(li).join('')+'</ul>'+
-    '<h3 class="oh">뽑기 — 상점에서 사는 순간 바로 열려요</h3><ul class="iguide">'+ITEMS.filter(it=>it.gacha).map(li).join('')+'</ul>'+
-    '<h3 class="oh">패시브 — 가지고 있으면 저절로 효과가 나요 (옵션에서 켜고 끌 수 있어요)</h3><ul class="iguide">'+ITEMS.filter(it=>it.pas).map(li).join('')+'</ul>'+
+  return '<h2>아이템 설명</h2><p class="note" style="margin-top:0">아이템은 시작하기 전에 상점에서 사요. 한 판에 힌트는 2번, 투시경은 1번, 하트 물약은 2번 쓸 수 있어요. 9×9 판부터는 한 번씩 더 쓸 수 있어요.</p>'+'<h3 class="oh">눌러서 쓰는 물건</h3><ul class="iguide">'+ITEMS.filter(it=>it.act).map(li).join('')+'</ul>'+
+    '<h3 class="oh">뽑기 (사면 바로 열려요)</h3><ul class="iguide">'+ITEMS.filter(it=>it.gacha).map(li).join('')+'</ul>'+
+    '<h3 class="oh">가지고만 있으면 저절로 도와주는 물건 (옵션에서 켜고 끌 수 있어요)</h3><ul class="iguide">'+ITEMS.filter(it=>it.pas).map(li).join('')+'</ul>'+
     '<h3 class="oh">꾸미기 아이템</h3><ul class="iguide">'+
     `<li>${(ITEMS.find(it=>it.tab==='cat')||{}).icon||''}`+'<span><b>고양이 · 칭호</b><small>판 위 고양이 무늬와 랭킹에 보이는 칭호를 바꿔요</small></span></li>'+
     `<li>${(ITEMS.find(it=>it.tab==='deco')||{}).icon||''}`+'<span><b>꾸미기</b><small>판 색 테마, ✕ 모양, 클리어 축하 효과, 장난감을 바꿔요</small></span></li>'+
     `<li>${(ITEMS.find(it=>it.tab==='music')||{}).icon||''}`+'<span><b>음악</b><small>배경음악을 바꿔요. 사기 전에 미리 들어볼 수 있어요</small></span></li></ul>';
 }
 $('itemguide').innerHTML=itemGuide();
-{const sec=id=>document.querySelector(id).innerHTML;const H=[['규칙',sec('aside .howto:nth-of-type(1)')],['조작',sec('aside .howto:nth-of-type(2)')],['알아두기',sec('#moreguide')],['아이템',itemGuide()]];$('helpcard').innerHTML='<div class="htabs" role="tablist">'+H.map(([k],x)=>`<button class="htab${x?'':' on'}" role="tab" data-ht="${x}" type="button">${k}</button>`).join('')+'</div>'+H.map(([k,h],x)=>`<div class="hpane" data-hp="${x}"${x?' hidden':''}>${h}</div>`).join('')+'<button class="btn main" id="tutagain" type="button" style="width:100%;margin-top:12px">🐾 튜토리얼 다시 하기</button><div class="tools" style="grid-template-columns:1fr;padding-top:14px"><button class="btn main" id="hclose">닫기</button></div>';$('helpcard').addEventListener('click',e=>{const b=e.target.closest('[data-ht]');if(!b)return;sfx('tap');$('helpcard').querySelectorAll('[data-ht]').forEach(t=>t.classList.toggle('on',t===b));$('helpcard').querySelectorAll('[data-hp]').forEach(p=>p.hidden=p.dataset.hp!==b.dataset.ht);$('helpcard').scrollTop=0})}
+{const sec=id=>document.querySelector(id).innerHTML;const H=[['규칙',sec('aside .howto:nth-of-type(1)')],['누르는 법',sec('aside .howto:nth-of-type(2)')],['알아두기',sec('#moreguide')],['아이템',itemGuide()]];$('helpcard').innerHTML='<div class="htabs" role="tablist">'+H.map(([k],x)=>`<button class="htab${x?'':' on'}" role="tab" data-ht="${x}" type="button">${k}</button>`).join('')+'</div>'+H.map(([k,h],x)=>`<div class="hpane" data-hp="${x}"${x?' hidden':''}>${h}</div>`).join('')+'<button class="btn main" id="tutagain" type="button" style="width:100%;margin-top:12px">🐾 연습 다시 하기</button><div class="tools" style="grid-template-columns:1fr;padding-top:14px"><button class="btn main" id="hclose">닫기</button></div>';$('helpcard').addEventListener('click',e=>{const b=e.target.closest('[data-ht]');if(!b)return;sfx('tap');$('helpcard').querySelectorAll('[data-ht]').forEach(t=>t.classList.toggle('on',t===b));$('helpcard').querySelectorAll('[data-hp]').forEach(p=>p.hidden=p.dataset.hp!==b.dataset.ht);$('helpcard').scrollTop=0})}
 $('hclose').onclick=()=>closeModal('helpm');
 $('sclose').addEventListener('click',()=>{if(onTitle)renderTitle()});
 // 메뉴 창: 위쪽에 고정된 '뒤로' 버튼 (아래 닫기 버튼 대신)
@@ -3615,12 +3616,15 @@ $('opat').onclick=()=>{P.pat=!P.pat;saveP();syncPat();sfx('tap')};
 const TUT={reg:[3,3,3,0,0,3,4,4,4,0,3,4,4,0,0,3,2,2,0,0,3,2,2,1,0],sol:[0,2,4,1,3]};
 let TS=null,tutHinted=false;
 const TSTEPS=[
-  {t:'냥서치에 온 걸 환영해요!',x:'고양이 다섯 마리를 찾으면 돼요. 규칙은 세 가지예요. ① 가로줄·세로줄마다 고양이는 딱 한 마리 ② 색 구역마다 딱 한 마리 ③ 고양이끼리는 닿으면 안 돼요(대각선도).',btn:'좋아요'},
-  {t:'✕ 표시하기',x:'고양이가 없다고 생각되는 칸은 ✕로 지워 두면 편해요. 깜빡이는 칸을 한 번 톡(클릭) 눌러 보세요. 한 번 더 누르면 지워져요.',hl:{x:[24]},ok:()=>S.cells[24]===1},
-  {t:'고양이 놓기',x:'깜빡이는 칸은 혼자서 한 구역이에요. 구역마다 고양이가 한 마리 있어야 하니 여기가 고양이 자리! 두 번 톡톡(더블클릭) 눌러 고양이를 놓아요.',hl:{key:[23],unit:[23]},ok:()=>S.cells[23]===2},
-  {t:'한꺼번에 ✕',x:'고양이와 같은 가로줄에는 다른 고양이가 올 수 없어요. 빨갛게 깜빡이는 칸을 누른 채로 옆으로 쭉 끌어서 ✕를 한꺼번에 쳐 보세요.',hl:{x:[20,21,22],unit:[20,21,22,23,24]},ok:()=>[20,21,22].every(i=>S.cells[i]===1)},
-  {t:'막히면 힌트',x:'어디에 놓을지 모르겠으면 아래 [힌트] 버튼을 눌러 보세요. 왜 그 칸인지 불을 켜서 알려 줘요. 튜토리얼에서는 공짜예요! 설명을 읽고 [알겠어요]를 누르거나, 옆 버튼을 누르면 대신 해 줘요.',ok:()=>tutHinted&&!HL},
-  {t:'이제 직접 풀어 봐요!',x:'나머지 고양이를 모두 찾으면 끝이에요. 틀린 칸에 고양이를 놓으면 하트가 하나 깨지니 조심해요. 막히면 힌트를 또 눌러도 돼요.',btn:'시작!'}
+  {t:'냥서치에 온 걸 환영해요!',x:'고양이 다섯 마리가 숨어 있어요. 규칙 세 가지만 알면 모두 찾을 수 있어요!',btn:'좋아요'},
+  {t:'규칙 1 · 색깔 방에 한 마리',x:'굵은 선 안의 같은 색 칸들이 색깔 방이에요. 밝은 곳이 색깔 방 하나예요. 방마다 고양이가 딱 한 마리 있어요.',hl:{unit:[6,7,8,11,12]},btn:'다음'},
+  {t:'고양이 놓기',x:'노란 칸은 한 칸짜리 색깔 방이에요. 그러니까 고양이는 여기 있어요! 빠르게 두 번 눌러 보세요.',hl:{key:[23],unit:[23]},ok:()=>S.cells[23]===2},
+  {t:'규칙 2 · 한 줄에 한 마리',x:'옆으로 가는 이 줄에서는 벌써 고양이를 찾았어요. 그러니까 빨간 칸에는 고양이가 없어요. 빨간 칸을 모두 한 번씩 눌러 ✕를 그려요.',hl:{x:[20,21,22,24],unit:[20,21,22,23,24]},ok:()=>[20,21,22,24].every(i=>S.cells[i]===1)},
+  {t:'위아래 줄도 똑같아요',x:'위아래로 가는 줄에도 고양이는 한 마리뿐이에요. 빨간 칸을 누른 채 위에서 아래로 쭉 밀어 보세요. ✕가 한 번에 그려져요.',hl:{x:[3,8,13,18],unit:[3,8,13,18,23]},ok:()=>[3,8,13,18].every(i=>S.cells[i]===1)},
+  {t:'규칙 3 · 대각선도 안 돼요',x:'고양이와 비스듬히 붙은 칸이 대각선이에요. 여기에도 다른 고양이가 못 앉아요. 빨간 두 칸에 ✕를 그려요. 멀리 떨어진 대각선은 괜찮아요.',hl:{x:[17,19],src:[23]},ok:()=>[17,19].every(i=>S.cells[i]===1)},
+  {t:'고양이를 찾아봐요',x:'밝은 색깔 방을 보세요. ✕가 없는 칸이 하나만 남았어요. 고양이는 거기 있어요! 빠르게 두 번 눌러 보세요.',hl:{unit:[16,17,21,22]},ok:()=>S.cells[16]===2},
+  {t:'모르겠으면 힌트',x:'아래에 있는 힌트 단추를 눌러 보세요. 왜 그런지 하나씩 알려 줘요. 연습할 때는 공짜예요!',ok:()=>tutHinted&&!HL},
+  {t:'이제 혼자 해 봐요!',x:'남은 고양이를 모두 찾으면 끝이에요. 틀린 칸에 고양이를 놓으면 하트가 하나 깨져요. 모르겠으면 힌트를 또 눌러요.',btn:'시작!'}
 ];
 function startTutorial(){
   forfeit();
@@ -3643,7 +3647,7 @@ function tutCheck(){
   else tutRender();
 }
 $('tutnext').onclick=()=>{if(!TS)return;TS.k++;if(TS.k>=TSTEPS.length)TS=null;sfx('tap');tutRender();render();board.focus({preventScroll:true})};
-$('tutq').onclick=()=>{TS=null;tutRender();render();toast('튜토리얼 안내를 껐어요. 이 판은 끝까지 풀어도 돼요')};
+$('tutq').onclick=()=>{TS=null;tutRender();render();toast('설명을 껐어요. 이 판은 끝까지 풀어도 돼요')};
 document.addEventListener('click',e=>{if(e.target.id!=='tutagain')return;if(inGame()&&!S.tut){toast('지금 풀던 판을 끝내거나 그만둔 뒤에 할 수 있어요');return}closeModal('helpm');startTutorial();hideTitle()});
 $('tutgo').onclick=()=>{P.tutAsked=1;saveP();closeModal('tutm');startTutorial();hideTitle()};
 $('tutskip').onclick=()=>{P.tutAsked=1;saveP();closeModal('tutm');renderDiff();openModal('diffm')};
@@ -3654,7 +3658,7 @@ function tutWin(){
   P.stage=P.stage|0;saveP();save();
   const s=S;
   celebrate(board,[...board.querySelectorAll('.c')],5).then(()=>{shownCoins=P.coins;$('coins').textContent=shownCoins;if(onTitle||S!==s)return;navGuard();
-    NYP.end({game:'search',kind:'win',title:'튜토리얼 완료!',sub:first?'조작을 다 익혔어요. 이제 진짜 퍼즐을 풀어 봐요!':'다시 해 봐도 잘하네요!',coins:first?50:0,xp:0,dia:false,
+    NYP.end({game:'search',kind:'win',title:'연습 끝!',sub:first?'다 배웠어요. 이제 진짜 퍼즐을 풀어 봐요!':'다시 해 봐도 잘하네요!',coins:first?50:0,xp:0,dia:false,
       buttons:[{text:'초보 1단계 시작',main:1,keep:1,on(){if(startPuzzle(nextStage()))NYP.close()}},{text:'메뉴',on:showTitle}],onclose:showTitle})});
 }
 
@@ -4308,10 +4312,10 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   8830bbf7ee 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   4eee1f9dc0 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='8830bbf7ee',BASE='../';let last=0,skip='',bar=null;
+  const VER='4eee1f9dc0',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;

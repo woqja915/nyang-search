@@ -233,7 +233,7 @@ button{font-family:inherit}
 .snd.s3{background:linear-gradient(#fff3b0,#ffc83d)}
 .snd.lock{background:#cfc3b7;color:#6f6257;cursor:default;box-shadow:0 0 0 3px #6f6257}.snd.lock svg{width:22px;height:22px}
 .snd.cur{background:linear-gradient(#ff8fb0,#e8366c);color:#fff;animation:sPulse 1.2s ease-in-out infinite}
-.snd.dev::before{content:"새 장치";position:absolute;top:-12px;right:-20px;padding:2px 7px;border-radius:8px;background:#7c4dff;color:#fff;font:400 12px/1.3 Jua,sans-serif;white-space:nowrap}
+.snd.dev::before{content:"새로워요";position:absolute;top:-12px;right:-20px;padding:2px 7px;border-radius:8px;background:#7c4dff;color:#fff;font:400 12px/1.3 Jua,sans-serif;white-space:nowrap}
 .snd.cur.dev{z-index:4}.snd .gss{position:absolute;bottom:-9px;left:50%;transform:translateX(-50%)}
 .snd.sp{width:112px;margin-left:-56px;height:54px;border-radius:18px;padding:0;background:linear-gradient(135deg,#8d5bff,#3a1f7a);color:#fff;font-size:15px;line-height:1.2;text-align:center}
 .snd.sp small{display:block;font-size:12px;color:#ffe58a}.snd.sp.lock{background:#b3a9b8;color:#574c60}.snd.sp.lock small{color:#574c60}
@@ -310,12 +310,12 @@ button{font-family:inherit}
 <div class="tbag" id="tbag"></div>
 <button class="tbtn play stg" id="gostg" type="button"><span class="ti"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.8L12 17.6 6 21l1.3-6.8-5-4.7 6.8-.8z" fill="currentColor"/></svg></span><span class="tl"><b>스테이지</b><small id="tstg">40개를 올라가요</small></span></button>
 <button class="tbtn play" id="tplay" type="button"><span class="ti"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="tl"><b>자유 놀이</b><small id="tplays">처음 해 봐요</small></span></button>
-<button class="tbtn" type="button" data-p="shop"><span class="ti"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span class="tl"><b>상점</b><small>게임 전에 준비해요</small></span></button>
-<button class="tbtn" type="button" data-p="rank"><span class="ti"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 14v3M8 20h8M9.5 17h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span class="tl"><b>랭킹</b><small>집사들과 겨뤄요</small></span></button>
-<button class="tbtn" type="button" data-p="ach"><span class="ti"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 19l1-5.8L3.6 9.1l5.8-.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="tl"><b>칭호·업적</b><small id="tachs">업적과 칭호</small></span><span class="dot" id="tachdot" hidden></span></button>
+<button class="tbtn" type="button" data-p="shop"><span class="ti"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span class="tl"><b>상점</b><small>필요한 걸 사요</small></span></button>
+<button class="tbtn" type="button" data-p="rank"><span class="ti"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 14v3M8 20h8M9.5 17h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span class="tl"><b>랭킹</b><small>누가 누가 잘하나</small></span></button>
+<button class="tbtn" type="button" data-p="ach"><span class="ti"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 19l1-5.8L3.6 9.1l5.8-.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="tl"><b>칭호·업적</b><small id="tachs">해낸 일과 별명</small></span><span class="dot" id="tachdot" hidden></span></button>
 <button class="tbtn" type="button" data-p="rec"><span class="ti"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><span class="tl"><b>기록</b><small>내가 키운 고양이</small></span></button>
-<button class="tbtn" type="button" id="thelp"><span class="ti"><svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="tl"><b>게임 방법</b><small>규칙과 조작</small></span></button>
-<button class="tbtn" type="button" id="topt"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M5.5 18.5l2.1-2.1M16.4 7.6l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="tl"><b>옵션</b><small>소리·화면·도움 기능</small></span></button>
+<button class="tbtn" type="button" id="thelp"><span class="ti"><svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="tl"><b>게임 방법</b><small>어떻게 놀아요?</small></span></button>
+<button class="tbtn" type="button" id="topt"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M5.5 18.5l2.1-2.1M16.4 7.6l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="tl"><b>옵션</b><small>소리와 화면</small></span></button>
 </nav>
 </div>
 </section>
@@ -357,17 +357,17 @@ button{font-family:inherit}
 <div class="modal" id="howm" role="dialog" aria-modal="true" aria-labelledby="ht">
 <div class="card">
 <h2 id="ht">게임 방법</h2>
-<p>고양이를 떨어뜨려서 <b>같은 고양이 두 마리</b>가 닿으면 한 단계 큰 고양이가 돼요.</p>
+<p><b>같은 고양이 두 마리</b>가 닿으면 더 큰 고양이로 변해요! 고양이를 떨어뜨려서 크게 키워요.</p>
 <ul class="how">
-<li>화면을 좌우로 움직여 자리를 정하고, 손을 떼면 떨어져요. PC는 ← → 와 스페이스로도 돼요.</li>
-<li>아기 고양이부터 <b>뚱냥왕</b>까지 11단계로 커져요.</li>
-<li>연달아 합치면 <b>연쇄</b> 보너스! 30번 합치면 8초 동안 점수가 2배인 <b>피버 타임</b>이에요.</li>
-<li><b>3·5·10연쇄</b>에서는 보너스 점수가 크게 붙어요.</li>
-<li><b>스테이지</b>에서는 정해진 마리 수 안에 목표를 채워요. 아낄수록 별을 많이 받아요.</li>
-<li>고양이가 <b>빨간 선</b> 위로 넘친 채 3초가 지나면 끝나요.</li>
-<li>판 아래 아이템: 🔨 망치(작은 고양이 치우기), 🔄 바꾸기(다음 고양이), 🫨 흔들기(엉킨 고양이 풀기), 🧹 맨 위 정리(가장 위 고양이 1마리 치우기). 놀기 전에 상점에서 미리 사 두면 쓸 수 있어요.</li>
+<li>손가락을 옆으로 움직여 자리를 고르고, 손을 떼면 고양이가 떨어져요. 컴퓨터는 ← → 와 스페이스도 돼요.</li>
+<li>고양이는 모두 11가지예요. 가장 작은 고양이는 아기냥, 가장 큰 고양이는 <b>뚱냥왕</b>이에요.</li>
+<li>쉬지 않고 이어서 합치면 <b>연쇄</b>예요. 3번, 5번, 10번 이어지면 점수를 아주 많이 받아요!</li>
+<li>모두 30번 합치면 <b>피버 타임</b>! 8초 동안 점수를 두 배로 받아요.</li>
+<li><b>스테이지</b>는 한 칸씩 깨면서 올라가는 놀이예요. 정해진 마리 수만 떨어뜨려서 목표를 채워요. 적게 쓰면 별을 많이 받아요.</li>
+<li>고양이가 <b>빨간 선</b>을 3초 동안 넘어가 있으면 끝나요. 높이 쌓지 않게 조심해요!</li>
+<li>아래 단추는 도와주는 물건이에요. 🔨 작은 고양이 치우기, 🔄 다음 고양이 바꾸기, 🫨 상자 흔들기, 🧹 맨 위 고양이 치우기, 🧁 고양이 키우기. 시작하기 전에 상점에서 사요.</li>
 </ul>
-<p style="font-size:14px;opacity:.8">점수만큼 코인과 경험치를 받아요. 묘한오락실의 다른 게임과 같은 코인이에요.</p>
+<p style="font-size:14px;opacity:.8">점수가 높으면 코인과 경험치를 많이 받아요. 코인은 모든 게임에서 같이 써요.</p>
 <button class="btn" id="howx" type="button">알겠어요</button>
 </div>
 </div>
@@ -793,7 +793,7 @@ yy y:3|yy y:4 m5:2|W L yy y:3|m8:1 P:7.6|yy y:4 S45|W s:900|L yy y:5 m6:2|W cb:5
 const STG_M=[[15,10,8],[28,20,17],[22,18,15],[33,25,21],[17,13,10],[34,17,10],[39,31,27],[39,21,19],[43,30,25],[39,30,27],[36,30,27],[32,17,12],[45,40,35],[42,33,26],[28,17,12],[43,35,30],[36,16,13],[35,25,20],[42,32,27],[49,40,35],[44,37,32],[23,16,13],[41,36,30],[52,46,41],[30,20,15],[36,32,28],[53,44,40],[44,35,30],[43,33,25],[55,39,31],[40,27,21],[36,31,27],[27,21,18],[48,37,29],[45,30,25],[51,44,41],[49,41,36],[42,37,32],[61,38,31],[75,55,42]];
 STG.forEach((d,i)=>{d.m=STG_M[i]||[40,28,18]});
 const FLOORS=[{n:'햇살 창가',a:'#ffe6a8',b:'#ffb877'},{n:'낮은 다락방',a:'#e8c9a0',b:'#b98556'},{n:'선풍기 방',a:'#c9f3ff',b:'#6fbfe0'},{n:'달빛 옥상',a:'#7a6fd0',b:'#2f2a70'}];
-const DEV={5:['yarn','새 장치 · 털실 뭉치','털실 바로 옆에서 고양이를 합치면 스르르 풀려요.'],10:['low','새 조건 · 낮은 선','빨간 선이 아래로 내려왔어요. 높이 쌓지 않게 조심해요.'],12:['time','새 조건 · 시간','이번에는 마리 수 대신 시간이 있어요. 마음껏 떨어뜨려요.'],20:['wind','새 장치 · 선풍기','바람이 좌우로 불어서 고양이가 슬금슬금 밀려요.'],30:['yarn2','새 장치 · 꽁꽁 털실','리본을 묶은 털실은 옆에서 두 번 합쳐야 풀려요.'],39:['king','마지막 도전 · 통통냥','커다란 고양이들이 먼저 와 있어요. 차례로 합쳐서 통통냥을 만나요.']};
+const DEV={5:['yarn','새로 나온 것 · 털실 뭉치','털실 바로 옆에서 고양이를 합치면 털실이 풀려서 없어져요.'],10:['low','이번에는 · 낮은 선','빨간 선이 아래로 내려왔어요. 높이 쌓지 않게 조심해요.'],12:['time','이번에는 · 시간','시간 안에 목표를 채워요. 고양이는 몇 마리든 떨어뜨려도 괜찮아요.'],20:['wind','새로 나온 것 · 선풍기','바람이 왼쪽 오른쪽으로 불어요. 고양이가 조금씩 밀려요.'],30:['yarn2','새로 나온 것 · 꽁꽁 털실','리본을 묶은 털실은 옆에서 두 번 합쳐야 없어져요.'],39:['king','마지막 도전 · 통통냥','커다란 고양이들이 먼저 와 있어요. 차례로 합쳐서 통통냥을 만나요.']};
 const SPECIAL=f=>({S:60,g:[],hp:1,P:[3+f,2+f],W:f===2?1:0,L:f===1?1:0,m:[60,40,20]});
 let ST=null,left=0,LN=TOP,wind=0,combB=0,bell=false,bigLv=0,limit=3,dropT=0;
 const noDrop=()=>!!ST&&(ST.won||!ST.S&&left<=0),unitT=d=>d.S?'초':'마리';
@@ -1194,11 +1194,11 @@ $('howm').onclick=e=>{if(e.target===$('howm'))$('howm').classList.remove('on')};
 function landY(x,r){let y=BH-r;for(const b of balls){const dx=b.x-x,rr=r+b.r;if(Math.abs(dx)<rr){const yy=b.y-Math.sqrt(rr*rr-dx*dx);if(yy<y)y=yy}}return Math.max(TOP-r-6,y)}
 /* ---------- 판 중 아이템 (냥서치처럼 아래 바) ---------- */
 const ITEMS=[
-  {id:'hammer',short:'망치',name:'콩 망치',icon:'🔨',price:50,desc:'판 위의 가장 작은 고양이(치즈냥까지)를 모두 콩 치워요.'},
+  {id:'hammer',short:'망치',name:'콩 망치',icon:'🔨',price:50,desc:'가장 작은 고양이들을 모두 치워요. (치즈냥보다 큰 고양이는 못 치워요)'},
   {id:'swap',short:'바꾸기',name:'다음 고양이 바꾸기',icon:'🔄',price:20,desc:'다음에 떨어질 고양이를 다른 작은 고양이로 바꿔요.'},
-  {id:'shake',short:'흔들기',name:'판 흔들기',icon:'🫨',price:25,desc:'판을 살짝 흔들어서 엉켜 있는 고양이들을 풀어 줘요.'},
-  {id:'grow',short:'간식',name:'성장 간식',icon:'🧁',price:35,desc:'손에 든 고양이를 한 단계 큰 고양이로 키워요.'},
-  {id:'sweep',short:'맨 위 정리',name:'맨 위 정리',icon:'🧹',price:40,desc:'빨간 선에 가장 가까운 맨 위 고양이 1마리를 치워요.'}
+  {id:'shake',short:'흔들기',name:'판 흔들기',icon:'🫨',price:25,desc:'상자를 살짝 흔들어요. 꽉 낀 고양이들이 움직여요.'},
+  {id:'grow',short:'간식',name:'성장 간식',icon:'🧁',price:35,desc:'지금 떨어뜨릴 고양이가 더 큰 고양이로 변해요.'},
+  {id:'sweep',short:'맨 위 정리',name:'맨 위 정리',icon:'🧹',price:40,desc:'가장 높이 있는 고양이 1마리를 치워요.'}
 ];
 const IT=Object.fromEntries(ITEMS.map(it=>[it.id,it]));
 const settled=()=>{const now=performance.now();return balls.filter(b=>!b.merged&&b.k>=0&&now-b.born>600)};
@@ -1261,7 +1261,7 @@ $('nxb').onclick=()=>{if(NY.inv('merge','swap')>0)useOwned('swap')};
 setInterval(()=>{if(playing)itemUI()},500);   // 망치 쓸 수 있는지 (작은 고양이가 있는지) 표시
 const catName=k=>T[Math.max(0,Math.min(T.length-1,k|0))].n;
 // 단계별 강화: 살 때마다 값이 올라가요 (개수가 곧 단계)
-const lvItem=(id,name,desc,pr,icon,art)=>({id,name,desc:desc+'. 한 번 올리면 계속 남아요',icon,art,kind:'cons',auto:1,max:pr.length,eff:desc,get price(){return pr[Math.min(pr.length-1,NY.inv('merge',id))]}});
+const lvItem=(id,name,desc,pr,icon,art)=>({id,name,desc:desc+'. 한 번 사면 계속 있어요',icon,art,kind:'cons',auto:1,max:pr.length,eff:desc,get price(){return pr[Math.min(pr.length-1,NY.inv('merge',id))]}});
 // 상점 그림
 const SA=(()=>{const p=(d,f='none',w=2.6,c='#2a1608')=>`<path d="${d}" fill="${f}" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`,bx=k=>{const c=BOXC[k];return p('M6 18L2 9L14 12L18 18Z',c[2])+p('M42 18L46 9L34 12L30 18Z',c[2])+p('M6 18H42V43H6Z',c[5])+p('M6 18V43H42V18','none',4,c[7])+p('M24 38C17 33 18 27 24 30C30 27 31 33 24 38Z',c[8],1.8)};
   return{bell:p('M24 6Q37 8 37 24L41 34H7L11 24Q11 8 24 6Z','#ffd23f')+p('M7 34H41V38H7Z','#ff9a2e')+'<circle cx="24" cy="41" r="4" fill="#ff5d8f" stroke="#2a1608" stroke-width="2.4"/>',
@@ -1283,18 +1283,18 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-sel]');if(
 const sa=(id,title,desc,f,m,u,coins)=>({id,title,desc,u,coins,ok:P=>f(SM.norm(P))>=m,prog:P=>[Math.min(m,f(SM.norm(P))),m]});
 const CFG={
   shop:[
-    {id:'hammer',name:'콩 망치',desc:'게임 중 🔨 버튼으로 판 위의 가장 작은 고양이(치즈냥까지)를 모두 콩 치워요. 점수는 없어요',price:50,icon:'🔨',kind:'cons',max:9},
-    {id:'swap',name:'다음 고양이 바꾸기',desc:'게임 중 🔄 버튼이나 \'다음\' 칸을 누르면 다음 고양이가 다른 작은 고양이로 바뀌어요',price:20,icon:'🔄',kind:'cons',max:9},
-    {id:'shake',name:'판 흔들기',desc:'게임 중 🫨 버튼으로 판을 살짝 흔들어 엉킨 고양이들을 풀어 줘요',price:25,icon:'🫨',kind:'cons',max:9},
-    {id:'sweep',name:'맨 위 정리',desc:'게임 중 🧹 버튼으로 빨간 선에 가장 가까운 맨 위 고양이 1마리를 치워요',price:40,icon:'🧹',kind:'cons',max:9},
-    {id:'guide',name:'떨어질 자리 안내선',desc:'고양이가 떨어져 닿을 자리를 미리 흐릿하게 보여 줘요. 한 번 사면 계속 써요',price:250,icon:'🎯',kind:'perm'},
-    {id:'bell',name:'연쇄 방울',desc:'시작할 때 고르면 이번 판에서 3연쇄부터 붙는 보너스 점수가 두 배예요',price:80,icon:'🔔',kind:'cons',max:9,eff:'연쇄 보너스 점수가 두 배예요',art:SA.bell},
-    {id:'fever',name:'피버로 시작',desc:'시작할 때 고르면 상자가 열리자마자 피버 타임! 점수가 2배예요',price:70,icon:'🔥',kind:'cons',max:9,eff:'점수 2배 피버로 시작해요',art:SA.fever},
-    {id:'grow',name:'성장 간식',desc:'게임 중 🧁 버튼을 누르면 손에 든 고양이가 한 단계 커져요',price:35,icon:'🧁',kind:'cons',max:15,eff:'손에 든 고양이를 한 단계 키워요',art:SA.grow},
-    {id:'more5',name:'고양이 친구 +5마리',desc:'스테이지를 시작할 때 고르면 떨어뜨릴 수 있는 고양이가 5마리 늘어나요',price:50,icon:'🐱',kind:'cons',max:9,eff:'스테이지 고양이가 5마리 늘어요',art:SA.more5},
-    lvItem('fevup','피버 단련','피버 타임이 단계마다 0.6초 길어져요 (8초 → 11초)',[200,400,700,1100,1600],'⏳',SA.fevup),
-    lvItem('bigup','큰 고양이 사랑','턱시도냥부터 큰 고양이를 만들 때마다 점수가 단계마다 5점씩 더 붙어요',[200,400,700,1100,1600],'💛',SA.big),
-    lvItem('tough','튼튼한 상자','빨간 선을 넘어도 단계마다 0.3초 더 버텨요 (3초 → 4.5초)',[250,500,900,1400,2000],'📦',SA.tough),
+    {id:'hammer',name:'콩 망치',desc:'🔨 단추를 누르면 가장 작은 고양이들을 모두 치워요. 점수는 안 올라요. (치즈냥보다 큰 고양이는 못 치워요)',price:50,icon:'🔨',kind:'cons',max:9},
+    {id:'swap',name:'다음 고양이 바꾸기',desc:'🔄 단추를 누르면 다음에 나올 고양이가 다른 작은 고양이로 바뀌어요',price:20,icon:'🔄',kind:'cons',max:9},
+    {id:'shake',name:'판 흔들기',desc:'🫨 단추를 누르면 상자를 살짝 흔들어요. 꽉 낀 고양이들이 움직여요',price:25,icon:'🫨',kind:'cons',max:9},
+    {id:'sweep',name:'맨 위 정리',desc:'🧹 단추를 누르면 가장 높이 있는 고양이 1마리를 치워요',price:40,icon:'🧹',kind:'cons',max:9},
+    {id:'guide',name:'떨어질 자리 안내선',desc:'고양이가 어디에 떨어질지 미리 보여 줘요. 한 번 사면 계속 써요',price:250,icon:'🎯',kind:'perm'},
+    {id:'bell',name:'연쇄 방울',desc:'시작할 때 골라요. 이번 판에서 연쇄 보너스 점수를 두 배로 받아요 (3번 이어질 때부터)',price:80,icon:'🔔',kind:'cons',max:9,eff:'연쇄 보너스 점수가 두 배예요',art:SA.bell},
+    {id:'fever',name:'피버로 시작',desc:'시작할 때 골라요. 시작하자마자 점수를 두 배로 받는 피버 타임이에요',price:70,icon:'🔥',kind:'cons',max:9,eff:'시작하자마자 점수가 두 배예요',art:SA.fever},
+    {id:'grow',name:'성장 간식',desc:'🧁 단추를 누르면 지금 떨어뜨릴 고양이가 더 큰 고양이로 변해요',price:35,icon:'🧁',kind:'cons',max:15,eff:'떨어뜨릴 고양이가 더 커져요',art:SA.grow},
+    {id:'more5',name:'고양이 친구 +5마리',desc:'스테이지를 시작할 때 골라요. 고양이를 5마리 더 떨어뜨릴 수 있어요',price:50,icon:'🐱',kind:'cons',max:9,eff:'스테이지에서 5마리 더 떨어뜨려요',art:SA.more5},
+    lvItem('fevup','피버 단련','피버 타임이 길어져요. 살 때마다 0.6초씩 늘어나요 (8초 → 11초)',[200,400,700,1100,1600],'⏳',SA.fevup),
+    lvItem('bigup','큰 고양이 사랑','큰 고양이를 만들면 점수를 더 받아요. 살 때마다 5점씩 늘어나요 (턱시도냥부터)',[200,400,700,1100,1600],'💛',SA.big),
+    lvItem('tough','튼튼한 상자','빨간 선을 넘어도 조금 더 버텨요. 살 때마다 0.3초씩 늘어나요 (3초 → 4.5초)',[250,500,900,1400,2000],'📦',SA.tough),
     {id:'skin1',name:'벚꽃 상자',desc:'상자가 분홍 벚꽃색으로 바뀌어요. 시작 화면에서 고를 수 있어요',price:600,icon:'🌸',kind:'perm',eff:'상자 꾸미기 · 벚꽃',art:SA.sk1},
     {id:'skin2',name:'별밤 상자',desc:'상자가 보랏빛 밤하늘색으로 바뀌어요. 시작 화면에서 고를 수 있어요',price:1200,icon:'🌙',kind:'perm',eff:'상자 꾸미기 · 별밤',art:SA.sk2},
     {id:'skin3',name:'황금 상자',desc:'번쩍이는 황금 상자예요. 시작 화면에서 고를 수 있어요',price:3000,icon:'👑',kind:'perm',eff:'상자 꾸미기 · 황금',art:SA.sk3}
@@ -1374,10 +1374,10 @@ window.__M={STG,SM,get ST(){return ST},get left(){return left},set left(v){left=
 </script>
 <script>
 /* 새 버전 알림: build_pwa.py가 모든 화면 끝에 넣어요. 켜 둔 사이에 새 버전이 올라오면 타이틀(#title, 캣타워는 첫 화면) 아래에 새로고침 띠를 띄워요.
-   8830bbf7ee 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
+   4eee1f9dc0 이 화면의 버전, ../ 첫 화면까지의 길. 타이틀 안에 넣어서 놀이 중에는 저절로 안 보여요. */
 (()=>{
   if(window!==top)return;   // 상점·랭킹처럼 창 안에 뜬 화면은 빼요
-  const VER='8830bbf7ee',BASE='../';let last=0,skip='',bar=null;
+  const VER='4eee1f9dc0',BASE='../';let last=0,skip='',bar=null;
   async function check(){
     if(document.hidden||Date.now()-last<60000)return;last=Date.now();
     try{const r=await fetch(BASE+'version.txt?t='+last,{cache:'no-store'});if(!r.ok)return;
